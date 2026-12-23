@@ -1,0 +1,39 @@
+clips 8500 transcripts 8500
+WER
+proc        clean  dpdfnet2  gtcrn  mix50  noisy
+noise  snr                                      
+babble 0      NaN      46.8   61.1   28.3   30.7
+       5      NaN      20.5   22.1   18.5   16.8
+env    0      NaN      20.7   27.9   17.5   18.7
+       5      NaN      12.9   16.6   12.6   13.4
+none   99     7.3       NaN    NaN    NaN    NaN
+WER capped at 100% per sentence
+proc        clean  dpdfnet2  gtcrn  mix50  noisy
+noise  snr                                      
+babble 0      NaN      42.6   54.2   27.7   29.1
+       5      NaN      20.3   21.9   15.9   15.6
+env    0      NaN      20.7   27.3   17.3   18.4
+       5      NaN      12.8   16.3   11.1   12.0
+none   99     7.3       NaN    NaN    NaN    NaN
+sentences with >50% insertions
+proc        clean  dpdfnet2  gtcrn  mix50  noisy
+noise  snr                                      
+babble 0      NaN       7.0   15.0    3.0    5.0
+       5      NaN       1.0    3.0    4.0    2.0
+env    0      NaN       0.0    5.0    1.0    2.0
+       5      NaN       0.0    2.0    1.0    1.0
+none   99     0.0       NaN    NaN    NaN    NaN
+pooled raw    vs noisy: gtcrn +12.0 [+9.9,+14.1] | dpdfnet2 +5.3 [+3.5,+7.1] | mix50 -0.7 [-2.1,+0.7]
+pooled capped vs noisy: gtcrn +11.1 [+10.0,+12.2] | dpdfnet2 +5.3 [+4.4,+6.2] | mix50 -0.8 [-1.3,-0.4]
+babble 0 dB raw    vs noisy: gtcrn +30.4 [+23.9,+37.7] | dpdfnet2 +16.0 [+10.6,+22.2] | mix50 -2.5 [-6.2,+0.2]
+babble 0 dB capped vs noisy: gtcrn +25.1 [+21.9,+28.1] | dpdfnet2 +13.4 [+11.3,+15.5] | mix50 -1.5 [-2.9,-0.2]
+babble 5 dB raw    vs noisy: gtcrn +5.3 [+2.6,+7.5] | dpdfnet2 +3.7 [+1.1,+5.8] | mix50 +1.7 [-2.0,+6.2]
+babble 5 dB capped vs noisy: gtcrn +6.2 [+4.9,+7.7] | dpdfnet2 +4.6 [+3.3,+6.0] | mix50 +0.3 [-0.3,+0.8]
+env 0 dB raw    vs noisy: gtcrn +9.2 [+7.5,+10.9] | dpdfnet2 +2.0 [+0.8,+3.3] | mix50 -1.2 [-1.9,-0.6]
+env 0 dB capped vs noisy: gtcrn +9.0 [+7.5,+10.6] | dpdfnet2 +2.3 [+1.2,+3.5] | mix50 -1.1 [-1.7,-0.5]
+env 5 dB raw    vs noisy: gtcrn +3.1 [-0.6,+5.8] | dpdfnet2 -0.6 [-4.0,+1.6] | mix50 -0.9 [-1.8,-0.1]
+env 5 dB capped vs noisy: gtcrn +4.3 [+2.8,+5.8] | dpdfnet2 +0.8 [-0.3,+1.7] | mix50 -0.9 [-1.9,-0.2]
+fleurs raw    vs noisy: gtcrn +12.8 [+9.4,+16.1] | dpdfnet2 +5.5 [+2.3,+8.7] | mix50 -1.2 [-3.5,+0.7]
+fleurs capped vs noisy: gtcrn +12.8 [+11.0,+14.6] | dpdfnet2 +5.5 [+4.0,+6.8] | mix50 -0.9 [-1.8,-0.2]
+vivos raw    vs noisy: gtcrn +11.0 [+9.0,+13.4] | dpdfnet2 +5.1 [+3.9,+6.4] | mix50 -0.1 [-1.3,+1.8]
+vivos capped vs noisy: gtcrn +9.1 [+8.0,+10.2] | dpdfnet2 +5.1 [+4.1,+6.1] | mix50 -0.7 [-1.2,-0.2]
