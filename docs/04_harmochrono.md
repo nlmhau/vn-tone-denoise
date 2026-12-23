@@ -48,7 +48,7 @@ Ba chỗ thiếu:
 | Trọng số phi thương mại | Đủ cho bài báo. Ghi giấy phép trong `NOTICE.md` |
 
 ## Việc cần làm nếu đồng ý
-1. Thử trên người nói phát triển của VIVOS (không phải 500 câu): đo thời gian chạy và WER zipformer. Mã đã viết sẵn: `code/hc_try.py`.
+1. Thử trên người nói phát triển của VIVOS (không phải 500 câu): đo thời gian chạy và WER zipformer.
 2. Nếu chạy được: ghi bổ sung vào `protocol_500.md`, rồi chạy `base_16k` trên 2.000 đoạn nhiễu của 500 câu, thêm cả bản trộn 50%.
 3. Đo thanh điệu bằng bộ phân loại v2.
 
