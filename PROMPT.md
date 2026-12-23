@@ -46,3 +46,24 @@ Chạy thử 8 câu, cho tôi biết thời gian dự kiến, chờ tôi đồng
 Đọc bản thảo như một phản biện độc lập. Kiểm tra từng con số trong bài với results/, từng trích dẫn với bản gốc, và từng câu khẳng định có vượt quá bằng chứng không.
 Liệt kê lỗi theo mức độ nghiêm trọng, kèm vị trí và cách sửa. Chưa sửa gì cho đến khi tôi đồng ý.
 ```
+
+## 6. Đánh giá một mô hình hoặc công cụ bên ngoài
+```text
+Đọc AGENTS.md và docs/02_findings.md trước. Sau đó đánh giá mô hình sau cho nghiên cứu này: <dán đường dẫn repo và bài giới thiệu>.
+
+Quy tắc:
+- Bài giới thiệu là lời tác giả. Chỉ coi là đã kiểm chứng những gì bạn tự đọc được trong repo, model card và file giấy phép. Ghi commit và ngày đọc.
+- Không cài hay chạy mã của bên thứ ba khi tôi chưa đồng ý.
+- Không dùng 500 câu kiểm tra để thử.
+
+Trả lời theo thứ tự:
+1. Nó giải bài toán gì, khác GTCRN và DPDFNet2 ở đâu.
+2. Bảng hai cột "tác giả tuyên bố" và "đã kiểm chứng trong repo": giấy phép mã, giấy phép trọng số, dữ liệu huấn luyện, kích thước, tốc độ, số liệu WER.
+3. Số liệu của họ có baseline không xử lý không? Có tiếng Việt không? Dùng ASR nào?
+4. Rò rỉ dữ liệu: dữ liệu huấn luyện của nó có trùng nguồn nhiễu hay giọng nói trong thí nghiệm của ta không (ESC-50, FLEURS, VIVOS)?
+5. Nó trả lời được câu hỏi nào của bài báo mà hiện chưa trả lời được? Kết quả nào sẽ làm đổi kết luận?
+6. Chi phí: thời gian chạy trên 4 nhân CPU, việc phải làm.
+7. Kết luận một dòng: đưa vào, thử nhỏ trước, hay bỏ qua. Nêu lý do.
+8. Nếu đưa vào: viết phần bổ sung cho protocol trước khi chạy.
+```
+Ví dụ đã làm: `docs/04_harmochrono.md`.

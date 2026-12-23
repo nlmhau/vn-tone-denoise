@@ -26,6 +26,9 @@ Ba đóng góp dự kiến:
 
 **Xong khi:** có protocol viết trước, và kết quả báo cả trường hợp không lặp lại.
 
+### Mô hình khử nhiễu thứ ba: HarmoChrono (đề xuất, chưa chạy)
+Xem `04_harmochrono.md`. Thử trên người nói phát triển trước, ghi bổ sung protocol rồi mới chạy trên 500 câu.
+
 ## Giai đoạn 4. Viết và nộp
 Kiểm tra hạn nộp năm 2027 trên trang chính thức của từng hội nghị (FAIR, RIVF, KSE, NICS, ATC, VLSP). Thông tin này **chưa được xác nhận**.
 **Xong khi:** từng con số trong bài khớp `results/`, mã và danh sách câu công bố được, giấy phép dữ liệu được ghi rõ.
