@@ -1,7 +1,7 @@
 # Đánh giá HarmoChrono cho nghiên cứu này
 
 Đọc ngày 23/12/2026. Nguồn: repo `github.com/vovanphuc/HarmoChrono` (commit `22514d9`), model card trên Hugging Face (`VoVanPhuc/HarmoChrono`, bản `e926237`), và bài giới thiệu của tác giả.
-**Chưa chạy thử.** Mọi số liệu dưới đây là của tác giả, chưa ai kiểm chứng độc lập, chưa có bài báo qua phản biện.
+Số liệu trong các mục "tác giả tuyên bố" là của tác giả, chưa ai kiểm chứng độc lập, chưa có bài báo qua phản biện. Kết quả thử của ta ở mục "Kết quả thử" bên dưới.
 
 ## Kết luận
 **Nên đưa vào như mô hình khử nhiễu thứ ba, sau khi thử nhỏ.** Không thay đổi hướng bài báo. Voice Lock và Music Splitter nằm ngoài phạm vi.
@@ -46,6 +46,28 @@ Ba chỗ thiếu:
 | Dự án đổi nhanh (repo và trọng số đều cập nhật trong ngày đọc) | Ghim commit và bản trọng số |
 | Chưa có bài báo qua phản biện | Trích dẫn repo, tự báo cáo số đo của mình |
 | Trọng số phi thương mại | Đủ cho bài báo. Ghi giấy phép trong `NOTICE.md` |
+
+## Kết quả thử (23/12/2026) [C: thăm dò]
+48 câu của 6 người nói phát triển trong VIVOS train (không thuộc 500 câu kiểm tra), 898 từ, ASR zipformer, preset `base_16k` INT8. Nguồn: `results/logs/11_harmochrono_trial_dev48.txt`, mã `code/hc_try.py`.
+
+WER (%):
+
+| | Không xử lý | GTCRN | DPDFNet2 | HarmoChrono | Trộn 50% DPDFNet2 | Trộn 50% HarmoChrono |
+|---|---|---|---|---|---|---|
+| Nhiều người nói, 0 dB | 20,6 | 35,5 | 29,4 | 20,8 | 18,6 | 17,6 |
+| Nhiều người nói, 5 dB | 7,3 | 11,1 | 10,9 | 7,8 | 6,3 | 6,2 |
+| Môi trường, 0 dB | 8,8 | 13,9 | 9,7 | 11,7 | 8,1 | 8,1 |
+| Môi trường, 5 dB | 6,0 | 7,1 | 6,1 | 6,7 | 5,6 | 5,6 |
+
+Giọng sạch: 4,9 không xử lý, 5,0 qua HarmoChrono.
+Gộp 4 điều kiện, so với không xử lý: GTCRN +6,2 (4,1 đến 8,5); DPDFNet2 +3,3 (1,6 đến 5,3); HarmoChrono +1,1 (−0,1 đến +2,2); trộn 50% HarmoChrono −1,3 (−2,0 đến −0,7).
+
+Đọc kết quả:
+- Khi nhiều người nói, HarmoChrono **không làm hại** ASR như hai mô hình kia, nhưng cũng **không giúp** (+0,2 ở 0 dB, khoảng tin cậy −4,3 đến +4,5).
+- Với tạp âm môi trường ở 0 dB nó làm WER tăng (+2,9; 1,2 đến 5,1), dù ESC-50 có trong dữ liệu huấn luyện của nó.
+- Trộn 50% với tín hiệu gốc vẫn là cách duy nhất giảm được WER.
+- Tốc độ trên máy này: khoảng 1,0–1,2 lần thời gian thực với 2 luồng, trong lúc máy bận việc khác.
+- Mẫu nhỏ, một ASR, chưa đo thanh điệu. Chưa đủ để đưa vào bài.
 
 ## Việc cần làm nếu đồng ý
 1. Thử trên người nói phát triển của VIVOS (không phải 500 câu): đo thời gian chạy và WER zipformer.
