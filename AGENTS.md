@@ -1,0 +1,63 @@
+# Hướng dẫn cho AI agent: khử nhiễu, thanh điệu và nhận dạng tiếng Việt
+
+Bạn tiếp quản một nghiên cứu đang làm dở. Luôn trả lời người dùng bằng **tiếng Việt**, ngắn gọn, kết luận trước, số liệu sau.
+
+## Mục tiêu
+Viết một bài báo phân tích thực nghiệm cho hội nghị trong nước (FAIR, RIVF, KSE, NICS, ATC, VLSP), dùng dữ liệu tiếng Việt.
+Tên tạm: *Khử nhiễu giúp thanh điệu nhưng làm hại nhận dạng: phân tích theo cấu trúc âm tiết tiếng Việt trên nhiều hệ ASR*.
+
+## Đọc theo thứ tự này trước khi làm gì
+1. `docs/STATUS.md`: việc gì đã xong, việc gì đang dở. **Đây là nguồn đúng nhất về trạng thái.**
+2. `docs/01_context.md`: đề tài hình thành ra sao, đã quyết định gì, bỏ gì và vì sao.
+3. `docs/02_findings.md`: mọi con số, kèm mức độ chắc chắn.
+4. `docs/protocol_500.md`: thiết kế đã chốt trước khi chạy thí nghiệm xác nhận.
+5. `docs/03_next_steps.md`: các giai đoạn tiếp theo và tiêu chí hoàn thành.
+
+## Lệnh
+```bash
+bash scripts/setup.sh core                         # môi trường + khôi phục work/, đủ để phân tích
+.venv/bin/python scripts/verify_results.py         # phải in "ALL OK"
+bash scripts/setup.sh audio                        # chỉ khi cần chạy lại thí nghiệm (tải ~5 GB)
+bash scripts/setup.sh phowhisper                   # mô hình có kiểm soát truy cập, người dùng phải tự chấp nhận điều khoản
+bash scripts/run_500.sh                            # chạy hoặc chạy tiếp thí nghiệm 500 câu
+```
+Trên Windows, dùng WSL2. Chạy trực tiếp trên Windows chưa được thử.
+Mọi script trong `code/` nhận thư mục dữ liệu làm tham số đầu, ví dụ `.venv/bin/python code/ana_pho.py work`.
+
+## Quy tắc khoa học (bắt buộc)
+- **Không sửa giả thuyết, tiêu chí hay bộ dữ liệu sau khi đã xem kết quả.** Phân tích thêm phải ghi rõ là "thăm dò".
+- Giả thuyết nào không đạt thì báo là không đạt. Dự án này đã bác bỏ hai giả thuyết của chính nó; giữ tinh thần đó.
+- Không chọn tham số trên tập dùng để báo cáo. Khi so sánh, kèm khoảng tin cậy 95% (bootstrap ghép cặp theo câu).
+- Không bịa trích dẫn. Tài liệu trong `docs/references.md` phần lớn **mới xem qua đoạn trích tìm kiếm**: phải đọc bản gốc trước khi trích trong bài.
+- Không viết "đầu tiên" hay "chưa ai làm" khi chưa rà soát tài liệu có hệ thống.
+- Con số nào đưa vào bài cũng phải truy được về một file trong `results/`.
+
+## Quy tắc vận hành
+- Không commit token, mật khẩu, âm thanh hay trọng số mô hình. Không yêu cầu người dùng dán token vào chat.
+- Kaggle: chỉ dùng **một** tài khoản của chính người dùng. Không gộp nhiều tài khoản để lấy thêm GPU.
+- Trước khi chạy việc dài hơn 30 phút: chạy thử trên vài câu, ước tính thời gian, lưu kết quả từng phần để chạy tiếp được.
+- Sau mỗi mốc: cập nhật `docs/STATUS.md`, commit với thông điệp rõ ràng.
+
+## Bản đồ mã (`code/`)
+| File | Việc |
+|---|---|
+| `run.py` | Hàm nền (đọc âm thanh, trộn nhiễu, khử nhiễu, ASR, F0) và thí nghiệm thử 73 câu |
+| `ana.py` | `sp()` tách thanh khỏi âm tiết, `ali()` căn chỉnh câu; các script khác dùng lại |
+| `tone.py`, `clf.py`, `atone.py` | Đặc trưng và bộ phân loại thanh điệu |
+| `seg.py` | Lỗi theo âm đầu, nguyên âm, âm cuối, thanh |
+| `mix.py`, `ana_mix.py` | Trộn tín hiệu gốc với tín hiệu đã khử nhiễu |
+| `whis*.py`, `wins.py`, `ana_whis.py` | Whisper-small |
+| `pho.py`, `ana_pho.py` | PhoWhisper-small |
+| `conf.py`, `oracle.py` | Chọn tỷ lệ trộn theo từng câu |
+| `adapt.py`, `adev.py`, `atest.py`, `ana_ad.py` | Trộn thích nghi trong câu |
+| `prep5.py`, `pho5.py`, `big5.py`, `ana_large.py` | Thí nghiệm xác nhận 500 câu |
+
+Mã viết theo kiểu script nghiên cứu: một số file nạp lại phần đầu của file khác bằng `exec`. Có thể dọn thành module, nhưng `verify_results.py` phải vẫn ra "ALL OK" sau khi dọn.
+
+## Bẫy đã gặp
+- Biến toàn cục `T` trong `ana.py` là bảng dấu thanh. Đặt trùng tên (ví dụ `T=time.time()`) làm hỏng `sp()`.
+- sherpa-onnx giới hạn Whisper ở 6 token/giây theo mặc định và **cắt cụt câu tiếng Việt**. Đặt `max_tokens_per_second` lên 20.
+- Nhiều bản ghi FLEURS "sạch" có nhiễu nền. Phải lọc theo SNR bản ghi (đang dùng ngưỡng 32 dB), nếu không STOI/PESQ sai.
+- `tokenizers` 1.0 bỏ `encode()`. Giữ bản 0.x.
+- Lỗi thanh đo qua ASR gần như không đổi. Có thể mô hình ngôn ngữ đã đoán lại thanh, nên phải dùng bộ phân loại âm học.
+- WER của Whisper có thể vượt 100% do bịa chữ. Báo cả WER thô và WER giới hạn 100% mỗi câu.

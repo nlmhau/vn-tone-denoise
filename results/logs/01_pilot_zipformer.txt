@@ -1,0 +1,63 @@
+sentences 73 syllables 2121
+                      WER%  tone/all%  tone|base ok%  n_tone  F0 gross%  F0 miss%  F0 fine st  PESQ  STOI
+noise  snr proc                                                                                          
+babble 0   dpdfnet2  44.46       0.42           0.73       9      12.84     14.93        0.58  1.19  0.62
+           gtcrn     44.13       0.33           0.57       7      13.61     12.74        0.67  1.17  0.57
+           noisy     30.17       0.38           0.52       8      15.78     16.51        0.67  1.18  0.59
+       5   dpdfnet2  15.32       0.24           0.27       5       4.27      9.35        0.30  1.42  0.76
+           gtcrn     12.35       0.33           0.37       7       5.92      6.26        0.44  1.30  0.70
+           noisy      8.11       0.28           0.30       6       7.67      7.35        0.46  1.35  0.72
+env    0   dpdfnet2  13.72       0.33           0.38       7       2.89      5.92        0.19  1.53  0.80
+           gtcrn     19.61       0.33           0.41       7       4.61     10.01        0.26  1.50  0.75
+           noisy     12.02       0.28           0.32       6      19.79     28.67        0.35  1.18  0.66
+       5   dpdfnet2   8.72       0.24           0.26       5       1.90      3.99        0.14  1.65  0.84
+           gtcrn      9.81       0.33           0.36       7       2.90      5.92        0.20  1.71  0.81
+           noisy      7.40       0.19           0.20       4      13.03     12.46        0.26  1.35  0.75
+none   99  clean      5.99       0.28           0.30       6       0.00      0.00        0.00   NaN   NaN
+           dpdfnet2   6.46       0.28           0.30       6       0.25      0.87        0.05  2.02  0.92
+           gtcrn      6.27       0.28           0.30       6       0.65      2.35        0.05  2.53  0.94
+paired bootstrap: enhanced - baseline, pct points [95% CI]
+babble   0 gtcrn     WER +13.97 [+10.97,+17.00] tone|base +0.04 [-0.33,+0.42] F0gross -2.17 [-2.94,-1.38] F0miss -3.77 [-4.65,-2.91]
+babble   0 dpdfnet2  WER +14.29 [+10.49,+18.35] tone|base +0.21 [-0.22,+0.67] F0gross -2.93 [-4.50,-1.26] F0miss -1.62 [-4.19,+0.99]
+babble   5 gtcrn     WER +4.22 [+2.53,+6.16] tone|base +0.07 [-0.15,+0.31] F0gross -1.75 [-2.28,-1.21] F0miss -1.09 [-1.49,-0.70]
+babble   5 dpdfnet2  WER +7.19 [+4.67,+9.81] tone|base -0.03 [-0.21,+0.14] F0gross -3.39 [-4.16,-2.64] F0miss +1.99 [+0.23,+3.80]
+env      0 gtcrn     WER +7.57 [+4.85,+10.55] tone|base +0.09 [-0.09,+0.29] F0gross -15.18 [-18.55,-12.17] F0miss -18.64 [-21.20,-16.13]
+env      0 dpdfnet2  WER +1.68 [+0.00,+3.51] tone|base +0.06 [-0.24,+0.40] F0gross -16.89 [-20.30,-13.75] F0miss -22.72 [-25.23,-20.23]
+env      5 gtcrn     WER +2.41 [+1.18,+3.75] tone|base +0.16 [+0.00,+0.36] F0gross -10.11 [-12.79,-7.72] F0miss -6.53 [-7.69,-5.43]
+env      5 dpdfnet2  WER +1.32 [+0.58,+2.16] tone|base +0.05 [-0.10,+0.25] F0gross -11.12 [-13.85,-8.68] F0miss -8.46 [-9.71,-7.32]
+none    99 gtcrn     WER +0.28 [+0.00,+0.60] tone|base +0.00 [+0.00,+0.00] F0gross +0.65 [+0.42,+0.90] F0miss +2.34 [+1.89,+2.83]
+none    99 dpdfnet2  WER +0.47 [+0.05,+1.00] tone|base +0.00 [-0.00,+0.00] F0gross +0.25 [+0.12,+0.40] F0miss +0.87 [+0.66,+1.11]
+proc   dpdfnet2  gtcrn  noisy
+ref                          
+huyền      0.76   0.53   0.42
+hỏi        0.25   0.13   0.23
+ngang      0.54   0.72   0.67
+ngã        0.27   0.55   0.49
+nặng       0.26   0.44   0.00
+sắc        0.06   0.07   0.12
+proc   dpdfnet2  gtcrn  noisy
+ref                          
+huyền      1313   1327   1418
+hỏi         799    790    857
+ngang      1682   1666   1804
+ngã         373    366    408
+nặng       1150   1124   1233
+sắc        1547   1502   1627
+proc      ref    hyp  
+dpdfnet2  huyền  nặng     7
+          ngang  huyền    4
+                 nặng     4
+          nặng   huyền    3
+          huyền  ngang    2
+gtcrn     huyền  nặng     6
+          ngang  huyền    4
+                 nặng     4
+                 sắc      3
+          ngã    hỏi      2
+noisy     huyền  nặng     6
+          ngang  huyền    4
+                 nặng     4
+                 sắc      3
+          hỏi    huyền    2
+dtype: int64
+

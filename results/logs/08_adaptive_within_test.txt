@@ -1,0 +1,30 @@
+done 0
+done 1
+done 2
+done 3
+ZIPFORMER
+sentences 73 baseline fixed_0.5
+                     WER  bab0  bab5  env0  env5 vs baseline [95% CI]
+proc                                                                 
+tfsnr_0.5_0.9_up   13.40  28.1   8.3  10.2   7.0     -0.2 [-0.5,+0.0]
+fixed_0.5          13.63  28.6   8.6  10.2   7.0     +0.0 [+0.0,+0.0]
+band2000_0.75_0.5  14.44  30.3  10.4  10.0   7.0     +0.8 [+0.2,+1.4]
+fixed_0.75         15.06  32.1  10.9  10.0   7.3     +1.4 [+0.9,+2.0]
+PHOWHISPER
+sentences 73 baseline fixed_0.5
+                   WER  bab0  bab5  env0  env5 vs baseline [95% CI]
+proc                                                               
+fixed_0.5         22.5  43.3  15.4  20.0  11.3     +0.0 [+0.0,+0.0]
+tfsnr_0.5_0.9_up  22.5  43.4  14.9  20.2  11.5     -0.0 [-1.0,+1.1]
+TONE ACCURACY
+c                   ALL  babble0  babble5  env0  env5
+proc                                                 
+band2000_0.75_0.5  50.1     42.6     51.5  51.0  55.1
+fixed_0.5          45.3     40.0     48.0  42.7  50.5
+fixed_0.75         50.0     42.7     51.3  50.6  55.3
+tfsnr_0.5_0.9_up   46.5     41.1     47.7  45.1  51.9
+band2000_0.75_0.5 vs fixed_0.5 +4.7 [+3.6,+6.0]
+fixed_0.5 vs fixed_0.5 +0.0 [+0.0,+0.0]
+fixed_0.75 vs fixed_0.5 +4.7 [+3.5,+5.9]
+tfsnr_0.5_0.9_up vs fixed_0.5 +1.2 [+0.5,+1.8]
+

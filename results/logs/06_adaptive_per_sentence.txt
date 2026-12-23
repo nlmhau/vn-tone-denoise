@@ -1,0 +1,29 @@
+rows 1460 log-probs available 1.0
+
+== zipformer
+fixed 0                                    WER  14.7 | babble0:31.1 babble5:8.0 env0:12.1 env5:7.7 | vs 0.5: +1.05 [+0.45,+1.68]
+fixed 0.25                                 WER  13.7 | babble0:29.0 babble5:8.3 env0:10.5 env5:7.0 | vs 0.5: +0.07 [-0.37,+0.50]
+fixed 0.5                                  WER  13.6 | babble0:28.5 babble5:8.7 env0:10.3 env5:7.1 | vs 0.5: +0.00 [+0.00,+0.00]
+fixed 0.75                                 WER  14.9 | babble0:31.7 babble5:10.6 env0:10.2 env5:7.3 | vs 0.5: +1.28 [+0.78,+1.77]
+fixed 1                                    WER  20.6 | babble0:43.8 babble5:15.2 env0:14.3 env5:9.1 | vs 0.5: +6.95 [+5.53,+8.36]
+best per noise x SNR (oracle condition)    WER  13.4 | babble0:28.5 babble5:8.0 env0:10.2 env5:7.0 | vs 0.5: -0.23 [-0.47,+0.00]
+ORACLE per sentence                        WER  12.0 | babble0:25.4 babble5:7.3 env0:8.6 env5:6.8 | vs 0.5: -1.63 [-2.04,-1.25]
+chosen by OTHER ASR oracle                 WER  14.0 | babble0:29.7 babble5:8.8 env0:10.5 env5:7.3 | vs 0.5: +0.40 [-0.03,+0.92]
+zipformer confidence                       WER  14.6 | babble0:29.9 babble5:10.1 env0:10.7 env5:7.8 | vs 0.5: +0.98 [+0.27,+1.81]
+learned (10-fold CV)                       WER  13.8 | babble0:28.7 babble5:8.5 env0:10.4 env5:7.4 | vs 0.5: +0.11 [-0.15,+0.37]
+fixed, ratio picked by CV                  WER  14.0 | babble0:29.9 babble5:8.8 env0:10.5 env5:7.0 | vs 0.5: +0.39 [+0.12,+0.69]
+sentences where 0.5 already ties the oracle: 75%
+
+== PhoWhisper
+fixed 0                                    WER  24.0 | babble0:45.7 babble5:16.3 env0:21.9 env5:12.3 | vs 0.5: +2.09 [+1.09,+3.08]
+fixed 0.5                                  WER  21.9 | babble0:42.5 babble5:14.2 env0:20.2 env5:10.8 | vs 0.5: +0.00 [+0.00,+0.00]
+fixed 0.75                                 WER  23.0 | babble0:45.2 babble5:16.1 env0:19.9 env5:10.9 | vs 0.5: +1.06 [+0.30,+1.86]
+fixed 1                                    WER  29.5 | babble0:57.7 babble5:22.7 env0:24.5 env5:13.2 | vs 0.5: +7.55 [+6.24,+8.90]
+best per noise x SNR (oracle condition)    WER  21.9 | babble0:42.5 babble5:14.2 env0:19.9 env5:10.8 | vs 0.5: -0.07 [-0.38,+0.25]
+ORACLE per sentence                        WER  19.0 | babble0:37.7 babble5:12.5 env0:16.8 env5:8.8 | vs 0.5: -3.00 [-3.69,-2.39]
+chosen by OTHER ASR oracle                 WER  22.5 | babble0:44.8 babble5:14.6 env0:20.1 env5:10.7 | vs 0.5: +0.60 [+0.08,+1.15]
+zipformer confidence                       WER  24.2 | babble0:46.0 babble5:17.3 env0:22.2 env5:11.3 | vs 0.5: +2.23 [+1.43,+3.06]
+learned (10-fold CV)                       WER  22.4 | babble0:42.9 babble5:14.2 env0:21.0 env5:11.5 | vs 0.5: +0.46 [+0.15,+0.78]
+fixed, ratio picked by CV                  WER  21.9 | babble0:42.5 babble5:14.2 env0:20.2 env5:10.8 | vs 0.5: +0.00 [+0.00,+0.00]
+sentences where 0.5 already ties the oracle: 60%
+

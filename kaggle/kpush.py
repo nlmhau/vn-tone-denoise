@@ -1,0 +1,4 @@
+import json,sys; from kapi import api; W,name,gpu=sys.argv[1:4]; ds=sys.argv[4:]; a,u=api(); d=f'{W}/kg/{name}'
+x=[y for y in (a.dataset_list(mine=True) or []) if 'vn-tone' in y.ref]; print('dataset private:',[bool(getattr(y,'is_private',None)) for y in x],'| ready:',str(a.dataset_status(f'{u}/vn-tone-phowhisper-small')))
+json.dump(dict(id=f'{u}/vn-tone-{name}',title=f'vn-tone-{name}',code_file=f'{name}.py',language='python',kernel_type='script',is_private=True,enable_gpu=gpu=='gpu',enable_internet=True,dataset_sources=[f'{u}/{q}' for q in ds if not q.startswith('k:')],kernel_sources=[f'{u}/{q[2:]}' for q in ds if q.startswith('k:')],competition_sources=[]),open(d+'/kernel-metadata.json','w'))
+r=a.kernels_push(d,acc='NvidiaTeslaT4' if gpu=='gpu' else None); print('version',getattr(r,'version_number',None),'| error',getattr(r,'error',None),'| invalid sources',getattr(r,'invalid_dataset_sources',None))

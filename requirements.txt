@@ -1,0 +1,13 @@
+# versions used to produce every number in results/ (Python 3.13)
+numpy==2.5.5
+scipy==1.18.1
+pandas==3.1.2
+soundfile==0.14.0
+praat-parselmouth==0.4.7
+sherpa-onnx==2.0.4
+pesq==0.0.4
+pystoi==0.4.1
+scikit-learn==1.10.0
+faster-whisper==1.2.1
+ctranslate2==4.9.4
+tokenizers==0.22.2

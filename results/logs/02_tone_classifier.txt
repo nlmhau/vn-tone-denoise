@@ -1,0 +1,71 @@
+0 406 285
+1 406 270
+2 406 270
+3 406 270
+===== clean-only
+train syllables 22428 {'ngang': np.int64(5422), 'sắc': np.int64(5179), 'huyền': np.int64(4274), 'nặng': np.int64(3967), 'hỏi': np.int64(2490), 'ngã': np.int64(1096)}
+test sentences 73 syllables 2002
+proc        clean  dpdfnet2  gtcrn  noisy
+noise  snr                               
+babble 0      NaN      43.1   33.6   30.6
+       5      NaN      54.7   45.2   40.4
+env    0      NaN      56.9   54.3   31.3
+       5      NaN      58.5   57.0   40.4
+none   99    59.3      58.2   59.9    NaN
+tone accuracy diff enhanced - baseline (pct points, 95% CI, sentence bootstrap)
+babble 0 gtcrn +2.9 [+1.3,+4.7]
+babble 0 dpdfnet2 +12.5 [+9.1,+16.0]
+babble 5 gtcrn +4.8 [+2.7,+7.1]
+babble 5 dpdfnet2 +14.4 [+10.7,+18.2]
+env 0 gtcrn +23.0 [+19.5,+26.6]
+env 0 dpdfnet2 +25.6 [+22.3,+29.1]
+env 5 gtcrn +16.7 [+13.1,+20.4]
+env 5 dpdfnet2 +18.2 [+14.2,+22.2]
+none 99 gtcrn +0.6 [-0.3,+1.5]
+none 99 dpdfnet2 -1.1 [-1.9,-0.2]
+recall per tone, noise conditions pooled + clean
+c      babble_dpdfnet2  babble_gtcrn  ...  env_gtcrn  env_noisy
+ref                                   ...                      
+huyền             49.0          38.0  ...       55.0       23.0
+hỏi               24.0          32.0  ...       34.0       30.0
+ngang             57.0          36.0  ...       63.0       24.0
+ngã                6.0           2.0  ...       10.0        3.0
+nặng              53.0          50.0  ...       59.0       54.0
+sắc               60.0          49.0  ...       67.0       56.0
+
+[6 rows x 7 columns]
+{'ngang': 495, 'sắc': 443, 'huyền': 389, 'nặng': 338, 'hỏi': 228, 'ngã': 109}
+===== multi-condition
+train syllables 45459 {'ngang': np.int64(10909), 'sắc': np.int64(10441), 'huyền': np.int64(8870), 'nặng': np.int64(8029), 'hỏi': np.int64(4977), 'ngã': np.int64(2233)}
+test sentences 73 syllables 2002
+proc        clean  dpdfnet2  gtcrn  noisy
+noise  snr                               
+babble 0      NaN      43.5   37.6   35.2
+       5      NaN      54.1   47.8   45.1
+env    0      NaN      56.7   55.1   34.9
+       5      NaN      57.6   57.1   41.5
+none   99    58.0      58.1   59.3    NaN
+tone accuracy diff enhanced - baseline (pct points, 95% CI, sentence bootstrap)
+babble 0 gtcrn +2.4 [+0.3,+4.5]
+babble 0 dpdfnet2 +8.4 [+5.0,+11.7]
+babble 5 gtcrn +2.7 [+0.8,+4.7]
+babble 5 dpdfnet2 +9.0 [+5.8,+12.2]
+env 0 gtcrn +20.2 [+16.9,+23.5]
+env 0 dpdfnet2 +21.9 [+18.2,+25.7]
+env 5 gtcrn +15.6 [+11.9,+19.3]
+env 5 dpdfnet2 +16.1 [+12.3,+19.8]
+none 99 gtcrn +1.3 [+0.2,+2.4]
+none 99 dpdfnet2 +0.1 [-0.7,+0.9]
+recall per tone, noise conditions pooled + clean
+c      babble_dpdfnet2  babble_gtcrn  ...  env_gtcrn  env_noisy
+ref                                   ...                      
+huyền             51.0          49.0  ...       59.0       33.0
+hỏi               21.0          21.0  ...       28.0       22.0
+ngang             58.0          47.0  ...       66.0       35.0
+ngã                7.0           3.0  ...        8.0        0.0
+nặng              46.0          42.0  ...       52.0       44.0
+sắc               63.0          54.0  ...       72.0       59.0
+
+[6 rows x 7 columns]
+{'ngang': 495, 'sắc': 443, 'huyền': 389, 'nặng': 338, 'hỏi': 228, 'ngã': 109}
+

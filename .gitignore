@@ -1,0 +1,12 @@
+work/
+.venv/
+__pycache__/
+*.pyc
+.env
+*.token
+kaggle.json
+access_token
+*.wav
+*.npz
+*.onnx
+*.safetensors
