@@ -28,3 +28,25 @@ Training noise recipe is unchanged: clean for every utterance; one third also ge
 - Training runs in two places: a 12-configuration grid on a Kaggle GPU (variants A, B, C; class weighting on/off; width 64/128) and, because the Kaggle API is rate limiting, a local CPU run of the three default configurations (no class weighting, width 64). Same code, same data, same seed.
 - For each variant the model with the highest mean development accuracy over the four conditions (clean, noisy, GTCRN, DPDFNet2) among the configurations finished at freeze time is frozen.
 - Freeze time: when the Kaggle grid finishes, or 21:45 UTC with whatever has finished, whichever comes first. The test set is scored once after that.
+
+## Frozen models (2026-12-23 21:42 UTC, before the test set is scored)
+The Kaggle grid finished at 21:40 UTC, before the freeze time. The local run had finished only variant A (mean 78.33), which is below the best Kaggle configuration for A. Frozen, by highest mean development accuracy per variant: **A_cw0_w128, B_cw0_w128, C_cw0_w128**.
+
+Development set (6 held-out VIVOS speakers and 73 held-out FLEURS sentences; 68,820 scored syllable instances). Accuracy in %.
+
+| Configuration | Mean of 4 | Clean | Noisy | GTCRN | DPDFNet2 | Macro recall, clean |
+|---|---|---|---|---|---|---|
+| A_cw0_w128 | 79.00 | 87.6 | 71.3 | 76.0 | 81.2 | 80.6 |
+| A_cw1_w128 | 78.60 | 87.3 | 70.5 | 75.6 | 80.9 | 81.8 |
+| A_cw0_w64 | 78.37 | 86.9 | 70.6 | 75.4 | 80.6 | 79.4 |
+| A_cw1_w64 | 77.99 | 86.9 | 69.6 | 74.8 | 80.7 | 80.9 |
+| B_cw0_w128 | 80.38 | 87.9 | 76.3 | 76.4 | 81.0 | 82.7 |
+| B_cw1_w128 | 80.02 | 87.8 | 75.8 | 75.8 | 80.6 | 83.8 |
+| B_cw0_w64 | 78.95 | 86.7 | 74.2 | 75.1 | 79.8 | 80.2 |
+| B_cw1_w64 | 78.89 | 86.7 | 74.0 | 75.0 | 79.9 | 82.1 |
+| C_cw0_w128 | 81.82 | 89.2 | 76.5 | 78.6 | 83.0 | 84.2 |
+| C_cw1_w128 | 81.44 | 89.2 | 75.8 | 78.1 | 82.6 | 85.2 |
+| C_cw1_w64 | 80.44 | 88.7 | 74.0 | 77.0 | 82.1 | 84.4 |
+| C_cw0_w64 | 80.36 | 88.1 | 74.0 | 77.4 | 81.8 | 81.5 |
+
+Note seen on the development set before scoring the test set: the gain from enhancement is smaller than with v1, and for the spectral variant B GTCRN gives no gain over noisy.
