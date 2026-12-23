@@ -23,3 +23,8 @@ Training noise recipe is unchanged: clean for every utterance; one third also ge
 - Secondary: per condition, per corpus, per-tone recall, 5-class accuracy with hoi and nga merged (the two are merged in Southern speech, which dominates VIVOS), clean accuracy, majority baseline.
 - Ablation: v1 summary features and ExtraTrees on the new boundaries and the new training speech.
 - Whatever the outcome, it is reported. If the variants disagree, that is the finding.
+
+## Amendment (2026-12-23 20:58 UTC, before any v2 model exists and before the test set is scored)
+- Training runs in two places: a 12-configuration grid on a Kaggle GPU (variants A, B, C; class weighting on/off; width 64/128) and, because the Kaggle API is rate limiting, a local CPU run of the three default configurations (no class weighting, width 64). Same code, same data, same seed.
+- For each variant the model with the highest mean development accuracy over the four conditions (clean, noisy, GTCRN, DPDFNet2) among the configurations finished at freeze time is frozen.
+- Freeze time: when the Kaggle grid finishes, or 21:45 UTC with whatever has finished, whichever comes first. The test set is scored once after that.
