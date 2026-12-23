@@ -67,3 +67,27 @@ Trả lời theo thứ tự:
 8. Nếu đưa vào: viết phần bổ sung cho protocol trước khi chạy.
 ```
 Ví dụ đã làm: `docs/04_harmochrono.md`.
+
+## 7. Trình bày nghiên cứu hiện tại
+Dùng khi cần giải thích nghiên cứu cho giảng viên, đồng tác giả, hoặc cho chính mình sau một thời gian nghỉ.
+```text
+Đọc AGENTS.md, docs/00_brief.md, docs/01_context.md, docs/02_findings.md, docs/STATUS.md và docs/03_next_steps.md.
+Sau đó trình bày nghiên cứu hiện tại của tôi cho một người làm về xử lý tiếng nói nhưng chưa biết gì về dự án này.
+
+Trình bày đúng thứ tự sau:
+1. Chủ đề trong một câu, rồi các câu hỏi nghiên cứu.
+2. Vì sao đáng làm: khoảng trống so với nghiên cứu đã có. Ghi rõ tài liệu nào chưa được đọc từ bản gốc.
+3. Phương pháp: dữ liệu, nhiễu, mô hình khử nhiễu, ASR, cách đo thanh điệu, cách kiểm định.
+4. Kết quả chính, kèm con số, khoảng tin cậy và tên file nguồn trong results/. Tách ba nhóm: đã xác nhận trên 500 câu, mới thăm dò, đã bác bỏ.
+5. Hướng đi: loại bài báo, các đóng góp dự kiến, hội nghị nhắm tới.
+6. Mục tiêu cần đạt: mỗi mục có tiêu chí "xong khi" và trạng thái hiện tại.
+7. Điểm yếu phản biện sẽ hỏi, xếp theo mức nghiêm trọng, kèm cách xử lý.
+8. Những điều bài báo không được khẳng định.
+9. Ba việc nên làm tiếp theo, theo thứ tự ưu tiên, kèm ước lượng công sức.
+
+Quy tắc:
+- Không chạy thí nghiệm, không thêm kết quả mới. Mọi con số phải có sẵn trong repo.
+- Nếu các file trong repo mâu thuẫn nhau, nêu chỗ mâu thuẫn thay vì tự chọn một bên.
+- Phân biệt rõ "đo bằng máy" và "người nghe".
+- Viết tiếng Việt, kết luận trước, tối đa hai trang. Giải thích thuật ngữ ở lần đầu xuất hiện.
+```

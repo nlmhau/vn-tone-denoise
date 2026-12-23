@@ -7,6 +7,7 @@ Viết một bài báo phân tích thực nghiệm cho hội nghị trong nướ
 Tên tạm: *Khử nhiễu giúp thanh điệu nhưng làm hại nhận dạng: phân tích theo cấu trúc âm tiết tiếng Việt trên nhiều hệ ASR*.
 
 ## Đọc theo thứ tự này trước khi làm gì
+0. `docs/00_brief.md`: chủ đề, hướng đi, mục tiêu và trạng thái trong một trang.
 1. `docs/STATUS.md`: việc gì đã xong, việc gì đang dở. **Đây là nguồn đúng nhất về trạng thái.**
 2. `docs/01_context.md`: đề tài hình thành ra sao, đã quyết định gì, bỏ gì và vì sao.
 3. `docs/02_findings.md`: mọi con số, kèm mức độ chắc chắn.
