@@ -36,6 +36,9 @@ Mọi script trong `code/` nhận thư mục dữ liệu làm tham số đầu, 
 ## Quy tắc vận hành
 - Không commit token, mật khẩu, âm thanh hay trọng số mô hình. Không yêu cầu người dùng dán token vào chat.
 - Kaggle: chỉ dùng **một** tài khoản của chính người dùng. Không gộp nhiều tài khoản để lấy thêm GPU.
+- **Quy tắc 10 phút (người dùng đặt ngày 23/12/2026):** việc nào dự kiến chạy trên 10 phút và GPU làm nhanh hơn được (ASR Whisper, wav2vec2, huấn luyện mạng, mô hình khử nhiễu có bản GPU) thì chạy trên GPU Kaggle. Việc chạy cục bộ đã quá 10 phút mà chưa xong 70% thì dừng và chuyển sang Kaggle. Vì vậy mọi việc dài phải in tiến độ.
+  Ngoại lệ: bước chỉ chạy được trên CPU (Praat, sherpa-onnx bản CPU, zipformer) thì Kaggle không nhanh hơn; giữ cục bộ và nói rõ với người dùng.
+  Kaggle giới hạn số lần gọi API: hỏi trạng thái tối đa 1 lần mỗi 90 giây.
 - Trước khi chạy việc dài hơn 30 phút: chạy thử trên vài câu, ước tính thời gian, lưu kết quả từng phần để chạy tiếp được.
 - Sau mỗi mốc: cập nhật `docs/STATUS.md`, commit với thông điệp rõ ràng.
 
