@@ -1,0 +1,22 @@
+[{"stream_name":"stdout","time":13.494453498,"data":"device cuda Tesla T4\n"}
+,{"stream_name":"stdout","time":32.795875961,"data":"train syll 164137 dev syll 68820 build s 12\n"}
+,{"stream_name":"stdout","time":131.249286263,"data":"A_cw0_w64 mean4 78.37 {'clean': 86.9, 'noisy': 70.6, 'gtcrn': 75.4, 'dpdfnet2': 80.6, 'clean_vivos': 87.6, 'clean_fleurs': 85.4, 'macro_recall_clean': 79.4} 98 s\n"}
+,{"stream_name":"stdout","time":357.811478002,"data":"A_cw0_w128 mean4 79.0 {'clean': 87.6, 'noisy': 71.3, 'gtcrn': 76.0, 'dpdfnet2': 81.2, 'clean_vivos': 87.9, 'clean_fleurs': 86.8, 'macro_recall_clean': 80.6} 227 s\n"}
+,{"stream_name":"stdout","time":451.580182042,"data":"A_cw1_w64 mean4 77.99 {'clean': 86.9, 'noisy': 69.6, 'gtcrn': 74.8, 'dpdfnet2': 80.7, 'clean_vivos': 87.4, 'clean_fleurs': 85.8, 'macro_recall_clean': 80.9} 94 s\n"}
+,{"stream_name":"stdout","time":682.225705944,"data":"A_cw1_w128 mean4 78.6 {'clean': 87.3, 'noisy': 70.5, 'gtcrn': 75.6, 'dpdfnet2': 80.9, 'clean_vivos': 87.6, 'clean_fleurs': 86.8, 'macro_recall_clean': 81.8} 231 s\n"}
+,{"stream_name":"stdout","time":777.147329651,"data":"B_cw0_w64 mean4 78.95 {'clean': 86.7, 'noisy': 74.2, 'gtcrn': 75.1, 'dpdfnet2': 79.8, 'clean_vivos': 86.6, 'clean_fleurs': 86.8, 'macro_recall_clean': 80.2} 95 s\n"}
+,{"stream_name":"stdout","time":1012.897875245,"data":"B_cw0_w128 mean4 80.38 {'clean': 87.9, 'noisy': 76.3, 'gtcrn': 76.4, 'dpdfnet2': 81.0, 'clean_vivos': 87.4, 'clean_fleurs': 88.9, 'macro_recall_clean': 82.7} 236 s\n"}
+,{"stream_name":"stdout","time":1110.989147439,"data":"B_cw1_w64 mean4 78.89 {'clean': 86.7, 'noisy': 74.0, 'gtcrn': 75.0, 'dpdfnet2': 79.9, 'clean_vivos': 86.5, 'clean_fleurs': 87.2, 'macro_recall_clean': 82.1} 98 s\n"}
+,{"stream_name":"stdout","time":1350.469486361,"data":"B_cw1_w128 mean4 80.02 {'clean': 87.8, 'noisy': 75.8, 'gtcrn': 75.8, 'dpdfnet2': 80.6, 'clean_vivos': 87.5, 'clean_fleurs': 88.7, 'macro_recall_clean': 83.8} 239 s\n"}
+,{"stream_name":"stdout","time":1446.383165364,"data":"C_cw0_w64 mean4 80.36 {'clean': 88.1, 'noisy': 74.0, 'gtcrn': 77.4, 'dpdfnet2': 81.8, 'clean_vivos': 88.2, 'clean_fleurs': 87.9, 'macro_recall_clean': 81.5} 96 s\n"}
+,{"stream_name":"stdout","time":1682.635374655,"data":"C_cw0_w128 mean4 81.82 {'clean': 89.2, 'noisy': 76.5, 'gtcrn': 78.6, 'dpdfnet2': 83.0, 'clean_vivos': 89.0, 'clean_fleurs': 89.7, 'macro_recall_clean': 84.2} 236 s\n"}
+,{"stream_name":"stdout","time":1781.404513669,"data":"C_cw1_w64 mean4 80.44 {'clean': 88.7, 'noisy': 74.0, 'gtcrn': 77.0, 'dpdfnet2': 82.1, 'clean_vivos': 88.7, 'clean_fleurs': 88.7, 'macro_recall_clean': 84.4} 99 s\n"}
+,{"stream_name":"stdout","time":2022.03007128,"data":"C_cw1_w128 mean4 81.44 {'clean': 89.2, 'noisy': 75.8, 'gtcrn': 78.1, 'dpdfnet2': 82.6, 'clean_vivos': 88.8, 'clean_fleurs': 90.2, 'macro_recall_clean': 85.2} 241 s\n"}
+,{"stream_name":"stdout","time":2022.039507084,"data":"done\n"}
+,{"stream_name":"stderr","time":2030.747322234,"data":"/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\\|'\n"}
+,{"stream_name":"stderr","time":2030.747354815,"data":"  cells[i][c] = re.sub('\\\\\\\\\\|', '|', cell)\n"}
+,{"stream_name":"stderr","time":2031.082491819,"data":"/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\\_'\n"}
+,{"stream_name":"stderr","time":2031.08252362,"data":"  text = re.sub(r'_', '\\_', text) # Escape underscores in display text\n"}
+,{"stream_name":"stderr","time":2032.089834647,"data":"[NbConvertApp] Converting notebook __script__.ipynb to html\n"}
+,{"stream_name":"stderr","time":2033.27870947,"data":"[NbConvertApp] Writing 318910 bytes to __results__.html\n"}
+]

@@ -68,3 +68,26 @@ Giọng sạch: độ đúng thanh 60,4; WER zipformer 4,9, PhoWhisper 5,2, Whis
 - Luôn đoán thanh phổ biến nhất (ngang) cho 26,1%. Tín hiệu gốc ở babble 0 dB (23,2%) còn thấp hơn mức này, tức bộ phân loại không lấy được thông tin thanh nào đáng kể ở đó. GTCRN ở babble 0 dB (25,6%) cũng vậy, nên mức tăng 2,5 điểm của nó không có ý nghĩa thực tế.
 - Recall từng thanh trên giọng sạch: sắc 73, ngang 70, huyền 62, nặng 58, hỏi 35, **ngã 8**. Không kết luận gì về hỏi/ngã với bộ phân loại này.
 - Chạy lại `big5.py` từ đặc trưng đã lưu cho độ đúng thanh lệch tối đa 0,7 điểm và recall từng thanh lệch tối đa 2 điểm. WER khớp hoàn toàn. Nguyên nhân lệch chưa được tìm; có thể do đặc trưng được lưu ở float32.
+
+## 6. Bộ phân loại thanh v2: H1 vẫn đúng, nhưng mức tăng nhỏ hơn [A cho hướng; đây là phân tích sau]
+Thiết kế chốt trước khi chấm: `protocol_tone_v2.md`. Nguồn: `results/tone_v2/tone_v2_500.txt`. Chấm một lần trên 500 câu, 7.883 âm tiết mỗi điều kiện. Luôn đoán thanh phổ biến nhất: 25,9%.
+
+| Bộ phân loại | Giọng sạch | Nhiễu, không xử lý | GTCRN | DPDFNet2 | Trộn 50% |
+|---|---|---|---|---|---|
+| v1 (ExtraTrees, ranh giới theo ASR) | 60,4 | 33,2 | +9,2 | +19,8 | +7,1 |
+| Đặc trưng v1 + ranh giới mới + dữ liệu mới | 76,8 | 46,0 | +10,4 (9,6 đến 11,2) | +23,8 (22,6 đến 24,9) | +9,9 |
+| **A**: CNN trên cao độ, năng lượng, HNR | 83,0 | 63,4 | +6,5 (5,8 đến 7,2) | +14,1 (13,1 đến 15,0) | +7,8 (7,2 đến 8,3) |
+| **B**: CNN trên phổ mel, không dùng bộ dò cao độ | 80,5 | 64,3 | +1,4 (0,8 đến 2,0) | +8,7 (7,7 đến 9,6) | +4,9 (4,5 đến 5,4) |
+| **C**: A và B gộp | 83,5 | 64,0 | +5,5 (4,7 đến 6,3) | +11,9 (10,9 đến 12,9) | +7,1 (6,5 đến 7,6) |
+
+Các cột khử nhiễu là chênh so với cột "không xử lý", gộp 4 điều kiện nhiễu, khoảng tin cậy 95% theo câu.
+
+- **H1 lặp lại với cả ba biến thể.** DPDFNet2 giúp rõ ở mọi điều kiện, cả hai bộ dữ liệu, và khi bootstrap theo người nói của VIVOS.
+- **Mức tăng nhỏ hơn v1.** Bộ phân loại càng mạnh thì tín hiệu nhiễu càng được nhận đúng hơn (33% lên 64%), nên phần "được lợi nhờ khử nhiễu" co lại. Một phần hiệu ứng v1 là do bộ dò cao độ và bộ phân loại yếu trong nhiễu.
+- **GTCRN gần như không giúp khi bỏ bộ dò cao độ** (B: +1,4), và ở nhiều người nói 0 dB còn làm giảm (B: −3,0; −4,0 đến −2,0. C: +0,3; −0,8 đến +1,5).
+- **Hỏi và ngã:** recall trên giọng sạch là hỏi 61–71%, ngã 36–52% (v1: 35 và 8). Gộp hai thanh, độ đúng giọng sạch là 82,4–85,7%. Vẫn chưa đủ để kết luận riêng về ngã.
+- **Nguồn cải thiện:** riêng ranh giới âm tiết mới và dữ liệu huấn luyện mới đã đưa giọng sạch từ 60,4 lên 76,8; mạng CNN thêm khoảng 6–7 điểm.
+- Tập phát triển cho giọng sạch 87,6–89,2%, cao hơn tập kiểm tra khoảng 5–7 điểm. Chưa tìm nguyên nhân. Giả thuyết chưa kiểm tra: FLEURS không có mã người nói, nên người nói FLEURS có thể trùng giữa phần huấn luyện và phần phát triển.
+- Ranh giới âm tiết lấy từ căn chỉnh trên **giọng sạch với câu tham chiếu**, dùng chung cho mọi phiên bản của câu. Cách này cô lập ảnh hưởng của khử nhiễu lên đặc trưng thanh, nhưng chưa phải một hệ nhận dạng thanh chạy được trên tín hiệu nhiễu.
+- Chạy lại `tscore.py` lần hai với cùng mô hình cho số liệu giống hệt. Dự đoán từng âm tiết: `results/tone_v2/tone_v2_500_syllables.csv.gz`.
+- Vẫn là phép đo bằng máy. Chưa có người nghe.

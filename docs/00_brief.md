@@ -23,6 +23,8 @@ Câu hỏi nghiên cứu:
 
 Khoảng tin cậy và chi tiết: `02_findings.md` mục 5.
 
+Với bộ phân loại thanh v2 (giọng sạch 81–84%), độ đúng thanh khi có nhiễu là khoảng 64%; DPDFNet2 tăng thêm 8,7–14,1 điểm, GTCRN 1,4–6,5 điểm tùy biến thể (`02_findings.md` mục 6).
+
 ## Hướng đi
 **Bài phân tích thực nghiệm** cho hội nghị trong nước. Không đề xuất mô hình khử nhiễu mới. Ba đóng góp dự kiến:
 1. Phép đo thanh điệu bằng âm học, tách khỏi ngữ cảnh từ vựng của ASR.
@@ -33,20 +35,20 @@ Khoảng tin cậy và chi tiết: `02_findings.md` mục 5.
 | # | Mục tiêu | Xong khi | Trạng thái |
 |---|---|---|---|
 | 1 | Xác nhận kết quả chính trên dữ liệu mới | H1, H2, H3 kiểm định theo tiêu chí chốt trước | **Xong** |
-| 2 | Phép đo thanh điệu đáng tin | Bộ phân loại tốt hơn rõ mức 60% trên giọng sạch; H1 kiểm tra lại bằng bộ mới | Đang làm (`protocol_tone_v2.md`) |
+| 2 | Phép đo thanh điệu đáng tin | Bộ phân loại tốt hơn rõ mức 60% trên giọng sạch; H1 kiểm tra lại bằng bộ mới | **Xong**: 81–84% trên giọng sạch, H1 vẫn đúng (`02_findings.md` mục 6) |
 | 3 | Kiểm chứng bằng người nghe | 15–20 người nghe chọn thanh, so với phép đo bằng máy | Chưa làm |
-| 4 | Độ vững | Thêm mô hình khử nhiễu thứ ba, nhiễu thật Việt Nam, phân tích vùng miền | Đang thử HarmoChrono (`04_harmochrono.md`); còn lại chưa làm |
+| 4 | Độ vững | Thêm mô hình khử nhiễu thứ ba, nhiễu thật Việt Nam, phân tích vùng miền | HarmoChrono đã thử trên 48 câu (`04_harmochrono.md`), chưa chạy trên 500 câu; còn lại chưa làm |
 | 5 | Rà soát tài liệu | Mọi trích dẫn đã đọc từ bản gốc | Chưa làm (`references.md`) |
 | 6 | Viết và nộp bài | Mọi con số khớp `results/`; hạn nộp 2027 đã xác nhận trên trang hội nghị | Chưa làm |
 | 7 | Công bố mã và danh sách câu | Repo chạy lại được từ bản sao sạch | Gói đã xong, chưa đẩy lên GitHub |
 
 ## Bài báo không được khẳng định
 - "Người nghe nhận thanh tốt hơn": mới đo bằng máy, chưa có người nghe.
-- Bất cứ điều gì về hỏi và ngã: bộ phân loại hiện tại gần như không nhận ra ngã.
+- Kết luận riêng về thanh ngã: bộ v2 chỉ nhận đúng 36–52% thanh ngã trên giọng sạch.
 - "Trộn 50% luôn tốt": mức giảm nhỏ và chưa rõ trên Whisper-large-v3.
 - Kết quả cho nhiễu thật: mới thử nhiễu trộn nhân tạo ở 0 và 5 dB.
 
 ## Điểm yếu phản biện sẽ hỏi trước
-1. Bộ phân loại thanh yếu, và mức tăng có thể do bộ dò F0 hoạt động kém trên tín hiệu nhiễu.
+1. Phép đo thanh điệu vẫn là bằng máy. Bộ v2 không dùng bộ dò F0 (biến thể B) vẫn thấy DPDFNet2 giúp, nhưng GTCRN gần như không; cần người nghe để chốt.
 2. Chỉ có hai mô hình khử nhiễu, đều nhỏ.
 3. Luận điểm "khử nhiễu hại ASR" không mới; điểm mới là phần thanh điệu và phân tích theo âm tiết tiếng Việt.

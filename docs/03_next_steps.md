@@ -11,12 +11,8 @@ Ba đóng góp dự kiến:
 
 **Xong khi:** mỗi luận điểm trỏ tới một file trong `results/`, và mọi trích dẫn đã được đọc từ bản gốc.
 
-## Giai đoạn 2. Bộ phân loại thanh tốt hơn (điểm yếu lớn nhất hiện nay)
-- Huấn luyện trên nhiều dữ liệu hơn: FLEURS train, VIVOS train. **Loại 150 câu FLEURS có trong `results/list_500.csv`**, và không dùng người nói của tập test.
-- Thử mạng nhỏ (CNN hoặc BiLSTM) trên F0 + phổ. Thêm đặc trưng giọng kẹt/nghẹt cho ngã và nặng (jitter, HNR, H1–H2).
-- Cân nhắc căn thời gian bằng forced alignment thay cho thời điểm token của ASR.
-
-**Xong khi:** recall trung bình 6 thanh trên giọng sạch cao hơn rõ bản cũ (khoảng 58% độ đúng), hỏi và ngã được báo riêng, và kết luận H1 được kiểm tra lại bằng bản mới.
+## Giai đoạn 2. Bộ phân loại thanh tốt hơn: ĐÃ XONG
+Xem `02_findings.md` mục 6 và `protocol_tone_v2.md`. Còn lại: thanh ngã vẫn yếu; chênh lệch 5–7 điểm giữa tập phát triển và tập kiểm tra chưa được giải thích.
 
 ## Giai đoạn 3. Độ vững
 - **Nhiễu thật Việt Nam:** thu xe máy, chợ, quán cà phê, mưa; mỗi loại 30–60 phút, ghi thiết bị và địa điểm. Tránh ghi rõ lời người lạ.

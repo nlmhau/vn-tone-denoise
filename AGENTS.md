@@ -55,6 +55,10 @@ Mọi script trong `code/` nhận thư mục dữ liệu làm tham số đầu, 
 | `conf.py`, `oracle.py` | Chọn tỷ lệ trộn theo từng câu |
 | `adapt.py`, `adev.py`, `atest.py`, `ana_ad.py` | Trộn thích nghi trong câu |
 | `prep5.py`, `pho5.py`, `big5.py`, `ana_large.py` | Thí nghiệm xác nhận 500 câu |
+| `mklist.py`, `ctcalign.py`, `tcommon.py`, `tfeat.py`, `kpack.py` | Bộ phân loại thanh v2: danh sách và chia tập, căn chỉnh âm tiết bằng wav2vec2 CTC, đặc trưng theo khung, đóng gói cho Kaggle |
+| `kaggle/tonecnn.py`, `kaggle/krun.py` | Huấn luyện 12 cấu hình CNN trên GPU Kaggle; tải dữ liệu, đẩy notebook, lấy kết quả |
+| `tdata.py`, `tscore.py`, `ttrain.py` | Cắt cửa sổ quanh âm tiết; chấm một lần trên 500 câu; bản huấn luyện CPU (chậm, chỉ để dự phòng) |
+| `hc_try.py` | Thử HarmoChrono trên 48 câu phát triển |
 
 Mã viết theo kiểu script nghiên cứu: một số file nạp lại phần đầu của file khác bằng `exec`. Có thể dọn thành module, nhưng `verify_results.py` phải vẫn ra "ALL OK" sau khi dọn.
 
