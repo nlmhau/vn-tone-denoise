@@ -17,4 +17,11 @@ C=[('res_all.jsonl',S('none',99,'clean'),6.0),('res_all.jsonl',S('env',0,'noisy'
 bad=0
 for f,s,x in C:
     w=wer(f,s); ok=abs(w-x)<=.06; bad+=not ok; print('OK  ' if ok else 'FAIL',f,s,f'{w:.2f}','expected',x)
+import collections
+A=collections.defaultdict(lambda:collections.Counter())
+for l in open(R+'/results/results_500.jsonl',encoding='utf-8'):
+    r=json.loads(l)
+    if r['noise']!='none': A[r['proc']].update({k:r[k] for k in('zip_e','zip_n','pho_e','pho_n','tone_k','tone_n')})
+for m,a,b,X in(('500 zipformer WER','zip_e','zip_n',dict(noisy=12.0,gtcrn=17.5,dpdfnet2=15.4,mix50=11.5)),('500 PhoWhisper WER','pho_e','pho_n',dict(noisy=19.0,gtcrn=28.2,dpdfnet2=22.8,mix50=17.3)),('500 tone accuracy','tone_k','tone_n',dict(noisy=33.2,gtcrn=42.4,dpdfnet2=53.0,mix50=40.3))):
+    for p,x in X.items(): w=100*A[p][a]/A[p][b]; ok=abs(w-x)<=.1; bad+=not ok; print('OK  ' if ok else 'FAIL',m,p,f'{w:.2f}','expected',x)
 print('ALL OK' if not bad else f'{bad} MISMATCH'); sys.exit(bool(bad))

@@ -5,7 +5,7 @@
 2. Trong 5 hướng đề xuất, người dùng chọn: *khử nhiễu có làm hỏng thanh điệu tiếng Việt không?*
 3. Thí nghiệm thử cho kết quả **ngược** với giả thuyết: khử nhiễu giúp nhận ra thanh tốt hơn, nhưng WER của ASR lại tăng. Người dùng đồng ý đổi sang nghiên cứu nghịch lý này.
 4. Trộn 50% tín hiệu gốc với 50% tín hiệu đã khử nhiễu giảm được WER. Người dùng muốn thử trộn **thích nghi**, đã thử hai vòng và đều không thắng mức cố định 50%.
-5. Hướng hiện tại: **bài phân tích thực nghiệm**, đang xác nhận trên 500 câu mới.
+5. Hướng hiện tại: **bài phân tích thực nghiệm**. Kết quả chính đã được xác nhận trên 500 câu mới.
 
 ## Đã bác bỏ hoặc bỏ, đừng làm lại nếu không có lý do mới
 | Ý tưởng | Kết cục |

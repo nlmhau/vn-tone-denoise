@@ -9,11 +9,11 @@ Bạn tiếp quản nghiên cứu về khử nhiễu, thanh điệu và nhận d
 Trước khi làm gì, hãy:
 1. git pull, rồi đọc AGENTS.md, docs/STATUS.md, docs/01_context.md, docs/02_findings.md, docs/protocol_500.md, docs/03_next_steps.md.
 2. Chạy `bash scripts/setup.sh core` và `scripts/verify_results.py`. Nếu không ra "ALL OK" thì dừng lại và báo tôi.
-3. Kiểm tra results/results_500.txt đã có chưa.
+3. Đọc results/results_500.txt và đối chiếu với docs/02_findings.md mục 5.
 
 Sau đó báo cáo cho tôi, tối đa một trang:
 - Nghiên cứu đang ở đâu, kết luận nào đã chắc, kết luận nào mới là gợi ý.
-- Nếu đã có kết quả 500 câu: H1, H2, H3 đạt hay không đạt, đúng theo tiêu chí trong protocol_500.md, kèm khoảng tin cậy. Không đổi tiêu chí.
+- H1, H2, H3 trên 500 câu: bạn có đồng ý với kết luận đã ghi không, dựa trên tiêu chí trong protocol_500.md? Nêu chỗ nào diễn giải quá mức.
 - Ba rủi ro lớn nhất nếu nộp bài ngay bây giờ.
 - Việc bạn đề nghị làm tiếp và vì sao.
 

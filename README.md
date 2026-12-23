@@ -2,7 +2,7 @@
 
 Khử nhiễu bằng học sâu giúp nhận ra **thanh điệu** tiếng Việt tốt hơn, nhưng lại làm **nhận dạng từ (ASR)** kém đi. Repo này chứa mã, kết quả và toàn bộ ngữ cảnh của nghiên cứu, để người hoặc AI agent khác làm tiếp được.
 
-> Trạng thái: kết quả thử trên 73–80 câu đã có. Thí nghiệm xác nhận 500 câu: xem [docs/STATUS.md](docs/STATUS.md).
+> Trạng thái: thí nghiệm xác nhận trên 500 câu mới đã xong, cả ba giả thuyết chính đều đạt. Chi tiết: [docs/02_findings.md](docs/02_findings.md) mục 5, việc tiếp theo: [docs/STATUS.md](docs/STATUS.md).
 
 ## Bắt đầu
 ```bash

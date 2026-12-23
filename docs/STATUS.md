@@ -1,24 +1,25 @@
 # Trạng thái
 
-Cập nhật: 23/12/2026, 19:15 UTC.
+Cập nhật: 23/12/2026, 19:40 UTC.
 
 ## Đã xong
-- Thí nghiệm thử 73 câu trên ba ASR, đo thanh điệu, trộn tín hiệu, hai vòng thích nghi. Xem `02_findings.md`.
-- Chốt thiết kế thí nghiệm xác nhận 500 câu: `protocol_500.md`.
-- 500 câu: trộn nhiễu, khử nhiễu, zipformer, đặc trưng thanh điệu.
+- Thí nghiệm thử 73 câu, trộn tín hiệu, hai vòng thích nghi.
+- **Thí nghiệm xác nhận 500 câu (8.500 đoạn), thiết kế chốt trước: H1, H2, H3 đều đạt.** Chi tiết: `02_findings.md` mục 5.
+- Kiểm tra độ vững bằng Whisper-large-v3: H2 lặp lại, H3 không đạt theo WER thô.
 
-## Đang chạy (trong phiên cloud đã tạo repo này)
-| Phần | Nơi chạy | Kết quả sẽ nằm ở |
-|---|---|---|
-| PhoWhisper-small, 8.500 đoạn | Máy ảo cloud | `results/results_500.txt`, `results/results_500.jsonl`, `features/big500.pkl.xz` |
+Không còn việc nào đang chạy.
 
-**Kết quả của zipformer, PhoWhisper và thanh điệu ở vòng 500 câu chưa được xem.** Đọc theo đúng tiêu chí trong protocol.
+## Việc tiếp theo, theo thứ tự
+1. Đề cương và rà soát tài liệu (giai đoạn 1 trong `03_next_steps.md`).
+2. **Bộ phân loại thanh tốt hơn và kiểm chứng bằng người nghe.** Đây là điểm phản biện sẽ hỏi đầu tiên: bộ hiện tại đúng khoảng 60% trên giọng sạch và gần như không nhận ra thanh ngã.
+3. Nhiễu thật Việt Nam và phân tích theo vùng miền.
 
-## Whisper-large-v3 trên 500 câu: xong (kiểm tra độ vững, không phải tiêu chí chính)
-Đủ 8.500 đoạn. Nguồn: `results/logs/10_whisper_large_v3_500.txt`. WER gộp 4 điều kiện nhiễu, so với tín hiệu gốc:
-- **H2 lặp lại:** GTCRN +12,0 (9,9 đến 14,1), DPDFNet2 +5,3 (3,5 đến 7,1).
-- **H3 không đạt theo WER thô:** trộn 50% −0,7 (−2,1 đến +0,7). Với WER giới hạn 100% mỗi câu: −0,8 (−1,3 đến −0,4). Chỉ số giới hạn không phải tiêu chí đã chốt, nên ghi là thăm dò.
+## File chính của vòng 500 câu
+| File | Nội dung |
+|---|---|
+| `results/results_500.txt` | Bảng và kiểm định |
+| `results/results_500.jsonl` | Từng đoạn: câu nhận dạng, số lỗi, STOI, PESQ |
+| `results/whisper_large_v3_500.jsonl`, `results/logs/10_*.txt` | Whisper-large-v3 |
+| `features/big500.pkl.xz` | Đặc trưng thanh điệu, để phân tích lại không cần âm thanh |
 
-## Nếu các file trên chưa có sau khi `git pull`
-Phiên cloud có thể đã dừng trước khi kịp đẩy lên. Khi đó:
-1. **PhoWhisper:** `bash scripts/setup.sh audio`, `bash scripts/setup.sh phowhisper`, rồi `bash scripts/run_500.sh`. Mất khoảng 3 giờ trên 4 nhân CPU, chạy tiếp được nếu bị ngắt.
+Âm thanh đã trộn (1,5 GB) không nằm trong repo. Có bản riêng tư trên Kaggle (`vn-tone-audio500`, tài khoản của người dùng), hoặc tạo lại bằng `scripts/run_500.sh`.

@@ -1,8 +1,7 @@
 # Các bước tiếp theo
 
-## Giai đoạn 0. Đọc kết quả 500 câu
-Kết luận H1, H2, H3 theo `protocol_500.md`. Cập nhật `02_findings.md`: nâng hoặc hạ mức chắc chắn, nói rõ điểm nào không lặp lại.
-**Xong khi:** mỗi giả thuyết có một câu kết luận, con số và khoảng tin cậy.
+## Giai đoạn 0. Đọc kết quả 500 câu: ĐÃ XONG
+Xem `02_findings.md` mục 5.
 
 ## Giai đoạn 1. Đề cương và rà soát tài liệu
 Ba đóng góp dự kiến:

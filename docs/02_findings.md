@@ -47,5 +47,24 @@ Tỷ lệ 50% được phát hiện trên 73 câu rồi xác nhận trên 80 câ
 - **Trong câu** (`07_*`, `08_*`): 21 cấu hình thích nghi so với 5 mức cố định, chọn trên 80 câu, chấm một lần trên 73 câu. Ứng viên tốt nhất: −0,2 (−0,5 đến 0,0) trên zipformer, 0,0 (−1,0 đến +1,1) trên PhoWhisper.
 - [C] Trộn theo dải tần (75% dưới 2 kHz, 50% trên) đạt độ đúng thanh ngang mức cố định 75% (50,1 so với 50,0) với WER thấp hơn (14,4 so với 15,1). Chưa tính khoảng tin cậy, chưa chấm trên PhoWhisper.
 
-## 5. Xác nhận trên 500 câu
-Xem `docs/STATUS.md`. Kết quả nằm ở `results/results_500.txt` khi có.
+## 5. Xác nhận trên 500 câu mới: H1, H2, H3 đều đạt [A]
+Thiết kế chốt trước: `protocol_500.md`. Nguồn: `results/results_500.txt`. Gộp 4 điều kiện nhiễu, chênh so với tín hiệu gốc, khoảng tin cậy 95%.
+
+| | Gốc | GTCRN | DPDFNet2 | Trộn 50% |
+|---|---|---|---|---|
+| **H1** Độ đúng thanh (%) | 33,2 | +9,2 (8,3 đến 10,0) | +19,8 (18,6 đến 21,0) | +7,1 (6,5 đến 7,7) |
+| **H2, H3** WER zipformer | 12,0 | +5,5 (4,9 đến 6,3) | +3,4 (2,9 đến 3,9) | −0,5 (−0,8 đến −0,3) |
+| **H2, H3** WER PhoWhisper-small | 19,0 | +9,2 (8,4 đến 10,1) | +3,9 (3,1 đến 4,6) | −1,7 (−2,1 đến −1,3) |
+| Độ vững: WER Whisper-large-v3 | xem `10_*.txt` | +12,0 (9,9 đến 14,1) | +5,3 (3,5 đến 7,1) | −0,7 (−2,1 đến +0,7), **không đạt** |
+
+Giọng sạch: độ đúng thanh 60,4; WER zipformer 4,9, PhoWhisper 5,2, Whisper-large-v3 7,3.
+
+- **H1 và H2 đúng ở cả 4 điều kiện**, ở cả VIVOS và FLEURS, và khi bootstrap theo 19 người nói của VIVOS.
+- **H3:** với PhoWhisper, đúng ở cả 4 điều kiện. Với zipformer, chỉ rõ với tạp âm môi trường; khi nhiều người nói thì không khác biệt. Mức giảm nhỏ, nên viết là "có thể giảm nhẹ WER, tùy ASR".
+- **Lỗi theo thành phần âm tiết:** sau khử nhiễu, âm đầu, nguyên âm, âm cuối và cả thanh trong văn bản ASR đều sai nhiều hơn. Khi nhiều người nói, zipformer còn bỏ sót nhiều âm tiết hơn (6,8 lên 10,0–12,5 trên 100 từ).
+
+### Cách đọc đúng con số thanh điệu
+- Đây là khả năng **máy** khôi phục thanh từ F0 và năng lượng, không phải khả năng nghe của người. Một phần mức tăng có thể do bộ dò F0 hoạt động kém trên tín hiệu nhiễu. Chưa có kiểm chứng bằng người nghe thì không được viết "người nghe nhận thanh tốt hơn".
+- Luôn đoán thanh phổ biến nhất (ngang) cho 26,1%. Tín hiệu gốc ở babble 0 dB (23,2%) còn thấp hơn mức này, tức bộ phân loại không lấy được thông tin thanh nào đáng kể ở đó. GTCRN ở babble 0 dB (25,6%) cũng vậy, nên mức tăng 2,5 điểm của nó không có ý nghĩa thực tế.
+- Recall từng thanh trên giọng sạch: sắc 73, ngang 70, huyền 62, nặng 58, hỏi 35, **ngã 8**. Không kết luận gì về hỏi/ngã với bộ phân loại này.
+- Chạy lại `big5.py` từ đặc trưng đã lưu cho độ đúng thanh lệch tối đa 0,7 điểm và recall từng thanh lệch tối đa 2 điểm. WER khớp hoàn toàn. Nguyên nhân lệch chưa được tìm; có thể do đặc trưng được lưu ở float32.
