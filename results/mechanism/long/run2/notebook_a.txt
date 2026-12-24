@@ -1,0 +1,62 @@
+[    15s] pieces of the training clips 16 ready made | stage all shard 0 of 1
+[    17s] files identical to the ones used for the main results: {'model_A_cw0_w128.pt': True, 'model_B_cw0_w128.pt': True, 'model_C_cw0_w128.pt': True, 'encoder-epoch-12-avg-8.int8.onnx': True, 'decoder-epoch-12-avg-8.onnx': True, 'joiner-epoch-12-avg-8.int8.onnx': True, 'tokens.txt': True, 'dpdfnet2.onnx': True, 'tone_B_nat': True}
+[    17s] audio parts 10
+[15:31:29 gpu1] training clips 6795 dev 238 hours 12.86
+[15:31:29 gpu0] training clips 6795 dev 238 hours 12.86
+[15:31:30 gpu0] log-mel against the Whisper extractor, largest difference 1.0132789611816406e-05
+[15:31:30 gpu1] log-mel against the Whisper extractor, largest difference 1.0132789611816406e-05
+[15:31:51 gpu1] enhanced training clips ready
+[15:33:06 gpu1] fte dev loss before training {'clean': {'asr': 0.113, 'vivos': 0.009, 'fleurs': 0.318}, 'noisy': {'asr': 0.511, 'vivos': 0.392, 'fleurs': 0.746}, 'dpdfnet2': {'asr': 0.844, 'vivos': 0.794, 'fleurs': 0.942}, 'mix50': {'asr': 0.478, 'vivos': 0.374, 'fleurs': 0.683}}
+[15:33:09 gpu0] ftn dev loss before training {'clean': {'asr': 0.113, 'vivos': 0.009, 'fleurs': 0.318}, 'noisy': {'asr': 0.511, 'vivos': 0.392, 'fleurs': 0.746}}
+[15:33:28 gpu1] fte update 10 loss [0.491, 0.0] s per update 11.8 scale 4096.0
+[15:33:29 gpu0] ftn update 10 loss [0.289, 0.0] s per update 4.08 scale 4096.0
+[15:34:48 gpu0] ftn update 50 loss [0.35, 0.0] s per update 2.39 scale 4096.0
+[15:34:51 gpu1] fte update 50 loss [0.575, 0.0] s per update 4.01 scale 4096.0
+[15:39:49 gpu0] ftn update 200 loss [0.276, 0.0] s per update 2.1 scale 4096.0
+[15:40:04 gpu1] fte update 200 loss [0.439, 0.0] s per update 2.57 scale 4096.0
+[15:46:28 gpu0] ftn update 400 loss [0.219, 0.0] s per update 2.05 scale 4096.0
+[15:47:00 gpu1] fte update 400 loss [0.336, 0.0] s per update 2.33 scale 4096.0
+[15:53:08 gpu0] ftn update 600 loss [0.157, 0.0] s per update 2.03 scale 4096.0
+[15:53:57 gpu1] fte update 600 loss [0.252, 0.0] s per update 2.24 scale 4096.0
+[15:59:49 gpu0] ftn update 800 loss [0.154, 0.0] s per update 2.02 scale 4096.0
+[16:00:54 gpu1] fte update 800 loss [0.263, 0.0] s per update 2.2 scale 4096.0
+[16:06:28 gpu0] ftn update 1000 loss [0.081, 0.0] s per update 2.02 scale 4096.0
+[16:07:49 gpu1] fte update 1000 loss [0.154, 0.0] s per update 2.18 scale 4096.0
+[16:13:07 gpu0] ftn update 1200 loss [0.082, 0.0] s per update 2.02 scale 4096.0
+[16:14:44 gpu1] fte update 1200 loss [0.15, 0.0] s per update 2.16 scale 4096.0
+[16:19:44 gpu0] ftn update 1400 loss [0.055, 0.0] s per update 2.01 scale 4096.0
+[16:21:35 gpu1] fte update 1400 loss [0.109, 0.0] s per update 2.15 scale 4096.0
+[16:26:20 gpu0] ftn update 1600 loss [0.049, 0.0] s per update 2.01 scale 4096.0
+[16:28:24 gpu1] fte update 1600 loss [0.107, 0.0] s per update 2.13 scale 4096.0
+[16:32:57 gpu0] ftn update 1800 loss [0.029, 0.0] s per update 2.0 scale 4096.0
+[16:35:12 gpu1] fte update 1800 loss [0.079, 0.0] s per update 2.12 scale 4096.0
+[16:39:34 gpu0] ftn update 2000 loss [0.029, 0.0] s per update 2.0 scale 8192.0
+[16:39:54 gpu0] ftn dev loss after 2000 {'clean': {'asr': 0.096, 'vivos': 0.021, 'fleurs': 0.243}, 'noisy': {'asr': 0.36, 'vivos': 0.284, 'fleurs': 0.509}}
+[16:42:02 gpu1] fte update 2000 loss [0.075, 0.0] s per update 2.12 scale 8192.0
+[16:42:44 gpu1] fte dev loss after 2000 {'clean': {'asr': 0.096, 'vivos': 0.022, 'fleurs': 0.241}, 'noisy': {'asr': 0.353, 'vivos': 0.274, 'fleurs': 0.511}, 'dpdfnet2': {'asr': 0.519, 'vivos': 0.474, 'fleurs': 0.608}, 'mix50': {'asr': 0.342, 'vivos': 0.272, 'fleurs': 0.481}}
+[16:46:32 gpu0] ftn update 2200 loss [0.025, 0.0] s per update 2.01 scale 8192.0
+[16:49:36 gpu1] fte update 2200 loss [0.075, 0.0] s per update 2.13 scale 8192.0
+[16:53:08 gpu0] ftn update 2400 loss [0.015, 0.0] s per update 2.01 scale 8192.0
+[16:56:25 gpu1] fte update 2400 loss [0.045, 0.0] s per update 2.12 scale 8192.0
+[16:59:45 gpu0] ftn update 2600 loss [0.015, 0.0] s per update 2.01 scale 8192.0
+[17:03:13 gpu1] fte update 2600 loss [0.041, 0.0] s per update 2.12 scale 8192.0
+[17:06:20 gpu0] ftn update 2800 loss [0.01, 0.0] s per update 2.0 scale 8192.0
+[17:10:01 gpu1] fte update 2800 loss [0.041, 0.0] s per update 2.11 scale 8192.0
+[17:12:55 gpu0] ftn update 3000 loss [0.008, 0.0] s per update 2.0 scale 8192.0
+[17:16:50 gpu1] fte update 3000 loss [0.026, 0.0] s per update 2.11 scale 8192.0
+[17:19:30 gpu0] ftn update 3200 loss [0.009, 0.0] s per update 2.0 scale 8192.0
+[17:23:38 gpu1] fte update 3200 loss [0.024, 0.0] s per update 2.1 scale 8192.0
+[17:26:05 gpu0] ftn update 3400 loss [0.008, 0.0] s per update 2.0 scale 8192.0
+[17:30:25 gpu1] fte update 3400 loss [0.036, 0.0] s per update 2.1 scale 8192.0
+[17:32:39 gpu0] ftn update 3600 loss [0.002, 0.0] s per update 2.0 scale 8192.0
+[17:37:12 gpu1] fte update 3600 loss [0.02, 0.0] s per update 2.09 scale 8192.0
+[17:39:12 gpu0] ftn update 3800 loss [0.004, 0.0] s per update 2.0 scale 8192.0
+[17:44:00 gpu1] fte update 3800 loss [0.023, 0.0] s per update 2.09 scale 8192.0
+[17:45:48 gpu0] ftn update 4000 loss [0.007, 0.0] s per update 1.99 scale 16384.0
+[17:46:08 gpu0] ftn dev loss after 4000 {'clean': {'asr': 0.098, 'vivos': 0.02, 'fleurs': 0.253}, 'noisy': {'asr': 0.378, 'vivos': 0.301, 'fleurs': 0.529}}
+[17:50:49 gpu1] fte update 4000 loss [0.013, 0.0] s per update 2.09 scale 16384.0
+[17:51:31 gpu1] fte dev loss after 4000 {'clean': {'asr': 0.099, 'vivos': 0.02, 'fleurs': 0.254}, 'noisy': {'asr': 0.37, 'vivos': 0.29, 'fleurs': 0.527}, 'dpdfnet2': {'asr': 0.558, 'vivos': 0.521, 'fleurs': 0.631}, 'mix50': {'asr': 0.355, 'vivos': 0.284, 'fleurs': 0.494}}
+[17:58:33 gpu0] ftn trained and scored in 8745 s
+[18:01:09 gpu1] fte trained and scored in 8979 s
+[  9160s] exit codes [0, 0, 0, 0, 0, 0]
+[  9160s] packed joint_results.zip 256 KB | done
