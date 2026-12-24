@@ -132,3 +132,29 @@ Why: with one training run per arm, the effect of an arm cannot be told from the
 - The three single runs are reported next to the mean.
 - If a run fails for technical reasons or the GPU quota is used up, the runs that exist are used and their number is stated.
 - The bootstrap still covers the choice of sentences only. Three runs show whether a result is stable; they do not measure the spread between runs well.
+
+## Amendment 8 (2026-12-24 09:37 UTC): a recogniser that reads both signals (two streams)
+Written before any two-stream model was trained. Known at this time: the complete results of training runs 0 and 1 of amendment 3 (the learned gate is no better than the fixed mix; tuning on enhanced speech reduces the rise in WER without removing it; the tuned recogniser does best on the fixed 50% mix). Run 2 was still training.
+
+Why: the gate of amendment 3 can only decide, per time frame and band, how much of each signal goes into one mixed signal. A recogniser that receives both signals may use them in any way. If it is not better than the fixed mix either, the recommendation "give the recogniser the mix" does not rest on how simple the gate was. If it is better, it is the method to propose.
+
+Two arms with PhoWhisper-small, trained like the arms of amendment 3: same sentences, same noisy and DPDFNet2 versions, 1,000 updates of 16 clips, learning rate and schedule of `fte`, seeds 0, 1 and 2 under the rules of amendment 7. Half of the clips of a batch are clean (both streams receive the clean signal), half are pairs of a noisy signal and its DPDFNet2 output, as in `jfull`.
+- **`dual`, early fusion:** the first convolution of the encoder reads the log-mel spectrograms of both signals (160 input channels instead of 80). Its weights start as half of the released weights for each stream, so at the start the model sees the mean of the two spectrograms.
+- **`late`, late fusion:** each signal passes through the encoder (shared weights). A learned vector per stream, starting at zero (learning rate 1e-3), is added, and the decoder attends to the two sequences placed one after the other (3,000 positions). There are no other new weights. With the same signal in both streams this model is the single-stream model.
+
+Nothing is tuned and no other variant is run; both arms are reported.
+
+Test input: in the four noise conditions the pair (noisy, DPDFNet2); for clean speech the pair (clean, clean).
+
+- **J5** (main question): WER of the two-stream recogniser minus WER of `fte` on the fixed 50% mix, which is the best input found for a tuned recogniser in amendment 3. Pooled over the four noise conditions, mean of the runs, bootstrap over sentences. Because two arms are tried, each interval is a 97.5% interval.
+  - below zero, and negative in every run: a recogniser that reads both signals is better than the fixed mix. That arm is proposed as the method of the paper, and the abstract says so.
+  - includes zero: reading both signals brings nothing beyond the fixed mix. The recommendation stays.
+  - above zero: worse than the fixed mix.
+- **J6** (is the second stream used, and does it pay?): for the same model, WER on (noisy, DPDFNet2) minus WER on (noisy, noisy); and WER on (noisy, DPDFNet2) minus WER of `ftn` on noisy speech, the question J4 asked of `jfull`. 95% intervals.
+- Clean speech: WER on (clean, clean) minus WER of `ftn` on clean speech is reported; an interval above zero is named as a cost.
+- The differences are also given for each noise condition (not registered as tests).
+- Decoding: the library routine takes one encoder input, so `late` needs its own greedy decoder. Before training, this decoder is checked on the released model with one stream: on the 200 clips of the machine check it must give the same transcripts as the library routine, apart from at most 2 clips. If it does not, `late` is not trained and this is reported. `dual` is decoded with the library routine; if that routine refuses 160 input channels, the checked decoder is used instead and this is stated.
+
+Expected beforehand: J5 includes zero for both arms; J6 below zero against (noisy, noisy) and against `ftn`.
+
+Limits known beforehand: one recogniser, one enhancer, 1,000 updates. A null result does not rule out that longer training or a larger model would use two streams better.
