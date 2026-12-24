@@ -1,0 +1,39 @@
+[    15s] pieces of the training clips 16 ready made | stage all shard 0 of 1
+[    16s] files identical to the ones used for the main results: {'model_A_cw0_w128.pt': True, 'model_B_cw0_w128.pt': True, 'model_C_cw0_w128.pt': True, 'encoder-epoch-12-avg-8.int8.onnx': True, 'decoder-epoch-12-avg-8.onnx': True, 'joiner-epoch-12-avg-8.int8.onnx': True, 'tokens.txt': True, 'dpdfnet2.onnx': True, 'tone_B_nat': True}
+[    16s] audio parts 10
+[11:29:56 gpu0] training clips 6795 dev 238 hours 12.86
+[11:29:56 gpu1] training clips 6795 dev 238 hours 12.86
+[11:29:57 gpu0] log-mel against the Whisper extractor, largest difference 1.0132789611816406e-05
+[11:29:57 gpu1] log-mel against the Whisper extractor, largest difference 1.0132789611816406e-05
+[11:31:27 gpu1] own greedy decoder with cache: same transcript as the library routine on 200 of 200 clips
+[11:31:27 gpu1] own greedy decoder without cache: same transcript as the library routine on 198 of 200 clips
+[11:31:44 gpu0] own greedy decoder with cache: same transcript as the library routine on 200 of 200 clips
+[11:31:44 gpu0] own greedy decoder without cache: same transcript as the library routine on 198 of 200 clips
+[11:31:47 gpu1] enhanced training clips ready
+[11:31:48 gpu0] enhanced training clips ready
+[11:31:49 gpu1] late two streams with the same signal: largest difference of the logits from the single-stream model 8.279085159301758e-05 | parameters 241736448
+[11:31:50 gpu0] dual two streams with the same signal: largest difference of the logits from the single-stream model 5.7220458984375e-05 | parameters 241919232
+[11:32:18 gpu0] dual dev loss before training {'clean': {'asr': 0.113, 'vivos': 0.009, 'fleurs': 0.318}, 'pair': {'asr': 0.647, 'vivos': 0.585, 'fleurs': 0.769}, 'nn': {'asr': 0.511, 'vivos': 0.392, 'fleurs': 0.746}}
+[11:32:38 gpu0] dual update 10 loss [0.331, 0.0] s per update 5.46 scale 4096.0
+[11:32:41 gpu1] late dev loss before training {'clean': {'asr': 0.113, 'vivos': 0.009, 'fleurs': 0.318}, 'pair': {'asr': 0.484, 'vivos': 0.379, 'fleurs': 0.691}, 'nn': {'asr': 0.511, 'vivos': 0.392, 'fleurs': 0.746}}
+[11:33:17 gpu1] late update 10 loss [0.277, 0.0] s per update 11.01 scale 4096.0
+[11:33:56 gpu0] dual update 50 loss [0.4, 0.0] s per update 2.64 scale 4096.0
+[11:35:42 gpu1] late update 50 loss [0.322, 0.0] s per update 5.1 scale 4096.0
+[11:38:49 gpu0] dual update 200 loss [0.275, 0.0] s per update 2.12 scale 4096.0
+[11:44:50 gpu1] late update 200 loss [0.233, 0.0] s per update 4.02 scale 4096.0
+[11:45:17 gpu0] dual update 400 loss [0.227, 0.0] s per update 2.03 scale 4096.0
+[11:48:59 gpu0] dual dev loss after 500 {'clean': {'asr': 0.091, 'vivos': 0.015, 'fleurs': 0.239}, 'pair': {'asr': 0.371, 'vivos': 0.321, 'fleurs': 0.47}, 'nn': {'asr': 0.397, 'vivos': 0.33, 'fleurs': 0.529}}
+[11:52:13 gpu0] dual update 600 loss [0.156, 0.0] s per update 2.05 scale 4096.0
+[11:56:57 gpu1] late update 400 loss [0.189, 0.0] s per update 3.83 scale 4096.0
+[11:58:41 gpu0] dual update 800 loss [0.157, 0.0] s per update 2.02 scale 4096.0
+[12:03:52 gpu1] late dev loss after 500 {'clean': {'asr': 0.086, 'vivos': 0.015, 'fleurs': 0.226}, 'pair': {'asr': 0.298, 'vivos': 0.23, 'fleurs': 0.431}, 'nn': {'asr': 0.34, 'vivos': 0.265, 'fleurs': 0.488}}
+[12:05:07 gpu0] dual update 1000 loss [0.101, 0.0] s per update 2.0 scale 4096.0
+[12:05:36 gpu0] dual dev loss after 1000 {'clean': {'asr': 0.086, 'vivos': 0.014, 'fleurs': 0.229}, 'pair': {'asr': 0.358, 'vivos': 0.312, 'fleurs': 0.446}, 'nn': {'asr': 0.39, 'vivos': 0.332, 'fleurs': 0.503}}
+[12:09:56 gpu1] late update 600 loss [0.119, 0.0] s per update 3.85 scale 4096.0
+[12:15:40 gpu0] dual trained and scored in 2636 s
+[12:22:04 gpu1] late update 800 loss [0.118, 0.0] s per update 3.8 scale 4096.0
+[12:34:11 gpu1] late update 1000 loss [0.076, 0.0] s per update 3.76 scale 4096.0
+[12:35:03 gpu1] late dev loss after 1000 {'clean': {'asr': 0.084, 'vivos': 0.014, 'fleurs': 0.222}, 'pair': {'asr': 0.284, 'vivos': 0.218, 'fleurs': 0.413}, 'nn': {'asr': 0.323, 'vivos': 0.251, 'fleurs': 0.464}}
+[12:46:35 gpu1] late trained and scored in 4509 s
+[  4768s] exit codes [0, 0, 0, 0, 0, 0]
+[  4768s] packed joint_results.zip 159 KB | done
