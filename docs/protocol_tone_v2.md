@@ -51,7 +51,7 @@ Development set (6 held-out VIVOS speakers and 73 held-out FLEURS sentences; 68,
 
 Note seen on the development set before scoring the test set: the gain from enhancement is smaller than with v1, and for the spectral variant B GTCRN gives no gain over noisy.
 
-## Amendment 2 (2026-12-24 00:45 UTC): boundaries from the signal being scored. Written before running.
+## Amendment 2 (2026-12-24 00:35 UTC): boundaries from the signal being scored. Written before running.
 Why: in the scoring above, syllable boundaries come from an alignment of the reference text on the CLEAN recording and are reused for every version of the sentence. That isolates the effect of enhancement on the tone cues, but a system that only has the noisy recording cannot do this.
 
 - Alignment: the same wav2vec2 CTC forced alignment with the reference text, now run separately on each of the 17 clips of each test sentence (and on the HarmoChrono clips, see `04_harmochrono.md`). Run on a Kaggle GPU; one clip at a time, no batching.
@@ -61,3 +61,4 @@ Why: in the scoring above, syllable boundaries come from an alignment of the ref
 - Also reported: GTCRN and the 50% mix; each noise condition; variants A and B; accuracy with clean boundaries next to accuracy with own boundaries; how far syllable centres move relative to the clean alignment (median and 90th percentile, per processing).
 - Consistency check: the Kaggle alignment of the clean clips is compared with the local clean alignment.
 - The text is still known. This is the setting of read speech and pronunciation assessment, not of open recognition.
+- Note added 00:50 UTC, before any result: the alignment runs twice with the same code, on four local CPU processes and on a Kaggle GPU (`kaggle/align500_body.py`). The local run was too slow for the 10-minute rule, so the Kaggle output is used; if the local run also finishes, the two are compared.

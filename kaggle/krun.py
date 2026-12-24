@@ -1,6 +1,6 @@
 # upload a private dataset, push a private GPU script, wait gently, download the output. usage: krun.py W data_dir data_slug kernel_dir kernel_name
-import sys,os,json,time,glob; from kapi import P; from kaggle.api.kaggle_api_extended import KaggleApi,AuthMethod
-W,DD,DS,KD,KN=sys.argv[1:6]; u=open(W+'/kg/.user').read().strip(); a=KaggleApi(); a.config_values.update({a.CONFIG_NAME_TOKEN:P,a.CONFIG_NAME_USER:u,a.CONFIG_NAME_AUTH_METHOD:str(AuthMethod.ACCESS_TOKEN)}); say=lambda *x:print(time.strftime('%T'),*x,flush=True)
+import sys,os,json,time,glob; from kapi import api
+W,DD,DS,KD,KN=sys.argv[1:6]; a,u=api(); say=lambda *x:print(time.strftime('%T'),*x,flush=True)
 def call(f,what):
     w=120
     while True:
