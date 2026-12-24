@@ -9,7 +9,7 @@ Cập nhật: 24/12/2026, 01:30 UTC.
 - Thử HarmoChrono trên 48 câu phát triển (`04_harmochrono.md`).
 - **Ranh giới âm tiết lấy từ chính tín hiệu** (`02_findings.md` mục 7): kết quả không đổi; C + DPDFNet2 đưa độ đúng thanh trong nhiễu từ 63,5% lên 75,4%.
 
-**Đang dở:** HarmoChrono trên 500 câu (kế hoạch: `04_harmochrono.md`). Notebook riêng tư `vn-tone-hc500` chạy xong trên Kaggle khoảng 01:28 UTC ngày 24/12/2026. Output chưa lấy được từ máy chủ đám mây: API Kaggle trả lỗi 429 cho lệnh liệt kê output (đã thử nhiều lần trong 50 phút). Bước tiếp: notebook CPU `vn-tone-hc500b` (`kaggle/hc500b.py`, cần dataset riêng tư `vn-tone-score`) chấm zipformer và thanh điệu ngay trên Kaggle rồi gói thành `hc500_results.zip`; giải nén rồi chạy `code/hc_score.py` và `code/hc_tone.py`. Nếu API vẫn chặn, người dùng tải file từ tab Output của notebook trên web Kaggle.
+**Đang dở:** HarmoChrono trên 500 câu (kế hoạch: `04_harmochrono.md`). Notebook riêng tư `vn-tone-hc500` chạy xong trên Kaggle khoảng 01:28 UTC ngày 24/12/2026. Notebook CPU `vn-tone-hc500b` (`kaggle/hc500b_body.py`) được đẩy lúc 01:54 UTC để chấm zipformer và thanh điệu ngay trên Kaggle và gói thành `hc500_results.zip`. Từ máy chủ đám mây, API Kaggle trả lỗi 429 cho lệnh liệt kê output và tạo dataset, nên file kết quả phải tải từ tab Output trên web Kaggle. Có file rồi: giải nén, chạy `code/hc_score.py <repo> <thư mục>` và `code/hc_tone.py <repo> <thư mục>`.
 
 ## Việc tiếp theo, theo thứ tự
 1. Lấy output của `vn-tone-hc500` và chấm (xem trên).
