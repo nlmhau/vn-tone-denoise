@@ -1,8 +1,9 @@
 # Kaggle GPU script for amendment 3 of docs/protocol_mechanism.md (built by kbuild_joint.py: FILES + META + TRAIN + SHA + this file).
 # Inputs: datasets vn-tone-audio500 (test clips) and vn-tone-phowhisper-small; notebook outputs vn-tone-tonecnn (frozen tone classifiers) and vn-tone-mech (classifiers without enhanced speech in training). VIVOS, FLEURS, ESC-50, the enhancer and the other recognisers are downloaded.
 # Four CPU workers: training mixtures, DPDFNet2, later Zipformer and tone features of the new signals. Two GPU workers: five training arms, each scored on the test clips right after training, then Whisper-large-v3.
-import subprocess,sys,os,glob,json,time,zipfile,hashlib,lzma,base64,threading
+import subprocess,sys,os,glob,json,time,zipfile,hashlib,lzma,base64,threading,shutil
 IN=os.environ.get('VT_IN','/kaggle/input'); OUT=os.environ.get('VT_OUT','/kaggle/working'); TMP=os.environ.get('VT_TMP','/tmp'); LOCAL=os.environ.get('VT_LOCAL')=='1'; LIM=int(os.environ.get('VT_LIMIT','0')); UP=int(os.environ.get('VT_UP','1000')); BS=int(os.environ.get('VT_BS','16')); T0=time.time()
+STAGE=os.environ.get('VT_STAGE',''); SHARD,SHARDS=map(int,os.environ.get('VT_SHARD','0/1').split('/')); NTR=int(os.environ.get('VT_NTR','8' if LOCAL else '0')); NW=2 if LOCAL else 4          # stage 'mix': only the training clips of one shard, saved as output; a later run takes them as input
 REL='https://github.com/k2-fsa/sherpa-onnx/releases/download/'; ZN='sherpa-onnx-zipformer-vi-int8-2025-04-20'
 def say(*a): print(f'[{time.time()-T0:6.0f}s]',*a,flush=True)
 def sh(c):
@@ -14,7 +15,7 @@ for k,t,d,y in json.loads(un(TRAIN)):                           # key, text, dev
     e=0; S=[]
     for j in range(0,len(y),3): a=e+y[j]; e=a+y[j+1]; S.append((a/1000,e/1000,y[j+2]))
     TL.append(dict(k=k,t=t,s='dev' if d else 'train',y=S,p=f'vivos/vivos/train/waves/{k[2:].rsplit("_",1)[0]}/{k[2:]}.wav' if k[0]=='V' else f'fleurs/vi_vn/audio/test/{k[7:]}.wav'))
-if LOCAL: n=int(os.environ.get('VT_NTR','8')); TL=[t for t in TL if t['s']=='train' and t['y']][-n:]+[t for t in TL if t['s']=='dev'][:3]
+if NTR: TL=[t for t in TL if t['s']=='train' and t['y']][-NTR:]+[t for t in TL if t['s']=='dev'][:3]
 json.dump(TL,open(SC+'/train.json','w',encoding='utf-8'),ensure_ascii=False); find=lambda n:sorted(glob.glob(IN+'/**/'+n,recursive=True)); h16=lambda f:hashlib.sha256(open(f,'rb').read()).hexdigest()[:16]
 if LOCAL: DATA=os.environ['VT_DATA']; ZF=f'{DATA}/models/{ZN}'
 else:
@@ -28,16 +29,24 @@ else:
        get('https://codeload.github.com/karolpiczak/ESC-50/zip/refs/heads/master',f'{DATA}/e.zip')+f' && unzip -q {DATA}/e.zip "*/audio/*" "*/meta/esc50.csv" -d {DATA}/esc',
        get(REL+'speech-enhancement-models/dpdfnet2.onnx',f'{DATA}/models/dpdfnet2.onnx'), get(REL+f'asr-models/{ZN}.tar.bz2',f'{DATA}/z.tar.bz2')+f' && tar xjf {DATA}/z.tar.bz2 -C {DATA}/models',
        sys.executable+' -c "from huggingface_hub import snapshot_download as s; s(\'openai/whisper-large-v3\',allow_patterns=[\'*.json\',\'*.txt\',\'model.safetensors\'])"']
+    if STAGE=='mix': J=J[:4]
     RC=[None]*len(J); th=[threading.Thread(target=lambda i=i:RC.__setitem__(i,sh(J[i]))) for i in range(len(J))]; [t.start() for t in th]; [t.join() for t in th]; assert not any(RC),RC
-MD=os.path.dirname(find('model_C_cw0_w128.pt')[0]); NATF=find('tone_B_nat.pt')
-if not NATF:
-    for z in find('mech_models.zip'): zipfile.ZipFile(z).extractall(TMP+'/nat')
-    NATF=sorted(glob.glob(TMP+'/nat/**/*tone_B_nat*.pt',recursive=True))
-PATH={**{n:f'{MD}/{n}' for n in SHA if n.startswith('model_')},**{n:f'{ZF}/{n}' for n in SHA if n.startswith(('encoder','decoder','joiner','tokens'))},'dpdfnet2.onnx':f'{DATA}/models/dpdfnet2.onnx','tone_B_nat':NATF[0]}
-chk={n:h16(PATH[n])==x for n,x in SHA.items()}; say('files identical to the ones used for the main results:',chk); assert len(chk)==9 and all(chk.values())
-AUD=[f for _,f in sorted({os.path.basename(f):f for f in find('part*.npz')}.items())]; say('audio parts',len(AUD)); assert LIM or len(AUD)==10
-PHO=[os.path.dirname(f) for f in find('preprocessor_config.json') if os.path.exists(os.path.dirname(f)+'/model.safetensors')][0]
-json.dump(dict(OUT=OUT,TMP=TMP,SC=SC,FT=FT,ZF=ZF,MD=MD,NAT=NATF[0],DATA=DATA,PHO=PHO,LARGE=PHO if LOCAL else 'openai/whisper-large-v3',AUD=AUD,LIM=LIM,UP=UP,BS=BS,NC=2 if LOCAL else 4,LOCAL=LOCAL),open(TMP+'/cfg.json','w'))
+PRE=len(find('mix_*.npz')); NM=PRE or NW*SHARDS
+if PRE:                                                        # training clips made by earlier runs of stage 'mix'
+    E_=find('enh_*.npz'); assert len(E_)==PRE and sorted(int(os.path.basename(f)[4:-4]) for f in E_)==list(range(PRE)); [os.symlink(f,f'{FT}/{os.path.basename(f)}') for f in find('mix_*.npz')+E_]
+say('pieces of the training clips',NM,'ready made' if PRE else 'to be made','| stage',STAGE or 'all','shard',SHARD,'of',SHARDS)
+if STAGE=='mix':
+    x=h16(f'{DATA}/models/dpdfnet2.onnx')==SHA['dpdfnet2.onnx']; say('enhancer identical to the one used for the main results:',x); assert x; MD=PHO=''; NATF=['']; AUD=[]
+else:
+    MD=os.path.dirname(find('model_C_cw0_w128.pt')[0]); NATF=find('tone_B_nat.pt')
+    if not NATF:
+        for z in find('mech_models.zip'): zipfile.ZipFile(z).extractall(TMP+'/nat')
+        NATF=sorted(glob.glob(TMP+'/nat/**/*tone_B_nat*.pt',recursive=True))
+    PATH={**{n:f'{MD}/{n}' for n in SHA if n.startswith('model_')},**{n:f'{ZF}/{n}' for n in SHA if n.startswith(('encoder','decoder','joiner','tokens'))},'dpdfnet2.onnx':f'{DATA}/models/dpdfnet2.onnx','tone_B_nat':NATF[0]}
+    chk={n:h16(PATH[n])==x for n,x in SHA.items()}; say('files identical to the ones used for the main results:',chk); assert len(chk)==9 and all(chk.values())
+    AUD=[f for _,f in sorted({os.path.basename(f):f for f in find('part*.npz')}.items())]; say('audio parts',len(AUD)); assert LIM or len(AUD)==10
+    PHO=[os.path.dirname(f) for f in find('preprocessor_config.json') if os.path.exists(os.path.dirname(f)+'/model.safetensors')][0]
+json.dump(dict(OUT=OUT,TMP=TMP,SC=SC,FT=FT,ZF=ZF,MD=MD,NAT=NATF[0],DATA=DATA,PHO=PHO,LARGE=PHO if LOCAL else 'openai/whisper-large-v3',AUD=AUD,LIM=LIM,UP=UP,BS=BS,NC=NM,OFF=SHARD*NW,PRE=PRE,STAGE=STAGE,LOCAL=LOCAL),open(TMP+'/cfg.json','w'))
 
 COMMON='''
 import sys,os,json,time,zlib,glob,numpy as np; C=json.load(open(sys.argv[1])); g=int(sys.argv[2]); T0=time.time(); sys.path.insert(0,C["SC"]); LIM,FT,NP=C["LIM"],C["FT"],len(C["AUD"]); CO=[f"{a}_{b}" for a in("babble","env") for b in(0,5)]; ARMS=["jgate","jtone","jfull"]
@@ -147,7 +156,7 @@ def train(arm):
     t1=time.time(); torch.manual_seed(0); need_enh() if arm!="ftn" else None; ft=arm in("ftn","fte","jfull"); G=Gate().to(dev) if arm[0]=="j" else None; log=dict(arm=arm,dev={},loss=[])
     if G is not None:                                            # at the start the gate must be the fixed mix
         K=KD[:2]; S,_=G(*[stft(pad([fl(s,k) for k in K])) for s in("n","e")]); w=wave(S)[0,:len(A["n|"+K[0]])]; d=float((w.detach()-torch.from_numpy(.5*fl("n",K[0])+.5*fl("e",K[0])).to(dev)).abs().max()); say(arm,"gate parameters",sum(q.numel() for q in G.parameters()),"| largest difference from the 50% mix before training",d); assert d<1e-3
-    m=WM.from_pretrained(C["PHO"]).to(dev).train() if ft else released(); P=([dict(params=list(m.parameters()),lr=1e-5)] if ft else [])+([dict(params=list(G.parameters()),lr=1e-3)] if G is not None else []); opt=torch.optim.AdamW(P,weight_decay=.01); wu=max(1,UP//10); sch=torch.optim.lr_scheduler.LambdaLR(opt,lambda u:min((u+1)/wu,max(0.,(UP-u)/(UP-wu+1)))); sc=torch.amp.GradScaler(dev,init_scale=2.**12,enabled=dev=="cuda")
+    m=WM.from_pretrained(C["PHO"],torch_dtype=torch.float32).to(dev).train() if ft else released(); P=([dict(params=list(m.parameters()),lr=1e-5)] if ft else [])+([dict(params=list(G.parameters()),lr=1e-3)] if G is not None else []); opt=torch.optim.AdamW(P,weight_decay=.01); wu=max(1,UP//10); sch=torch.optim.lr_scheduler.LambdaLR(opt,lambda u:min((u+1)/wu,max(0.,(UP-u)/(UP-wu+1)))); sc=torch.amp.GradScaler(dev,init_scale=2.**12,enabled=dev=="cuda")
     log["dev"][0]=dev_loss(m,G,arm); say(arm,"dev loss before training",{k:{a:round(b,3) for a,b in v.items()} for k,v in log["dev"][0].items()})
     for u in range(UP):
         K=[KT[j] for j in order[u*BS:(u+1)*BS]]; nt=sum(len(tok(R[k]["t"]+".").input_ids)-4 for k in K); ns=max(1,sum(len(R[k]["y"]) for k in K)); s=[0.,0.]
@@ -204,17 +213,22 @@ class JNoise:                                                    # noise for tra
             if L>=n: break
         return np.resize(np.concatenate(P),n)
 def main():
-    t1=time.time(); N=JNoise(); M={}; mine=[r for n,r in enumerate(TR) if n%C["NC"]==g]; say("noise recordings: talkers",len(N.b),"other classes",len(N.cl))
+    if not C["PRE"]: clips()
+    if C["STAGE"]!="mix": score()
+def clips():
+    t1=time.time(); N=JNoise(); M={}; me=C["OFF"]+g; mine=[r for n,r in enumerate(TR) if n%C["NC"]==me]; say("noise recordings: talkers",len(N.b),"other classes",len(N.cl))
     for r in mine:
         x=c.load(DA+"/"+r["p"]); x=x/(np.abs(x).max()+1e-9)*.5
         if len(x)>20*16000: continue
         rng=np.random.default_rng(zlib.crc32(("joint"+r["k"]).encode())); kind=str(rng.choice(["env","babble"])); snr=int(rng.choice([0,5])); z=N(kind,len(x),rng); y=x+z*np.sqrt((x**2).mean()/(z**2).mean())*10**(-snr/20); M["c|"+r["k"]]=i16(x); M["n|"+r["k"]]=i16(y/max(1,np.abs(y).max()))
-    put(f"{FT}/mix_{g}.npz",**M); say("mixtures",len(M)//2,round(time.time()-t1),"s")
+    put(f"{FT}/mix_{me}.npz",**M); say("mixtures",len(M)//2,round(time.time()-t1),"s")
     q=so.OfflineSpeechDenoiserModelConfig(num_threads=1); q.dpdfnet.model=DA+"/models/dpdfnet2.onnx"; E=object.__new__(c.Enh); E.D={"dpdfnet2":so.OfflineSpeechDenoiser(so.OfflineSpeechDenoiserConfig(model=q))}; O={}; K=[k for k in M if k[0]=="n"]
     for n,k in enumerate(K):
         O["e|"+k[2:]]=i16(E("dpdfnet2",M[k].astype("float32")/32767))
-        if (n+1)%300==0: say("enhanced",n+1,"of",len(K),round(time.time()-t1),"s")
-    put(f"{FT}/enh_{g}.npz",**O); say("enhanced",len(O),round(time.time()-t1),"s"); del M,O
+        if (n+1)%100==0: say("enhanced",n+1,"of",len(K),round(time.time()-t1),"s")
+        if glob.glob(C["TMP"]+"/failed_*"): raise SystemExit("another worker failed")
+    put(f"{FT}/enh_{me}.npz",**O); say("enhanced",len(O),round(time.time()-t1),"s")
+def score():
     ZF=C["ZF"]; ME=json.load(open(C["SC"]+"/meta.json")); G=ME["g"]; Z=so.OfflineRecognizer.from_transducer(encoder=ZF+"/encoder-epoch-12-avg-8.int8.onnx",decoder=ZF+"/decoder-epoch-12-avg-8.onnx",joiner=ZF+"/joiner-epoch-12-avg-8.int8.onnx",tokens=ZF+"/tokens.txt",num_threads=1); nets={}
     def asr(x): st=Z.create_stream(); st.accept_waveform(16000,x); Z.decode_stream(st); return st.result.text
     for v in "ABC": m=torch.load(f"{C['MD']}/model_{v}_cw0_w128.pt",map_location="cpu",weights_only=True); net=Net(m["cin"],m["width"],6); net.load_state_dict(m["state"]); nets[v]=net.eval()
@@ -238,9 +252,18 @@ try: main()
 except BaseException: open(f"{C['TMP']}/failed_cpu{g}","w").close(); raise
 '''
 for n,t in(('gpu',GPU),('cpu',CPU)): open(f'{TMP}/{n}.py','w').write(t)
-import torch; NG=1 if LOCAL else torch.cuda.device_count(); say('gpu workers',NG); assert LOCAL or NG==2; env=dict(os.environ,OMP_NUM_THREADS='1',OPENBLAS_NUM_THREADS='1',PYTORCH_CUDA_ALLOC_CONF='expandable_segments:True') if not LOCAL else dict(os.environ)
-q=[subprocess.Popen([sys.executable,f'{TMP}/{n}.py',TMP+'/cfg.json',str(g)],env=env) for n,k in(('gpu',NG),('cpu',2 if LOCAL else 4)) for g in range(k)]; rc=[x.wait() for x in q]; say('exit codes',rc); assert not any(rc)
-with zipfile.ZipFile(OUT+'/joint_results.zip','w',zipfile.ZIP_DEFLATED) as zf:
-    for f in sorted(glob.glob(FT+'/*')):
-        if not os.path.basename(f).startswith(('mix_','enh_','sig_')): zf.write(f,os.path.basename(f))
-say('packed',os.path.getsize(OUT+'/joint_results.zip')//1024,'KB | done')
+import torch; NG=1 if LOCAL else torch.cuda.device_count(); say('gpu workers',NG); assert LOCAL or NG==2 or STAGE=='mix'; env=dict(os.environ,OMP_NUM_THREADS='1',OPENBLAS_NUM_THREADS='1',PYTORCH_CUDA_ALLOC_CONF='expandable_segments:True') if not LOCAL else dict(os.environ)
+q=[subprocess.Popen([sys.executable,f'{TMP}/{n}.py',TMP+'/cfg.json',str(g)],env=env) for n,k in(('gpu',0 if STAGE=='mix' else NG),('cpu',NW)) for g in range(k)]
+while any(x.poll() is None for x in q):
+    if any(x.poll() for x in q): time.sleep(20); [x.terminate() for x in q if x.poll() is None]; break
+    time.sleep(3)
+rc=[x.wait() for x in q]; say('exit codes',rc); bad=any(rc)
+if STAGE=='mix':
+    for f in sorted(glob.glob(FT+'/mix_*.npz')+glob.glob(FT+'/enh_*.npz')): shutil.copy(f,OUT); say('saved',os.path.basename(f),os.path.getsize(f)//2**20,'MB')
+    assert not bad
+else:                                                           # after a failure the finished parts are kept and the run ends normally, because Kaggle drops the output of a failed run
+    n=OUT+('/joint_partial.zip' if bad else '/joint_results.zip')
+    with zipfile.ZipFile(n,'w',zipfile.ZIP_DEFLATED) as zf:
+        for f in sorted(glob.glob(FT+'/*')):
+            if not os.path.basename(f).startswith(('mix_','enh_','sig_')): zf.write(f,os.path.basename(f))
+    say('packed',os.path.basename(n),os.path.getsize(n)//1024,'KB |','FAILED, see above' if bad else 'done')
