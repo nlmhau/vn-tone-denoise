@@ -66,7 +66,7 @@ Bản trộn 50\% làm WER giảm so với tín hiệu nhiễu 0,5 điểm với
 %JT
 \begin{table}[t]
 \centering
-\caption{Huấn luyện chung: WER (\%) và độ đúng thanh (\%), gộp bốn điều kiện nhiễu. DP: DPDFNet2. Cổng R: cổng trộn học theo hàm mất mát nhận dạng; R+T: thêm hàm mất mát về thanh. Trung bình ba lần huấn luyện (Whisper-large-v3: một lần).}
+\caption{WER (\%) của PhoWhisper-small, bản phát hành và sau khi tinh chỉnh, gộp bốn điều kiện nhiễu, trung bình ba lần huấn luyện. DP: đầu ra của DPDFNet2. Cả hai: bản trộn 50\%; với (v) là đầu ra cổng trộn; với (vi) và (vii) là hai luồng, và ở cột Nhiễu cả hai luồng đều nhận tín hiệu nhiễu.}
 \label{tab:joint}
 \footnotesize
 \input{tables/tab_joint_vi}
@@ -75,6 +75,8 @@ Bản trộn 50\% làm WER giảm so với tín hiệu nhiễu 0,5 điểm với
 \textbf{Học tỷ lệ trộn} (đã chốt trước). Cổng trộn không hơn bản trộn 50\% cố định. Khi chỉ học theo hàm mất mát nhận dạng, nó không làm giảm WER của PhoWhisper, chính hệ nhận dạng dùng để huấn luyện nó ($+0{,}2$; $0{,}0$ đến $+0{,}5$), còn thanh mất 1,1 điểm. Khi thêm hàm mất mát về thanh, thanh tăng 1,6 điểm nhưng WER tăng 0,5 điểm. Zipformer cũng không được lợi ($0{,}0$ và $+0{,}2$ điểm), còn với Whisper-large-v3 (một lượt) thay đổi không rõ ràng ($-0{,}5$ và $-0{,}8$). Hai mục tiêu kéo về hai phía: tỷ lệ trung bình của tín hiệu đã khử nhiễu giảm còn 44\% khi chỉ học nhận dạng, tăng lên 62\% khi có thêm thanh.
 
 \textbf{Tinh chỉnh hệ nhận dạng} (đã chốt trước; Bảng~\ref{tab:joint}). Huấn luyện trên tiếng nói khử nhiễu làm tác hại giảm đi nhưng không hết. Sau khi PhoWhisper được tinh chỉnh trên tiếng nói sạch, nhiễu và đã khử nhiễu (iv), đầu ra của DPDFNet2 vẫn làm WER của nó cao hơn mức trên tiếng nói có nhiễu 1,7 điểm (1,0 đến 2,4), so với 4,2 điểm trước đó. Mức tăng này còn lại khi có tiếng nhiều người nói; trong nhiễu môi trường thì không còn, và ở 0\,dB khử nhiễu nay còn làm WER giảm ($-0{,}8$; $-1{,}5$ đến $-0{,}1$). Trộn thì vẫn có ích: bản trộn 50\% làm WER của (iv) giảm 2,1 điểm (1,6 đến 2,7). Cổng trộn và hệ nhận dạng học cùng lúc (v) có WER thấp hơn 1,5 điểm (1,1 đến 1,9) so với (iii) nghe tiếng nói có nhiễu, nhưng chỉ riêng bản trộn 50\% cố định đã cho (iii) mức lợi gần như vậy (1,3 điểm; 0,9 đến 1,7; thăm dò).
+
+\textbf{Đọc cả hai tín hiệu} (đã chốt trước). Các biến thể hai luồng có dùng được tín hiệu đã khử nhiễu: khi có nó, WER của chúng thấp hơn 1,7 điểm (vi) và 1,5 điểm (vii) so với khi cả hai luồng đều nhận tín hiệu nhiễu. Nhưng không biến thể nào hơn bản trộn 50\% cố định đưa vào (iv). Hợp nhất sớm kém hơn 1,2 điểm (khoảng tin cậy 97,5\% từ 0,8 đến 1,7) và thiệt 0,3 điểm trên tiếng nói sạch; hợp nhất muộn không khác biệt ($+0{,}2$; $-0{,}2$ đến $+0{,}7$).
 %JT
 
 Với thanh điệu, lấy trung bình kết quả của bộ phân loại trên tín hiệu nhiễu và tín hiệu đã khử nhiễu (đã chốt trước) không tốt hơn dùng riêng tín hiệu đã khử nhiễu ($-0{,}3$ điểm; $-0{,}7$ đến $+0{,}1$).

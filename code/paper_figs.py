@@ -20,7 +20,7 @@ def fig1():
     a.set_yticks(Y); a.set_yticklabels([n for _,n in rows]); a.set_xlim(-1,15); a.set_xticks([0,5,10,15]); b.set_xlim(-3.6,15); b.set_xticks([0,5,10,15])
     a.set_title(L('Tone accuracy','Độ đúng thanh điệu'),fontsize=8,loc='left',pad=11,weight='bold'); b.set_title(L('Word error rate','Tỷ lệ lỗi từ (WER)'),fontsize=8,loc='left',pad=11,weight='bold')
     a.text(0,1.02,L('points, right = better','điểm, phải = tốt hơn'),transform=a.transAxes,fontsize=6.6,color=MUTE); b.text(0,1.02,L('points, right = worse','điểm, phải = kém hơn'),transform=b.transAxes,fontsize=6.6,color=MUTE)
-    h=[plt.Line2D([],[],marker=MK[m],color=COL[m],mec='white',mew=.8,ms=5,lw=1.4,label=n) for m,n in(('zipformer','Zipformer'),('pho','PhoWhisper'),('large','Whisper-large-v3'))]; f.legend(handles=h,loc='lower right',ncol=3,bbox_to_anchor=(.905,.985),frameon=False,fontsize=6.8,handlelength=1.5,columnspacing=1.2,handletextpad=.5,borderpad=0)          # above the panels, so that it cannot be read as data
+    h=[plt.Line2D([],[],marker=MK[m],color=COL[m],mec='white',mew=.8,ms=5,lw=1.4,label=n) for m,n in(('zipformer','Zipformer'),('pho','PhoWhisper'),('large','Whisper-large-v3'))]; f.legend(handles=h,loc='lower right',ncol=3,bbox_to_anchor=(.905,1.015),frameon=False,fontsize=6.8,handlelength=1.5,columnspacing=1.2,handletextpad=.5,borderpad=0)          # above the panels, so that it cannot be read as data
     f.savefig(f'{OUT}/fig_paradox_{LG}.pdf',bbox_inches='tight',pad_inches=.02); plt.close(f)
 fig1()
 def fig2():
@@ -60,6 +60,6 @@ def fig4():
         for q,(c,mk,n) in N.items(): r=[E[f'{m}|{x}|nat|{q}']['dpdfnet2'] for x in X]; a.fill_between(X,[v['ci'][0] for v in r],[v['ci'][1] for v in r],color=c,alpha=.13,lw=0,zorder=2); a.plot(X,[v['diff'] for v in r],color=c,lw=1.5,marker=mk,ms=4,mec='white',mew=.5,zorder=4 if q=='tone' else 3,label=n)
         a.set_xticks(X[::2] if m=='pho' else X); a.set_title(t,fontsize=7.6,loc='left',pad=4,weight='bold'); a.set_ylim(-6.6,4.9); a.set_yticks([-6,-4,-2,0,2,4]); a.tick_params(labelsize=7)
         for z in('top','right','left'): a.spines[z].set_visible(False)
-    A[0].set_yticklabels(['−6','−4','−2','0','+2','+4']); A[0].set_ylabel(L('Change (points)','Thay đổi (điểm)'),fontsize=7.6); f.supxlabel(L('Encoder layer (0 = input to the first layer)','Lớp của bộ mã hóa (0 = đầu vào của lớp thứ nhất)'),fontsize=7.6,y=-.07); f.legend(*A[0].get_legend_handles_labels(),loc='lower center',ncol=4,frameon=False,fontsize=7.2,handlelength=1.8,columnspacing=1.4,borderpad=0,bbox_to_anchor=(.51,.985))
+    A[0].set_yticklabels(['−6','−4','−2','0','+2','+4']); A[0].set_ylabel(L('Change (points)','Thay đổi (điểm)'),fontsize=7.6); f.supxlabel(L('Encoder layer (0 = input to the first layer)','Lớp của bộ mã hóa (0 = đầu vào của lớp thứ nhất)'),fontsize=7.6,y=-.115); f.legend(*A[0].get_legend_handles_labels(),loc='lower center',ncol=4,frameon=False,fontsize=7.2,handlelength=1.8,columnspacing=1.4,borderpad=0,bbox_to_anchor=(.51,.995))
     f.savefig(f'{OUT}/fig_layers_{LG}.pdf',bbox_inches='tight',pad_inches=.02); plt.close(f)
 if os.path.exists(ROOT+'/results/mechanism/enc_stats.json'): fig4()

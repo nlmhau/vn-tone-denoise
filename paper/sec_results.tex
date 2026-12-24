@@ -66,7 +66,7 @@ The 50\% mix lowers WER against the noisy signal by 0.5 points for Zipformer (0.
 %JT
 \begin{table}[t]
 \centering
-\caption{Joint training: WER (\%) and tone accuracy (\%), four noise conditions pooled. DP: DPDFNet2. Gate R: trained with the recognition loss; R+T: tone loss added. Means of three runs (Whisper-large-v3: one).}
+\caption{WER (\%) of PhoWhisper-small as released and after tuning, four noise conditions pooled, means of three runs. DP: DPDFNet2 output. Both: the 50\% mix; for (v) the gate output; for (vi) and (vii) two streams, which in the column Noisy both carry the noisy signal.}
 \label{tab:joint}
 \footnotesize
 \input{tables/tab_joint_en}
@@ -75,6 +75,8 @@ The 50\% mix lowers WER against the noisy signal by 0.5 points for Zipformer (0.
 \textbf{Learning the mix} (registered). A gate does not beat the fixed 50\% mix. With the recognition loss alone, it does not lower the WER of PhoWhisper, the recogniser it was trained with ($+0.2$, $0.0$ to $+0.5$), and tone loses 1.1 points. With the tone loss added, tone gains 1.6 points, but WER rises by 0.5. Zipformer does not gain either ($0.0$ and $+0.2$ points), and for Whisper-large-v3 (one run) the change is not clear ($-0.5$ and $-0.8$). The two goals pull apart: the mean share of the enhanced signal falls to 44\% for recognition alone and rises to 62\% with the tone loss.
 
 \textbf{Tuning the recogniser} (registered; Table~\ref{tab:joint}). Training on enhanced speech reduces the harm but does not remove it. After PhoWhisper has been tuned on clean, noisy and enhanced speech (iv), the DPDFNet2 output still raises its WER over that on noisy speech by 1.7 points (1.0 to 2.4), against 4.2 before. The rise remains in babble; in environmental noise it is gone, and at 0\,dB enhancement now lowers WER ($-0.8$, $-1.5$ to $-0.1$). Mixing still helps: the 50\% mix lowers the WER of (iv) by 2.1 points (1.6 to 2.7). Gate and recogniser tuned together (v) reach a WER 1.5 points lower (1.1 to 1.9) than (iii) on noisy speech, but the fixed 50\% mix alone gives (iii) almost the same gain (1.3 points, 0.9 to 1.7, exploratory).
+
+\textbf{Reading both signals} (registered). The two-stream variants do use the enhanced signal: with it, their WER is 1.7 (vi) and 1.5 points (vii) lower than with the noisy signal in both streams. But neither beats the fixed 50\% mix given to (iv). Early fusion is worse by 1.2 points (97.5\% interval 0.8 to 1.7) and costs 0.3 points on clean speech; late fusion does not differ ($+0.2$, $-0.2$ to $+0.7$).
 %JT
 
 For tone, averaging the classifier outputs for the noisy and the enhanced signal (registered) is no better than the enhanced signal alone ($-0.3$ points, $-0.7$ to $+0.1$).
