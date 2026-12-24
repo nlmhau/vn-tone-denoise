@@ -6,14 +6,19 @@ Cập nhật 24/12/2026. Danh mục dùng trong bài nằm ở `paper/refs.bib`.
 | Tài liệu | Dùng để nói điều gì |
 |---|---|
 | [Iwamoto và cộng sự, Interspeech 2022](https://arxiv.org/abs/2201.06685) | Méo do xử lý là nguyên nhân chính làm ASR kém đi; cộng lại tín hiệu gốc ("observation adding") giảm tác hại. **Trộn 50% của ta chính là kỹ thuật này**, không phải ý mới |
-| [Ochiai và cộng sự, 2024](https://arxiv.org/abs/2404.14860) | Phân tích đầy đủ hơn của cùng nhóm. Chưa xác nhận được số tập, số trang của bản tạp chí nên trích bản arXiv |
+| [Ochiai và cộng sự, 2024](https://arxiv.org/abs/2404.14860) | Phân tích đầy đủ hơn của cùng nhóm. Bản tạp chí: IEEE/ACM TASLP 32, 3589–3602 (2024) |
 | [Iwamoto và cộng sự, ICASSP 2024](https://arxiv.org/abs/2311.11599) | Trộn lại tín hiệu gốc vẫn có lợi với ASR mạnh hơn. Huấn luyện bộ khử nhiễu qua ASR làm giảm méo và tăng nhiễu còn sót, giống như trộn |
 | [Li và cộng sự, Interspeech 2026](https://arxiv.org/abs/2602.20967) | Tỷ lệ trộn lấy từ ước lượng độ dễ hiểu của chính ASR |
 | [Chondhekar và cộng sự, 2025](https://arxiv.org/abs/2512.17562) | Khử nhiễu làm tăng lỗi ở cả 40 cấu hình ASR y khoa |
 | [Islam và cộng sự, 2026](https://arxiv.org/abs/2603.04710) | WER tăng ở mọi cấu hình, tiếng Bengal và tiếng Anh |
 | [Huo và cộng sự, 2026](https://arxiv.org/abs/2607.11157) | Mức khử nhiễu tốt nhất tùy hệ nhận dạng; có hệ được lợi |
 | [Ho và cộng sự, NAaLoss, 2023](https://arxiv.org/abs/2308.12615) | Ca minh họa: méo rơi đúng dải tần của phụ âm và nguyên âm bị nhận sai |
-| [Fan và cộng sự, 2020](https://arxiv.org/abs/2011.04249), [Hu và cộng sự, ICASSP 2022](https://arxiv.org/abs/2110.05267) | Đưa cả đặc trưng nhiễu và đặc trưng đã khử nhiễu vào một ASR huấn luyện chung. **Tiền lệ của "hai góc nhìn"** Số tập và số trang lấy từ DBLP ([Fan](https://dblp.org/rec/journals/taslp/FanYTTLW21), [Hu](https://dblp1.uni-trier.de/rec/conf/icassp/HuHCC22.html)) |
+| [Fan và cộng sự, 2020](https://arxiv.org/abs/2011.04249) | Đưa cả đặc trưng nhiễu và đặc trưng đã khử nhiễu vào một ASR huấn luyện chung; mức lợi công bố (10% tương đối) là so với hệ chỉ nghe đặc trưng đã khử nhiễu. **Tiền lệ của "hai góc nhìn" và của hai kiến trúc hai luồng.** Số tập và số trang lấy từ [DBLP](https://dblp.org/rec/journals/taslp/FanYTTLW21) |
+| [Yang và cộng sự, FAT-HuBERT, ASRU 2023](https://arxiv.org/abs/2311.17790) | Một hệ nữa cho mô hình đọc cả đặc trưng nhiễu và đặc trưng đã khử nhiễu; ở đó một hệ số trộn duy nhất tốt gần bằng cách hợp nhất phức tạp hơn. Tiền lệ của hai kiến trúc hai luồng |
+| [Zorilă và Doddipatla, ICASSP 2022](https://arxiv.org/abs/2205.04433) | Trộn lại tín hiệu gốc theo tỷ lệ cố định làm WER giảm (ở 0 dB: 13,2 và 12,7 so với 16,4 và 15,5) |
+| [Cui và cộng sự, 2025](https://arxiv.org/abs/2501.02452) | Ca ngược lại: với Whisper-small trong nhiễu mô phỏng, mọi bản trộn cố định đều kém tín hiệu nhiễu (bảng II: 8,5 đến 11,2% so với 7,5%) |
+| [de Oliveira và cộng sự, 2026](https://arxiv.org/abs/2605.12107) | Trên cùng tín hiệu, khử nhiễu giúp một hệ nhận dạng âm vị nhưng làm Whisper và người nghe kém đi |
+| [Dinh và cộng sự, ViMD, EMNLP 2024](https://arxiv.org/abs/2410.03458) | Bộ dữ liệu của phép lặp lại: lời phỏng vấn người dân, cắt từ chương trình của đài ở 63 tỉnh thành; ba vùng là ba nhóm tỉnh, bài không nêu tiêu chí chia |
 | [Liang và Levow, SIGTYP 2025](https://aclanthology.org/2025.sigtyp-1.11) | San phẳng cao độ làm ASR ngôn ngữ có thanh điệu kém đi nhiều hơn |
 | [Kim và cộng sự, ICASSP 2026](https://arxiv.org/abs/2511.12285) | Mô hình tiếng nói mã hóa thanh điệu; tiếng Việt cần khoảng 180 ms |
 | [Bharadwaj và cộng sự, 2024](https://arxiv.org/abs/2412.08306) | Gần nhất về cách làm: khử nhiễu và trọng âm tiếng Anh, dùng bộ phát hiện trọng âm |
@@ -36,9 +41,10 @@ Trang của nhà xuất bản không mở được từ môi trường làm vi�
 Đây là công cụ, dữ liệu hoặc công thức quen dùng, bài không dựa vào nhận định nào của chúng: ESC-50 (Piczak 2015), VIVOS (Luong và Vu 2016), Parselmouth (Jadoul và cộng sự 2018), STOI (Taal và cộng sự 2011), bootstrap cho ASR (Bisani và Ney 2004).
 
 ## Đã xem nhưng không trích
+- [Hu và cộng sự, IFF-Net, ICASSP 2022](https://arxiv.org/abs/2110.05267): đọc cả hai đặc trưng, cùng ý với Fan và Yang. Từng trích, đã bỏ để bài vừa 6 trang.
 - Li và cộng sự, *JASA* 129(5), 2011, doi 10.1121/1.3571422: thuật toán giảm nhiễu cổ điển hiếm khi tăng độ dễ hiểu với người nghe tiếng Trung. Từng trích, đã bỏ để bài vừa 6 trang (và vì mới đọc tóm tắt).
 - [ToneCL](https://arxiv.org/abs/2609.24903): phân loại thanh theo âm tiết với ít dữ liệu, tiếng Quan Thoại và tiếng Việt, không có nhiễu.
-- [Vietnamese ASR: A Revisit](https://arxiv.org/abs/2603.14779): bộ dữ liệu ASR 500 giờ. [ASR Under Noise](https://arxiv.org/abs/2509.25878): tiếng Sunda và tiếng Java trong nhiễu. [ViMD](https://aclanthology.org/2024.emnlp-main.426): dữ liệu 63 tỉnh thành, dùng được cho phân tích vùng miền về sau. [Whisper bịa chữ](https://arxiv.org/abs/2501.11378).
+- [Vietnamese ASR: A Revisit](https://arxiv.org/abs/2603.14779): bộ dữ liệu ASR 500 giờ. [ASR Under Noise](https://arxiv.org/abs/2509.25878): tiếng Sunda và tiếng Java trong nhiễu. [Whisper bịa chữ](https://arxiv.org/abs/2501.11378).
 - Một bài tiếng Việt về mô hình hóa nhiễu cho ASR (DOAJ, 12/2025) chỉ thấy qua đoạn trích tìm kiếm, chưa mở được.
 
 ## Phạm vi tìm kiếm
