@@ -59,3 +59,25 @@ No model is trained or tuned on these recordings. No choice of recordings, thres
 - Every signal is scaled so that the clean (or unprocessed) recording has a peak of 0.5, and stored with 16 bits; all recognisers and the classifiers read the stored version. Zipformer transcribes all clips in one notebook run, on one machine.
 - Whisper-large-v3, if it is run, uses the decoder settings of the main run (half precision, greedy) and is reported as secondary.
 - Analysis: WER and tone accuracy are computed as in `code/paper_asr.py` and `code/paper_tone.py`. A recording without a usable syllable after alignment counts for WER but not for tone accuracy; their number is reported.
+
+## Corrections of the description and reading rules (2026-12-24 12:20 UTC)
+Written after the first notebook of this protocol had ended (12:13 UTC; its output had been downloaded and not opened) and while the PhoWhisper notebook was running. Two readers have now read the full text of the ViMD paper (arXiv:2410.03458v1, 23 pages). No rule, threshold or measure of this protocol is changed; the points below correct its description of the corpus and fix how its sentences are read.
+
+What the corpus is:
+- The clips are interviews with local residents, cut by hand from videos of the provincial broadcasting stations; presenters were removed (Sec. 4.1 of the paper). "News programmes", the wording above, comes from the dataset card and is imprecise.
+- The regions are groups of 25, 19 and 19 provinces; the paper gives no criterion. "Central" runs from Thanh Hóa to Bình Thuận and includes the Central Highlands, so it mixes dialects. The dialect of a speaker is inferred from the province of the station. The paper of this project writes "region labels of the corpus".
+- "In the South, hỏi and ngã merge" is incomplete. The appendix of the ViMD paper gives six tones for the Northern dialect and five for the Central and the Southern dialect. For Nghệ An and Hà Tĩnh the sources found so far disagree on which tones merge. The measure "hỏi and ngã counted as one tone" may miss a merger there.
+- VIVOS is described by third parties as Southern speech (Ho Chi Minh City), so the tone classifiers have probably learned partly from Southern speech.
+- The clips of the corpus are 19.5 s long on average; the rule of 3 to 15 s keeps about 28% of them, the short turns.
+- The transcripts are corrected output of a recogniser, one annotator per province, 20% checked twice. WER on ViMD therefore contains errors of the reference; differences between signals of the same recordings are safer to read than levels.
+- The licence is stated on the dataset card only.
+- The paper does not name its videos, and the training data of PhoWhisper cover speakers of all 63 provinces. An overlap between ViMD and the training data of the recognisers cannot be excluded.
+
+How the tests are read:
+1. "Replicated", "partly replicated" and "not replicated" are used for the whole sample only. R-H2 and R-H3 stay open until Zipformer and PhoWhisper are both there. For a region only the intervals are given.
+2. "A result holds in all three regions" is said of one difference (for example WER of Zipformer, DPDFNet2 minus noisy) if its interval lies on the predicted side in each region. It is said of a hypothesis only if this is true for all of its differences.
+3. The part R recordings are called "clean" only together with the final threshold T; the range of the estimated SNR is given for each region, together with the number of recordings, provinces and women.
+4. N1 to N3 are reported by name. An interval that includes zero is written as "not found at natural noise levels".
+5. The number of recordings without a usable syllable is given for each part and, in part R, for each region.
+6. No correction for the number of tests is made anywhere, and this is stated.
+7. Whisper-large-v3 is run together with PhoWhisper because GPU hours remained: all runs of amendment 8 were finished or under way and paid for when the notebook was started (12:13 UTC). It stays secondary.

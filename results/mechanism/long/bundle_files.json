@@ -1,0 +1,290 @@
+{
+"note": "files that the training notebooks of both Kaggle accounts read (amendment 9): name, size in bytes, first 16 characters of the SHA-256 hash; the copy on the second account was checked against these values",
+"files": [
+{
+"file": "vn-tone-audio500/part0.npz",
+"bytes": 157907642,
+"sha16": "96ec7793a52b1064"
+},
+{
+"file": "vn-tone-audio500/part1.npz",
+"bytes": 185573102,
+"sha16": "71f37221cba9adff"
+},
+{
+"file": "vn-tone-audio500/part2.npz",
+"bytes": 145185182,
+"sha16": "69e9cb38b9a9e6cb"
+},
+{
+"file": "vn-tone-audio500/part3.npz",
+"bytes": 132480742,
+"sha16": "19b7b9259a81aca5"
+},
+{
+"file": "vn-tone-audio500/part4.npz",
+"bytes": 168468722,
+"sha16": "7b96d3151995a1fa"
+},
+{
+"file": "vn-tone-audio500/part5.npz",
+"bytes": 141553200,
+"sha16": "484b84949a666836"
+},
+{
+"file": "vn-tone-audio500/part6.npz",
+"bytes": 169833686,
+"sha16": "83f87401b723a987"
+},
+{
+"file": "vn-tone-audio500/part7.npz",
+"bytes": 163943662,
+"sha16": "e0fce7d485c503eb"
+},
+{
+"file": "vn-tone-audio500/part8.npz",
+"bytes": 140326582,
+"sha16": "775d2b6f5c7dc9ea"
+},
+{
+"file": "vn-tone-audio500/part9.npz",
+"bytes": 146967462,
+"sha16": "4199a739c4cf06e4"
+},
+{
+"file": "vn-tone-phowhisper-small/added_tokens.json",
+"bytes": 2082,
+"sha16": "ce949fe720c14311"
+},
+{
+"file": "vn-tone-phowhisper-small/config.json",
+"bytes": 1224,
+"sha16": "63f21b829708974b"
+},
+{
+"file": "vn-tone-phowhisper-small/generation_config.json",
+"bytes": 3832,
+"sha16": "09e6337fe07a191f"
+},
+{
+"file": "vn-tone-phowhisper-small/merges.txt",
+"bytes": 493864,
+"sha16": "78f27f801feb4283"
+},
+{
+"file": "vn-tone-phowhisper-small/model.safetensors",
+"bytes": 483525200,
+"sha16": "25eabf2ed0996562"
+},
+{
+"file": "vn-tone-phowhisper-small/normalizer.json",
+"bytes": 52666,
+"sha16": "bf1c507dc8724ca9"
+},
+{
+"file": "vn-tone-phowhisper-small/preprocessor_config.json",
+"bytes": 339,
+"sha16": "a6a76d28c93edb27"
+},
+{
+"file": "vn-tone-phowhisper-small/special_tokens_map.json",
+"bytes": 2077,
+"sha16": "b0aac6950381c4ae"
+},
+{
+"file": "vn-tone-phowhisper-small/tokenizer.json",
+"bytes": 2204003,
+"sha16": "c218b12acbc2168c"
+},
+{
+"file": "vn-tone-phowhisper-small/tokenizer_config.json",
+"bytes": 805,
+"sha16": "14f84bdf4b9ecdbd"
+},
+{
+"file": "vn-tone-phowhisper-small/vocab.json",
+"bytes": 835550,
+"sha16": "8f680bba319e01a6"
+},
+{
+"file": "vn-tone-jmix0/enh_0.npz",
+"bytes": 112875336,
+"sha16": "fa54933717ce05d6"
+},
+{
+"file": "vn-tone-jmix0/enh_1.npz",
+"bytes": 110458292,
+"sha16": "b5000460e6f98cdb"
+},
+{
+"file": "vn-tone-jmix0/enh_2.npz",
+"bytes": 112038962,
+"sha16": "f3a23b32d9f19a2d"
+},
+{
+"file": "vn-tone-jmix0/enh_3.npz",
+"bytes": 109873740,
+"sha16": "0276d97afa844ece"
+},
+{
+"file": "vn-tone-jmix0/mix_0.npz",
+"bytes": 225750650,
+"sha16": "7d493aba5eb0c125"
+},
+{
+"file": "vn-tone-jmix0/mix_1.npz",
+"bytes": 220916562,
+"sha16": "7a1c686a1d6efdb2"
+},
+{
+"file": "vn-tone-jmix0/mix_2.npz",
+"bytes": 224077902,
+"sha16": "f4f27f5f05bdad90"
+},
+{
+"file": "vn-tone-jmix0/mix_3.npz",
+"bytes": 219747458,
+"sha16": "1637b1d40151f3a4"
+},
+{
+"file": "vn-tone-jmix1/enh_4.npz",
+"bytes": 112612618,
+"sha16": "9b91478714882c5a"
+},
+{
+"file": "vn-tone-jmix1/enh_5.npz",
+"bytes": 110708092,
+"sha16": "4a62b3840f248984"
+},
+{
+"file": "vn-tone-jmix1/enh_6.npz",
+"bytes": 107163004,
+"sha16": "4addddd7000ce274"
+},
+{
+"file": "vn-tone-jmix1/enh_7.npz",
+"bytes": 110411464,
+"sha16": "4b15ff4fc35047ea"
+},
+{
+"file": "vn-tone-jmix1/mix_4.npz",
+"bytes": 225225214,
+"sha16": "8089e6689da93986"
+},
+{
+"file": "vn-tone-jmix1/mix_5.npz",
+"bytes": 221416162,
+"sha16": "7e2ec1338f4a5e77"
+},
+{
+"file": "vn-tone-jmix1/mix_6.npz",
+"bytes": 214325986,
+"sha16": "f2974335c16dcd33"
+},
+{
+"file": "vn-tone-jmix1/mix_7.npz",
+"bytes": 220822906,
+"sha16": "66757170d8a4fa12"
+},
+{
+"file": "vn-tone-jmix2/enh_10.npz",
+"bytes": 82538796,
+"sha16": "ca10f4a3812909a7"
+},
+{
+"file": "vn-tone-jmix2/enh_11.npz",
+"bytes": 82404392,
+"sha16": "e48e81e302d621b4"
+},
+{
+"file": "vn-tone-jmix2/enh_8.npz",
+"bytes": 80167924,
+"sha16": "f870bd4fbe4c239c"
+},
+{
+"file": "vn-tone-jmix2/enh_9.npz",
+"bytes": 79649224,
+"sha16": "f5c8a6625ac60f73"
+},
+{
+"file": "vn-tone-jmix2/mix_10.npz",
+"bytes": 165077570,
+"sha16": "16a3a2d285ffc9e4"
+},
+{
+"file": "vn-tone-jmix2/mix_11.npz",
+"bytes": 164808762,
+"sha16": "b47abe1e40f14500"
+},
+{
+"file": "vn-tone-jmix2/mix_8.npz",
+"bytes": 160335826,
+"sha16": "8a31c5454525ff03"
+},
+{
+"file": "vn-tone-jmix2/mix_9.npz",
+"bytes": 159298426,
+"sha16": "75697b1761015200"
+},
+{
+"file": "vn-tone-jmix3/enh_12.npz",
+"bytes": 81563460,
+"sha16": "c4a528f9a1d948ac"
+},
+{
+"file": "vn-tone-jmix3/enh_13.npz",
+"bytes": 81169862,
+"sha16": "980649692876e0f4"
+},
+{
+"file": "vn-tone-jmix3/enh_14.npz",
+"bytes": 81029680,
+"sha16": "7c44739d50ad076d"
+},
+{
+"file": "vn-tone-jmix3/enh_15.npz",
+"bytes": 80561244,
+"sha16": "364d5d0d1fc2d688"
+},
+{
+"file": "vn-tone-jmix3/mix_12.npz",
+"bytes": 163126898,
+"sha16": "785306ececd189ee"
+},
+{
+"file": "vn-tone-jmix3/mix_13.npz",
+"bytes": 162339702,
+"sha16": "dff9353281af4185"
+},
+{
+"file": "vn-tone-jmix3/mix_14.npz",
+"bytes": 162059338,
+"sha16": "38b8a2d959f76bc3"
+},
+{
+"file": "vn-tone-jmix3/mix_15.npz",
+"bytes": 161122466,
+"sha16": "5d337814d8513b40"
+},
+{
+"file": "vn-tone-mech/mech_models.zip",
+"bytes": 20246752,
+"sha16": "b448d3ca891f6a60"
+},
+{
+"file": "vn-tone-tonecnn/model_A_cw0_w128.pt",
+"bytes": 1361295,
+"sha16": "6b8e7135955eef0d"
+},
+{
+"file": "vn-tone-tonecnn/model_B_cw0_w128.pt",
+"bytes": 1450895,
+"sha16": "855f403deb8255a1"
+},
+{
+"file": "vn-tone-tonecnn/model_C_cw0_w128.pt",
+"bytes": 1463695,
+"sha16": "e333e58e5db87a9d"
+}
+]
+}

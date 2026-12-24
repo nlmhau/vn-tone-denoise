@@ -20,7 +20,7 @@ Thí nghiệm, phân tích và bài báo (tiếng Anh theo mẫu IEEE, 6 trang, 
 | M5: chèn nhiễu của câu khác | **Không đạt**: trộn có ích là nhờ tiếng nói được trả lại | mục 12 |
 | Bổ sung 4: bản trộn 25% và 75% với Whisper-large-v3 | Bản trộn 75% không làm WER cao hơn tín hiệu nhiễu ở cả ba hệ nhận dạng (tính trung bình) | mục 13 |
 | M6: hai phần của bản trộn 75% | Riêng nhiễu gốc không có ích (WER +4,0 đến +5,9 điểm so với DPDFNet2); riêng tiếng nói làm WER giảm 9,0 đến 15,1 điểm. Trộn có ích nhờ tiếng nói được trả lại | mục 14 |
-| Huấn luyện chung (J1 đến J4) | Cổng trộn học qua hệ nhận dạng **không hơn** bản trộn 50% cố định (PhoWhisper +0,2 [−0,0; +0,5], Zipformer 0,0); thêm mục tiêu thanh thì thanh tăng 1,6 điểm nhưng WER tăng 0,5 điểm: không đề xuất cổng nào. Tinh chỉnh PhoWhisper trên tiếng nói khử nhiễu làm tác hại của DPDFNet2 giảm từ +4,2 xuống +1,7 điểm, **không hết**. Huấn luyện cùng cổng trộn lợi 1,5 điểm so với chỉ tinh chỉnh trên nhiễu, nhưng bản trộn 50% cố định đã cho gần bằng (1,3). Trung bình 3 lượt huấn luyện | mục 15 |
+| Huấn luyện chung (J1 đến J4) | Cổng trộn học qua hệ nhận dạng **không hơn** bản trộn 50% cố định (PhoWhisper +0,2 [0,0; +0,5], Zipformer 0,0); thêm mục tiêu thanh thì thanh tăng 1,6 điểm nhưng WER tăng 0,5 điểm: không đề xuất cổng nào. Tinh chỉnh PhoWhisper trên tiếng nói khử nhiễu làm tác hại của DPDFNet2 giảm từ +4,2 xuống +1,7 điểm, **không hết**. Huấn luyện cùng cổng trộn lợi 1,5 điểm so với chỉ tinh chỉnh trên nhiễu, nhưng bản trộn 50% cố định đã cho gần bằng (1,3). Trung bình 3 lượt huấn luyện | mục 15 |
 
 Thiết kế ghi trước: `protocol_500.md`, `protocol_tone_v2.md`, `protocol_mechanism.md` (M1 đến M3, bổ sung 1 đến 9), `protocol_replication.md`.
 

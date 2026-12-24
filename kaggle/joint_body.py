@@ -99,7 +99,7 @@ def need_enh():
     wait([f"{FT}/enh_{s}.npz" for s in range(NC)])
     for s in range(NC): z=np.load(f"{FT}/enh_{s}.npz"); A.update({k:z[k] for k in z.files})
     say("enhanced training clips ready")
-fl=lambda t,k:A[t+"|"+k].astype("float32")/32768
+fl=lambda t,k:.5*fl("n",k)+.5*fl("e",k) if t=="m" else A[t+"|"+k].astype("float32")/32768          # m = fixed 50% mix (amendment 10)
 def ids(K):
     I=[tok(R[k]["t"]+".").input_ids for k in K]; n=max(map(len,I)); X=torch.full((len(I),n),tok.eos_token_id); Y=torch.full((len(I),n),-100)
     for j,q in enumerate(I): X[j,:len(q)]=torch.tensor(q); Y[j,4:len(q)]=torch.tensor(q[4:])
@@ -182,14 +182,14 @@ def released():
 order=np.concatenate([np.random.default_rng(1000*C["SEED"]+s).permutation(len(KT)) for s in range(1+UP*BS//len(KT))])
 def feats(arm,G,K,pos):                                          # input features of the recogniser and, for the gates, the waveform. pos: position of each clip in the batch
     if arm in("dual","late"): return torch.cat([logmel(stft(pad([fl("c" if j<BS//2 else s,k) for j,k in zip(pos,K)]))) for s in("n","e")],1),None          # two streams: a clean clip twice, or a noisy clip and its enhanced version
-    kind=lambda j:"g" if arm in("jgate","jtone") else ("c" if j<BS//2 else "n") if arm=="ftn" else ("c" if j<BS//3 else "n" if j<BS//3+(BS-BS//3)//2 else "e") if arm=="fte" else ("c" if j<BS//2 else "g")
+    kind=lambda j:"g" if arm in("jgate","jtone") else ("c" if j<BS//2 else "n") if arm=="ftn" else ("c" if j<BS//2 else "m") if arm=="ftm" else ("c" if j<BS//3 else "n" if j<BS//3+(BS-BS//3)//2 else "e") if arm=="fte" else ("c" if j<BS//2 else "g")
     t=[kind(j) for j in pos]
     if "g" not in t: return logmel(stft(pad([fl(q,k) for q,k in zip(t,K)]))),None
     Y,E=[stft(pad([fl("c" if q=="c" else s,k) for q,k in zip(t,K)])) for s in("n","e")]; S,_=G(Y,E); f=logmel(S); return f,S     # clean clips: Y = E = clean, so the gate leaves them as they are
 def dev_loss(m,G,arm,SE=None):
     o={}; two_=arm in("dual","late")
     with torch.no_grad():
-        for w in(["gate"] if arm in("jgate","jtone") else dict(ftn=["clean","noisy"],fte=["clean","noisy","dpdfnet2","mix50"],jfull=["clean","noisy","gate"],dual=["clean","pair","nn"],late=["clean","pair","nn"])[arm]):
+        for w in(["gate"] if arm in("jgate","jtone") else dict(ftn=["clean","noisy"],fte=["clean","noisy","dpdfnet2","mix50"],ftm=["clean","noisy","dpdfnet2","mix50"],jfull=["clean","noisy","gate"],dual=["clean","pair","nn"],late=["clean","pair","nn"])[arm]):
             L=[0,0,0,0]; V={"V":[0,0],"F":[0,0]}
             for K in [Q[a:a+MB] for z_ in "VF" for Q in [[k for k in KD if k[0]==z_]] for a in range(0,len(Q),MB)]:
                 Y,E=[pad([fl(s,k) for k in K]) for s in("n","e" if "e|"+K[0] in A else "n")]
@@ -209,9 +209,10 @@ def two(m,arm):                                                  # amendment 8: 
     else: SE=nn.Parameter(torch.zeros(2,m.config.d_model,device=dev))
     with torch.no_grad(): f2=torch.cat([f1,f1],1); b=(m(input_features=f2,decoder_input_ids=x,use_cache=False) if SE is None else m(encoder_outputs=(mem2(m,f2,SE),),decoder_input_ids=x,use_cache=False)).logits
     d=float((a-b).abs().max()); say(arm,"two streams with the same signal: largest difference of the logits from the single-stream model",d,"| parameters",sum(q.numel() for q in m.parameters())+(SE.numel() if SE is not None else 0)); assert d<1e-2; m.train(); return SE
+MARK=[""]          # part of the file names of an arm with its own seed and number of updates
 def train(arm):
-    if arm=="late" and GMODE[0] is None: say("late: the own decoder does not reproduce the library routine, the arm is not trained"); json.dump(dict(arm=arm,seed=C["SEED"],skipped="own decoder differs from the library routine"),open(f"{FT}/log_{arm}.json","w")); return
-    t1=time.time(); torch.manual_seed(C["SEED"]); need_enh() if arm!="ftn" else None; ft=arm in("ftn","fte","jfull","dual","late"); G=Gate().to(dev) if arm[0]=="j" else None; log=dict(arm=arm,seed=C["SEED"],dev={},loss=[]); old=not ft and os.path.exists(f"{FT}/gate_{arm}.pt")
+    if arm=="late" and GMODE[0] is None: say("late: the own decoder does not reproduce the library routine, the arm is not trained"); json.dump(dict(arm=arm,seed=C["SEED"],skipped="own decoder differs from the library routine"),open(f"{FT}/log_{arm}{MARK[0]}.json","w")); return
+    t1=time.time(); torch.manual_seed(C["SEED"]); need_enh() if arm!="ftn" else None; ft=arm in("ftn","fte","ftm","jfull","dual","late"); G=Gate().to(dev) if arm[0]=="j" else None; log=dict(arm=arm,seed=C["SEED"],dev={},loss=[]); old=not ft and os.path.exists(f"{FT}/gate_{arm}.pt")
     if G is not None and not old:                                            # at the start the gate must be the fixed mix
         K=KD[:2]; S,_=G(*[stft(pad([fl(s,k) for k in K])) for s in("n","e")]); w=wave(S)[0,:len(A["n|"+K[0]])]; d=float((w.detach()-torch.from_numpy(.5*fl("n",K[0])+.5*fl("e",K[0])).to(dev)).abs().max()); say(arm,"gate parameters",sum(q.numel() for q in G.parameters()),"| largest difference from the 50% mix before training",d); assert d<1e-3
     m=WM.from_pretrained(C["PHO"],torch_dtype=torch.float32).to(dev).train() if ft else released(); SE=two(m,arm); P=([dict(params=list(m.parameters()),lr=1e-5)] if ft else [])+([dict(params=list(G.parameters()),lr=1e-3)] if G is not None else [])+([dict(params=[SE],lr=1e-3)] if SE is not None else []); opt=torch.optim.AdamW(P,weight_decay=.01); wu=max(1,UP//10); sch=torch.optim.lr_scheduler.LambdaLR(opt,lambda u:min((u+1)/wu,max(0.,(UP-u)/(UP-wu+1)))); sc=torch.amp.GradScaler(dev,init_scale=2.**12,enabled=dev=="cuda")
@@ -232,16 +233,17 @@ def train(arm):
         if u+1 in(UP//2,UP): log["dev"][u+1]=dev_loss(m,G,arm,SE); say(arm,"dev loss after",u+1,{k:{a:round(b,3) for a,b in v.items()} for k,v in log["dev"][u+1].items()})
     if arm=="dual": w_=m.model.encoder.conv1.weight.detach().float(); h_=w_.shape[1]//2; log["streams"]=dict(norm=[float(w_[:,:h_].norm()),float(w_[:,h_:].norm())],apart=float((w_[:,:h_]-w_[:,h_:]).norm()))
     if arm=="late": log["streams"]=dict(norm=[float(q) for q in SE.detach().float().norm(dim=1)])
-    json.dump(log,open(f"{FT}/log_{arm}.json","w"))
+    json.dump(log,open(f"{FT}/log_{arm}{MARK[0]}.json","w"))
     if G is not None: torch.save({k:v.cpu() for k,v in G.state_dict().items()},f"{FT}/gate_{arm}.pt"); run_gate(G.eval(),arm)
     if ft:
+        W_={k:v.detach().half().cpu() for k,v in m.state_dict().items()}; W_.update({"stream_vectors":SE.detach().cpu()} if SE is not None else {}); torch.save(W_,f"{C['OUT']}/model_{arm}{MARK[0]}.pt"); del W_          # kept for later tests on other recordings, half precision as used for decoding
         m=m.eval().to(dt); SH=SE.detach().to(dt) if SE is not None else None
         for k in range(NP) if arm in("dual","late") else []:      # amendment 8: clean speech in both streams; (noisy, DPDFNet2); and (noisy, noisy) to see whether the second stream is used
             D=test(k,["clean","noisy","dpdfnet2"]); D2={q:(v,v) for q,v in D.items() if q.endswith("_clean")}
             for q in [q[:-6] for q in D if q.endswith("_noisy")]: D2[q+"_pair"]=(D[q+"_noisy"],D[q+"_dpdfnet2"]); D2[q+"_nn"]=(D[q+"_noisy"],D[q+"_noisy"])
-            decode2(m,p,D2,f"own_{arm}_{k}",arm,SH)
-        if arm in("dual","late"): log["decoder"]="library routine" if arm=="dual" and GEN[0] else "own greedy decoder "+("with" if GMODE[0] else "without")+" cache"; json.dump(log,open(f"{FT}/log_{arm}.json","w"))
-        for k in [] if arm in("dual","late") else range(NP): D=test(k,["clean","noisy"]+(["dpdfnet2","mix50"] if arm!="jfull" else [])); D.update({q:v for q,v in np.load(f"{FT}/sig_{arm}_{k}.npz").items()} if arm=="jfull" else {}); decode(m,p,D,f"own_{arm}_{k}")
+            decode2(m,p,D2,f"own_{arm}{MARK[0]}_{k}",arm,SH)
+        if arm in("dual","late"): log["decoder"]="library routine" if arm=="dual" and GEN[0] else "own greedy decoder "+("with" if GMODE[0] else "without")+" cache"; json.dump(log,open(f"{FT}/log_{arm}{MARK[0]}.json","w"))
+        for k in [] if arm in("dual","late") else range(NP): D=test(k,["clean","noisy"]+(["dpdfnet2","mix50"] if arm!="jfull" else [])); D.update({q:v for q,v in np.load(f"{FT}/sig_{arm}_{k}.npz").items()} if arm=="jfull" else {}); decode(m,p,D,f"own_{arm}{MARK[0]}_{k}")
         del m,opt; torch.cuda.empty_cache() if dev=="cuda" else None
     if G is not None:
         for k in range(NP): decode(released(),p,dict(np.load(f"{FT}/sig_{arm}_{k}.npz")),f"pho_{arm}_{k}")
@@ -250,7 +252,10 @@ try:
     K=KT[:2]; f1=logmel(stft(pad([fl("n",k) for k in K]))).cpu(); f2=fe([fl("n",k) for k in K],sampling_rate=16000,return_tensors="pt").input_features; say("log-mel against the Whisper extractor, largest difference",float((f1-f2).abs().max())); assert float((f1-f2).abs().max())<.02
     if g==0: decode(released(),p,test(0,["mix50"]),"chk_0")
     if any(a in("dual","late") for a in(C["PLAN"][g] if not C["LOCAL"] else sum(C["PLAN"],[]))): check_greedy()
-    for arm in C["PLAN"][g] if not C["LOCAL"] else sum(C["PLAN"],[]): train(arm)
+    for q_ in C["PLAN"][g] if not C["LOCAL"] else sum(C["PLAN"],[]):
+        arm,*w_=q_.split("@")
+        if w_: C["SEED"],UP=map(int,w_); order=np.concatenate([np.random.default_rng(1000*C["SEED"]+s).permutation(len(KT)) for s in range(1+UP*BS//len(KT))]); MARK[0]=f"_s{C['SEED']}_u{UP}"; say(arm,"seed",C["SEED"],"updates",UP)
+        train(arm)
     rel=None; A.clear(); torch.cuda.empty_cache() if dev=="cuda" else None; LG=[a for a in("jgate","jtone") if a in ARMS and C["WL"]]
     if LG: pl=WP.from_pretrained(C["LARGE"]); ml=WM.from_pretrained(C["LARGE"],torch_dtype=dt).to(dev).eval()
     for arm in LG:
@@ -322,10 +327,16 @@ try: main()
 except BaseException: open(f"{C['TMP']}/failed_cpu{g}","w").close(); raise
 '''
 for n,t in(('gpu',GPU),('cpu',CPU)): open(f'{TMP}/{n}.py','w').write(t)
-import torch; NG=1 if LOCAL else torch.cuda.device_count(); say('gpu workers',NG); assert LOCAL or NG==2 or STAGE=='mix'; env=dict(os.environ,OMP_NUM_THREADS='1',OPENBLAS_NUM_THREADS='1',PYTORCH_CUDA_ALLOC_CONF='expandable_segments:True') if not LOCAL else dict(os.environ)
+import torch,importlib.metadata as im_
+for n_ in('torch','transformers','numpy'):
+    try: say('version',n_,im_.version(n_))
+    except Exception as e_: say('version',n_,'not found',type(e_).__name__)
+NG=1 if LOCAL else torch.cuda.device_count(); say('gpu workers',NG); assert LOCAL or NG==2 or STAGE=='mix'; env=dict(os.environ,OMP_NUM_THREADS='1',OPENBLAS_NUM_THREADS='1',PYTORCH_CUDA_ALLOC_CONF='expandable_segments:True') if not LOCAL else dict(os.environ)
 q=[subprocess.Popen([sys.executable,f'{TMP}/{n}.py',TMP+'/cfg.json',str(g)],env=env) for n,k in(('gpu',0 if STAGE=='mix' else NG),('cpu',NW)) for g in range(k)]
+ALONE=bool(PRE) and STAGE!='mix' and not any(a[0]=='j' for p_ in PLAN for a in p_)          # ready-made clips and no gate arm: no worker waits for another one, so a failed arm must not stop the other
 while any(x.poll() is None for x in q):
-    if any(x.poll() for x in q): time.sleep(20); [x.terminate() for x in q if x.poll() is None]; break
+    if time.time()-T0>float(os.environ.get('VT_HOURS','11'))*3600: say('time limit, the finished parts are packed'); [x.terminate() for x in q if x.poll() is None]; break
+    if any(x.poll() for x in q) and not ALONE: time.sleep(20); [x.terminate() for x in q if x.poll() is None]; break
     time.sleep(3)
 rc=[x.wait() for x in q]; say('exit codes',rc); bad=any(rc)
 if STAGE=='mix':
