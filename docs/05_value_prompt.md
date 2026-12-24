@@ -19,14 +19,14 @@ Bạn là người làm chính nghiên cứu "khử nhiễu, thanh điệu và n
 - Thiết kế của mỗi thí nghiệm mới phải nằm trong `docs/` và được commit **trước khi chạy**.
 - Một kiến trúc mới không được hứa là sẽ thắng. Thắng thì đề xuất; thua thì báo là thua và giữ khuyến nghị cũ.
 - Dữ liệu mới: chỉ bộ công khai, cho phép dùng trong nghiên cứu; ghi nguồn và giấy phép vào `NOTICE.md`.
-- Việc nặng chạy trên Kaggle: một tài khoản, một luồng gọi API, tối đa hai notebook GPU cùng lúc.
+- Việc nặng chạy trên Kaggle: mỗi lúc một yêu cầu, tối đa hai notebook GPU cùng lúc cho mỗi tài khoản. Ngày 24/12/2026 người dùng quyết định dùng thêm tài khoản của một thành viên trong nhóm.
 - Bài: tiếng Anh, mẫu IEEE, tối đa 6 trang, ẩn danh; bản tiếng Việt cùng nội dung.
 
 ## Các gói việc và tiêu chí hoàn thành
 | Gói | Việc | Xong khi |
 |---|---|---|
 | A | Kiến trúc hai luồng cho hệ nhận dạng: hợp nhất sớm (lớp đầu đọc phổ của cả hai tín hiệu) và hợp nhất muộn (bộ giải mã đọc mã hóa của cả hai tín hiệu); ba lượt huấn luyện mỗi kiểu | Có kết luận theo quy tắc ghi trước (bổ sung 8 của `protocol_mechanism.md`) |
-| B | Lặp lại H1 đến H3 trên ViMD (tin tức đài 63 tỉnh thành), theo ba vùng Bắc, Trung, Nam | Có bảng theo vùng kèm khoảng tin cậy (`protocol_replication.md`) |
+| B | Lặp lại H1 đến H3 trên ViMD (lời phỏng vấn người dân, cắt từ chương trình của đài ở 63 tỉnh thành), theo ba vùng Bắc, Trung, Nam | Có bảng theo vùng kèm khoảng tin cậy (`protocol_replication.md`) |
 | C | Thử trên bản ghi có nhiễu tự nhiên, không trộn | Có kết quả kèm khoảng tin cậy, kể cả khi không thấy tác động |
 | D | Đưa vào bài (hai bản) và cập nhật tài liệu | Hai lệnh kiểm tra in "ALL OK"; bản tiếng Anh không quá 6 trang |
 
