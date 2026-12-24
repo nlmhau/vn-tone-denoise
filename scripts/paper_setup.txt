@@ -9,8 +9,8 @@ Each sentence is mixed at 0 and 5\,dB	docs/protocol_500.md
 A 75\% mix consists of 75\% enhanced and 25\% noisy signal	code/mix.py, kaggle/mech_body.py
 The main weight, 50\%, was chosen in a pilot	docs/protocol_500.md
 Zipformer runs with 8-bit weights	code/run.py (int8 files of the model release)
-PhoWhisper runs with 8-bit weights for the registered test	code/pho5.py (int8 export)
-all additions reuse the 500 sentences	results/list_500.csv
+PhoWhisper with 8-bit weights in the registered test	code/pho5.py (int8 export)
+all but the replication reuse the 500 sentences	results/list_500.csv
 trained on about 70,000 hours	VietASR, arXiv:2505.21527
 tuned on 844 hours of Vietnamese	PhoWhisper, arXiv:2406.02555
 from a 0.8\,s window	code/tdata.py: 80 frames of 10 ms
@@ -38,3 +38,9 @@ The 75\% mix is	condition name
 (0.18\,M weights)	docs/protocol_mechanism.md, amendment 3 (177,008)
 on 6,795 recordings of VIVOS and FLEURS	results/mechanism/joint/run0/notebook_a.txt
 in noise at 0 and 5\,dB, with three enhancers	docs/protocol_500.md
+interviews from all 63 provinces of Vietnam	ViMD paper (EMNLP 2024), docs/protocol_replication.md
+broadcasts of the stations of all 63 provinces	ViMD paper (EMNLP 2024), docs/protocol_replication.md
+draws 100 test recordings for each region label	docs/protocol_replication.md, checked against results/replication/rep_list.csv
+3 to 15\,s long	docs/protocol_replication.md
+It takes the 150 recordings	docs/protocol_replication.md
+are also trained for 4,000 updates	docs/protocol_mechanism.md, amendments 9 and 10

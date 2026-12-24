@@ -119,4 +119,14 @@ for what,v_,x_ in(('J1 PhoWhisper, gate minus 50% mix',_jw('pho_jgate','jgate')-
   ('tone C, gate minus 50% mix',_jt('jgate','C')-_acc('tone_C_frozen','mix50'),XJ['tg']),('tone C, gate with tone loss minus 50% mix',_jt('jtone','C')-_acc('tone_C_frozen','mix50'),XJ['tt'])): chk(what,v_,x_,.06)
 for what,v_,x_ in(('table: Zipformer on the gate',_jw('zip_jgate','jgate'),XJ['tz']),('table: PhoWhisper on the gate',_jw('pho_jgate','jgate'),XJ['tp']),('table: Whisper-large-v3 on the gate',_jw('large_jgate','jgate'),XJ['tl']),('table: tuned on noisy, on noisy',_jw('own_ftn','noisy'),XJ['fn']),('table: tuned on enhanced, on DPDFNet2',_jw('own_fte','dpdfnet2'),XJ['fd']),('table: joint, on its gate output',_jw('own_jfull','jfull'),XJ['jf'])): chk(what,v_,x_,.16)
 _l5=_w(_in(_o,'mix50')); chk('tuned on enhanced speech, 50% mix minus noisy',_jw('own_fte','mix50')-_jw('own_fte','noisy'),XJ['e50'],.06); chk('Whisper-large-v3 (one run), gate minus 50% mix',_jw('large_jgate','jgate')-_l5,XJ['lg'],.06); chk('Whisper-large-v3 (one run), gate with tone loss minus 50% mix',_jw('large_jtone','jtone')-_l5,XJ['lt'],.06)
+# two-stream recount (amendment 8, tests J5 and J6): mean over the training runs, plain Levenshtein distance on the stored transcripts, without code/two_ana.py
+XT={'arms':('dual','late'),('dual','j5'):1.22,('dual','nn'):-1.68,('dual','ftn'):-.44,('dual','pair'):16.07,('dual','nnl'):17.75,('late','j5'):.22,('late','nn'):-1.46,('late','ftn'):-1.44,('late','pair'):15.07,('late','nnl'):16.53}          # values of results/mechanism/two_stats.txt
+_tr=sorted(glob.glob(R+'/results/mechanism/two/run*')); chk('two-stream recognisers, number of runs',len(_tr),NRUN,0)
+def _tw(a_,p):
+    o=[]
+    for d in _tr: x=_in({r['k']:r['hyp'] for r in map(json.loads,gzip.open(f'{d}/own_{a_}.jsonl.gz','rt',encoding='utf-8'))},p); assert len(x)==2000,(d,a_,p,len(x)); o.append(_w(x))
+    return sum(o)/len(o)
+for a_ in XT['arms']:
+    chk(f'J5 {a_}: both signals minus the model tuned on enhanced speech on the 50% mix',_tw(a_,'pair')-_jw('own_fte','mix50'),XT[a_,'j5'],.06); chk(f'J6 {a_}: both signals minus the noisy signal on both inputs',_tw(a_,'pair')-_tw(a_,'nn'),XT[a_,'nn'],.06)
+    chk(f'J6 {a_}: both signals minus the model tuned on noisy speech, on noisy speech',_tw(a_,'pair')-_jw('own_ftn','noisy'),XT[a_,'ftn'],.06); chk(f'table: {a_} on both signals',_tw(a_,'pair'),XT[a_,'pair'],.16); chk(f'table: {a_} with the noisy signal on both inputs',_tw(a_,'nn'),XT[a_,'nnl'],.16)
 print('ALL OK' if not bad else f'{bad} MISMATCH'); sys.exit(bool(bad))
