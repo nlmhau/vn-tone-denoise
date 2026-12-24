@@ -192,3 +192,25 @@ Thiết kế: `protocol_mechanism.md`, bổ sung 4. Số: `results/mechanism/lar
 - **Theo quy tắc đã ghi:** WER của Whisper-large-v3 trên bản trộn 75% không cao hơn tín hiệu nhiễu, nên lời khuyên giữ lại ít nhất một phần tư tín hiệu gốc không phải giới hạn ở hai hệ nhận dạng tiếng Việt. Khoảng tin cậy của mô hình này rộng.
 - **Cảnh báo:** số trung bình che mất một khác biệt. Với tiếng nhiều người nói, Zipformer đã thiệt ở bản trộn 75%: +0,8 [0,3; 1,4], riêng 0 dB là +1,3 [0,4; 2,3]. Bản trộn 50% không làm tăng WER ở điều kiện nào với hai hệ nhận dạng tiếng Việt. Vì vậy bài khuyên dùng bản trộn 50%.
 - Zipformer chép lại trên máy Kaggle: 10.007 trên 10.500 bản chép giống hệt; WER lệch nhiều nhất 0,04 điểm. Loại CPU không ảnh hưởng đến kết luận nào.
+
+## 14. Hai phần của bản trộn 75%: riêng nhiễu gốc KHÔNG có ích, tiếng nói mới có ích (M6) [A; tiêu chí ghi trước]
+Thiết kế: `protocol_mechanism.md`, bổ sung 5. Số: `results/mechanism/split_stats.txt`; bản chép lời: `results/mechanism/split/`. Mã: `code/split_ana.py`; đếm lại độc lập trong `scripts/verify_results.py`.
+
+Vì sao phải làm: M5 dùng nhiễu của *câu khác*. Nhiễu quay lại cùng bản trộn là nhiễu *gốc*, to nhất đúng ở chỗ mô hình khử nhiễu phải xóa nhiều nhất, nên về lý thuyết nó có thể che méo tốt hơn. M5 chưa loại trừ khả năng này. Ở đây tín hiệu nhiễu được tách thành tiếng nói và nhiễu, rồi mỗi lần chỉ thêm một phần tư của một trong hai vào đầu ra DPDFNet2.
+
+| WER (%), gộp 4 điều kiện nhiễu | Nhiễu | DPDFNet2 | Trộn 75% | Chỉ thêm nhiễu | Chỉ thêm tiếng nói |
+|---|---|---|---|---|---|
+| Zipformer | 12,0 | 15,4 | 12,0 | 19,4 | 6,4 |
+| PhoWhisper-small (fp16) | 18,8 | 23,0 | 17,9 | 28,9 | 8,7 |
+| Whisper-large-v3 | 19,9 | 25,2 | 19,8 | 30,9 | 10,2 |
+
+| So với DPDFNet2 (điểm) | Chỉ thêm nhiễu | Chỉ thêm tiếng nói |
+|---|---|---|
+| Zipformer | +4,0 [3,6; 4,5] | −9,0 [−10,3; −7,8] |
+| PhoWhisper-small (fp16) | +5,9 [5,3; 6,5] | −14,3 [−15,7; −12,9] |
+| Whisper-large-v3 | +5,7 [4,2; 7,2] | −15,1 [−17,2; −13,2] |
+
+- **Theo quy tắc đã ghi:** WER khi chỉ thêm nhiễu không thấp hơn DPDFNet2 ở hệ nhận dạng nào, nên câu "trộn có ích nhờ phần tiếng nói được trả lại" giữ nguyên. Nó còn cao hơn rõ rệt ở cả ba hệ nhận dạng. Không điều kiện nào cho thấy nhiễu có ích.
+- Phần nhiễu trong bản trộn có hại: bản trộn 75% kém bản chỉ thêm tiếng nói 5,6; 9,2 và 9,7 điểm.
+- **Giới hạn:** muốn chỉ thêm tiếng nói thì phải có bản ghi sạch. Đây là phép phân tích, không phải phương pháp dùng được trong thực tế.
+- Kiểm tra: chép lại các đoạn đã biết cho kết quả giống hệt ở 378 trên 400 đoạn (Zipformer), 398 trên 400 (PhoWhisper) và 400 trên 400 (Whisper-large-v3). Dùng bản chép DPDFNet2 mới của Zipformer thì kết quả không đổi (+4,0 [3,5; 4,5]).

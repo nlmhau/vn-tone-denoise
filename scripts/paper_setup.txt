@@ -16,7 +16,8 @@ tuned on 844 hours of Vietnamese	PhoWhisper, arXiv:2406.02555
 from a 0.8\,s window	code/tdata.py: 80 frames of 10 ms
 40 log-mel bands	code/tcommon.py
 five layers of 128 channels	code/tnet.py
-in the 75\% mix	docs/protocol_mechanism.md, amendment 2
+In a 75\% mix, the added quarter	docs/protocol_mechanism.md, amendments 2 and 5
+the noise of the 75\% mix	docs/protocol_mechanism.md, amendment 5
 for each 10\,ms frame and mel band	kaggle/joint_body.py
 it equals the 50\% mix	docs/protocol_mechanism.md, amendment 3
 1,000 updates of 16 clips	docs/protocol_mechanism.md, amendment 3

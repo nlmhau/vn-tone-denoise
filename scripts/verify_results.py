@@ -93,4 +93,9 @@ for f in('large','zip'):
     for l in gzip.open(R+f'/results/mechanism/large75/large75_{f}.jsonl.gz','rt',encoding='utf-8'): r=json.loads(l); _h[f,r['k']]=r['hyp']
 _o={r['k']:r['hyp'] for r in map(json.loads,open(R+'/results/whisper_large_v3_500.jsonl',encoding='utf-8'))}; _w=lambda x:100*sum(_ed(_ref[int(k.split('|')[0])],_cl(v)) for k,v in x)/sum(len(_ref[int(k.split('|')[0])]) for k,_ in x)
 _n=_w([(k,v) for k,v in _o.items() if k.endswith('_noisy')]); a,b=(_w([(k,v) for (f,k),v in _h.items() if f=='large' and k.endswith('_'+p)]) for p in('mix25','mix75')); chk('Whisper-large-v3, 25% mix minus noisy',a-_n,-.6,.06); chk('Whisper-large-v3, 75% mix minus noisy',b-_n,-.1,.06); chk('Zipformer on another processor, 50% mix minus noisy',_w([(k,v) for (f,k),v in _h.items() if f=='zip' and k.endswith('_mix50')])-_w([(k,v) for (f,k),v in _h.items() if f=='zip' and k.endswith('_noisy')]),-.6,.06)
+# amendment 5 recount (M6): only the noise or only the speech of the 75% mix added to the DPDFNet2 output
+for f,o,e1,e2 in(('zip','results_500',4.0,-9.0),('pho','mechanism/mech_pho_fp16',5.9,-14.3),('large','whisper_large_v3_500',5.7,-15.1)):
+    _p={}
+    for l in gzip.open(R+f'/results/mechanism/split/split_{f}.jsonl.gz','rt',encoding='utf-8'): r=json.loads(l); _p[r['k']]=r['hyp']
+    _d=[(f"{r['i']}|{r['noise']}_{r['snr']}_dpdfnet2",r['hyp']) for r in map(json.loads,open(R+f'/results/{o}.jsonl',encoding='utf-8')) if r['proc']=='dpdfnet2'] if f=='zip' else [(r['k'],r['hyp']) for r in map(json.loads,open(R+f'/results/{o}.jsonl',encoding='utf-8')) if r['k'].endswith('_dpdfnet2')]; assert len(_d)==2000; x,y=([(k,v) for k,v in _p.items() if k.endswith(q)] for q in('_noi25','_spk25')); assert len(x)==len(y)==2000; chk(f'M6 {f}, only the noise',_w(x)-_w(_d),e1,.06); chk(f'M6 {f}, only the speech',_w(y)-_w(_d),e2,.06)
 print('ALL OK' if not bad else f'{bad} MISMATCH'); sys.exit(bool(bad))

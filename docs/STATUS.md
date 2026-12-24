@@ -19,7 +19,7 @@ Thí nghiệm, phân tích và bài báo (tiếng Anh theo mẫu IEEE, 6 trang, 
 | M4: bộ dò trong bộ mã hóa của ASR | Khử nhiễu không làm thanh rõ hơn bên trong ASR; âm đầu mất nhiều nhất | mục 11 |
 | M5: chèn nhiễu của câu khác | **Không đạt**: trộn có ích là nhờ tiếng nói được trả lại | mục 12 |
 | Bổ sung 4: bản trộn 25% và 75% với Whisper-large-v3 | Bản trộn 75% không làm WER cao hơn tín hiệu nhiễu ở cả ba hệ nhận dạng (tính trung bình) | mục 13 |
-| M6: hai phần của bản trộn 75% | <!-- M6 --> | mục 14 |
+| M6: hai phần của bản trộn 75% | Riêng nhiễu gốc không có ích (WER +4,0 đến +5,9 điểm so với DPDFNet2); riêng tiếng nói làm WER giảm 9,0 đến 15,1 điểm. Trộn có ích nhờ tiếng nói được trả lại | mục 14 |
 | Huấn luyện chung (J1 đến J4) | <!-- JOINT --> | mục 15 |
 
 Thiết kế ghi trước: `protocol_500.md`, `protocol_tone_v2.md`, `protocol_mechanism.md` (M1 đến M3, bổ sung 1 đến 6).

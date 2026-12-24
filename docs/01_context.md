@@ -6,7 +6,7 @@
 3. Thí nghiệm thử cho kết quả **ngược** với giả thuyết: khử nhiễu giúp nhận ra thanh tốt hơn, nhưng WER của ASR lại tăng. Người dùng đồng ý đổi sang nghiên cứu nghịch lý này.
 4. Trộn 50% tín hiệu gốc với 50% tín hiệu đã khử nhiễu giảm được WER. Người dùng muốn thử trộn **thích nghi**, đã thử hai vòng và đều không thắng mức cố định 50%.
 5. Kết quả chính được xác nhận trên 500 câu mới, rồi với bộ phân loại thanh tốt hơn và mô hình khử nhiễu thứ ba.
-6. Ngày 24/12/2026 người dùng chốt **bài phân tích có phần phương pháp** và giao làm từ đầu tới cuối. Từ đó có thêm các đối chứng M1 đến M5 và phép thử huấn luyện chung (do người dùng đề nghị).
+6. Ngày 24/12/2026 người dùng chốt **bài phân tích có phần phương pháp** và giao làm từ đầu tới cuối. Từ đó có thêm các đối chứng M1 đến M6 và phép thử huấn luyện chung (do người dùng đề nghị).
 
 ## Đã bác bỏ hoặc bỏ, đừng làm lại nếu không có lý do mới
 | Ý tưởng | Kết cục |
@@ -18,7 +18,7 @@
 | Thích nghi theo dải tần, hữu thanh/vô thanh, SNR cục bộ | Không đạt tiêu chí đã chốt |
 | "Hai góc nhìn" cho thanh (M3) | Không đạt tiêu chí đã chốt |
 | Hệ nhận dạng nghe thanh rõ hơn sau khử nhiễu (M4) | Không: bên trong ASR, thanh không tăng |
-| Trộn có ích vì nhiễu che méo (M5) | Không: thêm nhiễu của câu khác làm WER tăng |
+| Trộn có ích vì nhiễu che méo (M5, M6) | Không: thêm nhiễu, của câu khác hay của chính câu đó, làm WER tăng |
 | Huấn luyện chung bộ trộn với ASR | <!-- JOINT --> |
 | Chạy song song nhiều tài khoản Kaggle | Không làm: vi phạm quy định, và khối lượng này không cần |
 
