@@ -8,6 +8,8 @@ kaggle.json
 access_token
 *.wav
 *.npz
+# small result files (decisions of the probes, shares of the gates) are kept; results/paper/asr_words.npz is written again by code/paper_asr.py
+!results/mechanism/**/*.npz
 *.onnx
 *.safetensors
 # LaTeX build files
