@@ -5,7 +5,7 @@ exec(open(sys.path[0]+'/ana.py').read().split('rows=[]')[0])          # sp() and
 cl=lambda h: re.sub(r'\s+',' ',re.sub(r'[^\w\s]',' ',u.normalize('NFC',str(h).lower()))).strip()
 LST=pd.read_csv(SRC+'/rep_list.csv',keep_default_na=False); REF={k:cl(t) for k,t in zip(LST.key,LST.text)}; POS={k:n for n,k in enumerate(LST.key)}; INFO=json.load(open(SRC+'/rep_info.json'))
 rd=lambda f:{(r:=json.loads(l))['k']:r['hyp'] for l in open(f,encoding='utf-8')}
-ASR={n:rd(f'{SRC}/{f}') for n,f in(('Zipformer','rep_zip.jsonl'),('PhoWhisper','rep_pho_fp16.jsonl'),('Whisper-large-v3','rep_whisper_large_v3.jsonl')) if os.path.exists(f'{SRC}/{f}')}
+ASR={n:rd(f'{SRC}/{f}') for n,f in(('Zipformer','rep_zip.jsonl'),('PhoWhisper','rep_pho_fp16.jsonl'),('Whisper-large-v3','rep_whisper_large_v3.jsonl'),('PhoWhisper 8-bit','rep_pho_int8.jsonl')) if os.path.exists(f'{SRC}/{f}')}
 rows=[]
 for a,hyps in ASR.items():
     assert len(hyps)==INFO['clips'],(a,len(hyps))
@@ -52,32 +52,40 @@ for src in('NV','NF'):
         x=m[m.i.isin(ids)].copy(); x['acc']=(x[v]==x.ref).astype(float); x['merged']=(x[v].replace(4,3)==x.ref.replace(4,3)).astype(float)
         for meas in('acc','merged'):
             for p,r in test(x,ids,meas,'one').items(): J[f'{src}|tone|{v}|{meas}|{p}']=r
-# ---- verdicts by the registered rule
-above=lambda r:r['lo']>0; below=lambda r:r['hi']<0; word=lambda q:'replicated' if all(q) else 'partly replicated' if any(q) else 'not replicated'; MAIN=[a for a in('Zipformer','PhoWhisper') if a in ASR]; V_={}
-for sc in SCOPE:
-    if f'R|tone|C|acc|{sc}|pooled|noisy' not in J: continue
-    h1=[above(J[f'R|tone|C|acc|{sc}|pooled|{p}']) for p in('gtcrn','dpdfnet2')]; h2=[above(J[f'R|wer|{a}|err|{sc}|pooled|{p}']) for a in MAIN for p in('gtcrn','dpdfnet2')]; h3=[below(J[f'R|wer|{a}|err|{sc}|pooled|mix50']) for a in MAIN]
-    V_[sc]={'R-H1':word(h1),'R-H2':word(h2),'R-H3':word(h3)}
-J['verdict']=V_; J['recognisers']=list(ASR); J['complete']=len(MAIN)==2
-J['list']=dict(threshold=INFO['threshold'],steps=INFO['threshold_steps'],chosen=INFO['chosen'],by_region=INFO['by_region'],no_syllables=len(INFO['no_syllables']),clips=INFO['clips'],
+# ---- verdicts by the registered rule and its reading rules: the three words are for the whole sample only; R-H2 and R-H3 stay open until both registered recognisers are there
+above=lambda r:r['lo']>0; below=lambda r:r['hi']<0; word=lambda q:'replicated' if all(q) else 'partly replicated' if any(q) else 'not replicated'; PH=[a for a in('PhoWhisper','PhoWhisper 8-bit') if a in ASR][:1]; MAIN=[a for a in ['Zipformer']+PH if a in ASR]; BOTH=len(MAIN)==2; V_={}
+DIFF={'R-H1':[('tone C '+p+' above noisy',f'R|tone|C|acc|%s|pooled|{p}',above) for p in('gtcrn','dpdfnet2')],'R-H2':[(f'WER {a} {p} above noisy',f'R|wer|{a}|err|%s|pooled|{p}',above) for a in MAIN for p in('gtcrn','dpdfnet2')],'R-H3':[(f'WER {a} mix50 below noisy',f'R|wer|{a}|err|%s|pooled|mix50',below) for a in MAIN]}
+if len(RL): V_={h:word([f(J[k%'all']) for _,k,f in q]) if h=='R-H1' or BOTH else 'open: a registered recogniser is missing' for h,q in DIFF.items()}
+V_['dissociation holds on this corpus (R-H1 and R-H2 replicated)']=(V_.get('R-H1')==V_.get('R-H2')=='replicated') if BOTH else 'open'
+RG=[g for g in REG if f'R|tone|C|acc|{g}|pooled|noisy' in J]; ALL3={h:{n:{g:bool(f(J[k%g])) for g in RG} for n,k,f in q} for h,q in DIFF.items()} if len(RG)==3 else {}
+V_['holds in all three regions']={**{n:all(x.values()) for q in ALL3.values() for n,x in q.items()},**{h+' as a whole':all(all(x.values()) for x in q.values()) if h=='R-H1' or BOTH else 'open' for h,q in ALL3.items()}}
+sgn=lambda r:'below zero' if below(r) else 'above zero' if above(r) else 'not found at natural noise levels (the interval includes zero)'; NAT={}
+for src in('NV','NF'):
+    if f'{src}|tone|C|acc|noisy' in J: NAT[src]={'N1 tone C, DPDFNet2 minus unprocessed':sgn(J[f'{src}|tone|C|acc|dpdfnet2']),**{f'{n} WER {a}, {nm} minus unprocessed':sgn(J[f'{src}|wer|{a}|err|{p}']) for n,p,nm in(('N2','dpdfnet2','DPDFNet2'),('N3','mix50','50% mix')) for a in MAIN}}
+J['verdict']=V_; J['regions_ok']=ALL3; J['natural']=NAT; J['recognisers']=list(ASR); J['complete']=BOTH; NOS=LST[LST.key.isin(INFO['no_syllables'])]
+J['list']=dict(threshold=INFO['threshold'],steps=INFO['threshold_steps'],chosen=INFO['chosen'],by_region=INFO['by_region'],no_syllables=dict(NOS.part.value_counts()),no_syllables_by_region=dict(NOS[NOS.part=='R'].region.value_counts()),clips=INFO['clips'],
     regions={g:dict(recordings=int((RL.region==g).sum()),provinces=int(RL[RL.region==g].prov.nunique()),female=int(((RL.region==g)&(RL.g=='FEMALE')).sum())) for g in REG},
-    snr={p:[float(v.snr.min()),float(v.snr.median()),float(v.snr.max())] for p,v in LST.groupby('part')},seconds={p:float(v.dur.sum()) for p,v in LST.groupby('part')},
+    snr={p:[float(v.snr.min()),float(v.snr.median()),float(v.snr.max())] for p,v in LST.groupby('part')},snr_by_region={g:[float(v.snr.min()),float(v.snr.median()),float(v.snr.max())] for g,v in RL.groupby('region')},seconds={p:float(v.dur.sum()) for p,v in LST.groupby('part')},
     words={p:int(sum(len(REF[k].split()) for k in v.key)) for p,v in LST.groupby('part')},syllables={p:int(((m.part==p)&m.cond.isin(['none_99_clean','nat_99_noisy'])).sum()) for p in LST.part.unique()})
-json.dump(J,open(SRC+'/rep_stats.json','w'),indent=0,ensure_ascii=False); out=open(SRC+'/rep_stats.txt','w',encoding='utf-8')
+json.dump(J,open(SRC+'/rep_stats.json','w'),indent=0,ensure_ascii=False,default=lambda o:o.item()); out=open(SRC+'/rep_stats.txt','w',encoding='utf-8')
 def say(*a): print(*a); print(*a,file=out)
 f3=lambda r:f"{r['value']:5.1f}"+(f" ({r['diff']:+.1f} [{r['lo']:+.1f},{r['hi']:+.1f}])" if 'diff' in r else '')
 say('recordings',J['list']['chosen'],'| threshold',INFO['threshold'],'dB, steps',INFO['threshold_steps'],'| recognisers',list(ASR),'' if J['complete'] else '| NOT COMPLETE: a registered recogniser is missing')
-say('part R by region',J['list']['regions']); say('SNR estimate min/median/max',{p:[round(x,1) for x in v] for p,v in J['list']['snr'].items()},'| words',J['list']['words'],'| scored syllables',J['list']['syllables'],'| recordings without usable syllables',J['list']['no_syllables'])
+say('part R by region',J['list']['regions']); say('SNR estimate min/median/max',{p:[round(x,1) for x in v] for p,v in J['list']['snr'].items()},'| words',J['list']['words'],'| scored syllables',J['list']['syllables'],'| recordings without usable syllables, by part',J['list']['no_syllables'],'part R by region',J['list']['no_syllables_by_region']); say('part R, SNR estimate min/median/max by region',{g:[round(x,1) for x in v] for g,v in J['list']['snr_by_region'].items()})
+if len(RL):
+    say('\nVERDICTS for the whole sample of part R (no correction for the number of tests):'); [say('  ',k,'->',v) for k,v in V_.items() if not isinstance(v,dict)]; say('a result holds in all three regions (all three regional intervals on the predicted side):'); [say('  ',k,'->',v,'' if k not in(o_:={n:x for q in ALL3.values() for n,x in q.items()}) or v else 'not in '+', '.join(g for g,ok in o_[k].items() if not ok)) for k,v in V_['holds in all three regions'].items()]
+for s_,q in NAT.items(): say('natural noise,',{'NV':'ViMD','NF':'FLEURS-vi'}[s_]+':'); [say('  ',k,'->',v) for k,v in q.items()]
+SEC=lambda a:a+(' (secondary)' if a=='Whisper-large-v3' else '')
 for sc in SCOPE:
-    if sc not in V_: continue
-    say(f'\n===== ViMD with added noise, {sc}: value on each signal (difference to noisy [95% interval]), the four noise conditions pooled'); say('verdict',V_[sc])
-    for a in ASR: say(f'WER % {a:17s} clean {J[f"R|wer|{a}|err|{sc}|clean"]["value"]:5.1f} |',' | '.join(f'{p} {f3(J[f"R|wer|{a}|err|{sc}|pooled|{p}"])}' for p in('noisy','gtcrn','dpdfnet2','mix50')))
+    if f'R|tone|C|acc|{sc}|pooled|noisy' not in J: continue
+    say(f'\n===== ViMD with added noise, {sc}: value on each signal (difference to noisy [95% interval]), the four noise conditions pooled')
+    for a in ASR: say(f'WER % {SEC(a):28s} clean {J[f"R|wer|{a}|err|{sc}|clean"]["value"]:5.1f} |',' | '.join(f'{p} {f3(J[f"R|wer|{a}|err|{sc}|pooled|{p}"])}' for p in('noisy','gtcrn','dpdfnet2','mix50')))
     for v in 'CA':
         for meas in('acc','merged','agree'): say(f'tone {v} {meas:7s}'+(f' clean {J[f"R|tone|{v}|{meas}|{sc}|clean"]["value"]:5.1f} |' if meas!='agree' else '             |'),' | '.join(f'{p} {f3(J[f"R|tone|{v}|{meas}|{sc}|pooled|{p}"])}' for p in('noisy','gtcrn','dpdfnet2','mix50')))
 for src,nm in(('NV','ViMD'),('NF','FLEURS-vi')):
     if f'{src}|tone|C|acc|noisy' not in J: continue
     say(f'\n===== natural noise, {nm}: value on each signal (difference to unprocessed [95% interval])')
-    for a in ASR: say(f'WER % {a:17s}',' | '.join(f'{p} {f3(J[f"{src}|wer|{a}|err|{p}"])}' for p in('noisy','gtcrn','dpdfnet2','mix50')))
+    for a in ASR: say(f'WER % {SEC(a):28s}',' | '.join(f'{p} {f3(J[f"{src}|wer|{a}|err|{p}"])}' for p in('noisy','gtcrn','dpdfnet2','mix50')))
     for v in 'CA':
         for meas in('acc','merged'): say(f'tone {v} {meas:7s}',' | '.join(f'{p} {f3(J[f"{src}|tone|{v}|{meas}|{p}"])}' for p in('noisy','gtcrn','dpdfnet2','mix50')))
 out.close()

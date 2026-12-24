@@ -1,65 +1,41 @@
-# Amendment 9 of docs/protocol_mechanism.md: J5 and J6 with four times the training (4,000 updates instead of 1,000) for ftn, fte, dual and late, and what the longer training does to each model.
-# usage: long_ana.py <repo root> [folder of the 4,000-update runs] [folder of the 1,000-update two-stream runs] [folder of the 1,000-update single-stream runs] [out folder]
-#   defaults: results/mechanism/long, results/mechanism/two, results/mechanism/joint, results/mechanism   -> long_stats.json, long_stats.txt.   Each folder holds run0, run1, run2; run r = seed r.
-# Same rules as two_ana.py: errors of a sentence are added over the runs, 5,000 bootstrap samples of the 500 sentences (the same samples for both sides of a difference), and
-# "below zero" / "above zero" need an interval without zero and the same sign in every run (amendment 7). J5 uses a 97.5% interval for each arm, everything else 95%.
-import sys,os,json,glob,gzip; RR=sys.argv[1]; R_=RR+'/results/mechanism'; av=sys.argv+['']*6; LG,TW,JN,OUT=av[2] or R_+'/long',av[3] or R_+'/two',av[4] or R_+'/joint',av[5] or R_
-SD=os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0,SD); sys.argv=['x',RR]
-exec(open(SD+'/paper_asr.py',encoding='utf-8').read().split("if __name__=='__main__':")[0])          # one(): errors of one transcript, same alignment as in the paper. Its names (K, L, S, T, REF) must stay as they are
-from concurrent.futures import ProcessPoolExecutor
-rz=lambda f:{(r:=json.loads(l))['k']:r['hyp'] for l in (gzip.open(f,'rt',encoding='utf-8') if f.endswith('.gz') else open(f,encoding='utf-8')) if l.strip()}
-COND=[(n,s) for n in('babble','env') for s in(0,5)]; ARM4=('ftn','fte','dual','late'); OWN=dict(ftn='noisy',fte='mix50',dual='pair',late='pair'); NCL=dict(ftn=6500,fte=6500,dual=4500,late=4500)          # OWN: the test input of each model
+# Amendments 9 and 10 of docs/protocol_mechanism.md: J5, J6 and J7 with four times the training (4,000 updates instead of 1,000), and what the longer training does to each model.
+# usage: long_ana.py <repo root> [--long folder] [--two folder] [--joint folder] [--out folder] [--incomplete]      each folder holds run0, run1, run2 (run r = seed r)
+#   defaults: results/mechanism/long (4,000 updates, all arms), /two (1,000: dual, late, ftm), /joint (1,000: ftn, fte), results/mechanism   -> long_stats.json, long_stats.txt
+# Without --incomplete nothing is analysed unless all three runs of ftn, fte, dual and late are there with both amounts of training. The rules are in streams.py and in the reading rules after amendment 9.
+import sys,argparse
+p_=argparse.ArgumentParser(); p_.add_argument('root'); [p_.add_argument('--'+n) for n in('long','two','joint','out')]; p_.add_argument('--incomplete',action='store_true'); O_=p_.parse_args(); sys.argv=['x',O_.root]
+from streams import *; import streams as st_
+Bl,Z0,Ab='below zero','includes zero','above zero'; STAY='the recommendation stays'
+READ={(Bl,Bl):'better than the fixed mix at both amounts of training',(Bl,Z0):'better than the fixed mix with 1,000 updates, not found with 4,000 updates; no claim in the abstract',(Z0,Bl):'better than the fixed mix with 4,000 updates, not found with 1,000 updates; no claim in the abstract',
+      (Bl,Ab):'better than the fixed mix with 1,000 updates and worse with 4,000 updates; no claim in the abstract',(Ab,Bl):'better than the fixed mix with 4,000 updates and worse with 1,000 updates; no claim in the abstract',
+      (Z0,Z0):f'not better than the fixed mix at either amount: {STAY}, also after four times the training',(Z0,Ab):f'not better than the fixed mix, and worse with 4,000 updates: {STAY}',(Ab,Z0):f'not better than the fixed mix, and worse with 1,000 updates: {STAY}',(Ab,Ab):f'worse than the fixed mix at both amounts: {STAY}'}
 def main():
-    log=open(OUT+'/long_stats.txt','w',encoding='utf-8'); todo=[]; LOG={}; HAVE={4000:{},1000:{}}
-    def say(*a): print(*a); print(*a,file=log)
-    for up in(4000,1000):
-        for g in ARM4:
-            for r in range(3):
-                d_=f"{LG if up==4000 else TW if g in('dual','late') else JN}/run{r}"; f=[x for x in(f'{d_}/own_{g}.jsonl.gz',f'{d_}/own_{g}.jsonl') if os.path.exists(x)]
-                if not f: continue
-                hyp=rz(f[0]); assert len(hyp)==NCL[g],(f[0],len(hyp)); l=json.load(open(f'{d_}/log_{g}.json')); assert l.get('seed',0)==r and len(l['loss'])==up,(d_,g,l.get('seed'),len(l['loss']))
-                todo.append((up,r,g,hyp)); LOG[f'{up} {r} {g}']=l; HAVE[up].setdefault(g,[]).append(r)
-    say('runs found',HAVE); rows=[]
-    with ProcessPoolExecutor(4) as ex:
-        for up,r,g,h in todo:
-            for k,q,_ in ex.map(one,sorted(h.items()),chunksize=100): i,c=k.split('|'); nz,sn,p=c.split('_'); rows.append((up,r,g,int(i),nz,int(sn),p,q[0],q[1],q[2]))
-    d=pd.DataFrame(rows,columns=['up','run','arm','i','noise','snr','proc','n','err','cap']); E={}
-    for k,x in d.groupby(['up','run','arm','proc','noise','snr']): x=x.sort_values('i'); assert (x.i.values==np.arange(500)).all(),k; E[k]=np.stack([x.err.values,x.n.values,x.cap.values]).astype(float)
-    B=np.random.default_rng(0).integers(500,size=(5000,500)); viv=(pd.read_csv(RR+'/results/list_500.csv').corpus=='vivos').values
-    def cell(up,R,a,p,c=None,cap=False):
-        keys=[k for k in E if k[0]==up and k[1] in R and k[2:4]==(a,p) and c in(None,k[4:])]; assert len(keys)==len(R)*(1 if c or p=='clean' else 4),(up,R,a,p,c,len(keys)); t=sum(E[k] for k in keys); return np.stack([t[2] if cap else t[0],t[1]])
-    w=lambda t:100*t[0].sum()/t[1].sum(); bs=lambda t:100*t[0][B].sum(1)/t[1][B].sum(1)
-    def full(x,y,level=95.,cap=False):                         # x, y: (updates, arm, signal). Runs: those that both sides have; run r is compared with run r
-        R=sorted(set(HAVE[x[0]].get(x[1],[]))&set(HAVE[y[0]].get(y[1],[]))); h=(100-level)/2; cl='clean' in(x[2],y[2]); fx=lambda R,c=None:cell(x[0],R,x[1],x[2],c,cap); fy=lambda R,c=None:cell(y[0],R,y[1],y[2],c,cap)
-        def dif(a,b): e=bs(a)-bs(b); return dict(diff=float(w(a)-w(b)),ci=[float(np.percentile(e,h)),float(np.percentile(e,100-h))])
-        q=dict(dif(fx(R),fy(R)),level=level,n_runs=len(R),runs=[float(w(fx([r]))-w(fy([r]))) for r in R])
-        if not cl: q['cond']={f'{n} {s}':dif(fx(R,(n,s)),fy(R,(n,s))) for n,s in COND}
-        q['corpus']={n:float(w(fx(R)[:,s])-w(fy(R)[:,s])) for n,s in(('vivos',viv),('fleurs',~viv))}
-        q['result']='below zero' if q['ci'][1]<0 and max(q['runs'])<0 else 'above zero' if q['ci'][0]>0 and min(q['runs'])>0 else 'includes zero'; return q
-    fm=lambda r:f"{r['diff']:+.2f} [{r['ci'][0]:+.2f},{r['ci'][1]:+.2f}] runs "+' '.join(f'{x:+.2f}' for x in r['runs'])+' -> '+r['result']+' | VIVOS '+f"{r['corpus']['vivos']:+.2f} FLEURS {r['corpus']['fleurs']:+.2f}"
-    lev=lambda up,a,p:dict(mean=float(w(cell(up,HAVE[up][a],a,p))),runs=[float(w(cell(up,[r],a,p))) for r in HAVE[up][a]])
-    SIG=dict(ftn=('clean','noisy','dpdfnet2','mix50'),fte=('clean','noisy','dpdfnet2','mix50'),dual=('clean','nn','pair'),late=('clean','nn','pair')); J=dict(have={str(u):v for u,v in HAVE.items()},wer={str(u):{a:{p:lev(u,a,p) for p in SIG[a]} for a in ARM4 if a in HAVE[u]} for u in HAVE})
-    for u in(1000,4000): say(f'\nWER % with {u} updates, mean of the runs, pooled over the four noise conditions:'); [say('  ',a,{p:round(v['mean'],2) for p,v in x.items()}) for a,x in J['wer'][str(u)].items()]
-    # the check added with the decision to run: same seed, same start. Development loss before training and training loss of the first update of ftn and fte against the runs of amendment 3
+    M=O_.root+'/results/mechanism'; LG,TW,JN,OUT=O_.long or M+'/long',O_.two or M+'/two',O_.joint or M+'/joint',O_.out or M; lines=[]
+    def say(*a): print(*a); lines.append(' '.join(map(str,a)))
+    dirs={(4000,g):LG for g in ARM}; dirs.update({(1000,g):TW if g in('dual','late','ftm') else JN for g in ARM}); D=Runs(dirs,say,[(u_,g) for u_ in(1000,4000) for g in('ftn','fte','dual','late')],O_.incomplete)
+    J=dict(have={f'{u_} {g}':D.have.get((u_,g),[]) for u_ in(1000,4000) for g in ARM},skipped={f'{u_} {g} {r}':v for (u_,g,r),v in D.skip.items()},log={f'{r} {g}':{k:l[k] for k in('dev','streams','decoder') if k in l} for (u_,g,r),l in D.log.items() if u_==4000}); J['wer']=head(D,[1000,4000],say); J['machine']=machine([LG],say)
+    # reading rule 8: the same seed must give the same start with both amounts of training
     C={}
-    for g in('ftn','fte'):
-        for r in range(3):
-            a,b=LOG.get(f'4000 {r} {g}'),LOG.get(f'1000 {r} {g}')
-            if a and b: v={f'dev before, {s} {k}':(a['dev']['0'][s][k],b['dev']['0'][s][k]) for s in b['dev']['0'] for k in b['dev']['0'][s]}; v['first update']=(a['loss'][0][0],b['loss'][0][0]); C[f'{g} {r}']=dict(max_diff=max(abs(x-y) for x,y in v.values()),first_update=v['first update'],agree=all(round(x,3)==round(y,3) or abs(x-y)<5e-4 for x,y in v.values()))
-    J['check']=C; say('\ncheck: same start as the runs with 1,000 updates (three decimals):',{k:(v['agree'],round(v['max_diff'],5)) for k,v in C.items()})
-    for up in(1000,4000):
-        for a in('dual','late'):
-            if not all(x in HAVE[up] for x in(a,'fte','ftn')): continue
-            A=dict(J5=full((up,a,'pair'),(up,'fte','mix50'),97.5)); A['J6 nn']=full((up,a,'pair'),(up,a,'nn')); A['J6 ftn']=full((up,a,'pair'),(up,'ftn','noisy')); A['clean']=full((up,a,'clean'),(up,'ftn','clean')); A['J5 capped']=full((up,a,'pair'),(up,'fte','mix50'),97.5,True); J.setdefault(str(up),{})[a]=A
-            say(f'\n===== {a}, {up} updates'); [say(f'  {n}:',fm(v)) for n,v in A.items()]
-    say('\n===== 4,000 minus 1,000 updates, each model on its own test input and on clean speech (95%)'); J['more']={}
-    for a in ARM4:
-        if a in HAVE[4000] and a in HAVE[1000]:
-            for p in(OWN[a],'clean')+tuple(x for x in SIG[a] if x not in(OWN[a],'clean')): q=full((4000,a,p),(1000,a,p)); q['registered']=p in(OWN[a],'clean'); J['more'].setdefault(a,{})[p]=q; say(f"  {a} on {p}{'' if q['registered'] else ' (not registered)'}:",fm(q))
-    V={}
+    for (u_,g,r),a in D.log.items():
+        b=D.log.get((1000,g,r))
+        if u_==4000 and b and 'dev' in a and 'dev' in b: v={f'dev before, {s} {k}':(a['dev']['0'][s][k],b['dev']['0'][s][k]) for s in b['dev']['0'] for k in b['dev']['0'][s]}; v['first update']=(a['loss'][0][0],b['loss'][0][0]); C[f'{g} {r}']=dict(max_diff=max(abs(x-y) for x,y in v.values()),agree=all(abs(x-y)<5e-4 for x,y in v.values()),off={k:x for k,x in v.items() if abs(x[0]-x[1])>=5e-4})
+    J['check']=C; say('\nstart check, same seed with 4,000 and 1,000 updates (every difference below 0.0005):',{k:(v['agree'],round(v['max_diff'],6)) for k,v in C.items()}); [say('   DIFFERENT START:',k,v['off']) for k,v in C.items() if not v['agree']]
+    J['4000']=tests(D,4000,say); J['1000']=tests(D,1000,lambda *a:None)          # two_stats is the source for 1,000 updates
+    say('\n===== what more training does: 4,000 minus 1,000 updates, each model on its own test input and on clean speech (registered, 95%)'); J['more']={}
+    for g in ARM:
+        for p in(OWN[g],'clean')+tuple(x for x in SIG[g] if x not in(OWN[g],'clean')):
+            q=D.full([(1,4000,g,p),(-1,1000,g,p)])
+            if q is None: continue
+            q['registered']=p in(OWN[g],'clean') and g!='ftm'; J['more'].setdefault(g,{})[p]=q; say(f"  {g} on {p}{'' if q['registered'] else ' (not registered)'}:",fm(q),'| OVER-FITTING: the interval lies above zero' if q['interval']==Ab else '',f"| whole interval between -1 and +1: {max(map(abs,q['ci']))<1}" if p==OWN[g] else ''); q['registered'] and say('     ',det(q))
+    say('\n===== J5 at both amounts of training'); J['verdict']={}
     for a in('dual','late'):
-        x=[J.get(str(u),{}).get(a,{}).get('J5',{}).get('result') for u in(1000,4000)]
-        V[a]=dict(at_1000=x[0],at_4000=x[1],reading='not complete' if None in x else 'better than the fixed mix at both amounts of training' if x==['below zero']*2 else 'better than the fixed mix at one amount only: depends on the amount of training' if 'below zero' in x else 'not better than the fixed mix at either amount')
-    J['verdict']=V; say('\nJ5 at both amounts of training:',json.dumps(V))
-    json.dump(J,open(OUT+'/long_stats.json','w',encoding='utf-8'),indent=0,ensure_ascii=False,default=float); log.close()
+        x={u_:J[str(u_)].get(a,{}) for u_ in(1000,4000)}; j5=[(x[u_].get('J5') or {}).get('result') for u_ in(1000,4000)]; j7=[(x[u_].get('J7') or {}).get('result') for u_ in(1000,4000)]
+        if None in j5: J['verdict'][a]=dict(J5=j5,reading='not complete'); say(f'{a}: not complete',j5); continue
+        ch=D.full([(1,4000,a,'pair'),(-1,4000,'fte','mix50'),(-1,1000,a,'pair'),(1,1000,'fte','mix50')],97.5); cr=D.full([(1,4000,a,'pair'),(-1,1000,'fte','mix50')],97.5)
+        full3=all(x[u_][k] and x[u_][k]['n_runs']==3 for u_ in(1000,4000) for k in('J5','J7')); cost=[f'{u_} updates' for u_ in(1000,4000) if (x[u_].get('clean') or {}).get('interval')==Ab]
+        V=dict(J5=j5,J7=j7,change=ch,cross=cr,reading=READ.get(tuple(j5),'no call, too few runs'),depends_on_training=ch['result'] in(Bl,Ab),better_after_longer_training=cr['result']==Bl,cost_on_clean_speech=cost,claim_in_abstract=bool(full3 and j5==[Bl]*2 and j7==[Bl]*2)); J['verdict'][a]=V
+        say(f'{a}: J5 with 1,000 updates {j5[0]}, with 4,000 updates {j5[1]} -> {V["reading"]}'); say('   J7 (against the recogniser tuned on the mix):',j7,'(runs of ftm missing)' if None in j7 else ''); say('   change of J5 from 1,000 to 4,000 updates:',fm(ch),'| "depends on the amount of training" may be written:',V['depends_on_training'])
+        say('   this arm with 4,000 updates minus fte on the mix with 1,000 updates (added before results):',fm(cr),'| "better after longer training" may be written:',V['better_after_longer_training']); say('   cost on clean speech:',cost or 'none by the interval','| may be called better than the fixed mix in the abstract (J5 and J7 below zero at both amounts, three runs each):',V['claim_in_abstract'])
+    say('\nNo correction for the number of comparisons, apart from the 97.5% intervals of J5, its change, the comparison across the two amounts and J7 (two arms).')
+    open(OUT+'/long_stats.txt','w',encoding='utf-8').write('\n'.join(lines)+'\n'); json.dump(J,open(OUT+'/long_stats.json','w',encoding='utf-8'),indent=0,ensure_ascii=False,default=float)
 if __name__=='__main__': main()

@@ -11,7 +11,7 @@ Bài đã viết: *Clearer Tones, Worse Transcripts: What Neural Speech Enhancem
 1. `docs/STATUS.md`: việc gì đã xong, việc gì đang dở. **Đây là nguồn đúng nhất về trạng thái.**
 2. `docs/01_context.md`: đề tài hình thành ra sao, đã quyết định gì, bỏ gì và vì sao.
 3. `docs/02_findings.md`: mọi con số, kèm mức độ chắc chắn.
-4. `docs/protocol_500.md`, `docs/protocol_mechanism.md` (kèm tám bổ sung) và `docs/protocol_replication.md`: thiết kế đã chốt trước khi chạy thí nghiệm.
+4. `docs/protocol_500.md`, `docs/protocol_mechanism.md` (kèm mười bổ sung và các quy tắc đọc kết quả) và `docs/protocol_replication.md`: thiết kế đã chốt trước khi chạy thí nghiệm.
 5. `docs/03_next_steps.md`: các giai đoạn tiếp theo và tiêu chí hoàn thành.
 6. `paper/README.md`: bài báo (bản tiếng Anh và tiếng Việt) và cách dựng lại.
 
@@ -67,7 +67,7 @@ Mọi script trong `code/` nhận thư mục dữ liệu làm tham số đầu, 
 | `kaggle/kgo.py`, `kaggle/kwatch.py` | Đẩy script riêng tư lên Kaggle; chờ (1 lần hỏi mỗi 90 giây) và tải kết quả |
 | `kaggle/kgo_mcp.py`, `kaggle/kgo2.py`, `kaggle/kwait2.py` | Hai tài khoản cùng lúc: `kgo_mcp.py` đẩy notebook của tài khoản chính qua MCP (`www.kaggle.com`); `kgo2.py` đẩy cho tài khoản thứ hai qua API chính thức (`api.kaggle.com`), `kwait2.py` hỏi trạng thái của nó. API hay trả 429 cho các lệnh tạo dataset, liệt kê và tải output; lệnh đẩy và hỏi trạng thái thì chạy được |
 | `kaggle/bundle_body.py`, `kaggle/kimport.py` | Chuyển dữ liệu sang tài khoản thứ hai mà không cần tạo dataset: `bundle_body.py` gom các đầu vào của script huấn luyện vào output của một notebook; `kimport.py` viết notebook CPU cho tài khoản thứ hai, tự tải các file đó bằng liên kết tạm thời và đối chiếu mã băm (script sinh ra chứa liên kết, không đưa vào kho mã) |
-| `long_ana.py` | Bổ sung 9: J5 và J6 với 4.000 bước huấn luyện, so 4.000 với 1.000 bước, kiểm tra cùng điểm xuất phát |
+| `streams.py`, `two_ana.py`, `long_ana.py` | Bổ sung 8 đến 10 (J5, J6, J7): `streams.py` đọc bản chép lời của các mô hình đã tinh chỉnh, đếm lỗi, bootstrap và áp dụng các quy tắc đọc kết quả đã chốt; `two_ana.py` cho 1.000 bước, `long_ana.py` cho 4.000 bước và mọi so sánh giữa hai mức. Thiếu lượt nào thì dừng, trừ khi thêm `--incomplete` |
 | `tnet.py`, `tscore_own.py` | Chấm ba mô hình đã chốt với ranh giới lấy từ chính tín hiệu |
 | `kaggle/hc500b_body.py`, `kaggle/kds.py` | Chấm ngay trên Kaggle sau `hc500`: zipformer và ba bộ phân loại thanh trên các đoạn HarmoChrono, gói mọi kết quả nhỏ vào `hc500_results.zip`. Không cần dataset: mã và ranh giới âm tiết nằm trong script, mô hình lấy từ output của notebook `tonecnn` và được kiểm tra bằng mã băm. `kds.py` tạo dataset riêng tư (không dùng ở đây) |
 | `hc_score.py`, `hc_tone.py` | Từ `hc500_results.zip` đã giải nén: WER của ba ASR; độ đúng thanh điệu cạnh các xử lý khác |
@@ -77,7 +77,7 @@ Mọi script trong `code/` nhận thư mục dữ liệu làm tham số đầu, 
 | `kaggle/enc_body.py`, `kaggle/kbuild_enc.py`, `enc_ana.py` | Phép thử M4 (bổ sung 1): bộ dò tuyến tính đọc thanh và âm đoạn từ trạng thái bộ mã hóa của ba ASR |
 | `kaggle/fill_body.py`, `kaggle/kbuild_fill.py`, `fill_ana.py` | Phép thử M5 (bổ sung 2): cộng nhiễu của câu khác vào tín hiệu đã khử nhiễu |
 | `kaggle/joint_body.py`, `kaggle/kbuild_joint.py`, `joint_ana.py` | Huấn luyện chung (bổ sung 3, 6 và 7, J1 đến J4): cổng trộn học qua PhoWhisper, PhoWhisper tinh chỉnh trên tiếng nói nhiễu hoặc đã khử nhiễu. Chạy hai bước: các notebook CPU với `VT_STAGE=mix` tạo đoạn huấn luyện, rồi notebook GPU dùng output của chúng |
-| `two_ana.py` | Bổ sung 8 (J5, J6): hệ nhận dạng hai luồng, đọc cả tín hiệu nhiễu và tín hiệu đã khử nhiễu (hợp nhất sớm `dual`, hợp nhất muộn `late`). Huấn luyện bằng chính `kaggle/joint_body.py` với `VT_ARMS='dual;late'`, mỗi hạt giống một notebook |
+| Các mô hình của bổ sung 8 đến 10 | Hai luồng: đọc cả tín hiệu nhiễu và tín hiệu đã khử nhiễu (hợp nhất sớm `dual`, hợp nhất muộn `late`); đối chứng `ftm`: tinh chỉnh trên lời nói sạch và chính bản trộn 50%. Huấn luyện bằng `kaggle/joint_body.py` với `VT_ARMS` (mỗi GPU một nhóm, cách nhau bằng `;`), `VT_SEED`, `VT_UP`; `ftm@0@4000` nghĩa là hạt giống 0, 4.000 bước |
 | `kaggle/rep_body.py`, `kaggle/kbuild_rep.py`, `rep_ana.py` | Lặp lại H1 đến H3 (`docs/protocol_replication.md`): ViMD thêm nhiễu theo ba vùng miền, và các bản ghi có SNR ước lượng thấp không thêm nhiễu (ViMD, FLEURS). Chạy hai bước: notebook CPU chọn bản ghi, trộn, khử nhiễu, căn chỉnh, chấm thanh và Zipformer; notebook GPU với `VT_STAGE=gpu` chép lời bằng PhoWhisper (và Whisper-large-v3 nếu `VT_LARGE=1`) |
 | `kaggle/large75_body.py`, `kaggle/kbuild_large75.py`, `large75_ana.py` | Bổ sung 4: bản trộn 25% và 75% với Whisper-large-v3; chép lại bằng Zipformer trên CPU khác |
 | `kaggle/split_body.py`, `kaggle/kbuild_split.py`, `split_ana.py` | Bổ sung 5 (phép thử M6): tách bản trộn 75% thành phần tiếng nói trả lại và phần nhiễu trả lại |
