@@ -121,3 +121,14 @@ Why: in the rehearsal the released PhoWhisper-small had a loss of 0.001 per toke
 - The added sentences have no syllable boundaries. The tone loss of `jtone` uses the clips that have them (the first 4,881 sentences).
 - Noise, mixing and enhancement of the new clips as for the others. FLEURS sentences are now 36% of the clips and more than half of the words.
 - Unchanged: arms, number of updates and all other settings, J1 to J4, the rule for proposing a gate, the expectations. The loss on the development clips is reported for VIVOS and FLEURS separately.
+
+## Amendment 7 (2026-12-24 06:16 UTC): three training runs per arm
+Written while the run of amendment 3 was under way on Kaggle and before any of its output was seen.
+
+Why: with one training run per arm, the effect of an arm cannot be told from the luck of a run. J1, J3 and J4 are meant to support statements in the abstract.
+
+- **Added:** all five arms are trained again with seeds 1 and 2. A seed sets the order of the training sentences (and with it which sentences are used clean, noisy or enhanced) and the first weights of the hidden layers of the gate. Everything else is unchanged. Whisper-large-v3 (secondary) is only run for seed 0.
+- **J1 to J4 and the rule for proposing a gate** are answered with the mean of the three runs: the errors (J2: the correct tones) of each sentence are averaged over the runs, followed by the same bootstrap over sentences. "Below zero" and "above zero" now also need the same sign in each of the three runs; if the signs differ, the answer counts as "includes zero".
+- The three single runs are reported next to the mean.
+- If a run fails for technical reasons or the GPU quota is used up, the runs that exist are used and their number is stated.
+- The bootstrap still covers the choice of sentences only. Three runs show whether a result is stable; they do not measure the spread between runs well.

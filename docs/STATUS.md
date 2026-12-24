@@ -22,7 +22,7 @@ Thí nghiệm, phân tích và bài báo (tiếng Anh theo mẫu IEEE, 6 trang, 
 | M6: hai phần của bản trộn 75% | Riêng nhiễu gốc không có ích (WER +4,0 đến +5,9 điểm so với DPDFNet2); riêng tiếng nói làm WER giảm 9,0 đến 15,1 điểm. Trộn có ích nhờ tiếng nói được trả lại | mục 14 |
 | Huấn luyện chung (J1 đến J4) | <!-- JOINT --> | mục 15 |
 
-Thiết kế ghi trước: `protocol_500.md`, `protocol_tone_v2.md`, `protocol_mechanism.md` (M1 đến M3, bổ sung 1 đến 6).
+Thiết kế ghi trước: `protocol_500.md`, `protocol_tone_v2.md`, `protocol_mechanism.md` (M1 đến M3, bổ sung 1 đến 7).
 
 ## Kiểm tra
 ```bash
