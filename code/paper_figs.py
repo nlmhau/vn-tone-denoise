@@ -33,4 +33,20 @@ def fig2():
     for s in('top','right','left'): a.spines[s].set_visible(False)
     a.set_xticks(X); a.set_xticklabels([f'{x}%' for x in X]); a.set_xlim(-3,103); a.set_xlabel(L('Share of the enhanced signal in the mix','Tỷ lệ tín hiệu đã khử nhiễu trong bản trộn'),fontsize=7.6); a.set_ylabel(L('Change (points)','Thay đổi (điểm)'),fontsize=7.6); a.legend(loc='upper left',frameon=False,fontsize=6.8,handlelength=1.8,labelspacing=.3,borderpad=0)
     f.savefig(f'{OUT}/fig_mix_{LG}.pdf',bbox_inches='tight',pad_inches=.02); plt.close(f)
+def fig3():
+    # one word before and after enhancement: spectrogram (60 dB range per panel) above, Praat pitch below
+    z=np.load(ROOT+'/results/paper/example.npz'); H=float(z['span'][1]); N=[('clean',L('Clean','Sạch'),'chim'),('noisy',L('Noisy, 0 dB','Nhiễu, 0 dB'),'chim, chim, chim'),('dpdfnet2',L('After DPDFNet2','Sau DPDFNet2'),'im, êm, im')]
+    f,A=plt.subplots(2,3,figsize=(3.5,1.95),sharex=True,gridspec_kw=dict(height_ratios=[2.1,1],hspace=.12,wspace=.08))
+    for k,(p,t,w) in enumerate(N):
+        a,b=A[0,k],A[1,k]; S=z['S_'+p].astype(float); a.imshow(S,origin='lower',aspect='auto',extent=[0,H,0,8],cmap='Greys',vmin=S.max()-60,vmax=S.max(),interpolation='bilinear',rasterized=True); m=z['f_'+p]>0; b.plot(z['t_'+p][m],z['f_'+p][m],'.',color=COL['tone'],ms=2.6,mew=0)
+        a.set_title(t,fontsize=7.4,loc='left',pad=10,weight='bold'); a.text(0,1.025,w,transform=a.transAxes,fontsize=6.8,color=MUTE,style='italic'); a.set_ylim(0,8); b.set_ylim(110,170); b.set_xlim(0,H); b.set_xticks([0,.1,.2,.3]); b.set_xticklabels(['0','0.1','0.2','0.3'] if LG=='en' else ['0','0,1','0,2','0,3']); a.set_yticks([0,4,8]); b.set_yticks([120,140,160]); b.grid(axis='y',color=GRID,lw=.5); b.set_axisbelow(True)
+        for x in(a,b):
+            x.tick_params(labelsize=6.4,pad=1.5,length=2 if x is b else 0)
+            if k: x.set_yticklabels([])
+        for q in('top','right'): b.spines[q].set_visible(False)
+        x0=.095
+        if p!='noisy': a.annotate('ch' if p=='clean' else L('no “ch”','mất “ch”'),xy=(x0,5.2),xytext=(x0-.075 if p=='clean' else .005,6.9),fontsize=6.8,color='#c2410c',arrowprops=dict(arrowstyle='-|>',color='#c2410c',lw=.8,shrinkA=0,shrinkB=0,mutation_scale=5))
+    A[0,0].set_ylabel('kHz',fontsize=6.8,labelpad=2); A[1,0].set_ylabel(L('Pitch (Hz)','Cao độ (Hz)'),fontsize=6.8,labelpad=2); A[1,1].set_xlabel(L('Time (s)','Thời gian (s)'),fontsize=6.8,labelpad=2)
+    f.savefig(f'{OUT}/fig_example_{LG}.pdf',bbox_inches='tight',pad_inches=.02,dpi=300); plt.close(f)
+if os.path.exists(ROOT+'/results/paper/example.npz'): fig3()
 if os.path.exists(ROOT+'/results/mechanism/mech_stats.json'): fig2()

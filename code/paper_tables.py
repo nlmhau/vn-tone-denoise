@@ -31,5 +31,20 @@ def controls():
         for reg in('nat','multi'): n=f'tone_{v}_frozen' if (t,reg)==('tone','multi') else f'{t}_{v}_{reg}'; r+=[dec(G[f'{n}|clean|noisy']['acc'])]+[cell(n,p) for p in E]
         s.append(f'{nm[t]} & {v} & '+' & '.join(r)+'\\\\')
     s.append('\\bottomrule\\end{tabular}'); write('tab_controls','\n'.join(s)+'\n')
-main()
+def tones():
+    # recall of each tone (exploratory), frozen classifier C, boundaries from clean speech, four noise conditions pooled
+    v=(lambda x:'\\vi{%s}'%x) if LG=='en' else (lambda x:'\\emph{%s}'%x); NM=[('ngang','ngang','ma'),('huyen','huyền','mà'),('sac','sắc','má'),('hoi','hỏi','mả'),('nga','ngã','mã'),('nang','nặng','mạ')]; r=lambda t,p:T[f'recall|C|{t}|{p}']; N=sum(r(t,'clean')['n'] for t,_,_ in NM)
+    s=['\\begin{tabular}{@{}l@{\\hspace{4pt}}l@{\\hspace{8pt}}c@{\\hspace{8pt}}c@{\\hspace{6pt}}c@{\\hspace{8pt}}c@{\\hspace{6pt}}c@{\\hspace{6pt}}c@{}}\\toprule',L('Tone & & Share & Clean & Noisy & GT & DP & HC\\\\ \\midrule','Thanh & & Tỷ lệ & Sạch & Nhiễu & GT & DP & HC\\\\ \\midrule')]
+    for t,nm,ex in NM: assert all(r(t,p)['lo']>0 for p in('gtcrn','dpdfnet2','hc')); s.append(f"{v(nm)} & {v(ex)} & {dec(100*r(t,'clean')['n']/N)} & {dec(r(t,'clean')['recall'])} & {dec(r(t,'noisy')['recall'])} & "+' & '.join(sg(r(t,p)['diff']) for p in('gtcrn','dpdfnet2','hc'))+'\\\\')
+    s.append('\\bottomrule\\end{tabular}'); write('tab_tones','\n'.join(s)+'\n')
+def probes():
+    # linear probes on the final encoder output of each recogniser, trained on clean and noisy clips (test M4 = the DP column); values whose 95% interval includes zero are in parentheses
+    E=json.load(open(ES)); nm=dict(tone=L('Tone','Thanh'),onset=L('Onset','Âm đầu'),vowel=L('Vowel','Nguyên âm'),coda=L('Coda','Âm cuối')); s=['\\begin{tabular}{@{}l@{\\hspace{8pt}}l@{\\hspace{8pt}}c@{\\hspace{8pt}}c@{\\hspace{8pt}}c@{\\hspace{6pt}}c@{\\hspace{6pt}}c@{}}\\toprule',L('Recogniser & Target & Clean & Noisy & GT & DP & HC\\\\','Hệ nhận dạng & Đích & Sạch & Nhiễu & GT & DP & HC\\\\')]
+    for m,mn in(('zip','Zipformer'),('pho','PhoWhisper'),('large','Whisper-large-v3')):
+        s.append('\\midrule')
+        for k,t in enumerate(nm):
+            r=E[f"{m}|{E['last'][m]}|nat|{t}"]; c=lambda p:(lambda x:x if r[p]['ci'][0]>0 or r[p]['ci'][1]<0 else f'({x})')(sg(r[p]['diff'])); s.append(f"{mn if k==0 else ''} & {nm[t]} & {dec(r['clean']['acc'])} & {dec(r['noisy']['acc'])} & "+' & '.join(c(p) for p in('gtcrn','dpdfnet2','hc'))+'\\\\')
+    s.append('\\bottomrule\\end{tabular}'); write('tab_probes','\n'.join(s)+'\n')
+main(); tones(); ES=ROOT+'/results/mechanism/enc_stats.json'
 if M: controls()
+if os.path.exists(ES): probes()
