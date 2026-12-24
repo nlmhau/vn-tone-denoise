@@ -39,7 +39,7 @@ def tones():
     s.append('\\bottomrule\\end{tabular}'); write('tab_tones','\n'.join(s)+'\n')
 def probes():
     # linear probes on the final encoder output of each recogniser, trained on clean and noisy clips (test M4): accuracy on noisy speech and change after DPDFNet2; a value whose 95% interval includes zero is in parentheses
-    E=json.load(open(ES)); nm=dict(tone=L('Tone','Thanh'),onset=L('Onset','Âm đầu'),vowel=L('Vowel','Nguyên âm'),coda=L('Coda','Âm cuối')); s=['\\begin{tabular}{@{}l'+'@{\\hspace{7pt}}c@{\\hspace{4pt}}c'*4+'@{}}\\toprule',' & '+' & '.join(f'\\multicolumn{{2}}{{c}}{{{n}}}' for n in nm.values())+'\\\\ '+''.join(f'\\cmidrule(lr){{{2*k+2}-{2*k+3}}}' for k in range(4)),L('Encoder','Bộ mã hóa')+' & '+' & '.join([L('Noisy','Nhiễu')+' & DP']*4)+'\\\\ \\midrule']
+    E=json.load(open(ES)); nm=dict(tone=L('Tone','Thanh'),onset=L('Onset','Âm đầu'),vowel=L('Vowel','Nguyên âm'),coda=L('Coda','Âm cuối')); s=['\\begin{tabular}{@{}l'+L('@{\\hspace{7pt}}c@{\\hspace{4pt}}c','@{\\hspace{6.5pt}}c@{\\hspace{4pt}}c')*4+'@{}}\\toprule',' & '+' & '.join(f'\\multicolumn{{2}}{{c}}{{{n}}}' for n in nm.values())+'\\\\ '+''.join(f'\\cmidrule(lr){{{2*k+2}-{2*k+3}}}' for k in range(4)),L('Encoder','Bộ mã hóa')+' & '+' & '.join([L('Noisy','Nhiễu')+' & DP']*4)+'\\\\ \\midrule']
     for m,mn in(('zip','Zipformer'),('pho','PhoWhisper'),('large','Whisper-large-v3')):
         r=[E[f"{m}|{E['last'][m]}|nat|{t}"] for t in nm]; c=lambda x:sg(x['diff']) if x['ci'][0]>0 or x['ci'][1]<0 else f"({sg(x['diff'])})"; s.append(mn+' & '+' & '.join(f"{dec(x['noisy']['acc'])} & {c(x['dpdfnet2'])}" for x in r)+'\\\\')
     s.append('\\bottomrule\\end{tabular}'); write('tab_probes','\n'.join(s)+'\n')
