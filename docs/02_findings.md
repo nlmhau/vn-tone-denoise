@@ -320,3 +320,49 @@ WER (%), gộp bốn điều kiện nhiễu:
 **Đối chiếu:** một kho mã công khai báo WER của PhoWhisper-small trên tập kiểm tra ViMD sạch là 11,6 / 17,0 / 14,0 (Bắc / Trung / Nam). Ở đây là 12,8 / 20,3 / 14,3 trên tập con đoạn 3 đến 15 giây: cùng thứ tự, cùng cỡ.
 
 **Giới hạn:** vùng là nhãn của bộ dữ liệu (nhóm tỉnh), không phải phương ngữ đã kiểm chứng; bản chép lời của ViMD là kết quả nhận dạng tự động đã sửa tay; không loại trừ được việc các hệ nhận dạng đã thấy dữ liệu này khi huấn luyện.
+
+## 18. Tách theo loại nhiễu: gộp hai loại nhiễu che mất khác biệt [C: thăm dò, thêm sau khi có người đọc độc lập góp ý]
+Số: `results/mechanism/by_noise.txt`. Mã: `code/by_noise.py`. Mỗi loại nhiễu gộp 0 và 5 dB, khoảng tin cậy 95%, bootstrap theo câu, không hiệu chỉnh cho số phép so sánh.
+
+Thay đổi độ đúng của các bộ phân loại (biến thể B, chưa từng thấy tiếng nói đã khử nhiễu), điểm; trong ngoặc tròn là phần mất do nhiễu được trả lại, %:
+
+| Nhiễu | Mô hình | Thanh | Âm đầu | Nguyên âm | Âm cuối |
+|---|---|---|---|---|---|
+| tiếng nhiều người nói | GTCRN | −2,6 [−3,4; −1,8] (−12) | −11,0 [−11,9; −10,0] (−40) | −5,8 [−6,7; −5,0] (−31) | −4,7 [−5,5; −4,0] (−31) |
+| tiếng nhiều người nói | DPDFNet2 | +7,1 [+5,9; +8,3] (33) | −4,7 [−5,8; −3,7] (−17) | −0,1 [−1,0; +0,9] (0) | −1,2 [−2,0; −0,3] (−8) |
+| tiếng nhiều người nói | HarmoChrono | +6,7 [+5,8; +7,7] (31) | −0,3 [−1,3; +0,8] (−1) | +1,3 [+0,3; +2,2] (7) | +1,5 [+0,8; +2,2] (10) |
+| tạp âm môi trường | GTCRN | +0,9 [−0,1; +1,9] (8) | −1,9 [−2,9; −0,8] (−8) | +1,8 [+0,9; +2,7] (11) | −0,4 [−1,2; +0,4] (−3) |
+| tạp âm môi trường | DPDFNet2 | +2,5 [+1,1; +3,8] (21) | +3,8 [+2,8; +4,8] (16) | +7,4 [+6,4; +8,5] (45) | +3,9 [+3,0; +4,8] (32) |
+| tạp âm môi trường | HarmoChrono | +3,3 [+2,1; +4,4] (28) | +0,5 [−0,6; +1,7] (2) | +2,8 [+1,8; +3,9] (17) | +2,3 [+1,4; +3,1] (19) |
+
+Lớp cuối của bộ mã hóa, sau DPDFNet2 (bộ dò học từ tiếng nói sạch và có nhiễu), điểm:
+
+| Hệ nhận dạng | Nhiễu | Thanh | Âm đầu | Nguyên âm | Âm cuối |
+|---|---|---|---|---|---|
+| Zipformer | tiếng nhiều người nói | −2,9 [−3,5; −2,3] | −6,1 [−6,8; −5,4] | −2,8 [−3,4; −2,2] | −4,6 [−5,3; −4,0] |
+| Zipformer | tạp âm môi trường | +0,7 [+0,2; +1,3] | −0,3 [−1,0; +0,3] | +0,7 [+0,1; +1,2] | +0,3 [−0,3; +0,8] |
+| PhoWhisper | tiếng nhiều người nói | −1,3 [−2,1; −0,5] | −7,3 [−8,0; −6,6] | −4,5 [−5,2; −3,7] | −3,7 [−4,4; −3,0] |
+| PhoWhisper | tạp âm môi trường | +0,8 [+0,3; +1,3] | −2,2 [−2,7; −1,6] | −0,8 [−1,3; −0,3] | −0,5 [−1,0; −0,1] |
+| Whisper-large-v3 | tiếng nhiều người nói | −2,7 [−3,4; −1,9] | −7,0 [−7,7; −6,2] | −4,7 [−5,5; −4,0] | −4,2 [−4,9; −3,5] |
+| Whisper-large-v3 | tạp âm môi trường | +0,3 [−0,2; +0,7] | −1,7 [−2,3; −1,1] | −0,9 [−1,5; −0,5] | −1,0 [−1,5; −0,5] |
+
+WER so với tín hiệu có nhiễu, điểm; cột cuối là mức tăng khi có tiếng nhiều người nói trừ mức tăng với tạp âm môi trường:
+
+| Hệ nhận dạng | Mô hình | Tiếng nhiều người nói | Tạp âm môi trường | Chênh lệch |
+|---|---|---|---|---|
+| Zipformer | GTCRN | +7,7 [+6,6; +8,8] | +3,4 [+2,7; +4,1] | +4,3 [+3,1; +5,4] |
+| Zipformer | DPDFNet2 | +5,4 [+4,6; +6,3] | +1,3 [+0,8; +1,7] | +4,2 [+3,3; +5,1] |
+| Zipformer | HarmoChrono | +1,4 [+0,9; +2,0] | +2,6 [+2,0; +3,2] | −1,1 [−1,9; −0,4] |
+| PhoWhisper fp16 | GTCRN | +13,8 [+12,4; +15,2] | +5,5 [+4,7; +6,4] | +8,2 [+6,6; +9,9] |
+| PhoWhisper fp16 | DPDFNet2 | +6,9 [+5,7; +8,1] | +1,6 [+0,9; +2,2] | +5,3 [+4,1; +6,6] |
+| PhoWhisper fp16 | HarmoChrono | +1,1 [+0,2; +2,0] | +3,9 [+3,2; +4,7] | −2,8 [−4,0; −1,6] |
+| Whisper-large-v3 | GTCRN | +17,8 [+14,3; +21,7] | +6,1 [+4,0; +7,9] | +11,7 [+7,7; +16,0] |
+| Whisper-large-v3 | DPDFNet2 | +9,9 [+6,8; +13,2] | +0,7 [−1,1; +2,1] | +9,2 [+5,8; +12,8] |
+| Whisper-large-v3 | HarmoChrono | +2,2 [+0,2; +3,9] | +4,6 [+1,8; +8,1] | −2,3 [−6,3; +1,0] |
+
+**Cách hiểu:**
+- Kết quả gộp "thanh phục hồi nhiều hơn mọi loại âm đoạn" (M2) vẫn đúng như đã chốt, nhưng với DPDFNet2 nó đến từ tiếng nhiều người nói. Với tạp âm môi trường, nguyên âm lấy lại 45% phần mất còn thanh 21%. Với biến thể C (có cao độ), thanh vẫn dẫn đầu ở cả hai loại nhiễu (62% so với 49% của nguyên âm, tạp âm môi trường).
+- Tác hại với âm đầu có hai phần. Khi có tiếng nhiều người nói, một phần đã nằm trong tín hiệu (bộ dò âm đầu −4,7 [−5,8; −3,7]). Với tạp âm môi trường, tín hiệu lại rõ âm đầu hơn (+3,8 [+2,8; +4,8]) mà âm đầu vẫn giảm trong hai bộ mã hóa Whisper: phần này nảy sinh trong hệ nhận dạng. Câu trước đây trong bài, "các bộ dò không thấy phần nào mất rõ ngay trong tín hiệu", chỉ đúng khi gộp, và đã được sửa.
+- Bên trong hệ nhận dạng, DPDFNet2 làm thanh giảm ở cả ba hệ khi có tiếng nhiều người nói và chỉ nhích lên (nhiều nhất 0,8 điểm) với tạp âm môi trường.
+- Phép kiểm tra đã ghi trong bổ sung 1 mà bản thảo quên báo cáo: bộ dò được học thêm trên tiếng nói đã khử nhiễu cũng không thấy thanh rõ hơn (−0,8 [−1,2; −0,4], −0,3 [−0,8; +0,2], −0,8 [−1,2; −0,3]) và vẫn thấy âm đầu mất nhiều (−2,9 [−3,3; −2,4], −3,8 [−4,3; −3,3], −3,5 [−4,0; −3,0]; Zipformer, PhoWhisper, Whisper-large-v3).
+- WER tăng nhiều hơn khi có tiếng nhiều người nói với GTCRN và DPDFNet2; với HarmoChrono thì không.

@@ -15,6 +15,7 @@
 .venv/bin/python code/paper_tone.py .       # thống kê thanh điệu
 .venv/bin/python code/mech_ana.py . results/mechanism     # các phép kiểm tra M1, M2, M3
 .venv/bin/python code/mech_extra.py . results/mechanism   # phân tích thăm dò
+.venv/bin/python code/by_noise.py .         # tách theo loại nhiễu (thăm dò; sau paper_asr.py và mech_ana.py)
 for l in en vi; do .venv/bin/python code/paper_figs.py . paper/figs $l; .venv/bin/python code/paper_tables.py . paper/tables $l; done
 cd paper && latexmk -pdf main.tex main_vi.tex
 ```

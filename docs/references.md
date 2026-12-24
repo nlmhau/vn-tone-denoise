@@ -31,7 +31,7 @@ Trang của nhà xuất bản không mở được từ môi trường làm vi�
 
 | Tài liệu | Dùng để nói điều gì |
 |---|---|
-| Wang và cộng sự, *Amer. J. Audiology*, 2026, doi 10.1044/2026_AJA-25-00294 | Máy trợ thính khử nhiễu bằng mạng nơ-ron: người nghe vẫn tri nhận phạm trù hai thanh tiếng Quan Thoại |
+| Wang và cộng sự, *Amer. J. Audiology*, 2026, doi 10.1044/2026_AJA-25-00294 | Máy trợ thính khử nhiễu bằng mạng nơ-ron: người nghe vẫn tri nhận phạm trù hai thanh tiếng Quan Thoại. **Không còn trích trong bài** (bỏ ngày 24/12/2026 để đủ chỗ) |
 | Brunelle, *J. Phonetics* 37(1), 2009, doi 10.1016/j.wocn.2008.09.003 | Giọng Bắc có sáu thanh kèm chất giọng, giọng Nam năm thanh |
 | Kirby, *JIPA* 41(3), 2011 | Mô tả ngữ âm tiếng Hà Nội |
 | [Shams và cộng sự, BlackboxNLP 2024](https://aclanthology.org/2024.blackboxnlp-1.16) | Dò thành phần âm tiết bên trong Whisper; tiền lệ của phép thử M4. Đã đọc tóm tắt và thông tin xuất bản trong kho dữ liệu chính thức của ACL Anthology trên GitHub, chưa đọc toàn văn |

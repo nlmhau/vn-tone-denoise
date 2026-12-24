@@ -77,6 +77,18 @@ for f,X in (('probe_zip_1',dict(tone=(86.7,-1.1),onset=(78.1,-3.2),vowel=(75.3,-
             H[pr,'n']+=1
             for q,t in enumerate(('tone','onset','vowel','coda')): H[pr,t]+=y[q]==h[q]
     for t,(a,d) in X.items(): x,w=(100*H[pr,t]/H[pr,'n'] for pr in('noisy','dpdfnet2')); ok=abs(x-a)<=.06 and abs(w-x-d)<=.06; bad+=not ok; print('OK  ' if ok else 'FAIL','M4',f,t,f'noisy {x:.2f} change {w-x:+.2f}','expected',a,d)
+# the two kinds of noise (exploratory), without code/by_noise.py: tone and segment classifiers B, natural training, and the final encoder layer
+_kd=np.array([c.split('_')[0] for c in _cn])
+def _ak(name,p,kd): s=((_kd==kd)|(p=='clean'))&(_pr==p); y=_m['row'][s,_col[name.split('_')[0]]]; h=_m['pred_clean'][s,_nm.index(name)]; j=y>=0; return 100*float((h[j]==y[j]).mean())
+for kd,X in dict(babble=dict(tone=7.1,onset=-4.7),env=dict(tone=2.5,onset=3.8)).items():
+    for t,x in X.items(): chk(f'{kd}: {t} B, natural training, dpdfnet2 minus noisy',_ak(t+'_B_nat','dpdfnet2',kd)-_ak(t+'_B_nat','noisy',kd),x,.06)
+for t,x in dict(tone=21,vowel=45).items(): c_,n_,e_=(_ak(t+'_B_nat',p,'env') for p in('clean','noisy','dpdfnet2')); chk(f'env: share of the noise loss recovered by dpdfnet2, {t}',100*(e_-n_)/(c_-n_),x,.6)
+for f,X in (('probe_zip_1',((-2.9,.7),(-6.1,-.3),(-.8,-2.9))),('probe_pho_12',((-1.3,.8),(-7.3,-2.2),(-.3,-3.8))),('probe_large_32',((-2.7,.3),(-7.0,-1.7),(-.8,-3.5)))):
+    z=np.load(R+f'/results/mechanism/enc/{f}.npz'); cs=np.array([str(c) for c in z['conds']])[z['row'][:,1]]; kp=[c.split('_') for c in cs]; ks,ps=np.array([c[0] for c in kp]),np.array([c[2] for c in kp]); y=z['y']
+    dl=lambda reg,q,kd:100*float((z[reg][(ks==kd)&(ps=='dpdfnet2'),q]==y[(ks==kd)&(ps=='dpdfnet2'),q]).mean()-(z[reg][(ks==kd)&(ps=='noisy'),q]==y[(ks==kd)&(ps=='noisy'),q]).mean())
+    for q,t in((0,'tone'),(1,'onset')):
+        for kd,x in zip(('babble','env'),X[q]): chk(f'{f}, {kd}: {t}, dpdfnet2 minus noisy',dl('nat',q,kd),x,.06)
+        chk(f'{f}: {t}, probes also trained on enhanced speech, dpdfnet2 minus noisy',(dl('multi',q,'babble')+dl('multi',q,'env'))/2,X[2][q],.06)
 # M5 recount: noise of another sentence added to the DPDFNet2 output, plain Levenshtein distance
 for f,o,(a,b) in (('zip','results_500',(16.7,1.3)),('pho','mechanism/mech_pho_fp16',(25.0,2.0))):
     H={}

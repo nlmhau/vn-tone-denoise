@@ -84,6 +84,7 @@ Mọi script trong `code/` nhận thư mục dữ liệu làm tham số đầu, 
 | `kaggle/rep_body.py`, `kaggle/kbuild_rep.py`, `rep_ana.py`, `rep_extra.py` | Lặp lại H1 đến H3 (`docs/protocol_replication.md`): ViMD thêm nhiễu theo ba vùng miền, và các bản ghi có SNR ước lượng thấp không thêm nhiễu (ViMD, FLEURS). Chạy hai bước: notebook CPU chọn bản ghi, trộn, khử nhiễu, căn chỉnh, chấm thanh và Zipformer; notebook GPU với `VT_STAGE=gpu` chép lời bằng PhoWhisper (và Whisper-large-v3 nếu `VT_LARGE=1`). `rep_ana.py` áp dụng các quy tắc đã chốt; `rep_extra.py` là phần thăm dò (WER giới hạn 100%, từng loại nhiễu) |
 | `kaggle/large75_body.py`, `kaggle/kbuild_large75.py`, `large75_ana.py` | Bổ sung 4: bản trộn 25% và 75% với Whisper-large-v3; chép lại bằng Zipformer trên CPU khác |
 | `kaggle/split_body.py`, `kaggle/kbuild_split.py`, `split_ana.py` | Bổ sung 5 (phép thử M6): tách bản trộn 75% thành phần tiếng nói trả lại và phần nhiễu trả lại |
+| `by_noise.py` | Thăm dò: các tác động chính tách theo loại nhiễu (tiếng nhiều người nói, tạp âm môi trường), từ kết quả đã lưu; chạy khoảng 15 giây |
 | `paper_asr.py`, `paper_tone.py` | Thống kê dùng trong bài: WER và lỗi theo phần âm tiết; độ đúng thanh, tỷ lệ nhận ra từng thanh |
 | `paper_speaker.py`, `paper_example.py` | Bootstrap theo 19 người nói VIVOS; dữ liệu của hình minh họa một từ |
 | `paper_figs.py`, `paper_tables.py` | Hình và bảng của bài, sinh từ `results/` (`en` hoặc `vi`) |

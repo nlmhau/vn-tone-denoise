@@ -1,6 +1,6 @@
 # Trạng thái
 
-Cập nhật: 24/12/2026, 13:20 UTC.
+Cập nhật: 24/12/2026, 13:55 UTC.
 
 ## Tóm tắt một dòng
 Bài báo (tiếng Anh theo mẫu IEEE, 6 trang, và bản tiếng Việt cùng nội dung) đã có mọi kết quả đến phép lặp lại trên ViMD; hai lệnh kiểm tra đều in "ALL OK". **Còn chờ hai phép thử huấn luyện** (xem "Đang chạy"), rồi mới giao bản cuối.
@@ -24,6 +24,8 @@ Bài báo (tiếng Anh theo mẫu IEEE, 6 trang, và bản tiếng Việt cùng 
 | Hệ nhận dạng đọc cả hai tín hiệu, 1.000 bước (J5, J6) | **Không đạt J5:** hợp nhất sớm kém bản trộn 50% cố định 1,2 điểm WER, hợp nhất muộn ngang bằng (+0,2 [−0,2; +0,7]). J6 đạt: cả hai có dùng tín hiệu đã khử nhiễu. 3 lượt | mục 16 |
 | Lặp lại H1 đến H3 trên lời phỏng vấn của 63 tỉnh thành (ViMD) | **Cả ba lặp lại được:** thanh +4,4 và +8,9 điểm; WER +4,3 đến +9,4 điểm; bản trộn 50% −0,8 và −1,9. Thanh tăng và WER tăng ở cả ba vùng; lợi ích của bản trộn không rõ với Zipformer ở miền Bắc | mục 17 |
 | Bản ghi có nhiễu tự nhiên yếu, không trộn thêm nhiễu | Thay đổi nhỏ hơn nhiều: DPDFNet2 làm thanh tăng khoảng 2 điểm và WER của Zipformer tăng 0,4 đến 0,5 điểm; với PhoWhisper không thấy WER tăng | mục 17 |
+| Tách theo loại nhiễu (thăm dò) | Với DPDFNet2, tiếng nhiều người nói làm hỏng âm đầu ngay trong tín hiệu; với tạp âm môi trường thì không, nhưng âm đầu vẫn giảm trong bộ mã hóa của Whisper | mục 18 |
+| Hai lượt đọc độc lập bản thảo (tiếng Việt 17 điểm, tiếng Anh 12 điểm) | Đã kiểm chứng từng điểm và sửa cả hai bản: bỏ các câu nói quá, thêm hai kết quả đã chốt mà bản thảo chưa báo cáo, thêm các thông số còn thiếu | `paper/`, mục 18 |
 
 Thiết kế ghi trước: `protocol_500.md`, `protocol_tone_v2.md`, `protocol_mechanism.md` (M1 đến M3, bổ sung 1 đến 10 và các quy tắc đọc kết quả), `protocol_replication.md`.
 
