@@ -158,3 +158,22 @@ Test input: in the four noise conditions the pair (noisy, DPDFNet2); for clean s
 Expected beforehand: J5 includes zero for both arms; J6 below zero against (noisy, noisy) and against `ftn`.
 
 Limits known beforehand: one recogniser, one enhancer, 1,000 updates. A null result does not rule out that longer training or a larger model would use two streams better.
+
+## Amendment 9 (2026-12-24 10:52 UTC): the same question with four times the training
+Written while training runs 0 and 1 of amendment 8 were still running on Kaggle; no output of any two-stream model had been downloaded or looked at. Known at this time: the results of amendment 3 (three runs).
+
+Why: amendment 8 names its own limit, 1,000 updates. A reader can say that a recogniser needs longer to learn to use a second stream, and that the comparison with the fixed mix was decided by the short training. This amendment repeats the comparison with four times as many updates for every model in it.
+
+Whether it runs depends on GPU hours that the project does not have on its Kaggle account this week (about 22 hours are needed). The project owner decides. The time of that decision, before or after the results of amendment 8 were known, is reported with the results. If it is not run, "1,000 updates" stays in the limits of the paper and nothing else changes.
+
+- **Arms:** `ftn`, `fte`, `dual` and `late`, each trained from the released PhoWhisper-small with 4,000 updates of 16 clips (`VT_UP=4000`), seeds 0, 1 and 2. If `late` was not trained in amendment 8 because of the decoder rule, it is not trained here.
+- **Unchanged:** the script, the 6,795 training clips and the way they are drawn (each clip is now seen about 9.4 times instead of 2.4), batch composition, learning rates, the form of the schedule (warm-up over the first tenth of the updates, then a straight line to zero), the test clips and test inputs, the bootstrap. All runs read the same files of training clips as amendment 3; if that is not possible on a second account and the clips have to be made again, this is reported.
+- **J5 at 4,000 updates** (main question): as J5, with all four models at 4,000 updates: WER of the two-stream recogniser on (noisy, DPDFNet2) minus WER of `fte` on the fixed 50% mix, pooled over the four noise conditions, mean of the runs, a 97.5% interval for each arm, and the same three readings as in amendment 8.
+- **J6 and clean speech at 4,000 updates:** as in amendment 8, against the models of this amendment.
+- **What more training does** (reported, 95% intervals): for each model, WER at 4,000 updates minus WER at 1,000 updates on its own test input (`ftn` on noisy speech, `fte` on the 50% mix, `dual` and `late` on the pair), and the same on clean speech. An interval above zero is named as over-fitting to the training sentences.
+- **What the paper may say:** a two-stream arm is called better than the fixed mix in the abstract only if its interval is below zero, with a negative difference in every run, at both amounts of training. If this holds at one amount only, both results are reported and the paper says that the outcome depends on the amount of training. If it holds at neither, the recommendation stays, now with "also after four times the training".
+- Nothing is tuned, no other amount of training is tried, and all arms are reported.
+
+Expected beforehand: J5 includes zero for both arms at 4,000 updates as well. `ftn` and `fte` change by less than one point of WER, because the released recogniser was already trained on most of these recordings; on the FLEURS sentences more training may fit the training sentences rather than help.
+
+Limits known beforehand: the same recogniser, enhancer and training sentences. This is more passes over the same 12.9 hours of speech, not more data.
