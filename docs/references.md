@@ -1,19 +1,44 @@
-# Tài liệu liên quan
+# Tài liệu tham khảo: đã kiểm tra tới đâu
 
-**Chưa bài nào được đọc toàn văn.** Mô tả dưới đây dựa trên đoạn trích tìm kiếm. Phải đọc bản gốc trước khi trích.
+Cập nhật 24/12/2026. Danh mục dùng trong bài nằm ở `paper/refs.bib`. Tác giả nên tự đọc lại các bài được trích trước khi nộp, nhất là nhóm 2.
 
-| Tài liệu | Liên quan vì |
+## Nhóm 1: đã mở bản gốc và đọc phần được trích
+| Tài liệu | Dùng để nói điều gì |
 |---|---|
-| [How Bad Are Artifacts?](https://arxiv.org/abs/2201.06685) | Khử nhiễu hại ASR chủ yếu do tạo tác; kiểm tra xem có đề xuất cộng lại tín hiệu gốc không, vì gần với "trộn 50%" |
-| [When De-noising Hurts](https://arxiv.org/abs/2512.17562) | Khử nhiễu làm tăng WER trên ASR y tế hiện đại |
-| [SAM-Audio với Whisper](https://arxiv.org/abs/2603.04710) | WER tăng dù chất lượng nghe tốt hơn (Bengali, Anh) |
-| [NAaLoss](https://arxiv.org/pdf/2308.12615) | Tạo tác làm mất hoặc đổi phụ âm |
-| [Khử nhiễu dẫn hướng F0, Interspeech 2025](https://www.isca-archive.org/interspeech_2025/zhao25l_interspeech.pdf) | Khôi phục hài âm bằng F0 |
-| [Mô hình hóa nhiễu cho ASR tiếng Việt, 12/2025](https://doaj.org/article/ef9a2bd979f8484ca7de2b1e8475637a) | Bài tiếng Việt gần nhất với đề tài |
-| [PhoWhisper](https://arxiv.org/abs/2406.02555) | ASR đang dùng; kiểm tra dữ liệu huấn luyện |
-| [Whisper bịa chữ trên âm thanh không lời](https://arxiv.org/abs/2501.11378) | Giải thích WER trên 100% |
-| [ViMD, EMNLP 2024](https://aclanthology.org/2024.emnlp-main.426) | Dữ liệu 63 tỉnh thành |
-| [Vietnamese ASR: A Revisit](https://arxiv.org/abs/2603.14779) | Tổng quan dữ liệu ASR tiếng Việt |
-| [ASR Under Noise: Sundanese, Javanese](https://arxiv.org/abs/2509.25878) | Mẫu cách đánh giá theo SNR |
+| [Iwamoto và cộng sự, Interspeech 2022](https://arxiv.org/abs/2201.06685) | Méo do xử lý là nguyên nhân chính làm ASR kém đi; cộng lại tín hiệu gốc ("observation adding") giảm tác hại. **Trộn 50% của ta chính là kỹ thuật này**, không phải ý mới |
+| [Ochiai và cộng sự, 2024](https://arxiv.org/abs/2404.14860) | Phân tích đầy đủ hơn của cùng nhóm. Chưa xác nhận được số tập, số trang của bản tạp chí nên trích bản arXiv |
+| [Iwamoto và cộng sự, ICASSP 2024](https://arxiv.org/abs/2311.11599) | Trộn lại tín hiệu gốc vẫn có lợi với ASR mạnh hơn |
+| [Li và cộng sự, Interspeech 2026](https://arxiv.org/abs/2602.20967) | Tỷ lệ trộn lấy từ ước lượng độ dễ hiểu của chính ASR |
+| [Chondhekar và cộng sự, 2025](https://arxiv.org/abs/2512.17562) | Khử nhiễu làm tăng lỗi ở cả 40 cấu hình ASR y khoa |
+| [Islam và cộng sự, 2026](https://arxiv.org/abs/2603.04710) | WER tăng ở mọi cấu hình, tiếng Bengal và tiếng Anh |
+| [Huo và cộng sự, 2026](https://arxiv.org/abs/2607.11157) | Mức khử nhiễu tốt nhất tùy hệ nhận dạng; có hệ được lợi |
+| [Ho và cộng sự, NAaLoss, 2023](https://arxiv.org/abs/2308.12615) | Ca minh họa: méo rơi đúng dải tần của phụ âm và nguyên âm bị nhận sai |
+| [Fan và cộng sự, 2020](https://arxiv.org/abs/2011.04249), [Hu và cộng sự, ICASSP 2022](https://arxiv.org/abs/2110.05267) | Đưa cả đặc trưng nhiễu và đặc trưng đã khử nhiễu vào một ASR huấn luyện chung. **Tiền lệ của "hai góc nhìn"** |
+| [Liang và Levow, SIGTYP 2025](https://aclanthology.org/2025.sigtyp-1.11) | San phẳng cao độ làm ASR ngôn ngữ có thanh điệu kém đi nhiều hơn |
+| [Kim và cộng sự, ICASSP 2026](https://arxiv.org/abs/2511.12285) | Mô hình tiếng nói mã hóa thanh điệu; tiếng Việt cần khoảng 180 ms |
+| [Bharadwaj và cộng sự, 2024](https://arxiv.org/abs/2412.08306) | Gần nhất về cách làm: khử nhiễu và trọng âm tiếng Anh, dùng bộ phát hiện trọng âm |
+| [PESEM-VS, 2026](https://github.com/hkha0801-sketch/PESEM-VS) | Gần nhất về tiếng Việt: 10 mô hình khử nhiễu, 20 câu, 10 dB, đo F0 và chất lượng; không nhận dạng thanh, không ASR. Mới là bản thảo kèm mã, chưa có thông tin xuất bản |
+| [GTCRN](https://github.com/Xiaobin-Rong/gtcrn), [DPDFNet](https://arxiv.org/abs/2512.16420), [HarmoChrono](https://github.com/vovanphuc/HarmoChrono) | Ba mô hình khử nhiễu đang dùng |
+| [VietASR](https://arxiv.org/abs/2505.21527), [Zipformer](https://arxiv.org/abs/2310.11230), [PhoWhisper](https://arxiv.org/abs/2406.02555), [Whisper](https://arxiv.org/abs/2212.04356) | Các hệ nhận dạng và dữ liệu huấn luyện của chúng |
+| [FLEURS](https://arxiv.org/abs/2205.12446), [wav2vec 2.0](https://arxiv.org/abs/2006.11477), [CTC-segmentation](https://arxiv.org/abs/2007.09127) | Dữ liệu và căn chỉnh |
 
-Còn thiếu: bài gốc của GTCRN, DPDFNet, FLEURS, VIVOS, ESC-50; nghiên cứu về nhận biết thanh điệu trong nhiễu (tiếng Quan Thoại, tiếng Việt).
+## Nhóm 2: chỉ đọc được tóm tắt, qua kết quả tìm kiếm
+Trang của nhà xuất bản không mở được từ môi trường làm việc này. **Cần đọc bản gốc trước khi nộp.** Bài chỉ nói đúng điều có trong tóm tắt.
+
+| Tài liệu | Dùng để nói điều gì |
+|---|---|
+| Wang và cộng sự, *Amer. J. Audiology*, 2026, doi 10.1044/2026_AJA-25-00294 | Máy trợ thính khử nhiễu bằng mạng nơ-ron: người nghe vẫn tri nhận phạm trù hai thanh tiếng Quan Thoại |
+| Li và cộng sự, *JASA* 129(5), 2011, doi 10.1121/1.3571422 | Thuật toán giảm nhiễu cổ điển hiếm khi tăng độ dễ hiểu |
+| Brunelle, *J. Phonetics* 37(1), 2009, doi 10.1016/j.wocn.2008.09.003 | Giọng Bắc có sáu thanh kèm chất giọng, giọng Nam năm thanh |
+| Kirby, *JIPA* 41(3), 2011 | Mô tả ngữ âm tiếng Hà Nội |
+
+## Nhóm 3: chỉ kiểm tra thông tin xuất bản
+Đây là công cụ, dữ liệu hoặc công thức quen dùng, bài không dựa vào nhận định nào của chúng: ESC-50 (Piczak 2015), VIVOS (Luong và Vu 2016), Parselmouth (Jadoul và cộng sự 2018), STOI (Taal và cộng sự 2011), bootstrap cho ASR (Bisani và Ney 2004).
+
+## Đã xem nhưng không trích
+- [ToneCL](https://arxiv.org/abs/2609.24903): phân loại thanh theo âm tiết với ít dữ liệu, tiếng Quan Thoại và tiếng Việt, không có nhiễu.
+- [Vietnamese ASR: A Revisit](https://arxiv.org/abs/2603.14779): bộ dữ liệu ASR 500 giờ. [ASR Under Noise](https://arxiv.org/abs/2509.25878): tiếng Sunda và tiếng Java trong nhiễu. [ViMD](https://aclanthology.org/2024.emnlp-main.426): dữ liệu 63 tỉnh thành, dùng được cho phân tích vùng miền về sau. [Whisper bịa chữ](https://arxiv.org/abs/2501.11378).
+- Một bài tiếng Việt về mô hình hóa nhiễu cho ASR (DOAJ, 12/2025) chỉ thấy qua đoạn trích tìm kiếm, chưa mở được.
+
+## Phạm vi tìm kiếm
+Đã tìm bằng tiếng Anh và tiếng Việt theo các cụm: khử nhiễu và ASR; khử nhiễu và thanh điệu (Quan Thoại, Quảng Đông, Thái, Việt); nhận dạng thanh trong nhiễu; khử nhiễu và trọng âm. Không thấy nghiên cứu nào đo cả việc nhận thanh và ASR trên cùng tín hiệu đã khử nhiễu. Đây không phải tổng quan có hệ thống, nên bài chỉ viết "to our knowledge".

@@ -13,11 +13,13 @@ Tên tạm: *Khử nhiễu giúp thanh điệu nhưng làm hại nhận dạng: 
 3. `docs/02_findings.md`: mọi con số, kèm mức độ chắc chắn.
 4. `docs/protocol_500.md`: thiết kế đã chốt trước khi chạy thí nghiệm xác nhận.
 5. `docs/03_next_steps.md`: các giai đoạn tiếp theo và tiêu chí hoàn thành.
+6. `paper/README.md`: bài báo (bản tiếng Anh và tiếng Việt) và cách dựng lại.
 
 ## Lệnh
 ```bash
 bash scripts/setup.sh core                         # môi trường + khôi phục work/, đủ để phân tích
 .venv/bin/python scripts/verify_results.py         # phải in "ALL OK"
+.venv/bin/python scripts/check_paper.py            # số trong bài khớp kết quả, cũng phải "ALL OK"
 bash scripts/setup.sh audio                        # chỉ khi cần chạy lại thí nghiệm (tải ~5 GB)
 bash scripts/setup.sh phowhisper                   # mô hình có kiểm soát truy cập, người dùng phải tự chấp nhận điều khoản
 bash scripts/run_500.sh                            # chạy hoặc chạy tiếp thí nghiệm 500 câu
@@ -67,6 +69,11 @@ Mọi script trong `code/` nhận thư mục dữ liệu làm tham số đầu, 
 | `kaggle/hc500b_body.py`, `kaggle/kds.py` | Chấm ngay trên Kaggle sau `hc500`: zipformer và ba bộ phân loại thanh trên các đoạn HarmoChrono, gói mọi kết quả nhỏ vào `hc500_results.zip`. Không cần dataset: mã và ranh giới âm tiết nằm trong script, mô hình lấy từ output của notebook `tonecnn` và được kiểm tra bằng mã băm. `kds.py` tạo dataset riêng tư (không dùng ở đây) |
 | `hc_score.py`, `hc_tone.py` | Từ `hc500_results.zip` đã giải nén: WER của ba ASR; độ đúng thanh điệu cạnh các xử lý khác |
 | `hc_local.py` | Cách cũ (chạy zipformer và đặc trưng tại máy); giữ để tham khảo |
+| `seglab.py`, `mnet.py`, `kaggle/mech_body.py`, `kaggle/kbuild_mech.py` | Thí nghiệm cơ chế (`docs/protocol_mechanism.md`): nhãn âm đầu, nguyên âm, âm cuối; mạng với số lớp tùy ý; script Kaggle huấn luyện 15 bộ phân loại, giải mã PhoWhisper fp16 và chấm mọi đoạn |
+| `mech_ana.py`, `mech_extra.py` | Các phép kiểm tra M1, M2, M3 đã chốt trước; phân tích thăm dò theo loại phụ âm và cách ghép nhiều bản |
+| `paper_asr.py`, `paper_tone.py` | Thống kê dùng trong bài: WER và lỗi theo phần âm tiết; độ đúng thanh, tỷ lệ nhận ra từng thanh |
+| `paper_figs.py`, `paper_tables.py` | Hình và bảng của bài, sinh từ `results/` (`en` hoặc `vi`) |
+| `scripts/check_paper.py`, `scripts/paper_statements.py` | So mọi con số trong lời văn hai bản với `results/`; phải in "ALL OK" |
 
 Mã viết theo kiểu script nghiên cứu: một số file nạp lại phần đầu của file khác bằng `exec`. Có thể dọn thành module, nhưng `verify_results.py` phải vẫn ra "ALL OK" sau khi dọn.
 
