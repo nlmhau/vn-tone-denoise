@@ -24,6 +24,9 @@ it equals the 50\% mix	docs/protocol_mechanism.md, amendment 3
 Intervals are 95\% bootstrap intervals over sentences (5,000 resamples)	code/paper_asr.py, code/mech_ana.py
 After a pilot on 73 other sentences	results/res_all.jsonl, docs/02_findings.md section 1
 with 95\% intervals	caption
+the 50\% mix	condition name, defined in the text
+The 50\% mix	condition name
+DPDFNet2, 50\% mix)	docs/protocol_500.md
 50\% mix: equal parts	caption
 the 95\% interval includes zero	caption
 Bands: 95\% intervals	caption
