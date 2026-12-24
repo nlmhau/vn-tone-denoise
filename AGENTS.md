@@ -37,7 +37,7 @@ Mọi script trong `code/` nhận thư mục dữ liệu làm tham số đầu, 
 
 ## Quy tắc vận hành
 - Không commit token, mật khẩu, âm thanh hay trọng số mô hình. Không yêu cầu người dùng dán token vào chat.
-- Kaggle: chỉ dùng **một** tài khoản của chính người dùng. Không gộp nhiều tài khoản để lấy thêm GPU.
+- Kaggle: tài khoản chính là của người dùng. Ngày 24/12/2026 người dùng quyết định dùng thêm tài khoản của một thành viên khác trong nhóm nghiên cứu cho bổ sung 9 (mỗi tài khoản thuộc một thành viên của nhóm). Khóa chỉ nhập qua biểu mẫu bảo mật, tên tài khoản không ghi vào kho mã. Không tự thêm tài khoản nào khác khi người dùng chưa yêu cầu.
 - **Quy tắc 10 phút (người dùng đặt ngày 23/12/2026):** việc nào dự kiến chạy trên 10 phút và GPU làm nhanh hơn được (ASR Whisper, wav2vec2, huấn luyện mạng, mô hình khử nhiễu có bản GPU) thì chạy trên GPU Kaggle. Việc chạy cục bộ đã quá 10 phút mà chưa xong 70% thì dừng và chuyển sang Kaggle. Vì vậy mọi việc dài phải in tiến độ.
   Ngoại lệ: bước chỉ chạy được trên CPU (Praat, sherpa-onnx bản CPU, zipformer) thì Kaggle không nhanh hơn; giữ cục bộ và nói rõ với người dùng.
   Kaggle giới hạn số lần gọi API: hỏi trạng thái tối đa 1 lần mỗi 90 giây. Chỉ một luồng gọi Kaggle tại một thời điểm (người dùng yêu cầu ngày 24/12/2026).
@@ -65,6 +65,7 @@ Mọi script trong `code/` nhận thư mục dữ liệu làm tham số đầu, 
 | `.mcp.json` | Kết nối máy chủ MCP chính thức của Kaggle (`https://www.kaggle.com/mcp`). Trong Claude Code trên máy: chạy `/mcp`, chọn `kaggle`, đăng nhập. Không chứa khóa |
 | `kaggle/kmcp.py`, `kget_mcp.py`, `kwait_mcp.py` | Hỏi trạng thái và tải output qua MCP, từng lượt một (cần `KAGGLE_USERNAME`; khóa ở `KAGGLE_API_TOKEN` hoặc do proxy của phiên đám mây thêm). Dùng cách này khi API thường trả lỗi 429 |
 | `kaggle/kgo.py`, `kaggle/kwatch.py` | Đẩy script riêng tư lên Kaggle; chờ (1 lần hỏi mỗi 90 giây) và tải kết quả |
+| `kaggle/kgo_mcp.py`, `kaggle/kgo2.py`, `kaggle/bundle_body.py` | Hai tài khoản cùng lúc: `kgo_mcp.py` đẩy notebook của tài khoản chính qua MCP (`www.kaggle.com`); `kgo2.py` đẩy cho tài khoản thứ hai qua `api.kaggle.com` và kiểm tra đúng tài khoản trước khi đẩy; `bundle_body.py` chép nguyên các dữ liệu đầu vào của script huấn luyện vào một output để chỉ phải chia sẻ một notebook |
 | `tnet.py`, `tscore_own.py` | Chấm ba mô hình đã chốt với ranh giới lấy từ chính tín hiệu |
 | `kaggle/hc500b_body.py`, `kaggle/kds.py` | Chấm ngay trên Kaggle sau `hc500`: zipformer và ba bộ phân loại thanh trên các đoạn HarmoChrono, gói mọi kết quả nhỏ vào `hc500_results.zip`. Không cần dataset: mã và ranh giới âm tiết nằm trong script, mô hình lấy từ output của notebook `tonecnn` và được kiểm tra bằng mã băm. `kds.py` tạo dataset riêng tư (không dùng ở đây) |
 | `hc_score.py`, `hc_tone.py` | Từ `hc500_results.zip` đã giải nén: WER của ba ASR; độ đúng thanh điệu cạnh các xử lý khác |
