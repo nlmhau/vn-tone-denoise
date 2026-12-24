@@ -92,3 +92,9 @@ Why: two rounds of adaptive mixing without training failed to beat the fixed 50%
 - Expected: J1 below zero for PhoWhisper, unclear for Zipformer; J3 above zero but much smaller than for the released model; J4 includes zero.
 - Secondary: DPDFNet2 minus noisy for `ftn`; `fte` on the 50% mix; Whisper-large-v3 on `jgate` and `jtone`; released PhoWhisper on the signal of `jfull`; results per corpus; the mean share of the enhanced signal per mel band.
 - Everything is reported whatever it shows. One seed per arm, so the variation between training runs is not measured.
+
+## Amendment 4 (2026-12-24 05:10 UTC): completing S1 for Whisper-large-v3, and a machine check for the Zipformer
+Written after M4 and M5 were known and before any result of joint training.
+
+- The advice to keep at least a quarter of the noisy signal rests on two recognisers. Whisper-large-v3 (half precision) now also transcribes the 25% and the 75% mix. No hypothesis; exploratory; reported whatever it shows. If its WER on the 75% mix is higher than on the noisy signal (interval above zero), the advice is limited to the other two recognisers.
+- The quantised Zipformer gives slightly different transcripts on different processors (22 of 200 clips differed in the M5 run, with 495 against 493 errors). The learned gates (J1) are transcribed on Kaggle, the stored 50% mix was transcribed elsewhere. The Zipformer therefore transcribes the clean, noisy, DPDFNet2 and mixed clips once more on a Kaggle machine. J1 is computed with the stored transcripts as registered; the comparison with the new ones is reported next to it. If the two disagree about the sign or about whether the interval excludes zero, J1 for the Zipformer is called unclear.
