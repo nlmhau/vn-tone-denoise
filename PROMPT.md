@@ -26,9 +26,10 @@ Viết protocol vào docs/protocol_listening.md trước khi thu dữ liệu: s�
 Tính cỡ mẫu từ dữ liệu có sẵn trong results/tone_v2/. Làm trang thử nghe chạy được trên trình duyệt, thử với 5 âm tiết, rồi chờ tôi duyệt.
 ```
 
-## 3. Nhiễu thật Việt Nam và vùng miền
+## 3. Nhiễu lớn thu thật ở Việt Nam
+(Vùng miền và nhiễu tự nhiên yếu đã làm trên ViMD: `docs/02_findings.md` mục 17.)
 ```text
-Đọc docs/03_next_steps.md mục 2. Viết protocol mới vào docs/ trước khi chạy: nguồn nhiễu, cách thu, dữ liệu có nhãn vùng miền, giấy phép, giả thuyết, tiêu chí.
+Đọc docs/03_next_steps.md mục 2. Viết protocol mới vào docs/ trước khi chạy: nguồn nhiễu, cách thu, dữ liệu giọng nói, giấy phép, giả thuyết, tiêu chí.
 Dùng nguyên các mô hình đã chốt, không huấn luyện lại. Chạy thử 8 câu, cho tôi biết thời gian dự kiến, chờ tôi đồng ý rồi mới chạy đủ. Việc dài hơn 10 phút thì chạy trên GPU Kaggle.
 ```
 
