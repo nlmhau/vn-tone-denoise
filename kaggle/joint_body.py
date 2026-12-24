@@ -38,6 +38,10 @@ else:
 NM=PRE or NW*SHARDS
 if PRE:                                                        # training clips made by earlier runs of stage 'mix'
     E_=find('enh_*.npz'); assert len(E_)==PRE and sorted(int(os.path.basename(f)[4:-4]) for f in E_)==list(range(PRE)); [os.symlink(f,f'{FT}/{os.path.basename(f)}') for f in find('mix_*.npz')+E_]
+for z in find('joint_partial.zip')*(STAGE!='mix'):            # gates that an earlier run had finished before it stopped
+    z=zipfile.ZipFile(z); N_=set(z.namelist())
+    for a in('jgate','jtone'):
+        if {f'gate_{a}.pt',f'log_{a}.json'}<=N_ and any(a in q for q in PLAN): [open(f'{FT}/{n}','wb').write(z.read(n)) for n in(f'gate_{a}.pt',f'log_{a}.json')]; say('gate taken from an earlier run:',a)
 say('pieces of the training clips',NM,'ready made' if PRE else 'to be made','| stage',STAGE or 'all','shard',SHARD,'of',SHARDS)
 if STAGE=='mix':
     x=h16(f'{DATA}/models/dpdfnet2.onnx')==SHA['dpdfnet2.onnx']; say('enhancer identical to the one used for the main results:',x); assert x; MD=PHO=''; NATF=['']; AUD=[]
@@ -81,8 +85,11 @@ class Gate(nn.Module):                                          # share of the e
         s.register_buffer("B",B/B.sum(0))
     def forward(s,Y,E):
         ly,le=[(MEL@pw(S)).clamp(min=1e-10).log10() for S in(Y,E)]; r=ly.amax((1,2),keepdim=True); q=torch.sigmoid(s.o(s.f(torch.cat([(l-r).clamp(-8,1)/4+1 for l in(ly,le)],1)))); G=torch.einsum("bmt,mf->bft",q,s.B); return G*E+(1-G)*Y,q
-wave=lambda S:torch.istft(S,400,160,window=WIN,length=N30)
-def pad(L): o=np.zeros((len(L),N30),"float32"); [o.__setitem__((k,slice(0,len(x))),x) for k,x in enumerate(L)]; return torch.from_numpy(o).to(dev)
+wave=lambda S:torch.istft(S,400,160,window=WIN,length=(S.shape[-1]-1)*160)
+def pad(L):                                                      # at least 30 s; one test sentence is longer
+    o=np.zeros((len(L),max(N30,-(-max(map(len,L))//160)*160)),"float32")
+    for k,x in enumerate(L): o[k,:len(x)]=x
+    return torch.from_numpy(o).to(dev)
 # ---- training clips
 wait([f"{FT}/mix_{s}.npz" for s in range(NC)]); A={}
 for s in range(NC): z=np.load(f"{FT}/mix_{s}.npz"); A.update({k:z[k] for k in z.files})
@@ -120,7 +127,7 @@ def decode(m,pr,D,f):
         o+=[json.dumps({"k":q,"hyp":h},ensure_ascii=False) for q,h in zip(b,pr.batch_decode(r,skip_special_tokens=True))]
     open(f"{FT}/{f}.jsonl","w",encoding="utf-8").write(chr(10).join(o)+chr(10))
 def test(k,want):                                                # want: processings to read, as int16
-    z=np.load(C["AUD"][k]); I=sorted({int(q.split("|")[0]) for q in z.files})[:LIM or None]; return {f"{i}|{q}":z[f"{i}|{q}"] for i in I for w in want for q in(["none_99_clean"] if w=="clean" else [f"{c_}_{w}" for c_ in CO])}
+    z=np.load(C["AUD"][k]); I=sorted({int(q.split("|")[0]) for q in z.files}); I=sorted(I,key=lambda i:-len(z[f"{i}|babble_0_noisy"]))[:LIM] if LIM else I; return {f"{i}|{q}":z[f"{i}|{q}"] for i in I for w in want for q in(["none_99_clean"] if w=="clean" else [f"{c_}_{w}" for c_ in CO])}
 def run_gate(G,arm):
     st=[]
     for k in range(NP):
@@ -158,12 +165,14 @@ def dev_loss(m,G,arm):
             o[w]=dict(asr=L[0]/L[1],**(dict(tone=L[2]/L[3]) if L[3] else {}),**{n_:V[z_][0]/V[z_][1] for z_,n_ in(("V","vivos"),("F","fleurs")) if V[z_][1]})
     return o
 def train(arm):
-    t1=time.time(); torch.manual_seed(C["SEED"]); need_enh() if arm!="ftn" else None; ft=arm in("ftn","fte","jfull"); G=Gate().to(dev) if arm[0]=="j" else None; log=dict(arm=arm,seed=C["SEED"],dev={},loss=[])
-    if G is not None:                                            # at the start the gate must be the fixed mix
+    t1=time.time(); torch.manual_seed(C["SEED"]); need_enh() if arm!="ftn" else None; ft=arm in("ftn","fte","jfull"); G=Gate().to(dev) if arm[0]=="j" else None; log=dict(arm=arm,seed=C["SEED"],dev={},loss=[]); old=not ft and os.path.exists(f"{FT}/gate_{arm}.pt")
+    if G is not None and not old:                                            # at the start the gate must be the fixed mix
         K=KD[:2]; S,_=G(*[stft(pad([fl(s,k) for k in K])) for s in("n","e")]); w=wave(S)[0,:len(A["n|"+K[0]])]; d=float((w.detach()-torch.from_numpy(.5*fl("n",K[0])+.5*fl("e",K[0])).to(dev)).abs().max()); say(arm,"gate parameters",sum(q.numel() for q in G.parameters()),"| largest difference from the 50% mix before training",d); assert d<1e-3
     m=WM.from_pretrained(C["PHO"],torch_dtype=torch.float32).to(dev).train() if ft else released(); P=([dict(params=list(m.parameters()),lr=1e-5)] if ft else [])+([dict(params=list(G.parameters()),lr=1e-3)] if G is not None else []); opt=torch.optim.AdamW(P,weight_decay=.01); wu=max(1,UP//10); sch=torch.optim.lr_scheduler.LambdaLR(opt,lambda u:min((u+1)/wu,max(0.,(UP-u)/(UP-wu+1)))); sc=torch.amp.GradScaler(dev,init_scale=2.**12,enabled=dev=="cuda")
-    log["dev"][0]=dev_loss(m,G,arm); say(arm,"dev loss before training",{k:{a:round(b,3) for a,b in v.items()} for k,v in log["dev"][0].items()})
-    for u in range(UP):
+    if old:                                                      # gate of an earlier run with the same seed, its development loss must be found again
+        q=json.load(open(f"{FT}/log_{arm}.json")); assert q.get("seed",0)==C["SEED"] and len(q["loss"])==UP; G.load_state_dict(torch.load(f"{FT}/gate_{arm}.pt",map_location=dev,weights_only=True)); a,b=[x["gate"]["asr"] for x in(dev_loss(m,G,arm),q["dev"][str(UP)])]; say(arm,"gate of an earlier run, dev loss",round(a,4),"stored",round(b,4)); assert abs(a-b)<.003; log=q
+    else: log["dev"][0]=dev_loss(m,G,arm); say(arm,"dev loss before training",{k:{a:round(b,3) for a,b in v.items()} for k,v in log["dev"][0].items()})
+    for u in range(0 if old else UP):
         K=[KT[j] for j in order[u*BS:(u+1)*BS]]; nt=sum(len(tok(R[k]["t"]+".").input_ids)-4 for k in K); ns=max(1,sum(len(R[k]["y"]) for k in K)); s=[0.,0.]
         for a in range(0,len(K),MB):
             b=K[a:a+MB]; f,S=feats(arm,G,b,range(a,a+len(b)))
