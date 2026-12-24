@@ -1,3 +1,22 @@
+
+===== zipformer (local, same setup as the main results): WER % | clips 12500
+proc        clean  noisy  gtcrn  dpdfnet2    hc  mix50  mix50hc
+noise  snr                                                     
+babble 0      NaN   19.9   32.0      27.9  21.9   19.7     18.9
+       5      NaN    9.7   12.9      12.5  10.5    9.5      9.5
+env    0      NaN   11.5   16.2      13.0  15.0   10.1     10.8
+       5      NaN    7.1    9.2       8.1   8.7    6.7      7.0
+none   99     4.9    NaN    NaN       NaN   NaN    NaN      NaN
+pooled 4 conditions    noisy 12.0 | gtcrn +5.5 [+4.9,+6.3] | dpdfnet2 +3.4 [+2.9,+3.9] | hc +2.0 [+1.6,+2.4] | mix50 -0.5 [-0.8,-0.3] | mix50hc -0.5 [-0.7,-0.3] | hc minus dpdfnet2 -1.4 [-1.9,-0.8] | mix50hc minus mix50 +0.0 [-0.2,+0.3]
+babble only            noisy 14.8 | gtcrn +7.7 [+6.6,+8.8] | dpdfnet2 +5.4 [+4.6,+6.3] | hc +1.4 [+0.9,+2.0] | mix50 -0.2 [-0.5,+0.2] | mix50hc -0.6 [-0.9,-0.2] | hc minus dpdfnet2 -4.0 [-4.9,-3.2] | mix50hc minus mix50 -0.4 [-0.8,+0.0]
+env only               noisy 9.3 | gtcrn +3.4 [+2.7,+4.1] | dpdfnet2 +1.3 [+0.8,+1.7] | hc +2.6 [+2.0,+3.2] | mix50 -0.9 [-1.2,-0.6] | mix50hc -0.4 [-0.7,-0.2] | hc minus dpdfnet2 +1.3 [+0.7,+1.9] | mix50hc minus mix50 +0.5 [+0.2,+0.7]
+babble 0 dB            noisy 19.9 | gtcrn +12.1 [+10.3,+14.0] | dpdfnet2 +8.0 [+6.7,+9.4] | hc +2.0 [+1.2,+2.9] | mix50 -0.2 [-0.8,+0.5] | mix50hc -0.9 [-1.6,-0.3] | hc minus dpdfnet2 -6.0 [-7.4,-4.6] | mix50hc minus mix50 -0.8 [-1.5,-0.1]
+babble 5 dB            noisy 9.7 | gtcrn +3.2 [+2.4,+4.1] | dpdfnet2 +2.9 [+2.2,+3.6] | hc +0.8 [+0.3,+1.4] | mix50 -0.2 [-0.5,+0.2] | mix50hc -0.2 [-0.5,+0.1] | hc minus dpdfnet2 -2.0 [-2.8,-1.3] | mix50hc minus mix50 -0.0 [-0.4,+0.3]
+env 0 dB               noisy 11.5 | gtcrn +4.7 [+3.7,+5.7] | dpdfnet2 +1.5 [+0.8,+2.2] | hc +3.5 [+2.7,+4.4] | mix50 -1.4 [-2.0,-0.9] | mix50hc -0.7 [-1.1,-0.4] | hc minus dpdfnet2 +2.0 [+1.2,+2.9] | mix50hc minus mix50 +0.7 [+0.3,+1.1]
+env 5 dB               noisy 7.1 | gtcrn +2.1 [+1.5,+2.7] | dpdfnet2 +1.1 [+0.6,+1.5] | hc +1.6 [+1.0,+2.2] | mix50 -0.4 [-0.6,-0.1] | mix50hc -0.1 [-0.5,+0.2] | hc minus dpdfnet2 +0.5 [+0.0,+1.1] | mix50hc minus mix50 +0.2 [+0.0,+0.5]
+corpus fleurs          noisy 13.3 | gtcrn +6.9 [+5.8,+8.1] | dpdfnet2 +3.9 [+3.1,+4.7] | hc +2.3 [+1.7,+3.0] | mix50 -0.6 [-0.9,-0.2] | mix50hc -0.7 [-1.0,-0.3] | hc minus dpdfnet2 -1.6 [-2.5,-0.7] | mix50hc minus mix50 -0.1 [-0.5,+0.3]
+corpus vivos           noisy 10.5 | gtcrn +3.9 [+3.2,+4.6] | dpdfnet2 +2.7 [+2.1,+3.4] | hc +1.6 [+1.1,+2.1] | mix50 -0.5 [-0.8,-0.2] | mix50hc -0.3 [-0.6,-0.0] | hc minus dpdfnet2 -1.1 [-1.7,-0.5] | mix50hc minus mix50 +0.2 [-0.1,+0.5]
+
 ===== PhoWhisper-small, transformers fp16 on Kaggle GPU: WER % | clips 6500
 proc        clean  noisy    hc  mix50hc
 noise  snr                             
@@ -52,3 +71,5 @@ env 0 dB               noisy 18.4 | hc +5.7 [+4.3,+7.2] | mix50hc -0.7 [-1.3,-0.
 env 5 dB               noisy 12.0 | hc +2.4 [+1.2,+3.4] | mix50hc -0.4 [-1.3,+0.3]
 corpus fleurs          noisy 19.1 | hc +3.8 [+2.7,+4.9] | mix50hc -0.8 [-1.7,-0.1]
 corpus vivos           noisy 18.4 | hc +3.1 [+2.3,+3.9] | mix50hc -0.4 [-0.9,+0.0]
+
+model variant check on 30 clips, zipformer WER %: {'block64_fp16': 14.3, 'fp32': 14.1, 'int8': 14.1}

@@ -35,4 +35,25 @@ for l in open(R+'/results/tone_v2/tone_v2_own.jsonl',encoding='utf-8'):
     if r['noise']!='none': O[r['proc']].update({k:v for k,v in r.items() if k.endswith('_ok') or k=='tone_n'})
 for v,X in dict(C=dict(noisy=63.5,gtcrn=68.8,dpdfnet2=75.4,mix50=70.7),A=dict(noisy=63.1,gtcrn=69.4,dpdfnet2=77.0,mix50=70.8),B=dict(noisy=64.1,gtcrn=65.1,dpdfnet2=72.6,mix50=68.8)).items():
     for p,x in X.items(): w=100*O[p][v+'_own_ok']/O[p]['tone_n']; ok=abs(w-x)<=.06; bad+=not ok; print('OK  ' if ok else 'FAIL','500 tone v2, own boundaries',v,p,f'{w:.2f}','expected',x)
+# HarmoChrono on the 500 set: plain Levenshtein WER, written independently of code/hc_score.py
+import csv,re,unicodedata,gzip
+_cl=lambda h: re.sub(r'\s+',' ',re.sub(r'[^\w\s]',' ',unicodedata.normalize('NFC',str(h).lower()))).strip().split()
+def _ed(r,h):
+    d=list(range(len(h)+1))
+    for i,a in enumerate(r,1):
+        p=d; d=[i]
+        for j,b in enumerate(h,1): d.append(min(p[j-1]+(a!=b),p[j]+1,d[j-1]+1))
+    return d[-1]
+_ref=[_cl(r['txt']) for r in csv.DictReader(open(R+'/results/list_500.csv',encoding='utf-8'))]
+for f,X in (('zipformer_hc_500',dict(hc=14.0,mix50hc=11.5)),('pho_fp16_500',dict(noisy=18.8,hc=21.3,mix50hc=17.5)),('whisper_large_v3_hc_500',dict(noisy=19.9,hc=23.3,mix50hc=18.5))):
+    E=collections.Counter();N=collections.Counter()
+    for l in open(R+f'/results/harmochrono/{f}.jsonl',encoding='utf-8'):
+        r=json.loads(l); i,c=r['k'].split('|'); p=c.split('_')[2]
+        if p in X: E[p]+=_ed(_ref[int(i)],_cl(r['hyp'])); N[p]+=len(_ref[int(i)])
+    for p,x in X.items(): w=100*E[p]/N[p]; ok=abs(w-x)<=.1; bad+=not ok; print('OK  ' if ok else 'FAIL','HarmoChrono WER',f,p,f'{w:.2f}','expected',x)
+K=collections.Counter();M=collections.Counter()
+for r in csv.DictReader(gzip.open(R+'/results/harmochrono/hc_tone_syllables.csv.gz','rt')):
+    p=r['cond'].split('_')[2]; M[p]+=1
+    for v in 'ABC': K[p,v]+=r[v+'_clean']==r['ref']
+for (p,v),x in {('hc','C'):74.2,('hc','A'):76.8,('hc','B'):69.7,('mix50hc','C'):70.4}.items(): w=100*K[p,v]/M[p]; ok=abs(w-x)<=.06; bad+=not ok; print('OK  ' if ok else 'FAIL','HarmoChrono tone',v,p,f'{w:.2f}','expected',x)
 print('ALL OK' if not bad else f'{bad} MISMATCH'); sys.exit(bool(bad))

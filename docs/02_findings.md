@@ -109,3 +109,10 @@ Thiết kế: `protocol_tone_v2.md`, Amendment 2. Nguồn: `results/tone_v2/tone
 - Lặp lại ở mọi điều kiện nhiễu, cả hai bộ dữ liệu, và khi bootstrap theo người nói VIVOS (C, DPDFNet2: +10,2; 8,6 đến 11,8).
 - Kiểm tra: dự đoán với ranh giới giọng sạch trùng 100% với lần chấm đã chốt (134.011 âm tiết). Căn chỉnh giọng sạch trên Kaggle trùng căn chỉnh tại máy ở 474/500 câu, lệch không quá 20 ms ở 499/500 câu.
 - Giới hạn: câu được đọc vẫn phải biết trước (tình huống đọc theo mẫu, chấm phát âm), chưa phải nhận dạng tự do. Vẫn là phép đo bằng máy.
+
+## 8. Mô hình khử nhiễu thứ ba (HarmoChrono): cùng một nghịch lý [A; mở rộng sau thí nghiệm xác nhận, dự đoán ghi trước]
+Chi tiết và bảng: `04_harmochrono.md`. Trên 500 câu, HarmoChrono làm WER tăng với cả ba ASR (zipformer +2,0; PhoWhisper-small +2,5; Whisper-large-v3 +3,4), nhưng tăng độ đúng thanh điệu (C +10,2; 9,4 đến 11,0). Trộn 50% với tín hiệu gốc làm WER giảm với cả ba ASR (−0,5; −1,3; −1,4) và vẫn giữ được 6,4 điểm thanh điệu.
+
+- Nghịch lý "thanh rõ hơn nhưng ASR kém hơn" giờ đúng với **ba** mô hình khử nhiễu × **ba** ASR.
+- Gộp 4 điều kiện nhiễu, cách trộn 50% giúp ở mọi tổ hợp đã đo, trừ DPDFNet2 với Whisper-large-v3 (−0,7; −2,1 đến +0,7). Mức giúp nhỏ: 0,5 đến 1,7 điểm WER.
+- Trộn 50% là đánh đổi: thanh điệu chỉ được khoảng 60% mức tăng của tín hiệu khử nhiễu hoàn toàn (C: 7,1 so với 11,9; 6,4 so với 10,2).

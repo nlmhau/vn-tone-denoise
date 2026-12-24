@@ -1,0 +1,1 @@
+{"failed_own_alignment": [], "clips": 4000, "syllables": 63064, "files_identical": {"model_A_cw0_w128.pt": true, "model_B_cw0_w128.pt": true, "model_C_cw0_w128.pt": true, "encoder-epoch-12-avg-8.int8.onnx": true, "decoder-epoch-12-avg-8.onnx": true, "joiner-epoch-12-avg-8.int8.onnx": true, "tokens.txt": true}}

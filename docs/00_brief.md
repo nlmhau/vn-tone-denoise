@@ -23,7 +23,7 @@ Câu hỏi nghiên cứu:
 
 Khoảng tin cậy và chi tiết: `02_findings.md` mục 5.
 
-Với bộ phân loại thanh v2 (giọng sạch 81–84%), độ đúng thanh khi có nhiễu là khoảng 64%; DPDFNet2 tăng thêm 8,7–14,1 điểm, GTCRN 1,4–6,5 điểm tùy biến thể (`02_findings.md` mục 6). Kết quả giữ nguyên khi ranh giới âm tiết lấy từ chính tín hiệu nhiễu thay vì từ giọng sạch (mục 7).
+Với bộ phân loại thanh v2 (giọng sạch 81–84%), độ đúng thanh khi có nhiễu là khoảng 64%; DPDFNet2 tăng thêm 8,7–14,1 điểm, GTCRN 1,4–6,5 điểm tùy biến thể (`02_findings.md` mục 6). Kết quả giữ nguyên khi ranh giới âm tiết lấy từ chính tín hiệu nhiễu thay vì từ giọng sạch (mục 7). Mô hình khử nhiễu thứ ba, HarmoChrono, cho cùng bức tranh: WER tăng 2,0–3,4 điểm với cả ba ASR, độ đúng thanh tăng 10,2 điểm, trộn 50% làm WER giảm 0,5–1,4 điểm (mục 8).
 
 ## Hướng đi
 **Bài phân tích thực nghiệm** cho hội nghị trong nước. Không đề xuất mô hình khử nhiễu mới. Ba đóng góp dự kiến:
@@ -37,7 +37,7 @@ Với bộ phân loại thanh v2 (giọng sạch 81–84%), độ đúng thanh k
 | 1 | Xác nhận kết quả chính trên dữ liệu mới | H1, H2, H3 kiểm định theo tiêu chí chốt trước | **Xong** |
 | 2 | Phép đo thanh điệu đáng tin | Bộ phân loại tốt hơn rõ mức 60% trên giọng sạch; H1 kiểm tra lại bằng bộ mới | **Xong**: 81–84% trên giọng sạch, H1 vẫn đúng (`02_findings.md` mục 6) |
 | 3 | Kiểm chứng bằng người nghe | 15–20 người nghe chọn thanh, so với phép đo bằng máy | Chưa làm |
-| 4 | Độ vững | Thêm mô hình khử nhiễu thứ ba, nhiễu thật Việt Nam, phân tích vùng miền | HarmoChrono đã thử trên 48 câu (`04_harmochrono.md`), chưa chạy trên 500 câu; còn lại chưa làm |
+| 4 | Độ vững | Thêm mô hình khử nhiễu thứ ba, nhiễu thật Việt Nam, phân tích vùng miền | HarmoChrono: **xong** trên 500 câu, cùng nghịch lý (`04_harmochrono.md`); nhiễu thật và vùng miền chưa làm |
 | 5 | Rà soát tài liệu | Mọi trích dẫn đã đọc từ bản gốc | Chưa làm (`references.md`) |
 | 6 | Viết và nộp bài | Mọi con số khớp `results/`; hạn nộp 2027 đã xác nhận trên trang hội nghị | Chưa làm |
 | 7 | Công bố mã và danh sách câu | Repo chạy lại được từ bản sao sạch | Gói đã xong, chưa đẩy lên GitHub |

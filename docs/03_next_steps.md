@@ -22,7 +22,7 @@ Xem `02_findings.md` mục 6 và `protocol_tone_v2.md`. Còn lại: thanh ngã v
 
 **Xong khi:** có protocol viết trước, và kết quả báo cả trường hợp không lặp lại.
 
-### Mô hình khử nhiễu thứ ba: HarmoChrono (đã thử trên 48 câu phát triển, chưa chạy trên 500 câu)
+### Mô hình khử nhiễu thứ ba: HarmoChrono (ĐÃ XONG trên 500 câu, xem `04_harmochrono.md`)
 Xem `04_harmochrono.md`. Thử trên người nói phát triển trước, ghi bổ sung protocol rồi mới chạy trên 500 câu.
 
 ## Giai đoạn 4. Viết và nộp

@@ -85,22 +85,39 @@ Người dùng đồng ý chạy ngày 24/12/2026. Đây là phần **mở rộn
 - Báo cáo riêng theo loại nhiễu: ESC-50 có trong dữ liệu huấn luyện của HarmoChrono, nên điều kiện tạp âm môi trường không phải phép thử công bằng; điều kiện nhiều người nói thì công bằng hơn.
 
 ## Kết quả trên 500 câu (24/12/2026)
-Chạy trên GPU Kaggle: `base_16k`, biến thể `block64_fp16`, 2.000 đoạn nhiễu, không đoạn nào thiếu. Biến thể này gần như trùng `fp32` (SDR trung vị 73 dB trên 30 đoạn); `int8` lệch nhiều hơn (39 dB, thấp nhất 20 dB).
+Chạy trên GPU Kaggle: `base_16k`, biến thể `block64_fp16`, 2.000 đoạn nhiễu, không đoạn nào thiếu. Nguồn: `results/harmochrono/wer_500.txt`, `tone_500.txt`.
 
-**PhoWhisper-small và Whisper-large-v3** (`results/harmochrono/wer_pho_large_500.txt`), WER gộp 4 điều kiện, so với không xử lý, khoảng tin cậy 95% theo câu:
+**Cả bốn dự đoán ghi trước đều đạt** (gộp 4 điều kiện trừ khi ghi khác, so với không xử lý, khoảng tin cậy 95% theo câu):
 
-| ASR | Không xử lý | HarmoChrono | Trộn 50% HarmoChrono |
-|---|---|---|---|
-| PhoWhisper-small | 18,8 | **+2,5** (2,0 đến 3,1) | **−1,3** (−1,7 đến −0,9) |
-| Whisper-large-v3 | 19,9 | **+3,4** (1,6 đến 5,3) | **−1,4** (−2,8 đến −0,3) |
-| Whisper-large-v3, WER chặn 100% mỗi câu | 18,8 | +3,5 (2,8 đến 4,2) | −0,6 (−1,2 đến −0,2) |
+| Dự đoán | Kết quả | Đạt |
+|---|---|---|
+| K1: HarmoChrono không giúp WER zipformer | +2,0 (1,6 đến 2,4), tức **hại** | Có |
+| K2: khi nhiều người nói, WER tăng ít hơn DPDFNet2 | hc trừ DPDFNet2 = −4,0 (−4,9 đến −3,2) | Có |
+| K3: trộn 50% giúp zipformer và PhoWhisper | −0,5 (−0,7 đến −0,3) và −1,3 (−1,7 đến −0,9) | Có |
+| K4: giúp độ đúng thanh điệu (biến thể C) | +10,2 (9,4 đến 11,0) | Có |
 
-- Theo cách gọi ghi trước, HarmoChrono **hại** cả hai ASR này. Riêng khi nhiều người nói: PhoWhisper +1,1 (0,2 đến 2,0), Whisper-large-v3 +2,2 (0,2 đến 3,9).
-- Bản thử 48 câu (zipformer) cho kết quả "không rõ"; trên 500 câu với hai ASR này thì mức hại nhỏ nhưng rõ.
-- **K3, phần PhoWhisper: đạt.** K1, K2, K4 và phần zipformer của K3 cần kết quả từ notebook `vn-tone-hc500b`.
-- Kiểm tra: Whisper-large-v3 giải mã lại 2.000 đoạn nhiễu trùng 100% lần chạy trước. PhoWhisper fp16 cho 18,8/5,0 (nhiễu/sạch) so với 19,0/5,2 của bản int8 ở kết quả chính.
+WER (%) và độ đúng thanh điệu (%), gộp 4 điều kiện nhiễu:
 
-## Việc cần làm nếu đồng ý
+| Thước đo | Không xử lý | GTCRN | DPDFNet2 | HarmoChrono | Trộn 50% DPDFNet2 | Trộn 50% HarmoChrono |
+|---|---|---|---|---|---|---|
+| WER zipformer | 12,0 | +5,5 | +3,4 | +2,0 | −0,5 | −0,5 |
+| WER PhoWhisper-small | 18,8 | | | +2,5 (2,0 đến 3,1) | | −1,3 |
+| WER Whisper-large-v3 | 19,9 | | | +3,4 (1,6 đến 5,3) | | −1,4 (−2,8 đến −0,3) |
+| Đúng thanh, C | 64,0 | +5,5 | +11,9 | +10,2 | +7,1 | +6,4 |
+| Đúng thanh, A | 63,4 | +6,5 | +14,1 | +13,4 | +7,8 | +6,9 |
+| Đúng thanh, B | 64,3 | +1,4 | +8,7 | +5,4 | +4,9 | +3,8 |
+
+Ô trống: hai ASR Whisper ở lần chạy này dùng cấu hình khác kết quả chính (transformers fp16), nên không ghép chung hàng; số của GTCRN và DPDFNet2 ở `02_findings.md` mục 5.
+
+- Nhiều người nói (điều kiện công bằng hơn cho HarmoChrono): zipformer +1,4 (0,9 đến 2,0), PhoWhisper +1,1 (0,2 đến 2,0), Whisper-large-v3 +2,2 (0,2 đến 3,9). Hại ít nhất trong ba mô hình khử nhiễu, nhưng vẫn hại.
+- Tạp âm môi trường: zipformer +2,6 (2,0 đến 3,2), kém DPDFNet2 (+1,3), dù ESC-50 có trong dữ liệu huấn luyện của nó.
+- Thanh điệu với ranh giới lấy từ chính tín hiệu: C +10,4 (9,6 đến 11,1), không đổi. HarmoChrono kém DPDFNet2 một chút về thanh (C −1,7; −2,3 đến −1,0).
+- Whisper-large-v3, trộn 50%, WER chặn 100% mỗi câu: −0,6 (−1,2 đến −0,2).
+
+Kiểm tra: Whisper-large-v3 giải mã lại 2.000 đoạn nhiễu trùng 100% lần chạy trước. PhoWhisper fp16 cho 18,8/5,0 (nhiễu/sạch) so với 19,0/5,2 của bản int8. Mô hình thanh điệu và zipformer trên Kaggle trùng mã băm với bản dùng cho kết quả chính. `scripts/verify_results.py` tính lại WER bằng mã độc lập.
+Khác kế hoạch: so các biến thể mô hình trên 30 đoạn thay vì 50. `block64_fp16` gần như trùng `fp32` (SDR trung vị 73 dB); `int8` lệch nhiều hơn (39 dB); WER zipformer trên 30 đoạn đó: 14,3 / 14,1 / 14,1.
+
+## Việc cần làm (danh sách ban đầu, phần chạy thử và 500 câu đã xong)
 1. Thử trên người nói phát triển của VIVOS (không phải 500 câu): đo thời gian chạy và WER zipformer.
 2. Nếu chạy được: ghi bổ sung vào `protocol_500.md`, rồi chạy `base_16k` trên 2.000 đoạn nhiễu của 500 câu, thêm cả bản trộn 50%.
 3. Đo thanh điệu bằng bộ phân loại v2.
