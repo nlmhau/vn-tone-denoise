@@ -56,3 +56,17 @@ Why: an enhancer cannot add information about the speech, it can only make the i
 - Folds: the 19 VIVOS speakers and the 150 FLEURS sentences are shuffled (seed 0) and dealt out in turn over five folds.
 - Robustness, reported whatever it shows: the final-layer natural-regime probes trained for 100 steps instead of 400 (a stronger regularisation).
 - Whisper-large-v3 gets no 50% mixes, as registered above.
+
+## Amendment 2 (2026-12-24 04:05 UTC): is the harm lost speech, or what the enhancer leaves behind?
+Written before any clip of this test was transcribed on the full set (a dry run with two sentences only checked the code) and before the result of M4 was known.
+
+Why: the 75% mix undoes the harm to ASR (secondary result S1). It gives back speech as well as noise, so it cannot tell two explanations apart. (a) The enhancer removes speech that the recogniser needs. (b) The enhancer leaves silence and artifacts where a weak sound was masked, and the recogniser takes them as evidence. Noise from another sentence holds nothing of the utterance, so it can only act through (b).
+
+- **Clips**, for all 500 sentences and 4 conditions: `fill25` = e + 0.25 n', `fill50` = e + 0.5 n', where e is the DPDFNet2 output and n' the noise of the next sentence in the same condition (repeated or cut to length), scaled to the level of the noise in the original mixture. Speech level and noise level of `fill25` equal those of the 75% mix (0.75 e + 0.25 y), those of `fill50` equal those of the 50% mix. Control: `cfill25` = clean recording + 0.25 n'.
+- **M5 (primary):** WER of `fill25` minus WER of DPDFNet2, pooled over the 4 conditions, paired bootstrap by sentence, 95% interval, for Zipformer and for PhoWhisper-small (half precision).
+  - Both intervals below zero: noise that carries no information about the utterance undoes a part of the harm, so a part of the harm comes from what the enhancer leaves behind and not from missing speech.
+  - No interval below zero: explanation (b) is not supported, and the benefit of mixing is attributed to the speech that it gives back.
+  - One of the two: reported per recogniser, no general claim.
+- Secondary: share of the benefit of the 75% mix that noise alone reaches, (WER(e) - WER(fill25)) / (WER(e) - WER(mix75)); `fill50` in the same way against the 50% mix; Whisper-large-v3; accuracy of the frozen tone classifiers on the new clips (boundaries from clean speech).
+- Control: `cfill25` against the clean recording. If the added noise also lowered WER there, the test could not be read as above.
+- Decoder check: the DPDFNet2 clips of the first 50 sentences are transcribed again and compared with the stored transcripts.
