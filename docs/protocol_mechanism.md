@@ -98,3 +98,16 @@ Written after M4 and M5 were known and before any result of joint training.
 
 - The advice to keep at least a quarter of the noisy signal rests on two recognisers. Whisper-large-v3 (half precision) now also transcribes the 25% and the 75% mix. No hypothesis; exploratory; reported whatever it shows. If its WER on the 75% mix is higher than on the noisy signal (interval above zero), the advice is limited to the other two recognisers.
 - The quantised Zipformer gives slightly different transcripts on different processors (22 of 200 clips differed in the M5 run, with 495 against 493 errors). The learned gates (J1) are transcribed on Kaggle, the stored 50% mix was transcribed elsewhere. The Zipformer therefore transcribes the clean, noisy, DPDFNet2 and mixed clips once more on a Kaggle machine. J1 is computed with the stored transcripts as registered; the comparison with the new ones is reported next to it. If the two disagree about the sign or about whether the interval excludes zero, J1 for the Zipformer is called unclear.
+
+## Amendment 5 (2026-12-24 05:16 UTC): the two halves of the 75% mix
+Written after M5 was known and before any result of amendments 3 and 4.
+
+Why: M5 added the noise of *another* sentence. The noise that comes back with the mix is the *original* noise. It is loudest exactly where the enhancer had most to remove, so it may cover the damage better than any other noise. M5 does not rule this out, and the abstract says that mixing helps through the speech that it gives back.
+
+- **Signals.** Noisy signal y = a x + r, with clean speech x (a: least squares) and noise r; e is the DPDFNet2 output. The 75% mix is 0.75 e + 0.25 a x + 0.25 r. New: `spk25` = 0.75 e + 0.25 a x (the mix without its noise; it needs the clean recording, so it is an analysis and not a method) and `noi25` = 0.75 e + 0.25 r (the mix without its speech). Same 2,000 clips, three recognisers.
+- **M6:** WER of `noi25` minus WER of the DPDFNet2 output, pooled over the 4 noise conditions, Zipformer and PhoWhisper-small (half precision), paired bootstrap by sentence, 95% interval.
+  - Not below zero in either: the original noise does not help on its own either, and the statement stays.
+  - Below zero in both: the statement is wrong as it stands. The paper then says that the original noise by itself undoes a part of the harm, and gives the share.
+  - Below zero in one: stated per recogniser, no general claim.
+- Reported next to it: `spk25` minus DPDFNet2 (what the speech brings), the 75% mix minus `spk25` (what its noise costs), Whisper-large-v3, results per condition. For the Zipformer the comparison is repeated with the DPDFNet2 transcripts made on Kaggle (amendment 4).
+- Expected: `spk25` far below DPDFNet2 and below the 75% mix; `noi25` above DPDFNet2.
