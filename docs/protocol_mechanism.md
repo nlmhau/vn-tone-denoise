@@ -31,3 +31,20 @@ Syllable boundaries: from clean speech (same window for every version of a sente
 - S3. STOI and wide-band PESQ for the HarmoChrono clips.
 - S4. Same words, two machines: reference syllables that an ASR system gets right on the noisy clip and wrong on the enhanced clip. Accuracy of the tone, onset, vowel and coda classifiers on exactly these syllables, noisy against enhanced.
 - M1 and M2 for GTCRN, HarmoChrono and the 50% mixes; dual view with GTCRN and HarmoChrono.
+
+## Amendment 1 (2026-12-24 03:50 UTC): reading tone and segments inside the recognisers
+Written after M1, M2 and M3 were computed (M1 met, M2 met, M3 not met) and before any encoder state was extracted.
+
+Why: an enhancer cannot add information about the speech, it can only make the information easier to use for a given listener. The tone classifier (64% in noise) is a much weaker listener than the recognisers. The two opposite directions could therefore reflect a weak against a strong listener instead of tone against words. Test: read tone, onset, vowel and coda from the recognisers' own encoder states.
+
+- **Recognisers and layers:** PhoWhisper-small (encoder layers 0, 2, 4, 6, 8, 10, 12), Whisper-large-v3 (layers 0, 8, 16, 24, 32), Zipformer (final encoder output of the int8 model used in the study). Layer 0 is the output of the convolutional front end.
+- **Probe:** multinomial logistic regression, one per target, on the encoder states averaged over three equal parts of the syllable and concatenated. Syllable boundaries come from clean speech, widened by 40 ms on each side. Features are standardised on the training folds. Settings are fixed here and not tuned: AdamW, 400 full-batch steps, learning rate 0.002 with linear decay to zero, weight decay 0.05.
+- **Training:** clean and noisy clips only (natural regime). Five-fold cross-validation over the 500 sentences; a VIVOS speaker is never split over folds, FLEURS sentences are split by sentence (seed 0). Every syllable is scored by a probe that saw neither its sentence nor, for VIVOS, its speaker. The 500 sentences are used for training here, which is acceptable because no setting is chosen and everything is reported; the paper says so.
+- Also at the final layer: probes trained with clean, noisy, GTCRN and DPDFNet2 clips (multi regime).
+- **M4** (final layer, natural regime, DPDFNet2 minus noisy, pooled over the 4 noise conditions, paired bootstrap by sentence, 95% interval), per recogniser and target: "helps" if the interval is above zero, "harms" if it is below zero, otherwise "unclear".
+  - Tone "helps" in all three recognisers: the tone gain is not limited to weak classifiers, and the main claim stands as it is.
+  - Tone "harms" in all three: the main claim is limited. Enhancement makes tone easier to read from the acoustic signal for a classifier without noise robustness, while the recognisers' own representation of tone gets worse. The abstract must say so.
+  - Anything else: reported per recogniser, and the main claim is limited to classifiers that work on acoustic features.
+  - Segments: the same calls. If they are harmed here although M2 showed no fall on log-mel input, the loss arises inside the recogniser.
+- Secondary: change for tone minus change for each segment at the final layer, in points; all layers as a curve; GTCRN, HarmoChrono and (PhoWhisper, Zipformer) the 50% mixes.
+- Check of the Zipformer extraction: a greedy search written on top of the extracted encoder output must reproduce the transcripts of sherpa-onnx on a sample of clips.
