@@ -13,12 +13,41 @@
 \label{tab:main}
 \footnotesize
 \input{tables/tab_main_en}
-\\[2pt]\parbox{\columnwidth}{\scriptsize 50\% mix: equal parts of DPDFNet2 output and noisy signal. $^{*}$Half-precision decoder; its noisy WER is within @@ points of the listed one.}
+\\[2pt]\parbox{\columnwidth}{\scriptsize 50\% mix: equal parts of DPDFNet2 output and noisy signal. $^{*}$Half-precision decoder; its noisy WER is within 0.7 points of the listed one.}
 \end{table}
 
-Fig.~\ref{fig:paradox} shows the effect of enhancement over all four noise conditions, and Table~\ref{tab:main} the values per condition. Noise lowers tone accuracy from 83.5\% to 64.0\%. Every enhancer wins back part of this loss: $+5.5$ points with GTCRN (95\% interval 4.7 to 6.3), $+11.9$ with DPDFNet2 (10.9 to 12.9) and $+10.2$ with HarmoChrono (9.4 to 11.0). The same signals raise WER for every recogniser. The increase ranges from $+2.0$ points (HarmoChrono, Zipformer) to $+12.0$ points (GTCRN, Whisper-large-v3), and all nine intervals lie above zero. H1 and H2 are confirmed. Resampling the 19 VIVOS speakers instead of the sentences also leaves every interval above zero. HarmoChrono, by far the largest enhancer, does the least harm, but it does not help either. With DPDFNet2, STOI \cite{taal2011stoi} and PESQ rise in all four conditions, so these quality measures give no warning of the loss.
+Fig.~\ref{fig:paradox} shows the effect of enhancement over all four noise conditions, and Table~\ref{tab:main} the values per condition. Noise lowers tone accuracy from 83.5\% to 64.0\%. Every enhancer wins back part of this loss: $+5.5$ points with GTCRN (95\% interval 4.7 to 6.3), $+11.9$ with DPDFNet2 (10.9 to 12.9) and $+10.2$ with HarmoChrono (9.4 to 11.0). The same signals raise WER for every recogniser. The increase ranges from $+2.0$ points (HarmoChrono, Zipformer) to $+12.0$ points (GTCRN, Whisper-large-v3), and all nine intervals lie above zero. H1 and H2 are confirmed. Resampling the 19 VIVOS speakers instead of the sentences also leaves every interval above zero. HarmoChrono, by far the largest enhancer, does the least harm, but it does not help either. With DPDFNet2 and HarmoChrono, STOI \cite{taal2011stoi} and PESQ rise in all four conditions, so these quality measures give no warning of the loss.
 
 The tone gain does not depend on how we measure it. Variant B, which has no pitch tracker, gains 1.4 points with GTCRN, 8.7 with DPDFNet2 and 5.4 with HarmoChrono. If syllable boundaries are aligned on the scored signal itself instead of the clean recording, variant C gains 5.3, 11.9 and 10.4 points. H1 was registered with an earlier and weaker classifier (33.2\% on noisy speech); it gained 9.2 points with GTCRN and 19.8 with DPDFNet2. The one exception is GTCRN in babble at 0\,dB, where variant C does not change ($+0.3$, $-0.8$ to $+1.5$). All six tones gain from all three enhancers (exploratory). The rarest tone, \vi{ngã}, stays the hardest: its recall is 52\% in clean speech, 27\% in noise and 38\% after DPDFNet2. In all three cases about a quarter of its syllables are taken for \vi{hỏi}, the tone it merges with in Southern speech \cite{brunelle2009tone}.
 
 \subsection{Recognisers lose words, not tones}
 Enhanced speech leads to more deletions and more substitutions. Within substituted syllables, errors in the onset, the vowel, the coda and the tone all become more frequent, for each of the nine pairs of enhancer and recogniser. The transcripts therefore contain more wrong tones, although the tones themselves have become clearer. An exploratory count explains why. Syllables in which \emph{only} the tone is wrong are rare, 0.3 to 1.0 per 100 words, and enhancement changes their number by at most 0.13 per 100 words. What increases is the number of syllables with a wrong consonant or vowel, by 1.1 to 7.3 per 100 words. Between one third and two thirds of these additional errors also carry a wrong tone. The recogniser loses the word, and the tone goes with it.
+
+\subsection{Matched training explains only a part}
+\begin{table}[t]
+\centering
+\caption{Controls. Accuracy (\%) on noisy speech and change in points after GTCRN (GT), DPDFNet2 (DP) and HarmoChrono (HC), four noise conditions pooled. In parentheses: the 95\% interval includes zero.}
+\label{tab:controls}
+\footnotesize
+\input{tables/tab_controls_en}
+\end{table}
+
+Table~\ref{tab:controls} shows both controls. The first asks whether the tone gain only reflects matched training. A classifier that has never seen enhanced speech still gains 9.3 points with DPDFNet2 (8.3 to 10.2) and 9.6 with HarmoChrono (8.8 to 10.4). GTCRN is the weak case. Its gain shrinks to 2.9 points, becomes a loss of 3.5 points in babble at 0\,dB, and is absent for variant B.
+
+The second control swaps the tone label for a segment label and keeps everything else. The four tasks differ in difficulty, so we divide each change by the accuracy that noise had taken away. With DPDFNet2, natural training and log-mel input, enhancement gives back 29\% of the loss for tone, 21\% for the vowel, 10\% for the coda and nothing for the onset ($-2$\%). Tone is ahead of each segment with each of the three enhancers, and all nine intervals lie above zero. With enhanced speech in training the onset recovers ($+5.7$ points with DPDFNet2). Its cues are thus not erased, but changed into a form that a listener used to natural speech cannot read. GTCRN is again the exception: onsets stay 1.5 points below their noisy level.
+
+\textbf{The same words.} The contrast holds within single words. Consider the 2,549 syllables that PhoWhisper gets right from the noisy signal and wrong after DPDFNet2. In exactly these syllables, tone accuracy rises by 9.8 points (7.1 to 12.6) and onset accuracy falls by 11.7 (9.3 to 14.0). Zipformer ($+5.9$ and $-11.9$) and Whisper-large-v3 ($+7.6$ and $-12.2$) show the same split.
+
+%%M4%%
+
+\subsection{Which signal should a system use?}
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{figs/fig_mix_en.pdf}
+\caption{Change relative to the noisy signal when the DPDFNet2 output is mixed with the noisy signal in different shares. Bands: 95\% intervals.}
+\label{fig:mix}
+\end{figure}
+
+The equal mix lowers WER against the noisy signal for both registered recognisers, by 0.5 points for Zipformer (0.3 to 0.8) and by 1.7 for PhoWhisper (1.3 to 2.1). H3 is confirmed. For Whisper-large-v3 the change is not clear ($-0.7$, $-2.1$ to $+0.7$). The mix also keeps a tone gain of 7.1 points. Fig.~\ref{fig:mix} varies the share of the enhanced signal. Tone accuracy rises steadily with it. WER stays at or below the level of the noisy signal up to a share of 75\% and jumps only when the last quarter of the original signal is removed. The 75\% mix is 10.4 points better in tone than the noisy signal, and its WER is not higher ($0.0$ points for Zipformer, $-0.8$ for PhoWhisper).
+
+We had also registered a \emph{dual view} as a possible method: classify the noisy and the enhanced recording and average the two outputs. It is not better than the enhanced recording alone ($-0.3$ points, $-0.7$ to $+0.1$), although it had looked better on the development set (84.0\% against 83.0\%). We do not propose it.

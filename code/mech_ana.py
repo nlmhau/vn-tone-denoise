@@ -41,7 +41,7 @@ for n in('tone_C_nat','tone_B_nat','tone_A_nat','tone_C_frozen'):
         T=pooled(OK[n,b]); v=bs(T['dpdfnet2'])-bs(T['noisy']); x=acc(T['dpdfnet2'])-acc(T['noisy']); say(f'{n:14s} boundaries {b:5s}',f(x,v),'(M1, primary)' if (n,b)==('tone_C_nat','clean') else '')
         if (n,b)==('tone_C_nat','clean'): J['M1']=dict(diff=x,ci=ci(v),met=ci(v)[0]>0); say('   ->','MET' if ci(v)[0]>0 else 'NOT MET')
 for s,m in [(f'{a} {b} dB',(d.noise==a).values&(d.snr==b).values) for a in('babble','env') for b in(0,5)]:
-    T=pooled(OK['tone_C_nat','clean'],m); say(f'  tone_C_nat {s}: noisy {acc(T["noisy"]):.1f} |',' | '.join(f'{p} {f(acc(T[p])-acc(T["noisy"]),bs(T[p])-bs(T["noisy"]))}' for p in('gtcrn','dpdfnet2','hc') if p in T))
+    T=pooled(OK['tone_C_nat','clean'],m); J.setdefault('M1_cond',{}).update({f'{s}|{p}':dict(noisy=acc(T['noisy']),diff=acc(T[p])-acc(T['noisy']),ci=ci(bs(T[p])-bs(T['noisy']))) for p in('gtcrn','dpdfnet2','hc') if p in T}); say(f'  tone_C_nat {s}: noisy {acc(T["noisy"]):.1f} |',' | '.join(f'{p} {f(acc(T[p])-acc(T["noisy"]),bs(T[p])-bs(T["noisy"]))}' for p in('gtcrn','dpdfnet2','hc') if p in T))
 say('\n######## M2: tone against segments. Share of the noise loss recovered = (enhanced - noisy)/(clean - noisy), %')
 for v in 'BC':
     for r in('nat','multi'):

@@ -125,3 +125,20 @@ Nguồn: `results/paper/asr_stats.json`, `tone_stats.json`, `speaker_stats.json`
 - **Gộp hỏi và ngã thành một lớp** không đổi mức tăng: GTCRN +5,6; DPDFNet2 +12,1; HarmoChrono +10,7.
 - **Lấy mẫu lại theo người nói** (19 người của VIVOS): cả 9 khoảng tin cậy của WER và cả 3 của thanh điệu vẫn trên 0.
 - **Riêng điều kiện nhiều người nói** (không trùng dữ liệu huấn luyện của HarmoChrono và PhoWhisper): cả 12 khoảng tin cậy vẫn cùng chiều.
+
+## 10. Thí nghiệm cơ chế: M1 và M2 đạt, M3 KHÔNG đạt [A cho hướng; tiêu chí ghi trước]
+Thiết kế: `protocol_mechanism.md`. Số: `results/mechanism/mech_stats.txt`, `mech_extra.txt`. Mã: `code/mech_ana.py`, `mech_extra.py`. Chạy trên Kaggle ngày 24/12/2026; dữ liệu đủ 260.139 dòng (33 điều kiện × 7.883 âm tiết).
+
+- **M1 (lệch điều kiện huấn luyện): đạt.** Bộ phân loại thanh C chưa từng thấy tiếng nói khử nhiễu vẫn tăng **+9,3 điểm [8,3; 10,2]** với DPDFNet2; HarmoChrono +9,6 [8,8; 10,4]; GTCRN chỉ +2,9 [2,1; 3,7] và **giảm** 3,5 điểm khi có tiếng nhiều người nói ở 0 dB. Biến thể B với GTCRN cũng giảm nhẹ (−0,8).
+- **M2 (thanh so với âm đoạn): đạt.** Biến thể B, huấn luyện tự nhiên, DPDFNet2 lấy lại 29% phần mất do nhiễu cho thanh, 21% cho nguyên âm, 10% cho âm cuối, −2% cho âm đầu. Hiệu "thanh trừ âm đoạn" đều có khoảng tin cậy trên 0 (âm đầu +31, nguyên âm +8, âm cuối +19 điểm phần trăm).
+  - Theo quy tắc đã ghi: nguyên âm (+3,7) và âm cuối (+1,4) **tăng nhẹ** ngay cả khi huấn luyện tự nhiên, nên **đặc tính âm học của âm đoạn không giải thích hết tác hại với ASR**. Bài phải nói rõ điều này.
+  - Âm đầu: không tăng khi huấn luyện tự nhiên, tăng trở lại khi huấn luyện đa điều kiện (+5,7), tức là chủ yếu do lệch điều kiện; riêng GTCRN vẫn âm (−1,5), tức là có mất thông tin.
+- **M3 (hai góc nhìn): KHÔNG đạt.** Trung bình xác suất của bản nhiễu và bản DPDFNet2: 75,1% so với 75,4% khi chỉ dùng DPDFNet2, hiệu −0,3 [−0,7; +0,1]. Trên tập phát triển thì có lợi (84,0 so với 83,0), nên nếu không chốt trước rất dễ kết luận sai. **Không đề xuất làm phương pháp.**
+
+Phân tích phụ (thăm dò, có ghi trước trong thiết kế):
+- **S1, tỷ lệ trộn:** độ đúng thanh tăng đều theo tỷ lệ tín hiệu đã khử (64,0; 67,5; 71,1; 74,4; 75,9 với 0, 25, 50, 75, 100%). WER không cao hơn tín hiệu nhiễu cho đến 75% và chỉ tăng vọt ở 100%. Trộn 75% giữ được +10,4 trong +11,9 điểm thanh điệu mà WER không tăng (Zipformer 0,0; PhoWhisper −0,8).
+- **S2:** PhoWhisper bản 16 bit cho mọi đoạn; chênh với bản int8 không quá 0,7 điểm trên tín hiệu nhiễu.
+- **S3:** STOI và PESQ của HarmoChrono tăng ở cả bốn điều kiện, giống DPDFNet2, trong khi WER tăng.
+- **S4, cùng một từ, hai "người nghe":** xét đúng các từ mà ASR nhận đúng trên bản nhiễu nhưng sai sau DPDFNet2. Ở các từ đó, độ đúng thanh **tăng** (Zipformer +5,9; PhoWhisper +9,8; Whisper-large +7,6) còn độ đúng âm đầu **giảm** khoảng 12 điểm ở cả ba.
+- **Theo loại phụ âm đầu** (huấn luyện tự nhiên, DPDFNet2): âm mũi −8,2; âm tắc −1,9; âm xát +7,0. Nhưng số từ ASR mất thêm trải đều trên mọi loại phụ âm (âm mũi chỉ hơn phần còn lại 0 đến 1,6 điểm), nên **không được viết rằng âm mũi giải thích WER tăng**.
+- Ghép DPDFNet2 với HarmoChrono cho +1,3 [1,0; 1,7] so với DPDFNet2 một mình (tìm ra sau khi xem kết quả, chỉ để gợi ý).
