@@ -12,7 +12,7 @@ def base(ax,x0=0):
     for s in('top','right','left'): ax.spines[s].set_visible(False)
 def fig1():
     rows=[('gtcrn','GTCRN'),('dpdfnet2','DPDFNet2'),('hc','HarmoChrono'),('mix50',L('DPDFNet2, 50% mix','DPDFNet2, trộn 50%')),('mix50hc',L('HarmoChrono, 50% mix','HarmoChrono, trộn 50%'))]; Y=[4.6,3.6,2.6,1.2,.2]
-    f,(a,b)=plt.subplots(1,2,figsize=(3.5,2.1),sharey=True,gridspec_kw=dict(wspace=.07,width_ratios=[1,1.12]))
+    f,(a,b)=plt.subplots(1,2,figsize=(3.5,1.95),sharey=True,gridspec_kw=dict(wspace=.07,width_ratios=[1,1.12]))
     for (p,n),y in zip(rows,Y):
         t=T['C|clean|pooled|'+p]; pts(a,t['diff'],y,t['lo'],t['hi'],COL['tone'],'D',4)
         for k,(m,dy) in enumerate((('zipformer',.24),('pho',0),('large',-.24))): r=pick(m,p); pts(b,r['diff'],y+dy,r.lo,r.hi,COL[m],MK[m])
@@ -30,7 +30,7 @@ def fig2():
     for a,k,n in(('PhoWhisper fp16','pho','PhoWhisper WER'),('zipformer','zipformer','Zipformer WER')): r=[asr(a,p) for p in P]; S.append((COL[k],MK[k],[0]+[x['diff'] for x in r],[0]+[x.lo for x in r],[0]+[x.hi for x in r],n))
     LF=ROOT+'/results/mechanism/large75_stats.json'         # amendment 4: the 25% and 75% mixes with Whisper-large-v3
     if os.path.exists(LF): q=json.load(open(LF))['Whisper-large-v3']; r=[q[f'{p} - noisy'] for p in P]; S.append((COL['large'],MK['large'],[0]+[x['diff'] for x in r],[0]+[x['ci'][0] for x in r],[0]+[x['ci'][1] for x in r],'Whisper-large-v3 WER'))
-    f,a=plt.subplots(figsize=(3.5,1.75)); a.axhline(0,color=MUTE,lw=.8,ls=(0,(6,4)),zorder=1); a.grid(axis='y',color=GRID,lw=.5,zorder=0); a.set_axisbelow(True)
+    f,a=plt.subplots(figsize=(3.5,1.65)); a.axhline(0,color=MUTE,lw=.8,ls=(0,(6,4)),zorder=1); a.grid(axis='y',color=GRID,lw=.5,zorder=0); a.set_axisbelow(True)
     for c,m,y,lo,hi,n in S: a.fill_between(X,lo,hi,color=c,alpha=.14,lw=0,zorder=2); a.plot(X,y,color=c,lw=1.5,marker=m,ms=4.4,mec='white',mew=.5,zorder=3,label=n)
     for s in('top','right','left'): a.spines[s].set_visible(False)
     a.set_xticks(X); a.set_xticklabels([f'{x}%' for x in X]); a.set_xlim(-3,103); a.set_xlabel(L('Share of the enhanced signal in the mix','Tỷ lệ tín hiệu đã khử nhiễu trong bản trộn'),fontsize=7.6); a.set_ylabel(L('Change (points)','Thay đổi (điểm)'),fontsize=7.6); a.legend(loc='upper left',frameon=False,fontsize=6.8,handlelength=1.8,labelspacing=.3,borderpad=0)
