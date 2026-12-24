@@ -16,7 +16,7 @@ Nguồn: trang theo dõi hạn nộp của bên thứ ba và kết quả tìm ki
 
 ## Tên tạm
 *Clearer Tones, Worse Transcripts: What Neural Speech Enhancement Does to Vietnamese Speech*
-Thanh điệu rõ hơn, nhận dạng kém hơn: khử nhiễu bằng mạng nơ-ron làm gì với tiếng nói tiếng Việt
+Thanh điệu rõ hơn, nhận dạng kém hơn: tác động của khử nhiễu bằng mạng nơ-ron lên tiếng nói tiếng Việt
 
 ## Khẳng định và bằng chứng
 | # | Khẳng định | Bằng chứng | Loại |
