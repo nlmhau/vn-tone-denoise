@@ -32,7 +32,6 @@ DPDFNet2, 50\% mix)	docs/protocol_500.md
 50\% mix: equal parts	caption
 the 95\% interval includes zero	caption
 Bands: 95\% intervals	caption
-in environmental noise at 0\,dB	caption, code/paper_example.py
 In babble at 0\,dB variant C	condition name
 up to a share of 75\%	condition name, checked with the 75% mix
 The 75\% mix is	condition name

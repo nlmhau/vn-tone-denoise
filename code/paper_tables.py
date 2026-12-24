@@ -50,6 +50,20 @@ def joint():
     s.append('\\midrule'); s.append(L('\\multicolumn{7}{@{}l}{\\emph{PhoWhisper, tuned on}}','\\multicolumn{7}{@{}l}{\\emph{PhoWhisper, tinh chỉnh trên}}')+'\\\\')
     for k,n in(('own ftn',L('(iii) clean, noisy','(iii) sạch, nhiễu')),('own fte',L('(iv) clean, noisy, DP','(iv) sạch, nhiễu, DP')),('own jfull',L('(v) clean, own gate','(v) sạch, cổng riêng'))): s.append(n+' & '+' & '.join(c(k,p) for p in('clean','noisy','dpdfnet2','mix50','jfull'))+' & --\\\\')
     t=J['tone_C']['acc']; s.append('\\midrule'); s.append(L('Tone accuracy (C)','Độ đúng thanh (C)')+f" & {dec(T['C|clean|pooled|clean']['acc'])} & "+' & '.join(dec(t[p]) for p in('noisy','dpdfnet2','mix50','jgate','jtone'))+'\\\\'); s.append('\\bottomrule\\end{tabular}'); write('tab_joint','\n'.join(s)+'\n')
+def rep():
+    # replication (docs/protocol_replication.md): change against the noisy signal (ViMD with added noise, all recordings and by region) or against the unprocessed recording (low estimated SNR, nothing added); tone = frozen classifier C; a value whose 95% interval includes zero is in parentheses
+    J=json.load(open(RS)); z=lambda x:dec(0.) if round(x,1)==0 else sg(x); c=lambda r:z(r['diff']) if r['lo']>0 or r['hi']<0 else f"({z(r['diff'])})"; n=J['list']
+    s=['\\begin{tabular}{@{}l@{\\hspace{5pt}}c@{\\hspace{4pt}}c@{\\hspace{8pt}}c@{\\hspace{4pt}}c@{\\hspace{4pt}}c@{\\hspace{8pt}}c@{\\hspace{4pt}}c@{\\hspace{4pt}}c@{}}\\toprule',L(' & \\multicolumn{2}{c}{Tone (C)} & \\multicolumn{3}{c}{WER, Zipformer} & \\multicolumn{3}{c}{WER, PhoWhisper}','& \\multicolumn{2}{c}{Thanh (C)} & \\multicolumn{3}{c}{WER, Zipformer} & \\multicolumn{3}{c}{WER, PhoWhisper}')+'\\\\ \\cmidrule(r{6pt}){2-3}\\cmidrule(r{6pt}){4-6}\\cmidrule{7-9}',L('Recordings','Bản ghi')+' & GT & DP & GT & DP & 50\\% & GT & DP & 50\\%\\\\ \\midrule']
+    row=lambda lab,t,w: lab+' & '+' & '.join([c(J[t%p]) for p in('gtcrn','dpdfnet2')]+[c(J[w%(a,p)]) for a in('Zipformer','PhoWhisper') for p in('gtcrn','dpdfnet2','mix50')])+'\\\\'
+    s.append(L('\\multicolumn{9}{@{}l}{\\emph{ViMD, noise added}}','\\multicolumn{9}{@{}l}{\\emph{ViMD, thêm nhiễu}}')+'\\\\')
+    for sc,lab in(('all',L('All','Tất cả')),('North',L('North','Bắc')),('Central',L('Central','Trung')),('South',L('South','Nam'))):
+        k=sum(v['recordings'] for v in n['regions'].values()) if sc=='all' else n['regions'][sc]['recordings']; s.append(row(f'{lab} ({k})',f'R|tone|C|acc|{sc}|pooled|%s',f'R|wer|%s|err|{sc}|pooled|%s'))
+    s.append('\\midrule'); s.append(L('\\multicolumn{9}{@{}l}{\\emph{Low estimated SNR, nothing added}}','\\multicolumn{9}{@{}l}{\\emph{SNR ước lượng thấp, không thêm nhiễu}}')+'\\\\')
+    for src,lab in(('NV','ViMD'),('NF','FLEURS')): s.append(row(f"{lab} ({n['chosen'][src]})",f'{src}|tone|C|acc|%s',f'{src}|wer|%s|err|%s'))
+    s.append('\\bottomrule\\end{tabular}'); write('tab_rep','\n'.join(s)+'\n')
+RS=ROOT+'/results/replication/rep_stats.json'
+if len(sys.argv)>5: RS=sys.argv[5]
+if os.path.exists(RS): rep()
 JS=ROOT+'/results/mechanism/joint_stats.json'
 if len(sys.argv)>4: JS=sys.argv[4]
 if os.path.exists(JS): joint()
