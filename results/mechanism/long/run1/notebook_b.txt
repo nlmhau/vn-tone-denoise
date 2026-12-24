@@ -1,0 +1,95 @@
+[    16s] pieces of the training clips 16 ready made | stage all shard 0 of 1
+[    18s] files identical to the ones used for the main results: {'model_A_cw0_w128.pt': True, 'model_B_cw0_w128.pt': True, 'model_C_cw0_w128.pt': True, 'encoder-epoch-12-avg-8.int8.onnx': True, 'decoder-epoch-12-avg-8.onnx': True, 'joiner-epoch-12-avg-8.int8.onnx': True, 'tokens.txt': True, 'dpdfnet2.onnx': True, 'tone_B_nat': True}
+[    18s] audio parts 10
+[12:54:10 gpu1] training clips 6795 dev 238 hours 12.86
+[12:54:10 gpu0] training clips 6795 dev 238 hours 12.86
+[12:54:10 gpu1] log-mel against the Whisper extractor, largest difference 1.0132789611816406e-05
+[12:54:10 gpu0] log-mel against the Whisper extractor, largest difference 1.0132789611816406e-05
+[12:55:50 gpu1] own greedy decoder with cache: same transcript as the library routine on 200 of 200 clips
+[12:55:50 gpu1] own greedy decoder without cache: same transcript as the library routine on 198 of 200 clips
+[12:56:10 gpu1] enhanced training clips ready
+[12:56:12 gpu1] late two streams with the same signal: largest difference of the logits from the single-stream model 8.279085159301758e-05 | parameters 241736448
+[12:56:14 gpu0] own greedy decoder with cache: same transcript as the library routine on 200 of 200 clips
+[12:56:14 gpu0] own greedy decoder without cache: same transcript as the library routine on 198 of 200 clips
+[12:56:17 gpu0] enhanced training clips ready
+[12:56:19 gpu0] dual two streams with the same signal: largest difference of the logits from the single-stream model 5.7220458984375e-05 | parameters 241919232
+[12:56:51 gpu0] dual dev loss before training {'clean': {'asr': 0.113, 'vivos': 0.009, 'fleurs': 0.318}, 'pair': {'asr': 0.647, 'vivos': 0.585, 'fleurs': 0.769}, 'nn': {'asr': 0.511, 'vivos': 0.392, 'fleurs': 0.746}}
+[12:57:10 gpu1] late dev loss before training {'clean': {'asr': 0.113, 'vivos': 0.009, 'fleurs': 0.318}, 'pair': {'asr': 0.484, 'vivos': 0.379, 'fleurs': 0.691}, 'nn': {'asr': 0.511, 'vivos': 0.392, 'fleurs': 0.746}}
+[12:57:13 gpu0] dual update 10 loss [0.437, 0.0] s per update 5.95 scale 4096.0
+[12:57:50 gpu1] late update 10 loss [0.369, 0.0] s per update 11.99 scale 4096.0
+[12:58:39 gpu0] dual update 50 loss [0.447, 0.0] s per update 2.91 scale 4096.0
+[13:00:31 gpu1] late update 50 loss [0.367, 0.0] s per update 5.61 scale 4096.0
+[13:04:05 gpu0] dual update 200 loss [0.336, 0.0] s per update 2.35 scale 4096.0
+[13:10:39 gpu1] late update 200 loss [0.279, 0.0] s per update 4.44 scale 4096.0
+[13:11:16 gpu0] dual update 400 loss [0.263, 0.0] s per update 2.25 scale 4096.0
+[13:18:28 gpu0] dual update 600 loss [0.2, 0.0] s per update 2.22 scale 4096.0
+[13:24:10 gpu1] late update 400 loss [0.225, 0.0] s per update 4.25 scale 4096.0
+[13:25:42 gpu0] dual update 800 loss [0.187, 0.0] s per update 2.21 scale 4096.0
+[13:32:52 gpu0] dual update 1000 loss [0.105, 0.0] s per update 2.2 scale 4096.0
+[13:37:39 gpu1] late update 600 loss [0.173, 0.0] s per update 4.18 scale 4096.0
+[13:40:03 gpu0] dual update 1200 loss [0.119, 0.0] s per update 2.19 scale 4096.0
+[13:47:12 gpu0] dual update 1400 loss [0.078, 0.0] s per update 2.18 scale 4096.0
+[13:51:10 gpu1] late update 800 loss [0.151, 0.0] s per update 4.15 scale 4096.0
+[13:54:21 gpu0] dual update 1600 loss [0.066, 0.0] s per update 2.18 scale 4096.0
+[14:01:28 gpu0] dual update 1800 loss [0.034, 0.0] s per update 2.17 scale 4096.0
+[14:04:38 gpu1] late update 1000 loss [0.074, 0.0] s per update 4.13 scale 4096.0
+[14:08:37 gpu0] dual update 2000 loss [0.042, 0.0] s per update 2.17 scale 8192.0
+[14:09:10 gpu0] dual dev loss after 2000 {'clean': {'asr': 0.098, 'vivos': 0.023, 'fleurs': 0.246}, 'pair': {'asr': 0.389, 'vivos': 0.342, 'fleurs': 0.481}, 'nn': {'asr': 0.442, 'vivos': 0.393, 'fleurs': 0.539}}
+[14:16:17 gpu0] dual update 2200 loss [0.032, 0.0] s per update 2.18 scale 8192.0
+[14:18:06 gpu1] late update 1200 loss [0.091, 0.0] s per update 4.11 scale 4096.0
+[14:23:25 gpu0] dual update 2400 loss [0.022, 0.0] s per update 2.18 scale 8192.0
+[14:30:33 gpu0] dual update 2600 loss [0.02, 0.0] s per update 2.18 scale 8192.0
+[14:31:28 gpu1] late update 1400 loss [0.053, 0.0] s per update 4.1 scale 4096.0
+[14:37:39 gpu0] dual update 2800 loss [0.018, 0.0] s per update 2.17 scale 8192.0
+[14:44:46 gpu0] dual update 3000 loss [0.021, 0.0] s per update 2.17 scale 8192.0
+[14:44:51 gpu1] late update 1600 loss [0.05, 0.0] s per update 4.09 scale 4096.0
+[14:51:52 gpu0] dual update 3200 loss [0.017, 0.0] s per update 2.17 scale 8192.0
+[14:58:11 gpu1] late update 1800 loss [0.028, 0.0] s per update 4.08 scale 4096.0
+[14:58:58 gpu0] dual update 3400 loss [0.007, 0.0] s per update 2.17 scale 8192.0
+[15:06:04 gpu0] dual update 3600 loss [0.009, 0.0] s per update 2.16 scale 8192.0
+[15:11:30 gpu1] late update 2000 loss [0.032, 0.0] s per update 4.07 scale 8192.0
+[15:12:31 gpu1] late dev loss after 2000 {'clean': {'asr': 0.096, 'vivos': 0.021, 'fleurs': 0.244}, 'pair': {'asr': 0.325, 'vivos': 0.252, 'fleurs': 0.469}, 'nn': {'asr': 0.373, 'vivos': 0.298, 'fleurs': 0.52}}
+[15:13:09 gpu0] dual update 3800 loss [0.006, 0.0] s per update 2.16 scale 8192.0
+[15:20:13 gpu0] dual update 4000 loss [0.006, 0.0] s per update 2.16 scale 16384.0
+[15:20:46 gpu0] dual dev loss after 4000 {'clean': {'asr': 0.1, 'vivos': 0.023, 'fleurs': 0.251}, 'pair': {'asr': 0.404, 'vivos': 0.355, 'fleurs': 0.499}, 'nn': {'asr': 0.471, 'vivos': 0.415, 'fleurs': 0.582}}
+[15:26:02 gpu1] late update 2200 loss [0.021, 0.0] s per update 4.1 scale 8192.0
+[15:31:20 gpu0] dual trained and scored in 9306 s
+[15:32:01 gpu0] ftm dev loss before training {'clean': {'asr': 0.113, 'vivos': 0.009, 'fleurs': 0.318}, 'noisy': {'asr': 0.511, 'vivos': 0.392, 'fleurs': 0.746}, 'dpdfnet2': {'asr': 0.844, 'vivos': 0.794, 'fleurs': 0.942}, 'mix50': {'asr': 0.478, 'vivos': 0.374, 'fleurs': 0.683}}
+[15:32:22 gpu0] ftm update 10 loss [0.391, 0.0] s per update 6.25 scale 4096.0
+[15:33:46 gpu0] ftm update 50 loss [0.366, 0.0] s per update 2.93 scale 4096.0
+[15:39:10 gpu0] ftm update 200 loss [0.284, 0.0] s per update 2.35 scale 4096.0
+[15:39:43 gpu1] late update 2400 loss [0.016, 0.0] s per update 4.1 scale 8192.0
+[15:46:20 gpu0] ftm update 400 loss [0.234, 0.0] s per update 2.25 scale 4096.0
+[15:53:02 gpu1] late update 2600 loss [0.013, 0.0] s per update 4.09 scale 8192.0
+[15:53:29 gpu0] ftm update 600 loss [0.18, 0.0] s per update 2.22 scale 4096.0
+[16:00:42 gpu0] ftm update 800 loss [0.154, 0.0] s per update 2.2 scale 4096.0
+[16:06:19 gpu1] late update 2800 loss [0.01, 0.0] s per update 4.08 scale 8192.0
+[16:07:51 gpu0] ftm update 1000 loss [0.077, 0.0] s per update 2.19 scale 4096.0
+[16:15:01 gpu0] ftm update 1200 loss [0.097, 0.0] s per update 2.18 scale 4096.0
+[16:19:36 gpu1] late update 3000 loss [0.01, 0.0] s per update 4.08 scale 8192.0
+[16:22:07 gpu0] ftm update 1400 loss [0.055, 0.0] s per update 2.18 scale 4096.0
+[16:29:15 gpu0] ftm update 1600 loss [0.056, 0.0] s per update 2.17 scale 4096.0
+[16:32:51 gpu1] late update 3200 loss [0.009, 0.0] s per update 4.07 scale 8192.0
+[16:36:21 gpu0] ftm update 1800 loss [0.026, 0.0] s per update 2.17 scale 4096.0
+[16:43:29 gpu0] ftm update 2000 loss [0.035, 0.0] s per update 2.16 scale 8192.0
+[16:44:12 gpu0] ftm dev loss after 2000 {'clean': {'asr': 0.099, 'vivos': 0.02, 'fleurs': 0.256}, 'noisy': {'asr': 0.377, 'vivos': 0.304, 'fleurs': 0.522}, 'dpdfnet2': {'asr': 0.669, 'vivos': 0.649, 'fleurs': 0.708}, 'mix50': {'asr': 0.341, 'vivos': 0.267, 'fleurs': 0.485}}
+[16:46:07 gpu1] late update 3400 loss [0.005, 0.0] s per update 4.06 scale 8192.0
+[16:51:18 gpu0] ftm update 2200 loss [0.022, 0.0] s per update 2.18 scale 8192.0
+[16:58:25 gpu0] ftm update 2400 loss [0.018, 0.0] s per update 2.18 scale 8192.0
+[16:59:23 gpu1] late update 3600 loss [0.005, 0.0] s per update 4.06 scale 8192.0
+[17:05:32 gpu0] ftm update 2600 loss [0.014, 0.0] s per update 2.17 scale 8192.0
+[17:12:37 gpu0] ftm update 2800 loss [0.011, 0.0] s per update 2.17 scale 8192.0
+[17:12:38 gpu1] late update 3800 loss [0.003, 0.0] s per update 4.05 scale 8192.0
+[17:19:42 gpu0] ftm update 3000 loss [0.011, 0.0] s per update 2.17 scale 8192.0
+[17:25:52 gpu1] late update 4000 loss [0.004, 0.0] s per update 4.05 scale 16384.0
+[17:26:47 gpu0] ftm update 3200 loss [0.01, 0.0] s per update 2.16 scale 8192.0
+[17:26:53 gpu1] late dev loss after 4000 {'clean': {'asr': 0.099, 'vivos': 0.023, 'fleurs': 0.249}, 'pair': {'asr': 0.339, 'vivos': 0.261, 'fleurs': 0.491}, 'nn': {'asr': 0.388, 'vivos': 0.311, 'fleurs': 0.538}}
+[17:33:53 gpu0] ftm update 3400 loss [0.005, 0.0] s per update 2.16 scale 8192.0
+[17:39:07 gpu1] late trained and scored in 16997 s
+[17:40:58 gpu0] ftm update 3600 loss [0.005, 0.0] s per update 2.16 scale 8192.0
+[17:48:03 gpu0] ftm update 3800 loss [0.004, 0.0] s per update 2.16 scale 8192.0
+[17:55:07 gpu0] ftm update 4000 loss [0.004, 0.0] s per update 2.16 scale 16384.0
+[17:55:51 gpu0] ftm dev loss after 4000 {'clean': {'asr': 0.103, 'vivos': 0.023, 'fleurs': 0.26}, 'noisy': {'asr': 0.399, 'vivos': 0.322, 'fleurs': 0.551}, 'dpdfnet2': {'asr': 0.726, 'vivos': 0.709, 'fleurs': 0.759}, 'mix50': {'asr': 0.355, 'vivos': 0.276, 'fleurs': 0.511}}
+[18:06:23 gpu0] ftm trained and scored in 9304 s
+[ 18886s] exit codes [0, 0, 0, 0, 0, 0]
+[ 18886s] packed joint_results.zip 342 KB | done
