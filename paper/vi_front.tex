@@ -15,7 +15,7 @@ Chúng tôi bắt đầu từ nghi ngờ này và thấy điều ngược lại.
 \begin{itemize}
 \item Phép đo đồng thời việc nhận thanh điệu và ASR trên cùng tín hiệu đã khử nhiễu: 500 câu tiếng Việt, ba mô hình khử nhiễu, ba hệ nhận dạng. Theo hiểu biết của chúng tôi, các nghiên cứu trước chỉ đo một trong hai.
 \item Các phép đối chứng để định vị tác động: bộ phân loại thanh chưa từng thấy tiếng nói khử nhiễu, các bộ phân loại tương ứng cho âm đầu, nguyên âm và âm cuối, và các bộ dò bên trong hệ nhận dạng.
-\item %%CONTRIB3%%
+\item Hướng dẫn thực hành: hệ nhận dạng cần giữ lại bao nhiêu tín hiệu nhiễu, và phần nào trong đó có ích.
 \end{itemize}
 Các giả thuyết chính và mọi tiêu chí kết luận được viết ra trước khi tính kết quả kiểm tra tương ứng.
 
@@ -31,7 +31,7 @@ Tập kiểm tra gồm 500 câu đọc (7.977 từ): 350 câu từ phần kiểm
 Chúng tôi dùng ba mô hình khử nhiễu đúng như bản phát hành, không tinh chỉnh: GTCRN \cite{rong2024gtcrn} (0,05 triệu tham số), DPDFNet2 \cite{rika2025dpdfnet} (2,5 triệu) và HarmoChrono \cite{harmochrono2026} (11,5 triệu). Chúng tôi cũng thử trộn đều tín hiệu đã khử nhiễu với tín hiệu nhiễu, tức là observation adding \cite{iwamoto2022artifacts} với tỷ lệ cố định 50\%. Tỷ lệ này được chọn trong một thí nghiệm thử trên các câu khác.
 
 \subsection{Các hệ nhận dạng}
-Chúng tôi dùng một Zipformer transducer tiếng Việt \cite{yao2024zipformer} của dự án VietASR \cite{zhuo2025vietasr}, huấn luyện trên khoảng 70.000 giờ; PhoWhisper-small \cite{le2024phowhisper}, bản Whisper tinh chỉnh trên 844 giờ tiếng Việt; và Whisper-large-v3 đa ngữ \cite{radford2023whisper}. Cả ba được dùng đúng như bản phát hành; chỉ phần huấn luyện chung ở mục~\ref{sec:controls} thay đổi PhoWhisper. WER tính trên văn bản chữ thường, bỏ dấu câu. Mỗi từ viết rời trong tiếng Việt là một âm tiết, nên chúng tôi còn căn văn bản nhận dạng với văn bản chuẩn và đếm lỗi ở âm đầu, nguyên âm, âm cuối và thanh của các âm tiết bị nhận sai.
+Chúng tôi dùng một Zipformer transducer tiếng Việt \cite{yao2024zipformer} của dự án VietASR \cite{zhuo2025vietasr}, huấn luyện trên khoảng 70.000 giờ; PhoWhisper-small \cite{le2024phowhisper}, bản Whisper tinh chỉnh trên 844 giờ tiếng Việt; và Whisper-large-v3 đa ngữ \cite{radford2023whisper}. Cả ba được dùng đúng như bản phát hành\ifjoint; chỉ phần huấn luyện chung ở mục~\ref{sec:controls} thay đổi PhoWhisper\fi. WER tính trên văn bản chữ thường, bỏ dấu câu. Mỗi từ viết rời trong tiếng Việt là một âm tiết, nên chúng tôi còn căn văn bản nhận dạng với văn bản chuẩn và đếm lỗi ở âm đầu, nguyên âm, âm cuối và thanh của các âm tiết bị nhận sai.
 
 \subsection{Bộ phân loại thanh điệu}
 \label{sec:tone}
@@ -39,7 +39,7 @@ Kết quả ASR không phải thước đo tốt cho dấu hiệu của thanh, v
 
 Dữ liệu huấn luyện gồm 5.195 câu (82.060 âm tiết) của VIVOS (40 người nói) và FLEURS. Không câu nào và không người nói VIVOS nào trùng với tập kiểm tra; FLEURS không có nhãn người nói. Mọi câu huấn luyện đều có bản sạch, và một phần ba có thêm bản nhiễu, bản khử bằng GTCRN và bản khử bằng DPDFNet2. HarmoChrono và các bản trộn không bao giờ có trong huấn luyện. Cấu hình được chọn trên 850 câu phát triển. Nhiễu dùng để huấn luyện được rút lại từ cùng các lớp ESC-50 và cùng các bản ghi FLEURS như nhiễu của tập kiểm tra. Nếu có ảnh hưởng thì điều này có lợi cho tín hiệu nhiễu. Sau đó ba mô hình được chốt và tập kiểm tra (7.883 âm tiết mỗi điều kiện) được chấm một lần. Luôn đoán thanh phổ biến nhất chỉ đúng 25,9\%.
 
-\subsection{Đối chứng và huấn luyện chung}
+\subsection{Đối chứng\ifjoint{} và huấn luyện chung\fi}
 \label{sec:controls}
 \textbf{Lệch điều kiện huấn luyện.} Bộ phân loại đã chốt từng thấy tiếng nói khử nhiễu khi huấn luyện; các hệ ASR, theo những gì tác giả của chúng công bố, thì chưa. Vì vậy chúng tôi huấn luyện lại đúng các bộ phân loại đó chỉ trên tiếng nói sạch và nhiễu. Chúng tôi gọi đây là chế độ \emph{tự nhiên}, và chế độ ban đầu là \emph{đa điều kiện}.
 
@@ -49,7 +49,7 @@ Dữ liệu huấn luyện gồm 5.195 câu (82.060 âm tiết) của VIVOS (40 
 
 \textbf{Chèn nhiễu.} Trộn lại tín hiệu nhiễu sẽ trả lại cả tiếng nói lẫn nhiễu. Để tách hai thứ này, chúng tôi cộng vào đầu ra của DPDFNet2 phần nhiễu của \emph{một câu khác}, ở đúng mức mà nhiễu có trong bản trộn 75\%. Phần nhiễu này không chứa gì của câu đang xét. Nó có thể che méo và khoảng lặng, nhưng không thể khôi phục tiếng nói.
 
-\textbf{Huấn luyện chung.} Không hệ nhận dạng nào ở trên được huấn luyện cùng một mô hình khử nhiễu. Chúng tôi làm việc này với PhoWhisper-small. Một \emph{cổng trộn}, là mạng tích chập nhỏ (0,18 triệu tham số), đặt tỷ lệ của đầu ra DPDFNet2 cho từng khung 10\,ms và từng dải mel. Trước khi huấn luyện, nó đúng bằng bản trộn 50\%. Chúng tôi huấn luyện (i) chỉ cổng trộn, qua hệ nhận dạng giữ cố định, với hàm mất mát nhận dạng; (ii) như trên, thêm hàm mất mát của một bộ phân loại thanh dùng log-mel; (iii) chỉ hệ nhận dạng, trên tiếng nói sạch và nhiễu; (iv) chỉ hệ nhận dạng, trên tiếng nói sạch, nhiễu và đã khử nhiễu; (v) cả cổng trộn và hệ nhận dạng cùng lúc. Mỗi lần huấn luyện gồm 1.000 bước, mỗi bước 16 đoạn, lấy từ 4.881 câu huấn luyện và các bản ghi nhiễu không có trong tập kiểm tra. Không thiết lập nào được dò tìm.
+\ifjoint \textbf{Huấn luyện chung.} Không hệ nhận dạng nào ở trên được huấn luyện cùng một mô hình khử nhiễu. Chúng tôi làm việc này với PhoWhisper-small. Một \emph{cổng trộn}, là mạng tích chập nhỏ (0,18 triệu tham số), đặt tỷ lệ của đầu ra DPDFNet2 cho từng khung 10\,ms và từng dải mel. Trước khi huấn luyện, nó đúng bằng bản trộn 50\%. Chúng tôi huấn luyện (i) chỉ cổng trộn, qua hệ nhận dạng giữ cố định, với hàm mất mát nhận dạng; (ii) như trên, thêm hàm mất mát của một bộ phân loại thanh dùng log-mel; (iii) chỉ hệ nhận dạng, trên tiếng nói sạch và nhiễu; (iv) chỉ hệ nhận dạng, trên tiếng nói sạch, nhiễu và đã khử nhiễu; (v) cả cổng trộn và hệ nhận dạng cùng lúc. Mỗi lần huấn luyện gồm 1.000 bước, mỗi bước 16 đoạn, lấy từ 4.881 câu huấn luyện và các bản ghi nhiễu không có trong tập kiểm tra. Không thiết lập nào được dò tìm.\fi
 
 \subsection{Thống kê và chốt trước}
 Mọi hiệu số đều ghép cặp theo câu. Khoảng tin cậy 95\% tính bằng bootstrap theo câu (5.000 lần lấy mẫu lại) \cite{bisani2004bootstrap}. ``Gộp'' nghĩa là tính trên cả bốn điều kiện nhiễu. Sau một thí nghiệm thử trên 73 câu khác, chúng tôi viết bản thiết kế với ba giả thuyết trước khi chạy tập kiểm tra: khử nhiễu làm tăng độ đúng thanh điệu (H1), khử nhiễu làm tăng WER của Zipformer và PhoWhisper (H2), và trộn đều làm giảm WER (H3). Whisper-large-v3, bộ phân loại thanh hiện tại, HarmoChrono và toàn bộ mục~\ref{sec:controls} được bổ sung sau. Mỗi phần bổ sung có bản kế hoạch viết trước khi có kết quả của nó. Phân tích không có kế hoạch như vậy được gọi là thăm dò.

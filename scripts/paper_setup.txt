@@ -28,3 +28,4 @@ up to a share of 75\%	condition name, checked with the 75% mix
 The 75\% mix is	condition name
 (0.18\,M weights)	docs/protocol_mechanism.md, amendment 3 (177,008)
 made from 4,881 training sentences	docs/protocol_mechanism.md, amendment 3
+in noise at 0 and 5\,dB, with three enhancers	docs/protocol_500.md

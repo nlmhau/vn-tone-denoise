@@ -15,7 +15,7 @@ Our contributions are as follows.
 \begin{itemize}
 \item A joint measurement of tone recognition and ASR on the same enhanced signals: 500 Vietnamese sentences, three enhancers, three recognisers. To our knowledge, earlier studies measure one or the other.
 \item Controls that locate the effect: tone classifiers that never see enhanced speech, matched classifiers for onset, vowel and coda, and probes inside the recognisers.
-\item %%CONTRIB3%%
+\item Practical guidance: how much of the noisy signal a recogniser needs, and what in it helps.
 \end{itemize}
 The main hypotheses and all decision rules were written down before the corresponding test results were computed.
 
@@ -31,7 +31,7 @@ The test set has 500 read sentences (7,977 words): 350 from the test part of VIV
 We use three enhancers as released, without fine-tuning: GTCRN \cite{rong2024gtcrn} (0.05\,M parameters), DPDFNet2 \cite{rika2025dpdfnet} (2.5\,M) and HarmoChrono \cite{harmochrono2026} (11.5\,M). We also test an equal mix of the enhanced and the noisy signal, that is, observation adding \cite{iwamoto2022artifacts} with a fixed weight of 50\%. The weight was chosen in a pilot on other sentences.
 
 \subsection{Speech recognisers}
-We use a Vietnamese Zipformer transducer \cite{yao2024zipformer} from the VietASR project \cite{zhuo2025vietasr}, trained on about 70,000 hours; PhoWhisper-small \cite{le2024phowhisper}, a Whisper model tuned on 844 hours of Vietnamese; and the multilingual Whisper-large-v3 \cite{radford2023whisper}. All are used as released; only the joint training of Section~\ref{sec:controls} changes PhoWhisper. WER is computed on lower-cased text without punctuation. A written Vietnamese word unit is one syllable, so we also align each transcript with its reference and count errors in the onset, vowel, coda and tone of substituted syllables.
+We use a Vietnamese Zipformer transducer \cite{yao2024zipformer} from the VietASR project \cite{zhuo2025vietasr}, trained on about 70,000 hours; PhoWhisper-small \cite{le2024phowhisper}, a Whisper model tuned on 844 hours of Vietnamese; and the multilingual Whisper-large-v3 \cite{radford2023whisper}. All are used as released\ifjoint; only the joint training of Section~\ref{sec:controls} changes PhoWhisper\fi. WER is computed on lower-cased text without punctuation. A written Vietnamese word unit is one syllable, so we also align each transcript with its reference and count errors in the onset, vowel, coda and tone of substituted syllables.
 
 \subsection{Tone classifier}
 \label{sec:tone}
@@ -39,7 +39,7 @@ ASR output is a poor measure of tone cues, because the language context can rest
 
 Training uses 5,195 sentences (82,060 syllables) of VIVOS (40 speakers) and FLEURS. No sentence and no VIVOS speaker is shared with the test set; FLEURS has no speaker labels. All training sentences appear clean, and one third also appear noisy, enhanced by GTCRN and enhanced by DPDFNet2. HarmoChrono and the mixes are never used in training. Settings were chosen on 850 development sentences. The training noise is drawn anew from the same ESC-50 classes and FLEURS recordings as the test noise. If anything, this favours the noisy signal. The three models were then frozen and the test set (7,883 syllables per condition) was scored once. Always guessing the most frequent tone gives 25.9\%.
 
-\subsection{Controls and joint training}
+\subsection{Controls\ifjoint{} and joint training\fi}
 \label{sec:controls}
 \textbf{Training mismatch.} The frozen classifiers saw enhanced speech in training; the ASR systems, as far as their authors report, did not. We therefore train the same classifiers again on clean and noisy speech only. We call this the \emph{natural} regime, and the original one the \emph{multi} regime.
 
@@ -49,7 +49,7 @@ Training uses 5,195 sentences (82,060 syllables) of VIVOS (40 speakers) and FLEU
 
 \textbf{Noise fill.} Mixing the noisy signal back returns speech as well as noise. To separate the two, we add to the DPDFNet2 output the noise of \emph{another} sentence, at the level that the noise has in the 75\% mix. This noise holds nothing of the utterance. It can cover artifacts and silent gaps, but it cannot restore speech.
 
-\textbf{Joint training.} None of the recognisers was trained together with an enhancer. We do this with PhoWhisper-small. A \emph{gate}, a small convolutional network (0.18\,M weights), sets the share of the DPDFNet2 output for each 10\,ms frame and mel band. Before training it equals the 50\% mix. We train (i) the gate alone, through the fixed recogniser, with the recognition loss; (ii) the same, with the loss of a log-mel tone classifier added; (iii) the recogniser alone on clean and noisy speech; (iv) the recogniser alone on clean, noisy and enhanced speech; (v) gate and recogniser together. Each run has 1,000 updates of 16 clips, made from 4,881 training sentences and from noise recordings that are not in the test set. No setting is tuned.
+\ifjoint \textbf{Joint training.} None of the recognisers was trained together with an enhancer. We do this with PhoWhisper-small. A \emph{gate}, a small convolutional network (0.18\,M weights), sets the share of the DPDFNet2 output for each 10\,ms frame and mel band. Before training it equals the 50\% mix. We train (i) the gate alone, through the fixed recogniser, with the recognition loss; (ii) the same, with the loss of a log-mel tone classifier added; (iii) the recogniser alone on clean and noisy speech; (iv) the recogniser alone on clean, noisy and enhanced speech; (v) gate and recogniser together. Each run has 1,000 updates of 16 clips, made from 4,881 training sentences and from noise recordings that are not in the test set. No setting is tuned.\fi
 
 \subsection{Statistics and registration}
 Differences are paired by sentence. Intervals are 95\% bootstrap intervals over sentences (5,000 resamples) \cite{bisani2004bootstrap}. ``Pooled'' means over the four noise conditions. After a pilot on 73 other sentences, we wrote a protocol with three hypotheses before running the test set: enhancement raises tone accuracy (H1), enhancement raises WER for Zipformer and PhoWhisper (H2), and the equal mix lowers it (H3). Whisper-large-v3, the present tone classifier, HarmoChrono and all of Section~\ref{sec:controls} were added later. Each addition has a written plan that is older than its results. Analyses without such a plan are called exploratory.

@@ -5,10 +5,17 @@
 \usepackage{amsmath,booktabs,graphicx,cite,url,microtype,multirow}
 \newcommand{\vi}[1]{{\fontencoding{T5}\selectfont #1}}
 \newcommand{\ci}[1]{{\scriptsize\,[#1]}}
+\newif\ifjoint \jointfalse
 \begin{document}
 \title{Clearer Tones, Worse Transcripts: What Neural Speech Enhancement Does to Vietnamese Speech}
 \author{\IEEEauthorblockN{Author names removed for review}\IEEEauthorblockA{Affiliation removed for review}}
 \maketitle
+\begin{abstract}
+Neural speech enhancement often raises the error rate of modern speech recognisers. In a tonal language, damage to lexical tone is an obvious suspect. We test it on 500 Vietnamese sentences in noise at 0 and 5\,dB, with three enhancers and three recognisers, and find the opposite. Enhancement raises the accuracy of an acoustic tone classifier by 5.5 to 11.9 points, while the same signals raise the word error rate (WER) of every recogniser by 2.0 to 12.0 points. The tone gain remains when the classifier has never seen enhanced speech, and tone recovers more than vowels, codas and onsets do. The gain is limited to acoustic features. Linear probes show that the recognisers already read tone from noisy speech with 87 to 88\% accuracy; there, enhancement adds nothing to tone and takes away consonants. For the two Vietnamese recognisers, mixing a quarter of the noisy signal back in undoes the rise in WER and keeps 10.4 points of the tone gain; adding noise alone at the same level does not. A recogniser should therefore receive the noisy or a mixed signal, and the enhanced signal should be kept for tools that judge tone acoustically.
+\end{abstract}
+\begin{IEEEkeywords}
+speech enhancement, lexical tone, Vietnamese, speech recognition, tonal languages
+\end{IEEEkeywords}
 \input{sec_front}
 \input{sec_results}
 \input{sec_end}
