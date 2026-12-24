@@ -28,7 +28,6 @@ Trang của nhà xuất bản không mở được từ môi trường làm vi�
 | Tài liệu | Dùng để nói điều gì |
 |---|---|
 | Wang và cộng sự, *Amer. J. Audiology*, 2026, doi 10.1044/2026_AJA-25-00294 | Máy trợ thính khử nhiễu bằng mạng nơ-ron: người nghe vẫn tri nhận phạm trù hai thanh tiếng Quan Thoại |
-| Li và cộng sự, *JASA* 129(5), 2011, doi 10.1121/1.3571422 | Thuật toán giảm nhiễu cổ điển hiếm khi tăng độ dễ hiểu |
 | Brunelle, *J. Phonetics* 37(1), 2009, doi 10.1016/j.wocn.2008.09.003 | Giọng Bắc có sáu thanh kèm chất giọng, giọng Nam năm thanh |
 | Kirby, *JIPA* 41(3), 2011 | Mô tả ngữ âm tiếng Hà Nội |
 | [Shams và cộng sự, BlackboxNLP 2024](https://aclanthology.org/2024.blackboxnlp-1.16) | Dò thành phần âm tiết bên trong Whisper; tiền lệ của phép thử M4. Đã đọc tóm tắt và thông tin xuất bản trong kho dữ liệu chính thức của ACL Anthology trên GitHub, chưa đọc toàn văn |
@@ -37,6 +36,7 @@ Trang của nhà xuất bản không mở được từ môi trường làm vi�
 Đây là công cụ, dữ liệu hoặc công thức quen dùng, bài không dựa vào nhận định nào của chúng: ESC-50 (Piczak 2015), VIVOS (Luong và Vu 2016), Parselmouth (Jadoul và cộng sự 2018), STOI (Taal và cộng sự 2011), bootstrap cho ASR (Bisani và Ney 2004).
 
 ## Đã xem nhưng không trích
+- Li và cộng sự, *JASA* 129(5), 2011, doi 10.1121/1.3571422: thuật toán giảm nhiễu cổ điển hiếm khi tăng độ dễ hiểu với người nghe tiếng Trung. Từng trích, đã bỏ để bài vừa 6 trang (và vì mới đọc tóm tắt).
 - [ToneCL](https://arxiv.org/abs/2609.24903): phân loại thanh theo âm tiết với ít dữ liệu, tiếng Quan Thoại và tiếng Việt, không có nhiễu.
 - [Vietnamese ASR: A Revisit](https://arxiv.org/abs/2603.14779): bộ dữ liệu ASR 500 giờ. [ASR Under Noise](https://arxiv.org/abs/2509.25878): tiếng Sunda và tiếng Java trong nhiễu. [ViMD](https://aclanthology.org/2024.emnlp-main.426): dữ liệu 63 tỉnh thành, dùng được cho phân tích vùng miền về sau. [Whisper bịa chữ](https://arxiv.org/abs/2501.11378).
 - Một bài tiếng Việt về mô hình hóa nhiễu cho ASR (DOAJ, 12/2025) chỉ thấy qua đoạn trích tìm kiếm, chưa mở được.
