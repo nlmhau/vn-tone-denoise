@@ -12,8 +12,8 @@ def say(*a): print(f'[{time.time()-T0:6.0f}s]',*a,flush=True)
 def sh(c):
     r=subprocess.run(c,shell=True,capture_output=True,text=True); say('$',c[:150],'-> exit',r.returncode,'|',(r.stdout+r.stderr).strip()[-300:]); return r.returncode
 find=lambda n:sorted(glob.glob(IN+'/**/'+n,recursive=True)); h16=lambda f:hashlib.sha256(open(f,'rb').read()).hexdigest()[:16]
-def run(code,name,n,*a):                                         # n copies of a worker script, each with its number as last argument
-    f=f'{TMP}/{name}.py'; open(f,'w',encoding='utf-8').write(code); q=[subprocess.Popen([sys.executable,f,TMP+'/cfg.json',*map(str,a),str(g)]) for g in range(n)]; rc=[x.wait() for x in q]; say(name,'exit codes',rc); assert not any(rc),name
+def run(code,name,n,*a,must=None):                               # n copies of a worker script, each with its number as last argument; must: the workers that have to succeed (default: all)
+    f=f'{TMP}/{name}.py'; open(f,'w',encoding='utf-8').write(code); q=[subprocess.Popen([sys.executable,f,TMP+'/cfg.json',*map(str,a),str(g)]) for g in range(n)]; rc=[x.wait() for x in q]; say(name,'exit codes',rc); assert not any(rc[g] for g in(range(n) if must is None else must)),name; return rc
 
 COMMON='''
 import sys,os,io,json,time,zlib,glob,re,pickle,unicodedata as u,numpy as np; C=json.load(open(sys.argv[1])); g=int(sys.argv[-1]); T0=time.time(); sys.path.insert(0,C["SC"]); NW=C["NW"]
@@ -187,7 +187,8 @@ def gpu():
     AUD=[f for _,f in sorted({os.path.basename(f):f for f in find('rep_part*.npz')}.items())]; assert AUD; say('clip files',len(AUD))
     PHO=[os.path.dirname(f) for f in find('preprocessor_config.json') if os.path.exists(os.path.dirname(f)+'/model.safetensors')][0]; LARGE=PHO if LOCAL else 'openai/whisper-large-v3'
     if WL and not LOCAL: sh(sys.executable+' -c "from huggingface_hub import snapshot_download as s; s(\'openai/whisper-large-v3\',allow_patterns=[\'*.json\',\'*.txt\',\'model.safetensors\'])"')
-    json.dump(dict(OUT=OUT,TMP=TMP,SC=SC,RP=RP,AUD=AUD,PHO=PHO,LARGE=LARGE,NW=1,LOCAL=LOCAL),open(TMP+'/cfg.json','w')); run(GPUW,'gpuw',2 if WL else 1)
+    json.dump(dict(OUT=OUT,TMP=TMP,SC=SC,RP=RP,AUD=AUD,PHO=PHO,LARGE=LARGE,NW=1,LOCAL=LOCAL),open(TMP+'/cfg.json','w')); rc=run(GPUW,'gpuw',2 if WL else 1,must=[0])
+    if any(rc): os.remove(RP+'/rep_whisper_large_v3.jsonl') if os.path.exists(RP+'/rep_whisper_large_v3.jsonl') else None; say('Whisper-large-v3 (secondary) failed: its transcripts are left out, PhoWhisper is complete')          # the optional run must not cost the registered one
     with zipfile.ZipFile(OUT+'/rep_asr.zip','w',zipfile.ZIP_DEFLATED) as zf:
         for f in sorted(glob.glob(RP+'/rep_*.jsonl')): zf.write(f,os.path.basename(f))
     say('packed rep_asr.zip',os.path.getsize(OUT+'/rep_asr.zip')//1024,'KB | done')
