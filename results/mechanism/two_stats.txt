@@ -1,0 +1,57 @@
+1000 updates, ftn, run 0: transcripts 6500
+1000 updates, ftn, run 1: transcripts 6500
+1000 updates, ftn, run 2: transcripts 6500
+1000 updates, fte, run 0: transcripts 6500
+1000 updates, fte, run 1: transcripts 6500
+1000 updates, fte, run 2: transcripts 6500
+1000 updates, dual, run 0: transcripts 4500 | decoder library routine | streams {'norm': [7.438967704772949, 7.411035060882568], 'apart': 0.16629664599895477}
+1000 updates, dual, run 1: transcripts 4500 | decoder library routine | streams {'norm': [7.438742637634277, 7.411892414093018], 'apart': 0.15857478976249695}
+1000 updates, dual, run 2: transcripts 4500 | decoder library routine | streams {'norm': [7.438597679138184, 7.4114670753479], 'apart': 0.1589910238981247}
+1000 updates, late, run 0: transcripts 4500 | decoder own greedy decoder with cache | streams {'norm': [0.40677669644355774, 0.42589086294174194]}
+1000 updates, late, run 1: transcripts 4500 | decoder own greedy decoder with cache | streams {'norm': [0.3823966383934021, 0.4017375111579895]}
+1000 updates, late, run 2: transcripts 4500 | decoder own greedy decoder with cache | streams {'norm': [0.3945331871509552, 0.4127836227416992]}
+
+WER % with 1000 updates, mean of the runs, pooled over the four noise conditions:
+   ftn {'clean': 4.71, 'noisy': 16.51, 'dpdfnet2': 20.88, 'mix50': 15.23} | seeds [0, 1, 2]
+   fte {'clean': 4.94, 'noisy': 16.95, 'dpdfnet2': 18.67, 'mix50': 14.85} | seeds [0, 1, 2]
+   dual {'clean': 5.04, 'nn': 17.75, 'pair': 16.07} | seeds [0, 1, 2]
+   late {'clean': 4.82, 'nn': 16.53, 'pair': 15.07} | seeds [0, 1, 2]
+machine check, 50% mix transcribed again with the released model, same transcript as in the main run: {'joint/run0/chk.jsonl.gz': '200 of 200', 'joint/run1/chk.jsonl.gz': '200 of 200', 'joint/run2/chk.jsonl.gz': '200 of 200', 'two/run0/chk.jsonl.gz': '200 of 200', 'two/run1/chk.jsonl.gz': '200 of 200', 'two/run2/chk.jsonl.gz': '200 of 200'}
+
+===== dual, 1000 updates: WER % clean 5.04 | (noisy, noisy) 17.75 | (noisy, DPDFNet2) 16.07 | by run {'clean': [5.03, 5.08, 5.01], 'nn': [17.65, 17.73, 17.88], 'pair': [16.0, 16.19, 16.03]}
+J5, (noisy, DPDFNet2) minus the recogniser tuned with enhanced speech on the 50% mix: +1.22 [+0.78,+1.72] (97.5%) runs +1.20 +1.49 +0.97 -> above zero
+      by condition (not registered, 97.5%): babble 0 +2.29 [+1.11,+3.84] | babble 5 +1.10 [+0.56,+1.65] | env 0 +0.89 [+0.17,+1.56] | env 5 +0.61 [+0.08,+1.16] || by corpus (exploratory, 97.5%): vivos +1.01 [+0.53,+1.52] | fleurs +1.39 [+0.71,+2.24]
+J6, (noisy, DPDFNet2) minus (noisy, noisy), same model: -1.68 [-2.25,-1.13] (95%) runs -1.65 -1.53 -1.85 -> below zero
+      by condition (not registered, 95%): babble 0 -2.20 [-3.85,-0.48] | babble 5 -1.14 [-1.85,-0.47] | env 0 -2.57 [-3.45,-1.77] | env 5 -0.81 [-1.31,-0.33] || by corpus (exploratory, 95%): vivos -1.60 [-2.15,-1.06] | fleurs -1.74 [-2.67,-0.82]
+J6, (noisy, DPDFNet2) minus the recogniser tuned on clean and noisy speech, on noisy speech: -0.44 [-1.02,+0.14] (95%) runs -0.82 -0.19 -0.31 -> includes zero
+      by condition (not registered, 95%): babble 0 -0.60 [-2.11,+1.07] | babble 5 -0.13 [-0.75,+0.48] | env 0 -0.82 [-1.81,-0.02] | env 5 -0.21 [-0.69,+0.27] || by corpus (exploratory, 95%): vivos -0.25 [-0.81,+0.30] | fleurs -0.60 [-1.57,+0.36]
+J7, (noisy, DPDFNet2) minus the recogniser tuned on the mix, on the 50% mix: not available
+clean speech in both streams minus the recogniser tuned on clean and noisy speech: +0.33 [+0.13,+0.54] (95%) runs +0.30 +0.36 +0.33 -> above zero | COST: the interval lies above zero
+   not registered, pair minus fte on dpdfnet2: -2.59 [-3.16,-2.05] (95%) runs -2.52 -2.55 -2.71 -> below zero
+   not registered, pair minus fte on noisy: -0.88 [-1.58,-0.22] (95%) runs -0.57 -1.05 -1.01 -> below zero
+   not registered, pair minus ftn on mix50: +0.85 [+0.41,+1.32] (95%) runs +0.90 +0.99 +0.65 -> above zero
+   not registered, nn minus ftn on noisy: +1.24 [+0.83,+1.65] (95%) runs +0.83 +1.34 +1.54 -> above zero
+   exploratory, capped errors, J5: +1.07 [+0.70,+1.45] (97.5%) runs +1.22 +1.13 +0.88 -> above zero
+   exploratory, capped errors, J6 nn: -1.65 [-2.10,-1.23] (95%) runs -1.66 -1.72 -1.58 -> below zero
+   exploratory, capped errors, J6 ftn: -0.41 [-0.84,+0.02] (95%) runs -0.38 -0.51 -0.33 -> includes zero
+   exploratory, capped errors, J7: not available
+
+===== late, 1000 updates: WER % clean 4.82 | (noisy, noisy) 16.53 | (noisy, DPDFNet2) 15.07 | by run {'clean': [4.76, 4.88, 4.83], 'nn': [16.38, 16.63, 16.58], 'pair': [15.06, 14.71, 15.44]}
+J5, (noisy, DPDFNet2) minus the recogniser tuned with enhanced speech on the 50% mix: +0.22 [-0.18,+0.67] (97.5%) runs +0.26 +0.01 +0.38 -> includes zero
+      by condition (not registered, 97.5%): babble 0 +0.76 [-0.55,+2.36] | babble 5 +0.02 [-0.40,+0.44] | env 0 -0.13 [-0.74,+0.48] | env 5 +0.23 [-0.18,+0.67] || by corpus (exploratory, 97.5%): vivos +0.03 [-0.36,+0.42] | fleurs +0.37 [-0.26,+1.16]
+J6, (noisy, DPDFNet2) minus (noisy, noisy), same model: -1.46 [-1.93,-1.02] (95%) runs -1.32 -1.91 -1.14 -> below zero
+      by condition (not registered, 95%): babble 0 -1.97 [-3.41,-0.53] | babble 5 -1.33 [-1.81,-0.88] | env 0 -1.86 [-2.48,-1.29] | env 5 -0.67 [-1.03,-0.33] || by corpus (exploratory, 95%): vivos -1.37 [-1.70,-1.05] | fleurs -1.53 [-2.35,-0.80]
+J6, (noisy, DPDFNet2) minus the recogniser tuned on clean and noisy speech, on noisy speech: -1.44 [-1.93,-0.96] (95%) runs -1.76 -1.67 -0.90 -> below zero
+      by condition (not registered, 95%): babble 0 -2.13 [-3.60,-0.58] | babble 5 -1.22 [-1.71,-0.74] | env 0 -1.84 [-2.59,-1.23] | env 5 -0.59 [-0.98,-0.20] || by corpus (exploratory, 95%): vivos -1.22 [-1.61,-0.84] | fleurs -1.63 [-2.47,-0.82]
+J7, (noisy, DPDFNet2) minus the recogniser tuned on the mix, on the 50% mix: not available
+clean speech in both streams minus the recogniser tuned on clean and noisy speech: +0.11 [-0.04,+0.28] (95%) runs +0.04 +0.16 +0.14 -> includes zero | no cost by the interval
+   not registered, pair minus fte on dpdfnet2: -3.60 [-4.18,-3.02] (95%) runs -3.46 -4.03 -3.30 -> below zero
+   not registered, pair minus fte on noisy: -1.88 [-2.45,-1.37] (95%) runs -1.51 -2.53 -1.60 -> below zero
+   not registered, pair minus ftn on mix50: -0.15 [-0.47,+0.21] (95%) runs -0.04 -0.49 +0.06 -> includes zero
+   not registered, nn minus ftn on noisy: +0.02 [-0.32,+0.36] (95%) runs -0.44 +0.24 +0.24 -> includes zero
+   exploratory, capped errors, J5: -0.02 [-0.29,+0.25] (97.5%) runs +0.03 -0.01 -0.07 -> includes zero
+   exploratory, capped errors, J6 nn: -1.49 [-1.79,-1.21] (95%) runs -1.37 -1.60 -1.51 -> below zero
+   exploratory, capped errors, J6 ftn: -1.50 [-1.81,-1.21] (95%) runs -1.57 -1.65 -1.27 -> below zero
+   exploratory, capped errors, J7: not available
+
+No correction for the number of comparisons, apart from the 97.5% intervals of J5 and J7 (two arms).
