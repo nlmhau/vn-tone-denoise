@@ -5,7 +5,7 @@ Cập nhật 24/12/2026. Việc đang chạy ghi ở `STATUS.md`. Dưới đây 
 ## 1. Việc chỉ tác giả làm được, trước khi nộp
 - Điền tên, đơn vị, email, lời cảm ơn, nguồn tài trợ. Giữ ẩn danh nếu hội nghị phản biện ẩn danh.
 - **Khai báo dùng AI.** Phần lớn mã, phân tích và câu chữ được viết với trợ giúp của AI. IEEE yêu cầu ghi điều này trong lời cảm ơn; xem quy định của hội nghị rồi tự viết câu khai báo.
-- Đọc bản gốc bốn tài liệu mới xem qua tóm tắt (`references.md`, nhóm 2).
+- Đọc bản gốc ba tài liệu còn được trích mà mới xem qua tóm tắt: Brunelle 2009, Kirby 2011, Shams và cộng sự 2024 (`references.md`, nhóm 2).
 - Mở trang chính thức của hội nghị để xác nhận hạn nộp, số trang, mẫu bài. Các trang này chưa mở được từ môi trường làm việc.
 - Đọc lại toàn bài và chịu trách nhiệm về nội dung.
 

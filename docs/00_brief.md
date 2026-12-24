@@ -20,8 +20,9 @@ Bốn câu hỏi của bài:
 | WER Whisper-large-v3 | 19,9 | +12,0 | +5,3 | +3,4 | −0,7 (chưa rõ) |
 
 1. **Thanh dễ phân loại hơn, từ khó nhận dạng hơn**, trên cùng tín hiệu, với cả ba mô hình khử nhiễu và cả ba hệ nhận dạng.
-2. **Không phải do huấn luyện khớp điều kiện:** bộ phân loại chưa từng thấy tiếng nói khử nhiễu vẫn tăng 9,3 điểm (DPDFNet2). Thanh phục hồi nhiều hơn nguyên âm, âm cuối và âm đầu.
+2. **Không phải do huấn luyện khớp điều kiện:** bộ phân loại chưa từng thấy tiếng nói khử nhiễu vẫn tăng 9,3 điểm (DPDFNet2). Tính gộp mọi loại nhiễu, thanh phục hồi nhiều hơn nguyên âm, âm cuối và âm đầu (xem thêm điểm 3b).
 3. **Giới hạn quan trọng:** lợi ích này chỉ có ở đặc trưng âm học. Bên trong các hệ nhận dạng, thanh đã đọc được từ tín hiệu có nhiễu với độ đúng 87 đến 88%, và khử nhiễu không nâng thêm; âm đầu thì mất 3 đến 5 điểm.
+   **3b. Loại nhiễu quyết định nhiều (thăm dò, DPDFNet2):** khi có tiếng nhiều người nói, âm đầu đã mất ngay trong tín hiệu (−4,7 điểm) và WER tăng mạnh (+5,4 đến +9,9). Với tạp âm môi trường, âm đầu trong tín hiệu lại rõ hơn (+3,8) và WER chỉ tăng 0,7 đến 1,6; ở đây nguyên âm phục hồi nhiều hơn thanh.
 4. Giữ lại một phần tư tín hiệu gốc (trộn 75%) là đủ để WER trung bình không tăng ở cả ba hệ nhận dạng mà vẫn còn 10,4 điểm lợi về thanh. Khi có tiếng nhiều người nói, Zipformer vẫn thiệt 0,8 điểm, nên trộn 50% an toàn hơn.
 5. Trộn có ích nhờ **phần tiếng nói** mà tín hiệu gốc trả lại, không phải nhờ nhiễu che méo (M5, M6): chỉ thêm nhiễu làm WER tăng 4,0 đến 5,9 điểm so với DPDFNet2, chỉ thêm tiếng nói làm WER giảm 9,0 đến 15,1 điểm.
 6. **Huấn luyện không thay được việc trộn** (J1 đến J4, 3 lượt mỗi cách): tinh chỉnh PhoWhisper trên tiếng nói khử nhiễu làm tác hại của DPDFNet2 giảm từ +4,2 xuống +1,7 điểm WER nhưng không hết; tỷ lệ trộn học qua hệ nhận dạng không hơn mức cố định 50%; huấn luyện chung cổng trộn và hệ nhận dạng không hơn việc đưa bản trộn 50% cho hệ đã tinh chỉnh.
@@ -39,6 +40,7 @@ Chi tiết và khoảng tin cậy: `02_findings.md`.
 - "Người nghe nhận thanh tốt hơn": mới đo bằng máy, chưa có người nghe.
 - "Hệ nhận dạng nghe thanh rõ hơn": M4 cho thấy không.
 - "Huấn luyện hệ nhận dạng trên tiếng nói khử nhiễu là đủ": J3 cho thấy tác hại chỉ giảm; và mới thử một hệ nhận dạng với một mô hình khử nhiễu.
+- "Thanh luôn phục hồi nhiều nhất" hay "tác hại chỉ nảy sinh trong hệ nhận dạng": cả hai phụ thuộc loại nhiễu (`02_findings.md` mục 18).
 - Âm đầu là âm mũi giải thích WER tăng: số từ mất trải đều trên mọi loại âm đầu.
 - "Trộn 50% luôn tốt": mức giảm nhỏ và chưa rõ trên Whisper-large-v3. Kỹ thuật này là observation adding, không phải ý mới.
 - Kết quả cho nhiễu lớn thu thật: nhiễu ở 0 và 5 dB đều là trộn nhân tạo; các bản ghi có nhiễu tự nhiên chỉ có nhiễu yếu (trung vị khoảng 18 đến 20 dB).
