@@ -62,7 +62,9 @@ Mọi script trong `code/` nhận thư mục dữ liệu làm tham số đầu, 
 | `kaggle/kalign.py`, `align500_body.py`, `hc500_worker.py`, `hc500_main.py`, `kbuild.py` | Căn chỉnh trên từng tín hiệu và HarmoChrono trên 500 câu; `kbuild.py` ghép thành hai script một file cho Kaggle |
 | `kaggle/kgo.py`, `kaggle/kwatch.py` | Đẩy script riêng tư lên Kaggle; chờ (1 lần hỏi mỗi 90 giây) và tải kết quả |
 | `tnet.py`, `tscore_own.py` | Chấm ba mô hình đã chốt với ranh giới lấy từ chính tín hiệu |
-| `hc_local.py`, `hc_score.py` | Sau khi Kaggle chạy xong: zipformer và đặc trưng cho các đoạn HarmoChrono; WER của ba ASR |
+| `kaggle/hc500b.py`, `kaggle/kds.py` | Chấm ngay trên Kaggle sau `hc500`: zipformer và ba bộ phân loại thanh trên các đoạn HarmoChrono, gói mọi kết quả nhỏ vào `hc500_results.zip`; `kds.py` tạo dataset riêng tư |
+| `hc_score.py`, `hc_tone.py` | Từ `hc500_results.zip` đã giải nén: WER của ba ASR; độ đúng thanh điệu cạnh các xử lý khác |
+| `hc_local.py` | Cách cũ (chạy zipformer và đặc trưng tại máy); giữ để tham khảo |
 
 Mã viết theo kiểu script nghiên cứu: một số file nạp lại phần đầu của file khác bằng `exec`. Có thể dọn thành module, nhưng `verify_results.py` phải vẫn ra "ALL OK" sau khi dọn.
 

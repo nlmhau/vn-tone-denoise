@@ -1,9 +1,9 @@
 # HarmoChrono on the 500 test sentences: WER for three recognisers (docs/04_harmochrono.md, plan of 2026-12-24).
-# usage: hc_score.py <repo root> <work dir>   (run from the repo's code/ folder; tone accuracy comes from tscore_own.py W hc)
+# usage: hc_score.py <repo root> <folder with the unpacked hc500_results.zip>   (run from the repo's code/ folder; tone accuracy: hc_tone.py)
 import sys,re,glob; ROOT,WK=sys.argv[1],sys.argv[2]; sys.argv=['x',ROOT]
 exec(open(sys.path[0]+'/ana.py').read().split('rows=[]')[0])
 cl=lambda h: re.sub(r'\s+',' ',re.sub(r'[^\w\s]',' ',u.normalize('NFC',str(h).lower()))).strip()
-L=pd.read_csv(ROOT+'/results/list_500.csv'); REF=[cl(t) for t in L.txt]; KG=WK+'/kg/out_hc500'
+L=pd.read_csv(ROOT+'/results/list_500.csv'); REF=[cl(t) for t in L.txt]; KG=WK
 def rd(pat):
     H={}
     for f in sorted(glob.glob(pat)):
@@ -11,7 +11,7 @@ def rd(pat):
     return H
 ZIP={};PHL={}
 for l in open(ROOT+'/results/results_500.jsonl',encoding='utf-8'): r=json.loads(l); k=f"{r['i']}|{r['noise']}_{r['snr']}_{r['proc']}"; ZIP[k]=r['hyp']; PHL[k]=r['pho']
-ZIP.update(rd(WK+'/t2/hc_zip.*.jsonl')); PHK=rd(KG+'/asr_pho_*.jsonl'); LGK=rd(KG+'/asr_large_*.jsonl'); LGO=rd(ROOT+'/results/whisper_large_v3_500.jsonl')
+ZIP.update(rd(KG+'/hc_zip.jsonl')); PHK=rd(KG+'/asr_pho_*.jsonl'); LGK=rd(KG+'/asr_large_*.jsonl'); LGO=rd(ROOT+'/results/whisper_large_v3_500.jsonl')
 def frame(H):
     rows=[]
     for k,h in H.items():
@@ -37,7 +37,7 @@ if LGK:
     same=[cl(LGO[k])==cl(LGK[k]) for k in LGK if k in LGO]; print('\nWhisper-large-v3 noisy clips decoded again: identical to the earlier run',sum(same),'of',len(same))
     report('Whisper-large-v3, transformers fp16 on Kaggle GPU',LGK,['noisy','hc','mix50hc'],C); report('Whisper-large-v3',LGK,['noisy','hc','mix50hc'],C,'cap')
 try:
-    V=json.load(open(WK+'/t2/hc_variant_zip.json')); R={}
+    V=json.load(open(KG+'/variant_zip.json')); R={}
     for k,h in V.items():
         kk,v=k.split('#'); i=int(kk.split('|')[0]); o,ins=ali(REF[i],cl(h)); R.setdefault(v,[0,0]); R[v][0]+=sum(a!=b for a,b in o)+ins; R[v][1]+=len(o)
     print('\nmodel variant check on',len(V)//len(R),'clips, zipformer WER %:',{v:round(100*e/n,1) for v,(e,n) in R.items()})
