@@ -44,20 +44,31 @@ def probes():
         r=[E[f"{m}|{E['last'][m]}|nat|{t}"] for t in nm]; c=lambda x:sg(x['diff']) if x['ci'][0]>0 or x['ci'][1]<0 else f"({sg(x['diff'])})"; s.append(mn+' & '+' & '.join(f"{dec(x['noisy']['acc'])} & {c(x['dpdfnet2'])}" for x in r)+'\\\\')
     s.append('\\bottomrule\\end{tabular}'); write('tab_probes','\n'.join(s)+'\n')
 def joint():
-    # PhoWhisper-small as released and after tuning (joint training, amendments 3 to 7; two-stream variants, amendment 8): WER by input, four noise conditions pooled, mean of the training runs
+    # PhoWhisper-small as released and after tuning (amendments 3 to 10): WER by input, four noise conditions pooled, mean of the training runs. Models that read two signals: 'Noisy' = the noisy signal in both streams, 'Both' = noisy and enhanced signal
     J=json.load(open(JS)); c=lambda k,p:dec(J[k]['wer'][p]) if k in J and p in J[k]['wer'] else '--'; s=['\\begin{tabular}{@{}l'+'@{\\hspace{6pt}}c'*6+'@{}}\\toprule',L('PhoWhisper & Clean & Noisy & DP & 50\\% & Gate & Both','PhoWhisper & Sạch & Nhiễu & DP & 50\\% & Cổng & Cả hai')+'\\\\ \\midrule']
     s.append(L('As released','Bản phát hành')+' & '+' & '.join(c('PhoWhisper fp16',p) for p in('clean','noisy','dpdfnet2','mix50','jgate'))+' & --\\\\')
-    for k,n in(('own ftn',L('(iii) clean, noisy','(iii) sạch, nhiễu')),('own fte',L('(iv) clean, noisy, DP','(iv) sạch, nhiễu, DP')),('own jfull',L('(v) clean, own gate','(v) sạch, cổng riêng'))): s.append(n+' & '+' & '.join(c(k,p) for p in('clean','noisy','dpdfnet2','mix50','jfull'))+' & --\\\\')
-    if os.path.exists(TS):
-        W2=json.load(open(TS))
-        for a,n in(('dual',L('(vi) early fusion','(vi) hợp nhất sớm')),('late',L('(vii) late fusion','(vii) hợp nhất muộn'))):
-            if a in W2: w=W2[a]['wer']; s.append(f"{n} & {dec(w['clean'])} & {dec(w['nn'])} & -- & -- & -- & {dec(w['pair'])}\\\\")
+    NM=dict(ftn=L('(iii) clean, noisy','(iii) sạch, nhiễu'),fte=L('(iv) clean, noisy, DP','(iv) sạch, nhiễu, DP'),dual=L('(vi) early fusion','(vi) hợp nhất sớm'),late=L('(vii) late fusion','(vii) hợp nhất muộn'),ftm=L('(viii) clean, 50\\% mix','(viii) sạch, trộn 50\\%'))
+    H=[(1000,json.load(open(TS))['wer'] if os.path.exists(TS) else {}),(4000,json.load(open(LS))['wer']['4000'] if os.path.exists(LS) else {})]
+    for up,D in H:
+        if not D: continue
+        s.append('\\midrule'); s.append('\\multicolumn{7}{@{}l}{\\emph{'+L(f'Tuned, {up:,} updates',f'Tinh chỉnh, {up:,} bước'.replace(',','.').replace('chỉnh.','chỉnh,'))+'}}\\\\'); v=lambda g,p:dec(D[g][p]['mean']) if g in D and p in D[g] else '--'
+        for g in('ftn','fte')+(('jfull',) if up==1000 else ())+('dual','late','ftm'):
+            if g=='jfull': s.append(L('(v) clean, own gate','(v) sạch, cổng riêng')+' & '+' & '.join(c('own jfull',p) for p in('clean','noisy','dpdfnet2','mix50','jfull'))+' & --\\\\')
+            elif g in D: s.append(NM[g]+' & '+' & '.join([v(g,'clean'),v(g,'noisy' if g[0]=='f' else 'nn'),v(g,'dpdfnet2'),v(g,'mix50'),'--',v(g,'pair')])+'\\\\')
     s.append('\\bottomrule\\end{tabular}'); write('tab_joint','\n'.join(s)+'\n')
-JS=ROOT+'/results/mechanism/joint_stats.json'
-if len(sys.argv)>4: JS=sys.argv[4]
-TS=ROOT+'/results/mechanism/two_stats.json'
-if len(sys.argv)>6: TS=sys.argv[6]
+def rep():
+    # replication (docs/protocol_replication.md): change against the noisy signal (ViMD with added noise, all recordings and by region label) or against the unprocessed recording (low estimated SNR, nothing added); tone = frozen classifier C; a value whose 95% interval includes zero is in parentheses
+    J=json.load(open(RS)); z=lambda x:dec(0.) if round(x,1)==0 else sg(x); c=lambda r:z(r['diff']) if r['lo']>0 or r['hi']<0 else f"({z(r['diff'])})"; n=J['list']; two=[a for a in('Zipformer','PhoWhisper') if a in J['recognisers']]
+    s=['\\begin{tabular}{@{}l@{\\hspace{5pt}}c@{\\hspace{4pt}}c@{\\hspace{8pt}}c@{\\hspace{4pt}}c@{\\hspace{4pt}}c@{\\hspace{8pt}}c@{\\hspace{4pt}}c@{\\hspace{4pt}}c@{}}\\toprule',L(' & \\multicolumn{2}{c}{Tone (C)} & \\multicolumn{3}{c}{WER, Zipformer} & \\multicolumn{3}{c}{WER, PhoWhisper}','& \\multicolumn{2}{c}{Thanh (C)} & \\multicolumn{3}{c}{WER, Zipformer} & \\multicolumn{3}{c}{WER, PhoWhisper}')+'\\\\ \\cmidrule(r{6pt}){2-3}\\cmidrule(r{6pt}){4-6}\\cmidrule{7-9}',L('Recordings','Bản ghi')+' & GT & DP & GT & DP & 50\\% & GT & DP & 50\\%\\\\ \\midrule']
+    row=lambda lab,t,w: lab+' & '+' & '.join([c(J[t%p]) for p in('gtcrn','dpdfnet2')]+[c(J[w%(a,p)]) if a in two else '@@' for a in('Zipformer','PhoWhisper') for p in('gtcrn','dpdfnet2','mix50')])+'\\\\'
+    for sc,lab in(('all',L('ViMD, all','ViMD, tất cả')),('North',L('\\quad North','\\quad Bắc')),('Central',L('\\quad Central','\\quad Trung')),('South',L('\\quad South','\\quad Nam'))): s.append(row(lab,f'R|tone|C|acc|{sc}|pooled|%s',f'R|wer|%s|err|{sc}|pooled|%s'))
+    s.append('\\midrule')
+    for src,lab in(('NV','ViMD$^{\\dagger}$'),('NF','FLEURS$^{\\dagger}$')): s.append(row(lab,f'{src}|tone|C|acc|%s',f'{src}|wer|%s|err|%s'))
+    s.append('\\bottomrule\\end{tabular}'); write('tab_rep','\n'.join(s)+'\n')
+opt=lambda n,d:next((a.split('=',1)[1] for a in sys.argv[4:] if a.startswith(n+'=')),ROOT+'/results/'+d)          # joint=, two=, long=, rep=: other result files, for trials
+JS,TS,LS,RS=opt('joint','mechanism/joint_stats.json'),opt('two','mechanism/two_stats.json'),opt('long','mechanism/long_stats.json'),opt('rep','replication/rep_stats.json')
 if os.path.exists(JS): joint()
+if os.path.exists(RS): rep()
 main(); tones(); ES=ROOT+'/results/mechanism/enc_stats.json'
 if M: controls()
 if os.path.exists(ES): probes()
