@@ -12,5 +12,6 @@ for f in F[:1] if LIM else F:
         r=ctc_align(net,V,z[k].astype('float32')/32767,TXT[int(k.split('|')[0])],dev); c+=1
         if r is None: bad.append(k)
         else: out[k]=r
+        if c%200==0: print(time.strftime('%T'),c,'clips',round(time.time()-t),'s',flush=True)
     print(f[-9:],c,'clips',round(time.time()-t),'s | failed',len(bad),flush=True)
 json.dump(out,open(OUT+'/al_own'+('_'+SH.split('/')[0] if SH else '')+'.json','w')); print('device',dev,'aligned',len(out),'failed',bad[:20])

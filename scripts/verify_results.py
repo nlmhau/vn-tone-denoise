@@ -29,4 +29,10 @@ for l in open(R+'/results/tone_v2/tone_v2_500.jsonl',encoding='utf-8'):
     r=json.loads(l); k='clean' if r['noise']=='none' else r['proc']; T[k].update({v:r[v] for v in V}); T[k]['n']+=r['tone_n']
 for v,X in V.items():
     for p,x in X.items(): w=100*T[p][v]/T[p]['n']; ok=abs(w-x)<=.06; bad+=not ok; print('OK  ' if ok else 'FAIL','500 tone v2',v,p,f'{w:.2f}','expected',x)
+O=collections.defaultdict(collections.Counter)
+for l in open(R+'/results/tone_v2/tone_v2_own.jsonl',encoding='utf-8'):
+    r=json.loads(l)
+    if r['noise']!='none': O[r['proc']].update({k:v for k,v in r.items() if k.endswith('_ok') or k=='tone_n'})
+for v,X in dict(C=dict(noisy=63.5,gtcrn=68.8,dpdfnet2=75.4,mix50=70.7),A=dict(noisy=63.1,gtcrn=69.4,dpdfnet2=77.0,mix50=70.8),B=dict(noisy=64.1,gtcrn=65.1,dpdfnet2=72.6,mix50=68.8)).items():
+    for p,x in X.items(): w=100*O[p][v+'_own_ok']/O[p]['tone_n']; ok=abs(w-x)<=.06; bad+=not ok; print('OK  ' if ok else 'FAIL','500 tone v2, own boundaries',v,p,f'{w:.2f}','expected',x)
 print('ALL OK' if not bad else f'{bad} MISMATCH'); sys.exit(bool(bad))

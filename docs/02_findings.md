@@ -91,3 +91,21 @@ Các cột khử nhiễu là chênh so với cột "không xử lý", gộp 4 đ
 - Ranh giới âm tiết lấy từ căn chỉnh trên **giọng sạch với câu tham chiếu**, dùng chung cho mọi phiên bản của câu. Cách này cô lập ảnh hưởng của khử nhiễu lên đặc trưng thanh, nhưng chưa phải một hệ nhận dạng thanh chạy được trên tín hiệu nhiễu.
 - Chạy lại `tscore.py` lần hai với cùng mô hình cho số liệu giống hệt. Dự đoán từng âm tiết: `results/tone_v2/tone_v2_500_syllables.csv.gz`.
 - Vẫn là phép đo bằng máy. Chưa có người nghe.
+
+## 7. Ranh giới âm tiết lấy từ chính tín hiệu: kết quả không đổi [A cho hướng; phân tích sau, thiết kế ghi trước]
+Thiết kế: `protocol_tone_v2.md`, Amendment 2. Nguồn: `results/tone_v2/tone_v2_own.txt`. Câu tham chiếu được căn chỉnh lại trên **từng đoạn** trong 8.500 đoạn (GPU Kaggle, khoảng 8 phút); không đoạn nào thất bại. Ba mô hình đã chốt, không huấn luyện lại.
+
+Độ đúng thanh điệu (%), gộp 4 điều kiện nhiễu, ranh giới lấy từ chính đoạn được chấm. Trong ngoặc vuông là cùng phép đo với ranh giới từ giọng sạch (mục 6).
+
+| Biến thể | Nhiễu, không xử lý | GTCRN | DPDFNet2 | Trộn 50% |
+|---|---|---|---|---|
+| **C** (chính) | 63,5 [64,0] | +5,3 (4,5 đến 6,1) [+5,5] | **+11,9 (11,0 đến 12,9)** [+11,9] | +7,2 (6,6 đến 7,7) [+7,1] |
+| A | 63,1 [63,4] | +6,3 (5,5 đến 7,0) [+6,5] | +14,0 (13,1 đến 14,8) [+14,1] | +7,7 (7,2 đến 8,3) [+7,8] |
+| B | 64,1 [64,3] | +1,0 (0,4 đến 1,6) [+1,4] | +8,5 (7,6 đến 9,5) [+8,7] | +4,8 (4,3 đến 5,2) [+4,9] |
+
+- **Phép thử chính đạt:** biến thể C, DPDFNet2 trừ không xử lý = +11,9 điểm, khoảng tin cậy không chứa 0. Một bộ nhận dạng thanh chỉ có tín hiệu nhiễu (và biết câu được đọc) đi từ 63,5% lên 75,4% khi đặt DPDFNet2 phía trước.
+- **Ranh giới hầu như không dịch chuyển:** độ lệch tâm âm tiết so với căn chỉnh trên giọng sạch có trung vị 0 ms; 90% âm tiết lệch không quá 10–20 ms. Bộ căn chỉnh wav2vec2 chịu được nhiễu ở 0–5 dB, nên việc lấy ranh giới từ giọng sạch ở mục 6 không làm sai kết luận.
+- **GTCRN khi nhiều người nói ở 0 dB:** C −1,0 (−2,3 đến +0,2), B −4,2 (−5,4 đến −3,0). Tức GTCRN không giúp, có khi làm hại thanh điệu ở điều kiện khó nhất.
+- Lặp lại ở mọi điều kiện nhiễu, cả hai bộ dữ liệu, và khi bootstrap theo người nói VIVOS (C, DPDFNet2: +10,2; 8,6 đến 11,8).
+- Kiểm tra: dự đoán với ranh giới giọng sạch trùng 100% với lần chấm đã chốt (134.011 âm tiết). Căn chỉnh giọng sạch trên Kaggle trùng căn chỉnh tại máy ở 474/500 câu, lệch không quá 20 ms ở 499/500 câu.
+- Giới hạn: câu được đọc vẫn phải biết trước (tình huống đọc theo mẫu, chấm phát âm), chưa phải nhận dạng tự do. Vẫn là phép đo bằng máy.

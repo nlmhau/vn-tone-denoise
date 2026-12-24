@@ -23,7 +23,7 @@ Câu hỏi nghiên cứu:
 
 Khoảng tin cậy và chi tiết: `02_findings.md` mục 5.
 
-Với bộ phân loại thanh v2 (giọng sạch 81–84%), độ đúng thanh khi có nhiễu là khoảng 64%; DPDFNet2 tăng thêm 8,7–14,1 điểm, GTCRN 1,4–6,5 điểm tùy biến thể (`02_findings.md` mục 6).
+Với bộ phân loại thanh v2 (giọng sạch 81–84%), độ đúng thanh khi có nhiễu là khoảng 64%; DPDFNet2 tăng thêm 8,7–14,1 điểm, GTCRN 1,4–6,5 điểm tùy biến thể (`02_findings.md` mục 6). Kết quả giữ nguyên khi ranh giới âm tiết lấy từ chính tín hiệu nhiễu thay vì từ giọng sạch (mục 7).
 
 ## Hướng đi
 **Bài phân tích thực nghiệm** cho hội nghị trong nước. Không đề xuất mô hình khử nhiễu mới. Ba đóng góp dự kiến:
