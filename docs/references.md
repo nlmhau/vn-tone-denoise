@@ -16,6 +16,7 @@ Cập nhật 24/12/2026. Danh mục dùng trong bài nằm ở `paper/refs.bib`.
 | [Fan và cộng sự, 2020](https://arxiv.org/abs/2011.04249), [Hu và cộng sự, ICASSP 2022](https://arxiv.org/abs/2110.05267) | Đưa cả đặc trưng nhiễu và đặc trưng đã khử nhiễu vào một ASR huấn luyện chung. **Tiền lệ của "hai góc nhìn"** |
 | [Liang và Levow, SIGTYP 2025](https://aclanthology.org/2025.sigtyp-1.11) | San phẳng cao độ làm ASR ngôn ngữ có thanh điệu kém đi nhiều hơn |
 | [Kim và cộng sự, ICASSP 2026](https://arxiv.org/abs/2511.12285) | Mô hình tiếng nói mã hóa thanh điệu; tiếng Việt cần khoảng 180 ms |
+| [Shams và cộng sự, BlackboxNLP 2024](https://aclanthology.org/2024.blackboxnlp-1.16) | Bộ dò tuyến tính trên trạng thái bộ mã hóa của Whisper để tìm thành phần âm tiết; tiền lệ của phép thử M4 |
 | [Bharadwaj và cộng sự, 2024](https://arxiv.org/abs/2412.08306) | Gần nhất về cách làm: khử nhiễu và trọng âm tiếng Anh, dùng bộ phát hiện trọng âm |
 | [PESEM-VS, 2026](https://github.com/hkha0801-sketch/PESEM-VS) | Gần nhất về tiếng Việt: 10 mô hình khử nhiễu, 20 câu, 10 dB, đo F0 và chất lượng; không nhận dạng thanh, không ASR. Mới là bản thảo kèm mã, chưa có thông tin xuất bản |
 | [GTCRN](https://github.com/Xiaobin-Rong/gtcrn), [DPDFNet](https://arxiv.org/abs/2512.16420), [HarmoChrono](https://github.com/vovanphuc/HarmoChrono) | Ba mô hình khử nhiễu đang dùng |

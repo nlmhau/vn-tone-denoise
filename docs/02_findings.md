@@ -142,3 +142,22 @@ Phân tích phụ (thăm dò, có ghi trước trong thiết kế):
 - **S4, cùng một từ, hai "người nghe":** xét đúng các từ mà ASR nhận đúng trên bản nhiễu nhưng sai sau DPDFNet2. Ở các từ đó, độ đúng thanh **tăng** (Zipformer +5,9; PhoWhisper +9,8; Whisper-large +7,6) còn độ đúng âm đầu **giảm** khoảng 12 điểm ở cả ba.
 - **Theo loại phụ âm đầu** (huấn luyện tự nhiên, DPDFNet2): âm mũi −8,2; âm tắc −1,9; âm xát +7,0. Nhưng số từ ASR mất thêm trải đều trên mọi loại phụ âm (âm mũi chỉ hơn phần còn lại 0 đến 1,6 điểm), nên **không được viết rằng âm mũi giải thích WER tăng**.
 - Ghép DPDFNet2 với HarmoChrono cho +1,3 [1,0; 1,7] so với DPDFNet2 một mình (tìm ra sau khi xem kết quả, chỉ để gợi ý).
+
+## 11. Bộ dò bên trong hệ nhận dạng: M4 KHÔNG cho thấy thanh được lợi [A cho hướng; tiêu chí ghi trước]
+Thiết kế: `protocol_mechanism.md`, bổ sung 1. Số: `results/mechanism/enc_stats.txt`; dự đoán lớp cuối: `results/mechanism/enc/`. Mã: `code/enc_ana.py`; đếm lại độc lập trong `scripts/verify_results.py`. Chạy trên Kaggle ngày 24/12/2026.
+
+Bộ dò tuyến tính trên trạng thái bộ mã hóa, huấn luyện trên tiếng sạch và nhiễu, kiểm định chéo 5 phần, không trùng người nói VIVOS. Thay đổi sau DPDFNet2 so với tín hiệu nhiễu ở **lớp cuối** (điểm, khoảng tin cậy 95%):
+
+| | Thanh trong nhiễu (%) | Thanh | Âm đầu | Nguyên âm | Âm cuối |
+|---|---|---|---|---|---|
+| Zipformer | 86,7 | −1,1 [−1,5; −0,7] | −3,2 | −1,1 | −2,2 |
+| PhoWhisper-small | 86,8 | −0,3 [−0,7; +0,2] | −4,7 | −2,6 | −2,1 |
+| Whisper-large-v3 | 87,8 | −1,2 [−1,7; −0,7] | −4,3 | −2,8 | −2,6 |
+
+- **Hệ quả đã ghi trước:** kết quả không giống nhau ở ba hệ, và không hệ nào có thanh tăng. Vì vậy câu "khử nhiễu làm thanh rõ hơn" **chỉ đúng cho bộ phân loại làm việc trên đặc trưng âm học**, và bài phải nói điều này ngay trong tóm tắt.
+- **Theo độ sâu:** ở các lớp đầu thanh vẫn được lợi (PhoWhisper lớp 0 và 2: +2,7 và +3,8; Whisper-large lớp 0 và 8: +3,6 và +2,1), sau đó mất dần. Trong nhiễu, độ đúng thanh tăng từ 59% ở đầu vào lên 87% ở lớp cuối của PhoWhisper: hệ nhận dạng tự học được cách chống nhiễu, nên phần lợi không còn cần thiết. Âm đầu mất từ sớm (PhoWhisper lớp 2: −1,3; lớp 4: −4,8).
+- Âm đầu mất nhiều nhất ở cả 9 cặp mô hình khử nhiễu và hệ nhận dạng; thanh mất ít nhất hoặc ngang mức ít nhất.
+- Trộn 50% làm cả bốn thứ tăng nhẹ ở PhoWhisper (+0,7 đến +1,3) và gần như không đổi ở Zipformer, khớp với WER.
+- Nguyên âm và âm cuối giảm trong hệ nhận dạng dù M2 cho thấy đặc trưng âm học của chúng không kém đi: phần tác hại này nảy sinh bên trong hệ nhận dạng.
+- **Lưu ý:** trạng thái bộ mã hóa chứa cả ngữ cảnh, nên bộ dò cho biết hệ nhận dạng *biết* gì, không cho biết *nghe được* gì.
+- Kiểm tra trích xuất Zipformer: 477 trên 500 bản chép lời trùng khớp với sherpa-onnx.

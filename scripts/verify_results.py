@@ -68,4 +68,13 @@ def chk(what,v,x,tol):
 for p,x in dict(dpdfnet2=9.3,hc=9.6,gtcrn=2.9).items(): chk(f'M1 tone C, natural training, {p} minus noisy',_acc('tone_C_nat',p)-_acc('tone_C_nat','noisy'),x,.06)
 for t,x in dict(tone=29,vowel=21,coda=10,onset=-2).items(): chk(f'M2 share of the noise loss recovered by dpdfnet2, {t}',_share(t+'_B_nat','dpdfnet2'),x,.6)
 for p,x in dict(noisy=64.0,mix25=67.5,mix50=71.1,mix75=74.4,dpdfnet2=75.9).items(): chk(f'S1 tone C frozen, {p}',_acc('tone_C_frozen',p),x,.06)
+# M4 recount: probes on the final encoder layer, from the stored predictions, sentence by sentence, without code/enc_ana.py
+for f,X in (('probe_zip_1',dict(tone=(86.7,-1.1),onset=(78.1,-3.2),vowel=(75.3,-1.1),coda=(83.7,-2.2))),('probe_pho_12',dict(tone=(86.8,-.3),onset=(84.0,-4.7),vowel=(81.1,-2.6),coda=(87.2,-2.1))),('probe_large_32',dict(tone=(87.8,-1.2),onset=(85.1,-4.3),vowel=(82.5,-2.8),coda=(88.3,-2.6)))):
+    z=np.load(R+f'/results/mechanism/enc/{f}.npz'); cs=[str(c) for c in z['conds']]; H=collections.Counter()
+    for (_,c,_q),y,h in zip(z['row'].tolist(),z['y'].tolist(),z['nat'].tolist()):
+        k,_s,pr=cs[c].split('_')
+        if k!='none' and pr in('noisy','dpdfnet2'):
+            H[pr,'n']+=1
+            for q,t in enumerate(('tone','onset','vowel','coda')): H[pr,t]+=y[q]==h[q]
+    for t,(a,d) in X.items(): x,w=(100*H[pr,t]/H[pr,'n'] for pr in('noisy','dpdfnet2')); ok=abs(x-a)<=.06 and abs(w-x-d)<=.06; bad+=not ok; print('OK  ' if ok else 'FAIL','M4',f,t,f'noisy {x:.2f} change {w-x:+.2f}','expected',a,d)
 print('ALL OK' if not bad else f'{bad} MISMATCH'); sys.exit(bool(bad))
