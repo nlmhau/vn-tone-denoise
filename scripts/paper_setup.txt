@@ -1,0 +1,30 @@
+# Set-up facts in the English prose of the paper that are not results: phrase as in the text, tab, source. Read by check_paper.py.
+(20 sentences, 10\,dB)	PESEM-VS repository (docs/references.md, group 1)
+over a span of about 180\,ms for Vietnamese	Kim et al. 2026, arXiv:2511.12285
+of at least 32\,dB	threshold in code/mklist.py and docs/protocol_500.md
+Each sentence is mixed at 0 and 5\,dB	docs/protocol_500.md
+(0.05\,M parameters)	GTCRN repository: 48.2 K parameters
+(2.5\,M)	DPDFNet paper, arXiv:2512.16420
+(11.5\,M)	docs/04_harmochrono.md, counted from the released weights
+with a fixed weight of 50\%	docs/protocol_500.md
+trained on about 70,000 hours	VietASR, arXiv:2505.21527
+tuned on 844 hours of Vietnamese	PhoWhisper, arXiv:2406.02555
+from a 0.8\,s window	code/tdata.py: 80 frames of 10 ms
+40 log-mel bands	code/tcommon.py
+five layers of 128 channels	code/tnet.py
+in the 75\% mix	docs/protocol_mechanism.md, amendment 2
+for each 10\,ms frame and mel band	kaggle/joint_body.py
+it equals the 50\% mix	docs/protocol_mechanism.md, amendment 3
+1,000 updates of 16 clips	docs/protocol_mechanism.md, amendment 3
+Intervals are 95\% bootstrap intervals over sentences (5,000 resamples)	code/paper_asr.py, code/mech_ana.py
+After a pilot on 73 other sentences	results/res_all.jsonl, docs/02_findings.md section 1
+with 95\% intervals	caption
+50\% mix: equal parts	caption
+the 95\% interval includes zero	caption
+Bands: 95\% intervals	caption
+in environmental noise at 0\,dB	caption, code/paper_example.py
+in babble at 0\,dB, where variant C	condition name
+up to a share of 75\%	condition name, checked with the 75% mix
+The 75\% mix is	condition name
+(0.18\,M weights)	docs/protocol_mechanism.md, amendment 3 (177,008)
+made from 4,881 training sentences	docs/protocol_mechanism.md, amendment 3

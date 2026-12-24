@@ -3,18 +3,19 @@ Neural speech enhancement removes noise and makes speech sound cleaner. It does 
 
 In a tonal language there is an obvious suspect. Vietnamese has six tones, and tone alone separates words such as \vi{ma, mà, má, mả, mã, mạ}. Tone is carried by the pitch contour and, in the North, also by voice quality \cite{kirby2011hanoi,brunelle2009tone}. Both depend on fine harmonic structure that an enhancer has to rebuild from noise. When pitch is flattened, ASR for tonal languages degrades much more than ASR for non-tonal languages \cite{liang2025tone}. If enhancement damaged tone, worse recognition would follow. A recent study of enhancement for Vietnamese measured pitch error, and left open whether better preserved pitch lowers the word error rate (WER) \cite{bui2026pesem}.
 
-We began with this suspicion and found the opposite. On the same signals, enhancement makes tones \emph{easier} to recognise and words \emph{harder} to recognise. This paper measures that dissociation, tests two explanations that would make it trivial, and draws practical consequences. We ask three questions.
+We began with this suspicion and found the opposite. On the same signals, enhancement makes tones \emph{easier} to classify from acoustic features and words \emph{harder} to recognise. This paper measures that dissociation, tests explanations that would make it trivial, follows it into the encoders of the recognisers, and draws practical consequences. We ask four questions.
 \begin{itemize}
 \item \textbf{Q1.} Does enhancement help or harm the recognition of lexical tone in noise?
 \item \textbf{Q2.} Does ASR move in the same direction on the same signals?
 \item \textbf{Q3.} If not, is it only because the tone recogniser was trained on enhanced speech and the ASR systems were not? And does enhancement treat tone differently from consonants and vowels?
+\item \textbf{Q4.} Do the recognisers themselves profit from the clearer tones, and which signal should a system use?
 \end{itemize}
 
 Our contributions are as follows.
 \begin{itemize}
 \item A joint measurement of tone recognition and ASR on the same enhanced signals: 500 Vietnamese sentences, three enhancers, three recognisers. To our knowledge, earlier studies measure one or the other.
-\item Two controls: tone classifiers that never see enhanced speech, and matched classifiers for onset, vowel and coda.
-\item A simple method for systems that need tone from noisy recordings: classify the noisy and the enhanced version and average the two outputs.
+\item Controls that locate the effect: tone classifiers that never see enhanced speech, matched classifiers for onset, vowel and coda, and probes inside the recognisers.
+\item %%CONTRIB3%%
 \end{itemize}
 The main hypotheses and all decision rules were written down before the corresponding test results were computed.
 
@@ -36,9 +37,9 @@ We use a Vietnamese Zipformer transducer \cite{yao2024zipformer} from the VietAS
 \label{sec:tone}
 ASR output is a poor measure of tone cues, because the language context can restore a tone that is not audible. We therefore classify the tone of each syllable from a 0.8\,s window around its centre, without any word context. Syllable boundaries come from forced alignment \cite{kurzinger2020ctc} of the reference text with a Vietnamese wav2vec\,2.0 model \cite{baevski2020wav2vec}. Three input variants are used: \textbf{A}, prosodic features from Praat \cite{jadoul2018parselmouth} (pitch in semitones relative to the utterance median, voicing, pitch strength, energy, harmonics-to-noise ratio); \textbf{B}, 40 log-mel bands and no pitch tracker; \textbf{C}, both. C is the primary variant. The classifier is a small convolutional network (five layers of 128 channels, attention pooling) that also receives the duration of the syllable and a mask of its boundaries.
 
-Training uses 5,195 sentences (82,060 syllables) of VIVOS (40 speakers) and FLEURS. No sentence and no VIVOS speaker is shared with the test set; FLEURS has no speaker labels. All training sentences appear clean, and one third also appear noisy, enhanced by GTCRN and enhanced by DPDFNet2. HarmoChrono and the mixes are never used in training. Settings were chosen on 850 development sentences. The three models were then frozen and the test set (7,883 syllables per condition) was scored once. Always guessing the most frequent tone gives 25.9\%.
+Training uses 5,195 sentences (82,060 syllables) of VIVOS (40 speakers) and FLEURS. No sentence and no VIVOS speaker is shared with the test set; FLEURS has no speaker labels. All training sentences appear clean, and one third also appear noisy, enhanced by GTCRN and enhanced by DPDFNet2. HarmoChrono and the mixes are never used in training. Settings were chosen on 850 development sentences. The training noise is drawn anew from the same ESC-50 classes and FLEURS recordings as the test noise. If anything, this favours the noisy signal. The three models were then frozen and the test set (7,883 syllables per condition) was scored once. Always guessing the most frequent tone gives 25.9\%.
 
-\subsection{Controls}
+\subsection{Controls and joint training}
 \label{sec:controls}
 \textbf{Training mismatch.} The frozen classifiers saw enhanced speech in training; the ASR systems, as far as their authors report, did not. We therefore train the same classifiers again on clean and noisy speech only. We call this the \emph{natural} regime, and the original one the \emph{multi} regime.
 
@@ -48,5 +49,7 @@ Training uses 5,195 sentences (82,060 syllables) of VIVOS (40 speakers) and FLEU
 
 \textbf{Noise fill.} Mixing the noisy signal back returns speech as well as noise. To separate the two, we add to the DPDFNet2 output the noise of \emph{another} sentence, at the level that the noise has in the 75\% mix. This noise holds nothing of the utterance. It can cover artifacts and silent gaps, but it cannot restore speech.
 
+\textbf{Joint training.} None of the recognisers was trained together with an enhancer. We do this with PhoWhisper-small. A \emph{gate}, a small convolutional network (0.18\,M weights), sets the share of the DPDFNet2 output for each 10\,ms frame and mel band. Before training it equals the 50\% mix. We train (i) the gate alone, through the fixed recogniser, with the recognition loss; (ii) the same, with the loss of a log-mel tone classifier added; (iii) the recogniser alone on clean and noisy speech; (iv) the recogniser alone on clean, noisy and enhanced speech; (v) gate and recogniser together. Each run has 1,000 updates of 16 clips, made from 4,881 training sentences and from noise recordings that are not in the test set. No setting is tuned.
+
 \subsection{Statistics and registration}
-Differences are paired by sentence. Intervals are 95\% bootstrap intervals over sentences (5,000 resamples) \cite{bisani2004bootstrap}. ``Pooled'' means over the four noise conditions. After a pilot on 73 other sentences, we wrote a protocol with three hypotheses before running the test set: enhancement raises tone accuracy (H1), enhancement raises WER for Zipformer and PhoWhisper (H2), and the equal mix lowers it (H3). Whisper-large-v3, the present tone classifier, HarmoChrono and the controls of Section~\ref{sec:controls} were added later. Each addition has a written plan that is older than its results. Analyses without such a plan are called exploratory.
+Differences are paired by sentence. Intervals are 95\% bootstrap intervals over sentences (5,000 resamples) \cite{bisani2004bootstrap}. ``Pooled'' means over the four noise conditions. After a pilot on 73 other sentences, we wrote a protocol with three hypotheses before running the test set: enhancement raises tone accuracy (H1), enhancement raises WER for Zipformer and PhoWhisper (H2), and the equal mix lowers it (H3). Whisper-large-v3, the present tone classifier, HarmoChrono and all of Section~\ref{sec:controls} were added later. Each addition has a written plan that is older than its results. Analyses without such a plan are called exploratory.

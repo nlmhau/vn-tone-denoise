@@ -13,7 +13,7 @@
 \label{tab:main}
 \footnotesize
 \input{tables/tab_main_vi}
-\\[2pt]\parbox{\columnwidth}{\scriptsize Trộn 50\%: nửa đầu ra của DPDFNet2, nửa tín hiệu nhiễu. $^{*}$Bộ giải mã độ chính xác 16 bit; WER của tín hiệu nhiễu với bộ giải mã này lệch không quá 0,7 điểm so với số trong bảng.}
+\\[2pt]\parbox{\columnwidth}{\scriptsize Trộn 50\%: nửa đầu ra của DPDFNet2, nửa tín hiệu nhiễu. $^{*}$Bộ giải mã nửa độ chính xác; WER của tín hiệu nhiễu với bộ giải mã này lệch không quá 0,7 điểm so với số trong bảng.}
 \end{table}
 
 Hình~\ref{fig:paradox} cho thấy tác động của khử nhiễu trên cả bốn điều kiện nhiễu, và bảng~\ref{tab:main} là giá trị theo từng điều kiện. Nhiễu làm độ đúng thanh điệu giảm từ 83,5\% xuống 64,0\%. Mô hình khử nhiễu nào cũng lấy lại được một phần: $+5{,}5$ điểm với GTCRN (khoảng tin cậy 95\% từ 4,7 đến 6,3), $+11{,}9$ với DPDFNet2 (10,9 đến 12,9) và $+10{,}2$ với HarmoChrono (9,4 đến 11,0). Cũng các tín hiệu đó làm WER của mọi hệ nhận dạng tăng. Mức tăng từ $+2{,}0$ điểm (HarmoChrono, Zipformer) đến $+12{,}0$ điểm (GTCRN, Whisper-large-v3), và cả chín khoảng tin cậy đều nằm trên 0. H1 và H2 được xác nhận. Lấy mẫu lại theo 19 người nói của VIVOS thay vì theo câu, mọi khoảng tin cậy vẫn nằm trên 0. HarmoChrono, mô hình lớn hơn hẳn hai mô hình kia, gây hại ít nhất nhưng cũng không giúp gì. Với DPDFNet2 và HarmoChrono, STOI \cite{taal2011stoi} và PESQ tăng ở cả bốn điều kiện, nên các độ đo chất lượng này không báo trước được tác hại.
