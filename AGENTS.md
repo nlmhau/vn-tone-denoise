@@ -11,7 +11,7 @@ Tên tạm: *Khử nhiễu giúp thanh điệu nhưng làm hại nhận dạng: 
 1. `docs/STATUS.md`: việc gì đã xong, việc gì đang dở. **Đây là nguồn đúng nhất về trạng thái.**
 2. `docs/01_context.md`: đề tài hình thành ra sao, đã quyết định gì, bỏ gì và vì sao.
 3. `docs/02_findings.md`: mọi con số, kèm mức độ chắc chắn.
-4. `docs/protocol_500.md` và `docs/protocol_mechanism.md` (kèm hai bổ sung): thiết kế đã chốt trước khi chạy thí nghiệm.
+4. `docs/protocol_500.md` và `docs/protocol_mechanism.md` (kèm bốn bổ sung): thiết kế đã chốt trước khi chạy thí nghiệm.
 5. `docs/03_next_steps.md`: các giai đoạn tiếp theo và tiêu chí hoàn thành.
 6. `paper/README.md`: bài báo (bản tiếng Anh và tiếng Việt) và cách dựng lại.
 
@@ -73,10 +73,12 @@ Mọi script trong `code/` nhận thư mục dữ liệu làm tham số đầu, 
 | `mech_ana.py`, `mech_extra.py` | Các phép kiểm tra M1, M2, M3 đã chốt trước; phân tích thăm dò theo loại phụ âm và cách ghép nhiều bản |
 | `kaggle/enc_body.py`, `kaggle/kbuild_enc.py`, `enc_ana.py` | Phép thử M4 (bổ sung 1): bộ dò tuyến tính đọc thanh và âm đoạn từ trạng thái bộ mã hóa của ba ASR |
 | `kaggle/fill_body.py`, `kaggle/kbuild_fill.py`, `fill_ana.py` | Phép thử M5 (bổ sung 2): cộng nhiễu của câu khác vào tín hiệu đã khử nhiễu |
+| `kaggle/joint_body.py`, `kaggle/kbuild_joint.py`, `joint_ana.py` | Huấn luyện chung (bổ sung 3, J1 đến J4): cổng trộn học qua PhoWhisper, PhoWhisper tinh chỉnh trên tiếng nói nhiễu hoặc đã khử nhiễu |
+| `kaggle/large75_body.py`, `kaggle/kbuild_large75.py`, `large75_ana.py` | Bổ sung 4: bản trộn 25% và 75% với Whisper-large-v3; chép lại bằng Zipformer trên CPU khác |
 | `paper_asr.py`, `paper_tone.py` | Thống kê dùng trong bài: WER và lỗi theo phần âm tiết; độ đúng thanh, tỷ lệ nhận ra từng thanh |
 | `paper_speaker.py`, `paper_example.py` | Bootstrap theo 19 người nói VIVOS; dữ liệu của hình minh họa một từ |
 | `paper_figs.py`, `paper_tables.py` | Hình và bảng của bài, sinh từ `results/` (`en` hoặc `vi`) |
-| `scripts/check_paper.py`, `scripts/paper_statements.py` | So mọi con số trong lời văn hai bản với `results/`; phải in "ALL OK" |
+| `scripts/check_paper.py`, `scripts/paper_statements.py`, `scripts/paper_setup.txt` | So mọi con số trong lời văn hai bản với `results/`; con số thiết lập ghi nguồn trong `paper_setup.txt`; phải in "ALL OK" |
 
 Mã viết theo kiểu script nghiên cứu: một số file nạp lại phần đầu của file khác bằng `exec`. Có thể dọn thành module, nhưng `verify_results.py` phải vẫn ra "ALL OK" sau khi dọn.
 
@@ -86,4 +88,6 @@ Mã viết theo kiểu script nghiên cứu: một số file nạp lại phần 
 - Nhiều bản ghi FLEURS "sạch" có nhiễu nền. Phải lọc theo SNR bản ghi (đang dùng ngưỡng 32 dB), nếu không STOI/PESQ sai.
 - `tokenizers` 1.0 bỏ `encode()`. Giữ bản 0.x.
 - Lỗi thanh đo qua ASR gần như không đổi. Có thể mô hình ngôn ngữ đã đoán lại thanh, nên phải dùng bộ phân loại âm học.
+- Zipformer int8 cho kết quả hơi khác giữa các loại CPU (22 trên 200 đoạn). So sánh nhỏ (dưới 0,3 điểm WER) thì phải chép lời trên cùng một máy.
+- Các script nạp `ana.py` bằng `exec` ghi đè biến một chữ cái (`T`, `W`, `L`, `K`...). Đặt tên biến dài hơn trước khi dùng.
 - WER của Whisper có thể vượt 100% do bịa chữ. Báo cả WER thô và WER giới hạn 100% mỗi câu.

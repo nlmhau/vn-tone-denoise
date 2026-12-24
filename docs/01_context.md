@@ -5,29 +5,34 @@
 2. Trong 5 hướng đề xuất, người dùng chọn: *khử nhiễu có làm hỏng thanh điệu tiếng Việt không?*
 3. Thí nghiệm thử cho kết quả **ngược** với giả thuyết: khử nhiễu giúp nhận ra thanh tốt hơn, nhưng WER của ASR lại tăng. Người dùng đồng ý đổi sang nghiên cứu nghịch lý này.
 4. Trộn 50% tín hiệu gốc với 50% tín hiệu đã khử nhiễu giảm được WER. Người dùng muốn thử trộn **thích nghi**, đã thử hai vòng và đều không thắng mức cố định 50%.
-5. Hướng hiện tại: **bài phân tích thực nghiệm**. Kết quả chính đã được xác nhận trên 500 câu mới.
+5. Kết quả chính được xác nhận trên 500 câu mới, rồi với bộ phân loại thanh tốt hơn và mô hình khử nhiễu thứ ba.
+6. Ngày 24/12/2026 người dùng chốt **bài phân tích có phần phương pháp** và giao làm từ đầu tới cuối. Từ đó có thêm các đối chứng M1 đến M5 và phép thử huấn luyện chung (do người dùng đề nghị).
 
 ## Đã bác bỏ hoặc bỏ, đừng làm lại nếu không có lý do mới
 | Ý tưởng | Kết cục |
 |---|---|
-| Khử nhiễu làm hỏng thanh điệu | Bác bỏ: độ đúng thanh tăng ở mọi điều kiện nhiễu đã thử |
+| Khử nhiễu làm hỏng thanh điệu | Bác bỏ: độ đúng thanh tăng ở gần như mọi điều kiện (trừ GTCRN khi nhiều người nói ở 0 dB) |
 | Đo lỗi thanh bằng ASR | Không đủ nhạy, thay bằng bộ phân loại âm học |
 | Tỷ lệ trộn tối ưu thay đổi theo loại nhiễu | Bác bỏ: biết trước loại nhiễu và SNR chỉ giảm thêm 0,0–0,2 điểm WER |
 | Chọn tỷ lệ trộn theo từng câu | Không thắng mức cố định 50% trên cả hai ASR |
 | Thích nghi theo dải tần, hữu thanh/vô thanh, SNR cục bộ | Không đạt tiêu chí đã chốt |
+| "Hai góc nhìn" cho thanh (M3) | Không đạt tiêu chí đã chốt |
+| Hệ nhận dạng nghe thanh rõ hơn sau khử nhiễu (M4) | Không: bên trong ASR, thanh không tăng |
+| Trộn có ích vì nhiễu che méo (M5) | Không: thêm nhiễu của câu khác làm WER tăng |
+| Huấn luyện chung bộ trộn với ASR | <!-- JOINT --> |
 | Chạy song song nhiều tài khoản Kaggle | Không làm: vi phạm quy định, và khối lượng này không cần |
 
-Hướng thích nghi duy nhất chưa thử là huấn luyện mô hình dự đoán tỷ lệ trộn **chung với ASR**. Tốn GPU và dữ liệu, dự kiến lợi ích nhỏ, nên không dành cho bài đầu tiên.
-
 ## Thiết lập chung
-- **Giọng nói:** FLEURS vi, VIVOS (test). **Nhiễu:** ESC-50 (mưa, gió, động cơ, máy giặt, máy hút bụi, tàu, còi xe, sấm) và babble 6 người từ FLEURS dev. SNR 0 và 5 dB.
-- **Khử nhiễu:** GTCRN, DPDFNet2 (sherpa-onnx, dùng sẵn, không huấn luyện lại).
-- **ASR:** zipformer tiếng Việt 2025-04-20 (int8), PhoWhisper-small, Whisper-small. Whisper-large-v3 thêm ở vòng 500 câu.
-- **Thanh điệu:** ExtraTrees trên F0, hữu thanh, độ tuần hoàn, năng lượng của từng âm tiết; căn thời gian bằng ASR trên bản sạch. Không dùng ngữ cảnh từ.
+- **Giọng nói:** FLEURS vi (bản ghi có SNR từ 32 dB), VIVOS (test). **Nhiễu:** ESC-50 (mưa, gió, động cơ, máy giặt, máy hút bụi, tàu, còi xe, sấm) và babble 6 người từ FLEURS. SNR 0 và 5 dB.
+- **Khử nhiễu:** GTCRN, DPDFNet2, HarmoChrono (dùng sẵn, không huấn luyện lại).
+- **ASR:** zipformer tiếng Việt 2025-04-20 (int8), PhoWhisper-small (int8 cho phép kiểm tra chính, bán chính xác cho phần sau), Whisper-large-v3.
+- **Thanh điệu:** mạng CNN nhỏ (v2) trên cao độ và năng lượng (A), phổ mel (B) hoặc cả hai (C, chính); ranh giới âm tiết lấy bằng căn chỉnh CTC. Không dùng ngữ cảnh từ. Bộ v1 (ExtraTrees) chỉ còn dùng cho H1 đã đăng ký.
 
 ## Hạn chế đã biết
-- Bộ phân loại thanh chỉ đúng khoảng 58% trên giọng sạch, và gần như không nhận ra thanh **ngã** (dưới 10% khi có nhiễu).
-- Nhiễu trộn nhân tạo, không phải thu thật tại Việt Nam. Chưa có người nghe kiểm chứng.
+- Mọi phép đo thanh đều do máy. Chưa có người nghe kiểm chứng.
+- Thanh **ngã** khó nhất: tỷ lệ nhận ra 52% trên giọng sạch, 27% trong nhiễu. Gộp hỏi và ngã thì kết luận không đổi.
+- Nhiễu trộn nhân tạo ở 0 và 5 dB, giọng đọc; không phải thu thật tại Việt Nam.
 - Chưa phân tích theo vùng miền. Giọng miền Nam thường nhập hỏi và ngã.
-- PhoWhisper đã huấn luyện trên phần train của VIVOS. Chỉ dùng phần test, nhưng vẫn phải nêu trong bài và báo riêng từng bộ dữ liệu.
-- Chưa rõ zipformer đã huấn luyện trên dữ liệu nào.
+- PhoWhisper đã huấn luyện trên phần train của VIVOS và với nhiễu từ cùng bộ ESC; HarmoChrono cũng đã dùng ESC-50. Bài có nêu, kèm kết quả riêng với tiếng nhiều người nói (không trùng).
+- Zipformer (dự án VietASR) huấn luyện trên khoảng 70.000 giờ; chưa xác định được dữ liệu đó có trùng VIVOS hay FLEURS không.
+- Zipformer int8 cho bản chép lời hơi khác nhau giữa các loại CPU (22 trên 200 đoạn), tổng lỗi gần như không đổi.
