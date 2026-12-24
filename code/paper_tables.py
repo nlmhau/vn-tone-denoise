@@ -48,7 +48,7 @@ def joint():
     J=json.load(open(JS)); c=lambda k,p:dec(J[k]['wer'][p]) if k in J and p in J[k]['wer'] else '--'; s=['\\begin{tabular}{@{}l'+'@{\\hspace{6pt}}c'*6+'@{}}\\toprule',L('Recogniser & Clean & Noisy & DP & 50\\% & Gate R & Gate R+T','Hệ nhận dạng & Sạch & Nhiễu & DP & 50\\% & Cổng R & Cổng R+T')+'\\\\ \\midrule']
     for k,n in(('zipformer','Zipformer'),('PhoWhisper fp16','PhoWhisper'),('Whisper-large-v3','Whisper-large-v3')): s.append(n+' & '+' & '.join(c(k,p) for p in('clean','noisy','dpdfnet2','mix50','jgate','jtone'))+'\\\\')
     s.append('\\midrule'); s.append(L('\\multicolumn{7}{@{}l}{\\emph{PhoWhisper, tuned on}}','\\multicolumn{7}{@{}l}{\\emph{PhoWhisper, tinh chỉnh trên}}')+'\\\\')
-    for k,n in(('own ftn',L('clean, noisy','sạch, nhiễu')),('own fte',L('clean, noisy, DP','sạch, nhiễu, DP')),('own jfull',L('clean, gate output','sạch, đầu ra cổng trộn'))): s.append(n+' & '+' & '.join(c(k,p) for p in('clean','noisy','dpdfnet2','mix50','jfull'))+' & --\\\\')
+    for k,n in(('own ftn',L('(iii) clean, noisy','(iii) sạch, nhiễu')),('own fte',L('(iv) clean, noisy, DP','(iv) sạch, nhiễu, DP')),('own jfull',L('(v) clean, own gate','(v) sạch, cổng riêng'))): s.append(n+' & '+' & '.join(c(k,p) for p in('clean','noisy','dpdfnet2','mix50','jfull'))+' & --\\\\')
     t=J['tone_C']['acc']; s.append('\\midrule'); s.append(L('Tone accuracy (C)','Độ đúng thanh (C)')+f" & {dec(T['C|clean|pooled|clean']['acc'])} & "+' & '.join(dec(t[p]) for p in('noisy','dpdfnet2','mix50','jgate','jtone'))+'\\\\'); s.append('\\bottomrule\\end{tabular}'); write('tab_joint','\n'.join(s)+'\n')
 JS=ROOT+'/results/mechanism/joint_stats.json'
 if len(sys.argv)>4: JS=sys.argv[4]

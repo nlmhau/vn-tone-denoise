@@ -20,7 +20,6 @@ In a 75\% mix, the added quarter	docs/protocol_mechanism.md, amendments 2 and 5
 the noise of the 75\% mix	docs/protocol_mechanism.md, amendment 5
 for each 10\,ms frame and mel band	kaggle/joint_body.py
 it starts as the 50\% mix	docs/protocol_mechanism.md, amendment 3
-both gates start at 50\%	docs/protocol_mechanism.md, amendment 3
 does not beat the fixed 50\% mix	docs/protocol_mechanism.md, amendment 3
 the fixed 50\% mix alone	docs/protocol_mechanism.md, amendment 3
 1,000 updates of 16 clips	docs/protocol_mechanism.md, amendment 3
