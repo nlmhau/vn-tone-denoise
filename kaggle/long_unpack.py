@@ -18,7 +18,7 @@ for nb in sys.argv[3:]:
         if kind=='chk': [new(f'{M}/{d_}/chk_{h}.jsonl.gz',b,1) for d_ in(['long/run0','two/run0'] if h=='x' else [f'long/run{r}'])]; print('   check clips',len(b.splitlines())); continue
         if kind=='log': l=json.loads(b); print('  ',arm,'seed',l.get('seed'),'updates',len(l.get('loss',[])),'| skipped:' if l.get('skipped') else '',l.get('skipped','')); assert l['seed']==int(s or r) and (l.get('skipped') or len(l['loss'])==int(u or 4000)),(nb,arm); new(f'{dst}/log_{arm}.json',b,0); continue
         K=[json.loads(x)['k'] for x in b.splitlines()]; assert len(K)==len(set(K)); print('  ',arm,'transcripts',len(K),'parts',len(q),'->',dst.replace(RR,'.')); new(f'{dst}/own_{arm}.jsonl.gz',b,1)
-    s=open(f'{D}/{nb}.log',encoding='utf-8',errors='replace').read()
+    s=open([x for x in(f'{D}/{nb}.log',f'{D}/{nb}.txt') if os.path.exists(x)][0],encoding='utf-8',errors='replace').read()          # .txt: fetched by kfetch2.py
     try: s=''.join(x['data'] for x in json.loads(s))
     except Exception: pass
     o=[x[:600] for x in s.split('\n') if re.match(r'\[\d\d:\d\d:\d\d (gpu|cpu)\d\]|\[ *\d+s\] (exit|packed|pieces|gate|files|audio|versions)',x)]
