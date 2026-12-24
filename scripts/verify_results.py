@@ -98,4 +98,25 @@ for f,o,e1,e2 in(('zip','results_500',4.0,-9.0),('pho','mechanism/mech_pho_fp16'
     _p={}
     for l in gzip.open(R+f'/results/mechanism/split/split_{f}.jsonl.gz','rt',encoding='utf-8'): r=json.loads(l); _p[r['k']]=r['hyp']
     _d=[(f"{r['i']}|{r['noise']}_{r['snr']}_dpdfnet2",r['hyp']) for r in map(json.loads,open(R+f'/results/{o}.jsonl',encoding='utf-8')) if r['proc']=='dpdfnet2'] if f=='zip' else [(r['k'],r['hyp']) for r in map(json.loads,open(R+f'/results/{o}.jsonl',encoding='utf-8')) if r['k'].endswith('_dpdfnet2')]; assert len(_d)==2000; x,y=([(k,v) for k,v in _p.items() if k.endswith(q)] for q in('_noi25','_spk25')); assert len(x)==len(y)==2000; chk(f'M6 {f}, only the noise',_w(x)-_w(_d),e1,.06); chk(f'M6 {f}, only the speech',_w(y)-_w(_d),e2,.06)
+NRUN=3; XJ=dict(j1p=.2,j1z=0.0,jtp=.5,jtz=.2,j3=1.7,j3rel=4.2,j4=-1.5,m50=-1.3,e50=-2.1,lg=-.5,lt=-.8,tg=-1.1,tt=1.6,tz=11.5,tp=17.4,tl=18.7,fn=16.5,fd=18.7,jf=15.0)
+# joint training recount (amendments 3, 6 and 7): mean over the training runs, plain Levenshtein distance on the stored transcripts, without code/joint_ana.py
+# (the paper counts the spellings "qui" and "quy" as one syllable, the plain count does not: absolute values may differ by 0.1, differences hardly)
+import glob
+_rr=sorted(glob.glob(R+'/results/mechanism/joint/run*')); _in=lambda h,p:[(k,v) for k,v in h.items() if k.endswith('_'+p) and '|none' not in k]; chk('joint training, number of runs',len(_rr),NRUN,0)
+def _jw(f,p):                                                    # mean WER over the runs that have this kind of transcript
+    o=[]
+    for d in _rr:
+        if os.path.exists(f'{d}/{f}.jsonl.gz'): x=_in({r['k']:r['hyp'] for r in map(json.loads,gzip.open(f'{d}/{f}.jsonl.gz','rt',encoding='utf-8'))},p); assert len(x)==2000,(d,f,p,len(x)); o.append(_w(x))
+    assert len(o)==(1 if f.startswith('large') else len(_rr)),(f,len(o)); return sum(o)/len(o)
+def _jt(g,v): return sum(100*float((z['pred'][:,'ABC'.index(v)]==z['ref']).mean()) for z in (np.load(f'{d}/tone_{g}.npz') for d in _rr))/len(_rr)
+_pm={r['k']:r['hyp'] for r in map(json.loads,open(R+'/results/mechanism/mech_pho_fp16.jsonl',encoding='utf-8'))}; _p5,_pn,_pd=(_w(_in(_pm,p)) for p in('mix50','noisy','dpdfnet2'))
+_zm=collections.defaultdict(list)
+for r in map(json.loads,open(R+'/results/results_500.jsonl',encoding='utf-8')):
+    if r['noise']!='none': _zm[r['proc']].append((f"{r['i']}|x",r['hyp']))
+_z5=_w(_zm['mix50'])
+for what,v_,x_ in(('J1 PhoWhisper, gate minus 50% mix',_jw('pho_jgate','jgate')-_p5,XJ['j1p']),('J1 Zipformer, gate minus 50% mix',_jw('zip_jgate','jgate')-_z5,XJ['j1z']),('gate with tone loss minus 50% mix, PhoWhisper',_jw('pho_jtone','jtone')-_p5,XJ['jtp']),('gate with tone loss minus 50% mix, Zipformer',_jw('zip_jtone','jtone')-_z5,XJ['jtz']),
+  ('J3, tuned on enhanced speech, DPDFNet2 minus noisy',_jw('own_fte','dpdfnet2')-_jw('own_fte','noisy'),XJ['j3']),('released PhoWhisper, DPDFNet2 minus noisy',_pd-_pn,XJ['j3rel']),('J4, joint on its gate output minus tuned on noisy, on noisy',_jw('own_jfull','jfull')-_jw('own_ftn','noisy'),XJ['j4']),('tuned on noisy, 50% mix minus noisy',_jw('own_ftn','mix50')-_jw('own_ftn','noisy'),XJ['m50']),
+  ('tone C, gate minus 50% mix',_jt('jgate','C')-_acc('tone_C_frozen','mix50'),XJ['tg']),('tone C, gate with tone loss minus 50% mix',_jt('jtone','C')-_acc('tone_C_frozen','mix50'),XJ['tt'])): chk(what,v_,x_,.06)
+for what,v_,x_ in(('table: Zipformer on the gate',_jw('zip_jgate','jgate'),XJ['tz']),('table: PhoWhisper on the gate',_jw('pho_jgate','jgate'),XJ['tp']),('table: Whisper-large-v3 on the gate',_jw('large_jgate','jgate'),XJ['tl']),('table: tuned on noisy, on noisy',_jw('own_ftn','noisy'),XJ['fn']),('table: tuned on enhanced, on DPDFNet2',_jw('own_fte','dpdfnet2'),XJ['fd']),('table: joint, on its gate output',_jw('own_jfull','jfull'),XJ['jf'])): chk(what,v_,x_,.16)
+_l5=_w(_in(_o,'mix50')); chk('tuned on enhanced speech, 50% mix minus noisy',_jw('own_fte','mix50')-_jw('own_fte','noisy'),XJ['e50'],.06); chk('Whisper-large-v3 (one run), gate minus 50% mix',_jw('large_jgate','jgate')-_l5,XJ['lg'],.06); chk('Whisper-large-v3 (one run), gate with tone loss minus 50% mix',_jw('large_jtone','jtone')-_l5,XJ['lt'],.06)
 print('ALL OK' if not bad else f'{bad} MISMATCH'); sys.exit(bool(bad))
