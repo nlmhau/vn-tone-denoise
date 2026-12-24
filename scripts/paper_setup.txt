@@ -35,6 +35,7 @@ in babble at 0\,dB variant C	condition name
 up to a share of 75\%	condition name, checked with the 75% mix
 The 75\% mix is	condition name
 on 6,795 recordings of VIVOS and FLEURS	results/mechanism/joint/run0/notebook_a.txt
+one enhancer and 12.9 hours of speech	results/mechanism/long/run0/notebook_a.txt
 in noise at 0 and 5\,dB, with three enhancers	docs/protocol_500.md
 interviews from all 63 provinces of Vietnam	ViMD paper (EMNLP 2024), docs/protocol_replication.md
 broadcasts of the stations of all 63 provinces (before the mergers of 2025)	ViMD paper (EMNLP 2024), docs/protocol_replication.md; mergers: Resolution 202/2025/QH15 of 12 June 2025 (63 provincial units became 34)

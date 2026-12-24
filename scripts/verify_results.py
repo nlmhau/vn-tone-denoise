@@ -163,4 +163,17 @@ for s_ in('NV','NF'):
     chk(f'{s_}: tone C, DPDFNet2 minus unprocessed',_ra(s_,'dpdfnet2')-_ra(s_,'noisy'),XR[s_,'tone'],.06)
     for n_ in('zip','pho'):
         for p in('dpdfnet2','mix50'): chk(f'{s_}: {n_}, {p} minus unprocessed',_rw(n_,s_,p)-_rw(n_,s_,'noisy'),XR[s_,n_,p],.06)
+# recount of the longer training and of the control tuned on the mix (amendments 9 and 10, tests J5 and J7): mean over the training runs, plain Levenshtein distance, without code/long_ana.py
+XL={'level': {('ftn', 'clean'): 4.77, ('ftn', 'noisy'): 16.26, ('fte', 'noisy'): 17.07, ('fte', 'dpdfnet2'): 18.21, ('fte', 'mix50'): 15.27, ('ftm', 'clean'): 4.93, ('ftm', 'mix50'): 14.99, ('dual', 'nn'): 17.62, ('dual', 'pair'): 15.78, ('late', 'nn'): 16.46, ('late', 'pair'): 14.99}, 'j3': 1.14, 'mixdp': -2.94, ('j5', 'dual'): 0.51, ('j7', 1000, 'dual'): 1.15, ('j7', 4000, 'dual'): 0.79, ('j5', 'late'): -0.28, ('j7', 1000, 'late'): 0.14, ('j7', 4000, 'late'): -0.0}          # values of results/mechanism/long_stats.txt
+_lr=sorted(glob.glob(R+'/results/mechanism/long/run*')); chk('4,000 updates, number of runs',len(_lr),NRUN,0)
+def _lw(a_,p,dirs):
+    o=[]
+    for d in dirs:
+        h={r['k']:r['hyp'] for r in map(json.loads,gzip.open(f'{d}/own_{a_}.jsonl.gz','rt',encoding='utf-8'))}; x=[(k,v) for k,v in h.items() if '|none' in k] if p=='clean' else _in(h,p); assert len(x)==(500 if p=='clean' else 2000),(d,a_,p,len(x)); o.append(_w(x))
+    assert len(o)==NRUN; return sum(o)/len(o)
+for (a_,p),v_ in XL['level'].items(): chk(f'table: {a_} with 4,000 updates on {p}',_lw(a_,p,_lr),v_,.16)
+chk('J3, 4,000 updates: model tuned on enhanced speech, DPDFNet2 output minus noisy speech',_lw('fte','dpdfnet2',_lr)-_lw('fte','noisy',_lr),XL['j3'],.06); chk('4,000 updates: the same model, 50% mix minus DPDFNet2 output',_lw('fte','mix50',_lr)-_lw('fte','dpdfnet2',_lr),XL['mixdp'],.06)
+for a_ in('dual','late'):
+    chk(f'J5 {a_}, 4,000 updates: both signals minus the model tuned on enhanced speech on the 50% mix',_lw(a_,'pair',_lr)-_lw('fte','mix50',_lr),XL['j5',a_],.06)
+    if ('j7',1000,a_) in XL: chk(f'J7 {a_}, 1,000 updates: both signals minus the model tuned on the mix, on the mix',_lw(a_,'pair',_tr)-_lw('ftm','mix50',_tr),XL['j7',1000,a_],.06); chk(f'J7 {a_}, 4,000 updates',_lw(a_,'pair',_lr)-_lw('ftm','mix50',_lr),XL['j7',4000,a_],.06)
 print('ALL OK' if not bad else f'{bad} MISMATCH'); sys.exit(bool(bad))

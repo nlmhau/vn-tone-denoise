@@ -1,9 +1,9 @@
 # Trạng thái
 
-Cập nhật: 24/12/2026, 15:25 UTC.
+Cập nhật: 24/12/2026, 18:30 UTC (1:30 sáng 25/12 giờ Việt Nam).
 
 ## Tóm tắt một dòng
-Bài báo (tiếng Anh theo mẫu IEEE, 6 trang, và bản tiếng Việt cùng nội dung) đã có mọi kết quả đến phép lặp lại trên ViMD; hai lệnh kiểm tra đều in "ALL OK". **Còn chờ hai phép thử huấn luyện** (xem "Đang chạy"), rồi mới giao bản cuối.
+Bài báo (tiếng Anh theo mẫu IEEE, 6 trang, và bản tiếng Việt cùng nội dung) đã có mọi kết quả đã đăng ký; hai lệnh kiểm tra đều in "ALL OK". Việc còn lại là của tác giả: xem `03_next_steps.md` mục 1.
 
 ## Đã xong
 | Việc | Kết quả ngắn | Chi tiết |
@@ -22,6 +22,7 @@ Bài báo (tiếng Anh theo mẫu IEEE, 6 trang, và bản tiếng Việt cùng 
 | M6: hai phần của bản trộn 75% | Riêng nhiễu gốc không có ích (WER +4,0 đến +5,9 điểm so với DPDFNet2); riêng tiếng nói làm WER giảm 9,0 đến 15,1 điểm. Trộn có ích nhờ tiếng nói được trả lại | mục 14 |
 | Huấn luyện chung (J1 đến J4) | Cổng trộn học qua hệ nhận dạng **không hơn** bản trộn 50% cố định (PhoWhisper +0,2 [0,0; +0,5], Zipformer 0,0); thêm mục tiêu thanh thì thanh tăng 1,6 điểm nhưng WER tăng 0,5 điểm: không đề xuất cổng nào. Tinh chỉnh PhoWhisper trên tiếng nói khử nhiễu làm tác hại của DPDFNet2 giảm từ +4,2 xuống +1,7 điểm, **không hết**. Huấn luyện cùng cổng trộn lợi 1,5 điểm so với chỉ tinh chỉnh trên nhiễu, nhưng bản trộn 50% cố định đã cho gần bằng (1,3). Trung bình 3 lượt huấn luyện | mục 15 |
 | Hệ nhận dạng đọc cả hai tín hiệu, 1.000 bước (J5, J6) | **Không đạt J5:** hợp nhất sớm kém bản trộn 50% cố định 1,2 điểm WER, hợp nhất muộn ngang bằng (+0,2 [−0,2; +0,7]). J6 đạt: cả hai có dùng tín hiệu đã khử nhiễu. 3 lượt | mục 16 |
+| Huấn luyện lâu gấp bốn (4.000 bước) và đối chứng `ftm` tinh chỉnh trên chính bản trộn (J3, J5, J7) | **J5 và J7 không đạt ở cả hai mức huấn luyện.** J5: với 1.000 bước, hợp nhất sớm kém 1,2 điểm WER, hợp nhất muộn ngang bằng; với 4.000 bước, không kiểu nào khác biệt rõ (sớm +0,5 [−0,2; +1,1], muộn −0,3 [−0,8; +0,2]), một phần vì chính mốc so sánh `fte` kém đi 0,4 điểm trên bản trộn (quá khớp). J7 (1.000 và 4.000 bước): hợp nhất sớm kém hơn ở cả hai mức huấn luyện, +1,1 [+0,7; +1,7] và +0,8 [+0,3; +1,3]; hợp nhất muộn ngang bằng, +0,1 [−0,2; +0,6] và 0,0 [−0,4; +0,4]. J3: sau 4.000 bước tác hại vẫn còn: +1,1 [+0,5; +1,7] | mục 19 |
 | Lặp lại H1 đến H3 trên lời phỏng vấn của 63 tỉnh thành (ViMD) | **Cả ba lặp lại được:** thanh +4,4 và +8,9 điểm; WER +4,3 đến +9,4 điểm; bản trộn 50% −0,8 và −1,9. Thanh tăng và WER tăng ở cả ba vùng; lợi ích của bản trộn không rõ với Zipformer ở miền Bắc | mục 17 |
 | Bản ghi có nhiễu tự nhiên yếu, không trộn thêm nhiễu | Thay đổi nhỏ hơn nhiều: DPDFNet2 làm thanh tăng khoảng 2 điểm và WER của Zipformer tăng 0,4 đến 0,5 điểm; với PhoWhisper không thấy WER tăng | mục 17 |
 | Tách theo loại nhiễu (thăm dò) | Với DPDFNet2, tiếng nhiều người nói làm hỏng âm đầu ngay trong tín hiệu; với tạp âm môi trường thì không, nhưng âm đầu vẫn giảm trong bộ mã hóa của Whisper | mục 18 |
@@ -29,15 +30,8 @@ Bài báo (tiếng Anh theo mẫu IEEE, 6 trang, và bản tiếng Việt cùng 
 
 Thiết kế ghi trước: `protocol_500.md`, `protocol_tone_v2.md`, `protocol_mechanism.md` (M1 đến M3, bổ sung 1 đến 10 và các quy tắc đọc kết quả), `protocol_replication.md`.
 
-## Đang chạy (24/12/2026)
-Thiết kế của cả hai phần đã commit trước khi có kết quả nào.
-
-| Phần | Thiết kế | Ở đâu | Bước tiếp theo |
-|---|---|---|---|
-| Huấn luyện dài gấp 4 (4.000 bước) cho `ftn`, `fte`, `dual`, `late`, 3 lượt | `protocol_mechanism.md`, bổ sung 9 | sáu notebook `vn-tone-long{0,1,2}{a,b}` (a: `ftn;fte`, b: `dual;late`): `long1b`, `long2b` ở tài khoản 1; `long0a` (xong), `long0b`, `long1a` ở tài khoản 2; `long2a` ở tài khoản 3 | giải nén vào `results/mechanism/long/run<r>/`, chạy `code/long_ana.py .` |
-| Đối chứng `ftm`: tinh chỉnh trên tiếng nói sạch và chính bản trộn 50%, 1.000 và 4.000 bước, 3 lượt (J7) | `protocol_mechanism.md`, bổ sung 10 | notebook `vn-tone-ftmx` ở tài khoản 3 (thêm lúc 15:21 UTC); hai lượt `ftm` 4.000 bước với hạt giống 1 và 2 nằm trong `long1b` và `long2b` | 1.000 bước vào `results/mechanism/two/run<r>/`, 4.000 bước vào `long/run<r>/`; chạy lại `code/two_ana.py .` và `code/long_ana.py .` |
-
-Cách tiếp tục nếu phiên làm việc bị ngắt: các notebook vẫn chạy và giữ kết quả trên Kaggle (`joint_results.zip`). Tải về, giải nén bằng `python -I` vào một thư mục trống, rồi chạy các script phân tích ở cột cuối. **Không xem WER của từng lượt 4.000 bước trước khi đủ ba lượt.**
+## Đang chạy
+Không còn việc nào đang chạy. Mọi thí nghiệm đã đăng ký đều xong và đã vào bài.
 
 ## Kiểm tra
 ```bash

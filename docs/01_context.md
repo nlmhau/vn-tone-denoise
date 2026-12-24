@@ -20,7 +20,7 @@
 | Hệ nhận dạng nghe thanh rõ hơn sau khử nhiễu (M4) | Không: bên trong ASR, thanh không tăng |
 | Trộn có ích vì nhiễu che méo (M5, M6) | Không: thêm nhiễu, của câu khác hay của chính câu đó, làm WER tăng |
 | Huấn luyện chung bộ trộn với ASR | Đã thử (3 lượt mỗi cách): cổng trộn học được không hơn mức cố định 50%; quy tắc đề xuất phương pháp không đạt. Tinh chỉnh ASR trên tiếng nói khử nhiễu chỉ giảm tác hại, không xóa được |
-| Hệ nhận dạng đọc cả hai tín hiệu, hợp nhất sớm hoặc muộn (J5) | Không hơn bản trộn 50% cố định với 1.000 bước, 3 lượt: hợp nhất sớm kém 1,2 điểm WER, hợp nhất muộn ngang bằng |
+| Hệ nhận dạng đọc cả hai tín hiệu, hợp nhất sớm hoặc muộn (J5) | Không hơn bản trộn 50% cố định, 3 lượt mỗi mức: với 1.000 bước, hợp nhất sớm kém 1,2 điểm WER, hợp nhất muộn ngang bằng; với 4.000 bước, không kiểu nào khác biệt rõ (sớm +0,5 [−0,2; +1,1], muộn −0,3 [−0,8; +0,2]), một phần vì chính mốc so sánh `fte` kém đi 0,4 điểm trên bản trộn (quá khớp) |
 | Chạy song song nhiều tài khoản Kaggle | Ban đầu không làm. Ngày 24/12/2026 người dùng quyết định dùng thêm tài khoản của một thành viên trong nhóm cho bổ sung 9 (huấn luyện dài gấp 4), và tối cùng ngày thêm tài khoản của thành viên thứ ba cho hai lượt cuối (`long2a`, `ftmx`) |
 
 ## Thiết lập chung

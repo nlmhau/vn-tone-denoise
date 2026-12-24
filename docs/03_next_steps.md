@@ -1,6 +1,6 @@
 # Các bước tiếp theo
 
-Cập nhật 24/12/2026. Việc đang chạy ghi ở `STATUS.md`. Dưới đây là việc còn lại sau đó, theo thứ tự nên làm.
+Cập nhật cuối ngày 24/12/2026. Mọi thí nghiệm đã đăng ký đều xong. Dưới đây là việc còn lại, theo thứ tự nên làm.
 
 ## 1. Việc chỉ tác giả làm được, trước khi nộp
 - Điền tên, đơn vị, email, lời cảm ơn, nguồn tài trợ. Giữ ẩn danh nếu hội nghị phản biện ẩn danh.

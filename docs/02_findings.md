@@ -259,7 +259,7 @@ WER (%), trung bình 3 lượt. Mốc so sánh: `fte` (tinh chỉnh trên tiến
 - So với `ftn` (tinh chỉnh trên sạch và nhiễu) nghe tiếng nói nhiễu: hợp nhất sớm −0,44 [−1,02; +0,14] (chưa rõ), hợp nhất muộn −1,44 [−1,93; −0,96].
 - Giá phải trả trên tiếng nói sạch: hợp nhất sớm +0,33 [+0,13; +0,54]; hợp nhất muộn +0,11 [−0,04; +0,28].
 - **Cách hiểu:** đọc cả hai tín hiệu mang lại đúng mức lợi mà phép trộn 50% đơn giản đã cho (khoảng 1,5 điểm). Không cần kiến trúc phức tạp hơn. Các bài báo thấy hệ hai luồng tốt hơn thường so với mốc *chỉ nghe tín hiệu đã khử nhiễu* và huấn luyện lâu hơn, nên kết quả này không bác bỏ chúng.
-- Còn chờ: huấn luyện 4.000 bước (bổ sung 9) và đối chứng `ftm`, tinh chỉnh trên chính bản trộn 50% (bổ sung 10, J7).
+- Huấn luyện 4.000 bước (bổ sung 9) và đối chứng `ftm`, tinh chỉnh trên chính bản trộn 50% (bổ sung 10, J7): mục 19.
 
 ## 17. Lặp lại trên ViMD theo ba vùng, và trên bản ghi có nhiễu tự nhiên [A; tiêu chí ghi trước]
 Thiết kế: `protocol_replication.md`. File: `results/replication/rep_stats.txt`, dữ liệu thô cùng thư mục. ViMD: lời phỏng vấn người dân, cắt từ chương trình của đài ở 63 tỉnh thành (trước khi sáp nhập năm 2025). Khoảng tin cậy 95%, bootstrap theo bản ghi (mỗi người nói một bản).
@@ -366,3 +366,51 @@ WER so với tín hiệu có nhiễu, điểm; cột cuối là mức tăng khi 
 - Bên trong hệ nhận dạng, DPDFNet2 làm thanh giảm ở cả ba hệ khi có tiếng nhiều người nói và chỉ nhích lên (nhiều nhất 0,8 điểm) với tạp âm môi trường.
 - Phép kiểm tra đã ghi trong bổ sung 1 mà bản thảo quên báo cáo: bộ dò được học thêm trên tiếng nói đã khử nhiễu cũng không thấy thanh rõ hơn (−0,8 [−1,2; −0,4], −0,3 [−0,8; +0,2], −0,8 [−1,2; −0,3]) và vẫn thấy âm đầu mất nhiều (−2,9 [−3,3; −2,4], −3,8 [−4,3; −3,3], −3,5 [−4,0; −3,0]; Zipformer, PhoWhisper, Whisper-large-v3).
 - WER tăng nhiều hơn khi có tiếng nhiều người nói với GTCRN và DPDFNet2; với HarmoChrono thì không.
+
+## 19. Huấn luyện dài gấp 4 (4.000 bước) và đối chứng tinh chỉnh trên chính bản trộn (J3, J5, J6, J7) [A; tiêu chí ghi trước]
+Thiết kế: `protocol_mechanism.md`, bổ sung 9 (kèm phần thêm về J3), bổ sung 10 và các quy tắc đọc kết quả. File: `results/mechanism/long_stats.txt` (4.000 bước và mọi so sánh giữa hai mức), `two_stats.txt` (1.000 bước). PhoWhisper-small, 3 lượt huấn luyện mỗi mô hình, 500 câu, gộp bốn điều kiện nhiễu.
+
+WER (%), trung bình các lượt:
+
+| Mô hình | 1.000 bước: sạch | nhiễu | DPDFNet2 | trộn 50% / hai luồng | 4.000 bước: sạch | nhiễu | DPDFNet2 | trộn 50% / hai luồng |
+|---|---|---|---|---|---|---|---|---|
+| `ftn`: sạch, nhiễu | 4,71 | 16,51 | 20,88 | 15,23 | 4,77 | 16,26 | 20,81 | 15,34 |
+| `fte`: sạch, nhiễu, DPDFNet2 | 4,94 | 16,95 | 18,67 | 14,85 | 5,12 | 17,07 | 18,21 | 15,27 |
+| `ftm`: sạch, trộn 50% | 4,87 | 16,54 | 20,19 | 14,93 | 4,93 | 16,73 | 19,74 | 14,99 |
+| `dual`: hợp nhất sớm | 5,04 | 17,75 | – | 16,07 | 4,97 | 17,62 | – | 15,78 |
+| `late`: hợp nhất muộn | 4,82 | 16,53 | – | 15,07 | 5,06 | 16,46 | – | 14,99 |
+
+(Cột "nhiễu" của `dual` và `late`: tín hiệu nhiễu ở cả hai luồng.)
+
+**J5, J7: hệ hai luồng trừ đi mốc chỉ nghe bản trộn 50%** (khoảng tin cậy 97,5%):
+
+| So sánh | 1.000 bước | Từng lượt | 4.000 bước | Từng lượt |
+|---|---|---|---|---|
+| hợp nhất sớm − `fte` (J5) | +1,22 [+0,78; +1,72] | +1,20; +1,49; +0,97 | +0,51 [−0,23; +1,13] | +1,18; +0,06; +0,29 |
+| hợp nhất sớm − `ftm` (J7) | +1,15 [+0,69; +1,66] | +1,26; +1,33; +0,85 | +0,79 [+0,26; +1,34] | +1,38; +0,42; +0,57 |
+| hợp nhất muộn − `fte` (J5) | +0,22 [−0,18; +0,67] | +0,26; +0,01; +0,38 | −0,28 [−0,82; +0,16] | −0,27; +0,22; −0,80 |
+| hợp nhất muộn − `ftm` (J7) | +0,14 [−0,22; +0,57] | +0,32; −0,15; +0,26 | 0,00 [−0,40; +0,37] | −0,06; +0,58; −0,52 |
+
+**J3 (tinh chỉnh trên tiếng nói khử nhiễu có xóa được tác hại không):** với `fte`, WER trên đầu ra DPDFNet2 trừ WER trên tiếng nói nhiễu là +1,72 [+1,03; +2,42] sau 1.000 bước và +1,14 [+0,52; +1,71] sau 4.000 bước; mức thay đổi −0,57 [−1,22; +0,03].
+Với cùng mô hình, bản trộn 50% trừ DPDFNet2: −3,81 [−4,40; −3,25] và −2,94 [−3,46; −2,32].
+
+**J6 (có dùng tín hiệu đã khử nhiễu không), 4.000 bước:** hợp nhất sớm: so với hai luồng đều nhiễu −1,84 [−2,39; −1,31], so với `ftn` nghe tiếng nói nhiễu −0,48 [−0,95; 0,00], giá trên tiếng nói sạch +0,20 [−0,04; +0,44]; hợp nhất muộn: so với hai luồng đều nhiễu −1,47 [−1,85; −1,09], so với `ftn` nghe tiếng nói nhiễu −1,27 [−1,63; −0,87], giá trên tiếng nói sạch +0,29 [+0,10; +0,49].
+
+**Huấn luyện thêm làm gì** (4.000 trừ 1.000 bước, 95%): `ftn` trên đầu vào của nó −0,25 [−0,61; +0,08], trên tiếng nói sạch +0,06 [−0,17; +0,31]; `fte` trên đầu vào của nó +0,42 [+0,02; +1,01], trên tiếng nói sạch +0,18 [−0,07; +0,45]; `ftm` trên đầu vào của nó +0,06 [−0,25; +0,43], trên tiếng nói sạch +0,06 [−0,18; +0,31]; `dual` trên đầu vào của nó −0,29 [−0,75; +0,17], trên tiếng nói sạch −0,07 [−0,34; +0,17]; `late` trên đầu vào của nó −0,08 [−0,50; +0,34], trên tiếng nói sạch +0,24 [0,00; +0,49].
+
+`ftm` trừ `fte`, đều trên bản trộn 50%, 1.000 bước: +0,07 [−0,13; +0,29]; `ftm` trừ `ftn` trên tiếng nói sạch: +0,16 [+0,01; +0,32].
+
+`ftm` trừ `fte`, đều trên bản trộn 50%, 4.000 bước: −0,28 [−0,85; +0,18]; `ftm` trừ `ftn` trên tiếng nói sạch: +0,16 [−0,01; +0,33].
+
+**Kết luận theo quy tắc ghi trước:**
+- **J5 và J7 không đạt:** không kiểu hai luồng nào hơn bản trộn 50% cố định. So với `fte`, hợp nhất sớm kém hơn ở mức 1.000 bước và không khác biệt rõ ở mức 4.000 bước; hợp nhất muộn không khác biệt ở cả hai mức. So với `ftm`, hợp nhất sớm kém hơn ở cả hai mức, hợp nhất muộn ngang bằng. Khuyến nghị dùng bản trộn 50% giữ nguyên, kể cả khi huấn luyện lâu gấp bốn.
+- **J3:** huấn luyện lâu gấp bốn cũng không xóa được tác hại của tín hiệu đã khử nhiễu, và bản trộn vẫn tốt hơn tín hiệu đó ở mức 4.000 bước.
+- **Thay đổi của J5 từ 1.000 lên 4.000 bước** (97,5%): hợp nhất sớm −0,71 [−1,53; −0,04], cùng dấu ở cả ba lượt; hợp nhất muộn −0,50 [−1,28; +0,12]. Khoảng cách của hợp nhất sớm hẹp lại không phải vì nó đã tốt hơn: ở 4.000 bước nó vẫn kém `fte` 1.000 bước 0,93 điểm [0,46; 1,46]. Phần lớn là do `fte` kém đi trên bản trộn (+0,42 [+0,02; +1,01]), điều mà tiêu chí ghi trước gọi là quá khớp.
+- **Giá trên tiếng nói sạch** (chỉ xét khoảng tin cậy): hợp nhất sớm ở 1.000 bước (+0,33 [+0,13; +0,54]), hợp nhất muộn ở 4.000 bước (+0,29 [+0,10; +0,49]), `ftm` ở 1.000 bước (+0,16 [+0,01; +0,32], một trong ba lượt trái dấu).
+- **So với dự đoán ghi trước:** J5 ở 4.000 bước chứa 0 với cả hai kiểu, J3 vẫn trên 0, `ftm` cách `fte` dưới nửa điểm, và mọi mô hình thay đổi dưới một điểm khi huấn luyện lâu hơn: đều đúng (riêng khoảng tin cậy của `fte` chạm +1,01). Sai một chỗ: J7 của hợp nhất sớm được dự đoán là chứa 0, thực tế nằm trên 0.
+
+**Cách hiểu:**
+- Tín hiệu đã khử nhiễu có ích cho hệ nhận dạng khi đi kèm tín hiệu nhiễu (J6), nhưng một phép cộng hai tín hiệu đã lấy được hết phần lợi đó. Mạng hai luồng nặng hơn mà không lấy thêm được gì.
+- Nếu muốn tinh chỉnh, tinh chỉnh trên chính bản trộn (`ftm`) cho WER gần như không đổi giữa hai mức huấn luyện (14,93% và 14,99%). So với `fte` thì chưa thấy khác biệt rõ.
+- Thăm dò: khi giới hạn WER mỗi câu ở 100%, hợp nhất sớm vẫn kém `fte` ở 4.000 bước (+0,51 [+0,17; +0,84], khoảng 97,5%). Vậy chữ "không còn rõ" ở trên một phần do vài câu bị bịa chữ làm khoảng tin cậy rộng ra.
+- Giới hạn: 4.000 bước là nghe lại cùng 12,9 giờ tiếng nói nhiều vòng hơn, không phải có thêm dữ liệu; mới thử một hệ nhận dạng và một mô hình khử nhiễu.
