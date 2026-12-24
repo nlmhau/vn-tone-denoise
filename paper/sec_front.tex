@@ -1,0 +1,52 @@
+\section{Introduction}
+Neural speech enhancement removes noise and makes speech sound cleaner. It does not always make speech easier to recognise. Recent recognisers often transcribe the untouched noisy signal better than the enhanced one \cite{chondhekar2025hurts,islam2026sam,huo2026polar}. The usual explanation is that enhancement leaves processing artifacts to which automatic speech recognition (ASR) is sensitive \cite{iwamoto2022artifacts,ochiai2024rethinking}. That explanation does not say which part of the spoken message is damaged.
+
+In a tonal language there is an obvious suspect. Vietnamese has six tones, and tone alone separates words such as \vi{ma, mà, má, mả, mã, mạ}. Tone is carried by the pitch contour and, in the North, also by voice quality \cite{kirby2011hanoi,brunelle2009tone}. Both depend on fine harmonic structure that an enhancer has to rebuild from noise. When pitch is flattened, ASR for tonal languages degrades much more than ASR for non-tonal languages \cite{liang2025tone}. If enhancement damaged tone, worse recognition would follow. A recent study of enhancement for Vietnamese measured pitch error, and left open whether better preserved pitch lowers the word error rate (WER) \cite{bui2026pesem}.
+
+We began with this suspicion and found the opposite. On the same signals, enhancement makes tones \emph{easier} to recognise and words \emph{harder} to recognise. This paper measures that dissociation, tests two explanations that would make it trivial, and draws practical consequences. We ask three questions.
+\begin{itemize}
+\item \textbf{Q1.} Does enhancement help or harm the recognition of lexical tone in noise?
+\item \textbf{Q2.} Does ASR move in the same direction on the same signals?
+\item \textbf{Q3.} If not, is it only because the tone recogniser was trained on enhanced speech and the ASR systems were not? And does enhancement treat tone differently from consonants and vowels?
+\end{itemize}
+
+Our contributions are as follows.
+\begin{itemize}
+\item A joint measurement of tone recognition and ASR on the same enhanced signals: 500 Vietnamese sentences, three enhancers, three recognisers. To our knowledge, earlier studies measure one or the other.
+\item Two controls: tone classifiers that never see enhanced speech, and matched classifiers for onset, vowel and coda.
+\item A simple method for systems that need tone from noisy recordings: classify the noisy and the enhanced version and average the two outputs.
+\end{itemize}
+The main hypotheses and all decision rules were written down before the corresponding test results were computed.
+
+\section{Related Work}
+\textbf{Enhancement and ASR.} Iwamoto \emph{et al.} split enhancement errors into residual noise and artifacts, and found that artifacts cause most of the damage to ASR \cite{iwamoto2022artifacts,ochiai2024rethinking}. Adding the observed noisy signal back to the enhanced one, called \emph{observation adding}, reduces the damage without retraining \cite{iwamoto2022artifacts,iwamoto2024joint}; the weight can also be set from the recogniser's own estimate of intelligibility \cite{li2026oa}. Other systems feed noisy and enhanced features to one jointly trained recogniser \cite{fan2020gated,hu2022iff}. With large pretrained recognisers, enhancement raised the error rate in every configuration of a medical ASR study \cite{chondhekar2025hurts} and of a Bengali and English study \cite{islam2026sam}. The best amount of enhancement depends on the recogniser \cite{huo2026polar}. None of these studies looks at a tonal contrast.
+
+\textbf{Enhancement and tone.} Classical noise reduction rarely improved word intelligibility for Chinese listeners \cite{li2011comparative}. With neural noise reduction in hearing aids, listeners kept a categorical perception of two Mandarin tones in noise \cite{wang2026hearing}. For English, a stress detector has been used to test whether enhancement preserves syllable stress \cite{bharadwaj2024stress}. The closest work to ours, PESEM-VS \cite{bui2026pesem}, compares ten enhancers on Vietnamese speech (20 sentences, 10\,dB) with quality, intelligibility and pitch-error metrics. It includes neither tone recognition nor ASR, and names ASR as future work. Finally, speech models tuned for ASR do encode tone, over a span of about 180\,ms for Vietnamese \cite{kim2026ssl}, so a recogniser can in principle profit from clearer tones.
+
+\section{Materials and Method}
+\subsection{Speech, noise and enhancement}
+The test set has 500 read sentences (7,977 words): 350 from the test part of VIVOS \cite{luong2016vivos} (19 speakers) and 150 from the Vietnamese part of FLEURS \cite{conneau2023fleurs}, limited to recordings with a signal-to-noise ratio (SNR) of at least 32\,dB. Each sentence is mixed at 0 and 5\,dB with environmental sound (eight ESC-50 classes \cite{piczak2015esc}, such as rain, engines and car horns) and with babble made from six other FLEURS recordings. This gives 2,000 noisy clips.
+
+We use three enhancers as released, without fine-tuning: GTCRN \cite{rong2024gtcrn} (0.05\,M parameters), DPDFNet2 \cite{rika2025dpdfnet} (2.5\,M) and HarmoChrono \cite{harmochrono2026} (11.5\,M). We also test an equal mix of the enhanced and the noisy signal, that is, observation adding \cite{iwamoto2022artifacts} with a fixed weight of 50\%. The weight was chosen in a pilot on other sentences.
+
+\subsection{Speech recognisers}
+We use a Vietnamese Zipformer transducer \cite{yao2024zipformer} from the VietASR project \cite{zhuo2025vietasr}, trained on about 70,000 hours; PhoWhisper-small \cite{le2024phowhisper}, a Whisper model tuned on 844 hours of Vietnamese; and the multilingual Whisper-large-v3 \cite{radford2023whisper}. None is adapted. WER is computed on lower-cased text without punctuation. A written Vietnamese word unit is one syllable, so we also align each transcript with its reference and count errors in the onset, vowel, coda and tone of substituted syllables.
+
+\subsection{Tone classifier}
+\label{sec:tone}
+ASR output is a poor measure of tone cues, because the language context can restore a tone that is not audible. We therefore classify the tone of each syllable from a 0.8\,s window around its centre, without any word context. Syllable boundaries come from forced alignment \cite{kurzinger2020ctc} of the reference text with a Vietnamese wav2vec\,2.0 model \cite{baevski2020wav2vec}. Three input variants are used: \textbf{A}, prosodic features from Praat \cite{jadoul2018parselmouth} (pitch in semitones relative to the utterance median, voicing, pitch strength, energy, harmonics-to-noise ratio); \textbf{B}, 40 log-mel bands and no pitch tracker; \textbf{C}, both. C is the primary variant. The classifier is a small convolutional network (five layers of 128 channels, attention pooling) that also receives the duration of the syllable and a mask of its boundaries.
+
+Training uses 5,195 sentences (82,060 syllables) of VIVOS (40 speakers) and FLEURS. No sentence and no VIVOS speaker is shared with the test set; FLEURS has no speaker labels. All training sentences appear clean, and one third also appear noisy, enhanced by GTCRN and enhanced by DPDFNet2. HarmoChrono and the mixes are never used in training. Settings were chosen on 850 development sentences. The three models were then frozen and the test set (7,883 syllables per condition) was scored once. Always guessing the most frequent tone gives 25.9\%.
+
+\subsection{Controls}
+\label{sec:controls}
+\textbf{Training mismatch.} The frozen classifiers saw enhanced speech in training; the ASR systems, as far as their authors report, did not. We therefore train the same classifiers again on clean and noisy speech only. We call this the \emph{natural} regime, and the original one the \emph{multi} regime.
+
+\textbf{Segment probes.} With the same network, windows and sentences we train classifiers for the onset consonant, the vowel and the coda consonant of each syllable, in both regimes. A tone classifier and an ASR system differ in many ways. These probes differ from the tone classifier only in the label.
+
+\subsection{Dual view}
+\label{sec:dual}
+A system that holds a noisy recording can always compute an enhanced version and keep both. We run the frozen classifier on each version, with syllable boundaries aligned on that version itself, and average the two vectors of class probabilities with equal weights.
+
+\subsection{Statistics and registration}
+Differences are paired by sentence. Intervals are 95\% bootstrap intervals over sentences (5,000 resamples) \cite{bisani2004bootstrap}. ``Pooled'' means over the four noise conditions. After a pilot on 73 other sentences, we wrote a protocol with three hypotheses before running the test set: enhancement raises tone accuracy (H1), enhancement raises WER for Zipformer and PhoWhisper (H2), and the equal mix lowers it (H3). Whisper-large-v3, the present tone classifier, HarmoChrono, and the experiments of Sections~\ref{sec:controls} and~\ref{sec:dual} were added later. Each addition has a written plan that is older than its results. Analyses without such a plan are called exploratory.

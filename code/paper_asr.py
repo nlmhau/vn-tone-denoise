@@ -18,14 +18,14 @@ P=MECH or ROOT+'/results/mechanism'
 if os.path.exists(P+'/mech_pho_fp16.jsonl'):
     a=rd(P+'/mech_pho_fp16.jsonl'); b=S['PhoWhisper fp16']; c=[k for k in a if k in b]; print('PhoWhisper fp16 decoded twice: identical transcripts',sum(cl(a[k])==cl(b[k]) for k in c),'of',len(c)); S['PhoWhisper fp16']={**a,**b}
     S['zipformer'].update(rd(P+'/mech_zip_mix.jsonl'))
-K=['n','err','cap','ins','dele','sub','onset','vowel','coda','tone']
+K=['n','err','cap','ins','dele','sub','onset','vowel','coda','tone','toneonly','segonly','segtone'] # last three (exploratory): substituted syllables with only the tone wrong, only onset/vowel/coda wrong, both
 def one(a):
     k,h=a; i=int(k.split('|')[0]); o,ins=ali(REF[i],cl(h)); o=o[::-1]; q=dict.fromkeys(K,0); fl=[]
     for x,y in o:
         fl.append(x==y)
         if y is None: q['dele']+=1
         elif x!=y:
-            q['sub']+=1; p,s=parts(x[0]),parts(y[0]); q['onset']+=p[0]!=s[0]; q['vowel']+=p[1]!=s[1]; q['coda']+=p[2]!=s[2]; q['tone']+=x[1]!=y[1]
+            q['sub']+=1; p,s=parts(x[0]),parts(y[0]); q['onset']+=p[0]!=s[0]; q['vowel']+=p[1]!=s[1]; q['coda']+=p[2]!=s[2]; td=x[1]!=y[1]; sd=p!=s; q['tone']+=td; q['toneonly']+=td and not sd; q['segonly']+=sd and not td; q['segtone']+=sd and td
     q.update(n=len(o),ins=ins,err=q['dele']+q['sub']+ins); q['cap']=min(q['err'],q['n']); return k,[q[z] for z in K],fl
 if __name__=='__main__':
     R=[];FL={}

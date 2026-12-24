@@ -23,3 +23,14 @@ def fig1():
     h=[plt.Line2D([],[],marker=MK[m],color=COL[m],mec='white',mew=.8,ms=5,lw=1.4,label=n) for m,n in(('zipformer','Zipformer'),('pho','PhoWhisper'),('large','Whisper-large-v3'))]; b.legend(handles=h,loc='lower right',bbox_to_anchor=(1.03,.04),frameon=False,fontsize=6.4,handlelength=1.3,labelspacing=.3,borderpad=0)
     f.savefig(f'{OUT}/fig_paradox_{LG}.pdf',bbox_inches='tight',pad_inches=.02); plt.close(f)
 fig1()
+def fig2():
+    # change against the noisy signal by share of the enhanced signal (DPDFNet2) in the mix; tone = frozen classifier C with boundaries from clean speech
+    M=json.load(open(ROOT+'/results/mechanism/mech_stats.json'))['acc']; X=[0,25,50,75,100]; P=['mix25','mix50','mix75','dpdfnet2']; t=[M[f'tone_C_frozen|clean|{p}'] for p in P]
+    S=[(COL['tone'],'D',[0]+[r['diff'] for r in t],[0]+[r['ci'][0] for r in t],[0]+[r['ci'][1] for r in t],L('Tone accuracy','Độ đúng thanh điệu'))]
+    for a,k,n in(('PhoWhisper fp16','pho','PhoWhisper WER'),('zipformer','zipformer','Zipformer WER')): r=[asr(a,p) for p in P]; S.append((COL[k],MK[k],[0]+[x['diff'] for x in r],[0]+[x.lo for x in r],[0]+[x.hi for x in r],n))
+    f,a=plt.subplots(figsize=(3.5,1.95)); a.axhline(0,color=MUTE,lw=.8,ls=(0,(6,4)),zorder=1); a.grid(axis='y',color=GRID,lw=.5,zorder=0); a.set_axisbelow(True)
+    for c,m,y,lo,hi,n in S: a.fill_between(X,lo,hi,color=c,alpha=.14,lw=0,zorder=2); a.plot(X,y,color=c,lw=1.5,marker=m,ms=4.4,mec='white',mew=.5,zorder=3,label=n)
+    for s in('top','right','left'): a.spines[s].set_visible(False)
+    a.set_xticks(X); a.set_xticklabels([f'{x}%' for x in X]); a.set_xlim(-3,103); a.set_xlabel(L('Share of the enhanced signal in the mix','Tỷ lệ tín hiệu đã khử nhiễu trong bản trộn'),fontsize=7.6); a.set_ylabel(L('Change (points)','Thay đổi (điểm)'),fontsize=7.6); a.legend(loc='upper left',frameon=False,fontsize=6.8,handlelength=1.8,labelspacing=.3,borderpad=0)
+    f.savefig(f'{OUT}/fig_mix_{LG}.pdf',bbox_inches='tight',pad_inches=.02); plt.close(f)
+if os.path.exists(ROOT+'/results/mechanism/mech_stats.json'): fig2()
