@@ -111,3 +111,13 @@ Why: M5 added the noise of *another* sentence. The noise that comes back with th
   - Below zero in one: stated per recogniser, no general claim.
 - Reported next to it: `spk25` minus DPDFNet2 (what the speech brings), the 75% mix minus `spk25` (what its noise costs), Whisper-large-v3, results per condition. For the Zipformer the comparison is repeated with the DPDFNet2 transcripts made on Kaggle (amendment 4).
 - Expected: `spk25` far below DPDFNet2 and below the 75% mix; `noi25` above DPDFNet2.
+
+## Amendment 6 (2026-12-24 05:43 UTC): more training sentences for amendment 3, before the run
+Written before any arm of amendment 3 was trained. What was known: a rehearsal of the script on Kaggle (24 training clips, 6 updates, 3 development clips). Its transcripts of test clips were not looked at.
+
+Why: in the rehearsal the released PhoWhisper-small had a loss of 0.001 per token on clean and 0.009 on noisy VIVOS clips. It was trained on these recordings and knows the sentences by heart. 90% of the training clips of amendment 3 come from there, so the recognition loss would hardly drive the learning. A gate that does not learn (J1) or a recogniser that does not adapt (J3, J4) could then be blamed on the training data.
+
+- **Added:** 1,953 recordings (997 sentences, 5.6 hours) of the training part of FLEURS, which is not among the training sets that the authors of PhoWhisper name. Same filters as before: no digits in the text, at most 20 s, no sentence of the 500 test sentences (the 150 FLEURS sentences of the test come from this part; all recordings of these 150 sentences stay out). FLEURS has no speaker labels, so a speaker may occur in training and in the test.
+- The added sentences have no syllable boundaries. The tone loss of `jtone` uses the clips that have them (the first 4,881 sentences).
+- Noise, mixing and enhancement of the new clips as for the others. FLEURS sentences are now 36% of the clips and more than half of the words.
+- Unchanged: arms, number of updates and all other settings, J1 to J4, the rule for proposing a gate, the expectations. The loss on the development clips is reported for VIVOS and FLEURS separately.

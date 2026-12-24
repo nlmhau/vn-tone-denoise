@@ -1,0 +1,21 @@
+transcripts 4200 Whisper-large-v3, 10500 Zipformer | identical to the stored ones: {'large_same': 200, 'large_n': 200, 'zip_same': 10007, 'zip_n': 10500}
+
+Whisper-large-v3 {'noisy': np.float64(19.9), 'mix25': np.float64(19.27), 'mix50': np.float64(19.19), 'mix75': np.float64(19.83), 'dpdfnet2': np.float64(25.23)}
+   mix25 minus noisy: -0.63 [-1.46,+0.10] | {'babble 0': '-0.70 [-2.06,+0.81]', 'babble 5': '-0.90 [-3.32,+0.60]', 'env 0': '-0.31 [-1.40,+1.26]', 'env 5': '-0.60 [-1.52,+0.15]'}
+   mix50 minus noisy: -0.71 [-2.10,+0.70] | {'babble 0': '-2.44 [-6.16,+0.20]', 'babble 5': '+1.69 [-2.01,+6.23]', 'env 0': '-1.20 [-1.92,-0.55]', 'env 5': '-0.86 [-1.81,-0.08]'}
+   mix75 minus noisy: -0.07 [-1.77,+1.60] | {'babble 0': '+2.09 [-2.70,+6.84]', 'babble 5': '+0.66 [-2.58,+4.45]', 'env 0': '-0.78 [-1.85,+0.52]', 'env 5': '-2.27 [-5.78,-0.19]'}
+   dpdfnet2 minus noisy: +5.33 [+3.48,+7.11] | {'babble 0': '+16.12 [+10.58,+22.21]', 'babble 5': '+3.71 [+1.06,+5.75]', 'env 0': '+2.06 [+0.81,+3.34]', 'env 5': '-0.58 [-4.05,+1.58]'}
+   mix75 minus dpdfnet2: -5.40 [-7.20,-3.60] | {'babble 0': '-14.03 [-20.30,-8.11]', 'babble 5': '-3.05 [-5.27,+0.26]', 'env 0': '-2.83 [-4.40,-0.99]', 'env 5': '-1.69 [-2.45,-0.94]'}
+   mix75 minus mix50: +0.63 [-0.71,+1.89] | {'babble 0': '+4.54 [+2.07,+8.26]', 'babble 5': '-1.03 [-3.59,+0.61]', 'env 0': '+0.43 [-0.71,+2.00]', 'env 5': '-1.40 [-4.56,+0.28]'}
+
+Zipformer, stored transcripts against the new ones (other processor)
+   clean     new 4.85 stored 4.89 | new minus stored -0.04 [-0.09,+0.00]
+   noisy     new 12.07 stored 12.03 | new minus stored +0.04 [-0.04,+0.12]
+   dpdfnet2  new 15.43 stored 15.39 | new minus stored +0.03 [-0.08,+0.15]
+   mix25     new 11.56 stored 11.56 | new minus stored +0.00 [+0.00,+0.00]
+   mix50     new 11.50 stored 11.50 | new minus stored -0.00 [-0.07,+0.06]
+   mix75     new 12.01 stored 12.01 | new minus stored +0.00 [+0.00,+0.00]
+   dpdfnet2 minus noisy: new +3.36 [+2.86,+3.87] | stored +3.37 [+2.85,+3.89]
+   mix25 minus noisy: new -0.50 [-0.69,-0.33] | stored -0.46 [-0.65,-0.28]
+   mix50 minus noisy: new -0.56 [-0.80,-0.33] | stored -0.52 [-0.77,-0.27]
+   mix75 minus noisy: new -0.06 [-0.41,+0.30] | stored -0.02 [-0.36,+0.34]

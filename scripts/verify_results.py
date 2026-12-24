@@ -87,4 +87,10 @@ for f,o,(a,b) in (('zip','results_500',(16.7,1.3)),('pho','mechanism/mech_pho_fp
         if f=='zip' and r['proc']=='dpdfnet2': D[f"{r['i']}|{r['noise']}_{r['snr']}_dpdfnet2"]=r['hyp']
         if f=='pho' and r['k'].endswith('_dpdfnet2'): D[r['k']]=r['hyp']
     w=lambda h,p:(lambda x:100*sum(_ed(_ref[int(k.split('|')[0])],_cl(v)) for k,v in x)/sum(len(_ref[int(k.split('|')[0])]) for k,_ in x))([(k,v) for k,v in h.items() if k.endswith('_'+p)]); x,y=w(H,'fill25'),w(D,'dpdfnet2'); assert len([k for k in H if k.endswith('_fill25')])==len(D)==2000; chk(f'M5 {f}, WER with added noise',x,a,.1); chk(f'M5 {f}, change against DPDFNet2',x-y,b,.06)
+# amendment 4 recount: Whisper-large-v3 on the 25% and 75% mixes, Zipformer on another processor
+_h={}
+for f in('large','zip'):
+    for l in gzip.open(R+f'/results/mechanism/large75/large75_{f}.jsonl.gz','rt',encoding='utf-8'): r=json.loads(l); _h[f,r['k']]=r['hyp']
+_o={r['k']:r['hyp'] for r in map(json.loads,open(R+'/results/whisper_large_v3_500.jsonl',encoding='utf-8'))}; _w=lambda x:100*sum(_ed(_ref[int(k.split('|')[0])],_cl(v)) for k,v in x)/sum(len(_ref[int(k.split('|')[0])]) for k,_ in x)
+_n=_w([(k,v) for k,v in _o.items() if k.endswith('_noisy')]); a,b=(_w([(k,v) for (f,k),v in _h.items() if f=='large' and k.endswith('_'+p)]) for p in('mix25','mix75')); chk('Whisper-large-v3, 25% mix minus noisy',a-_n,-.6,.06); chk('Whisper-large-v3, 75% mix minus noisy',b-_n,-.1,.06); chk('Zipformer on another processor, 50% mix minus noisy',_w([(k,v) for (f,k),v in _h.items() if f=='zip' and k.endswith('_mix50')])-_w([(k,v) for (f,k),v in _h.items() if f=='zip' and k.endswith('_noisy')]),-.6,.06)
 print('ALL OK' if not bad else f'{bad} MISMATCH'); sys.exit(bool(bad))
