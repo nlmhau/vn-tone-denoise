@@ -173,9 +173,22 @@ Câu hỏi: trộn lại 25% tín hiệu gốc xóa được tác hại với AS
 |---|---|---|---|---|
 | Zipformer | 15,4 | 16,7 | 12,0 | +1,3 [0,9; 1,8] |
 | PhoWhisper-small | 23,0 | 25,0 | 17,9 | +2,0 [1,4; 2,5] |
-| Whisper-large-v3 | 25,2 | 26,3 | chưa chạy | +1,1 [−0,4; +2,4] |
+| Whisper-large-v3 | 25,2 | 26,3 | 19,8 | +1,1 [−0,4; +2,4] |
 
 - **Theo quy tắc đã ghi:** không khoảng tin cậy nào nằm dưới 0, nên cách giải thích "nhiễu che méo" không được ủng hộ. Lợi ích của việc trộn đến từ **phần tiếng nói được trả lại**. Thêm nhiễu ở mức 50% còn hại nhiều hơn (+3,9 và +5,7).
 - Đối chứng: thêm cùng lượng nhiễu vào giọng sạch làm WER tăng 0,6 và 0,9 điểm, tức nhiễu này không tự làm giảm WER.
 - Độ đúng thanh (C) giảm 3,7 điểm so với DPDFNet2 nhưng vẫn cao hơn tín hiệu nhiễu 8,2 điểm.
 - Kiểm tra: 4 trên 2.000 đoạn có nhiễu thêm vào tương quan trên 0,1 với nhiễu gốc (hai câu bốc trúng cùng bản ghi nhiễu); nhiễu vẫn không chứa tiếng nói của câu. Chép lại 200 đoạn cũ: PhoWhisper và Whisper-large giống hệt 200/200; Zipformer giống 178/200 do CPU khác nhau, nhưng tổng lỗi gần như không đổi (495 so với 493).
+
+## 13. Bản trộn 25% và 75% với Whisper-large-v3 [C: thăm dò; cách đọc kết quả ghi trước]
+Thiết kế: `protocol_mechanism.md`, bổ sung 4. Số: `results/mechanism/large75_stats.txt`; bản chép lời: `results/mechanism/large75/`. Mã: `code/large75_ana.py`; đếm lại độc lập trong `scripts/verify_results.py`.
+
+| WER so với tín hiệu nhiễu (điểm) | Trộn 25% | Trộn 50% | Trộn 75% | DPDFNet2 |
+|---|---|---|---|---|
+| Zipformer | −0,5 [−0,7; −0,3] | −0,5 [−0,8; −0,3] | 0,0 [−0,4; +0,3] | +3,4 |
+| PhoWhisper-small (fp16) | −1,0 [−1,3; −0,7] | −1,6 [−2,0; −1,2] | −0,8 [−1,4; −0,3] | +4,2 |
+| Whisper-large-v3 | −0,6 [−1,5; +0,1] | −0,7 [−2,1; +0,7] | −0,1 [−1,8; +1,6] | +5,3 |
+
+- **Theo quy tắc đã ghi:** WER của Whisper-large-v3 trên bản trộn 75% không cao hơn tín hiệu nhiễu, nên lời khuyên giữ lại ít nhất một phần tư tín hiệu gốc không phải giới hạn ở hai hệ nhận dạng tiếng Việt. Khoảng tin cậy của mô hình này rộng.
+- **Cảnh báo:** số trung bình che mất một khác biệt. Với tiếng nhiều người nói, Zipformer đã thiệt ở bản trộn 75%: +0,8 [0,3; 1,4], riêng 0 dB là +1,3 [0,4; 2,3]. Bản trộn 50% không làm tăng WER ở điều kiện nào với hai hệ nhận dạng tiếng Việt. Vì vậy bài khuyên dùng bản trộn 50%.
+- Zipformer chép lại trên máy Kaggle: 10.007 trên 10.500 bản chép giống hệt; WER lệch nhiều nhất 0,04 điểm. Loại CPU không ảnh hưởng đến kết luận nào.

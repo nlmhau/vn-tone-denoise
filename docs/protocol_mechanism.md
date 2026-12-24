@@ -112,7 +112,7 @@ Why: M5 added the noise of *another* sentence. The noise that comes back with th
 - Reported next to it: `spk25` minus DPDFNet2 (what the speech brings), the 75% mix minus `spk25` (what its noise costs), Whisper-large-v3, results per condition. For the Zipformer the comparison is repeated with the DPDFNet2 transcripts made on Kaggle (amendment 4).
 - Expected: `spk25` far below DPDFNet2 and below the 75% mix; `noi25` above DPDFNet2.
 
-## Amendment 6 (2026-12-24 05:43 UTC): more training sentences for amendment 3, before the run
+## Amendment 6 (2026-12-24 05:41 UTC): more training sentences for amendment 3, before the run
 Written before any arm of amendment 3 was trained. What was known: a rehearsal of the script on Kaggle (24 training clips, 6 updates, 3 development clips). Its transcripts of test clips were not looked at.
 
 Why: in the rehearsal the released PhoWhisper-small had a loss of 0.001 per token on clean and 0.009 on noisy VIVOS clips. It was trained on these recordings and knows the sentences by heart. 90% of the training clips of amendment 3 come from there, so the recognition loss would hardly drive the learning. A gate that does not learn (J1) or a recogniser that does not adapt (J3, J4) could then be blamed on the training data.

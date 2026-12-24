@@ -55,13 +55,6 @@ The second control swaps the tone label for a segment label and keeps everything
 
 \subsection{Inside the recognisers}
 \label{sec:inside}
-\begin{table}[t]
-\centering
-\caption{Linear probes on the final encoder layer of the recognisers: accuracy (\%) on noisy speech and change in points after DPDFNet2 (DP), four noise conditions pooled. In parentheses: the 95\% interval includes zero.}
-\label{tab:probes}
-\footnotesize
-\input{tables/tab_probes_en}
-\end{table}
 \begin{figure}[t]
 \centering
 \includegraphics[width=\columnwidth]{figs/fig_layers_en.pdf}
@@ -69,7 +62,7 @@ The second control swaps the tone label for a segment label and keeps everything
 \label{fig:layers}
 \end{figure}
 
-Do the recognisers also hear clearer tones? Table~\ref{tab:probes} says no. In their final encoder layer, tone accuracy on noisy speech is already 87 to 88\%, far above the 64\% of our classifier, and DPDFNet2 does not raise it. It falls slightly in Zipformer ($-1.1$ points, $-1.5$ to $-0.7$) and in Whisper-large-v3 ($-1.2$, $-1.7$ to $-0.7$), and does not change in PhoWhisper ($-0.3$, $-0.7$ to $+0.2$). By the rule that we had fixed in advance, this limits our first finding. Enhancement makes tone clearer for a listener that works on acoustic features. It does not make tone clearer for the recognisers. Consonants and vowels lose as much as tone or more, and the onset loses most, in all nine pairs of enhancer and recogniser. Tone is not untouched, however. GTCRN lowers it in all three recognisers ($-2.0$ to $-3.9$), and in babble at 0\,dB so does DPDFNet2 ($-2.1$ to $-4.7$).
+Do the recognisers also hear clearer tones? The linear probes say no. In the final encoder layer of all three, tone accuracy on noisy speech is already 87 to 88\%, far above the 64\% of our classifier, and DPDFNet2 does not raise it. It falls slightly in Zipformer ($-1.1$ points, $-1.5$ to $-0.7$) and in Whisper-large-v3 ($-1.2$, $-1.7$ to $-0.7$), and does not change in PhoWhisper ($-0.3$, $-0.7$ to $+0.2$). By the rule that we had fixed in advance, this limits our first finding: enhancement makes tone clearer for a listener that works on acoustic features, not for the recognisers. The onset falls by 3.2, 4.3 and 4.7 points. In all nine pairs of enhancer and recogniser the onset loses most, and vowel and coda lose as much as tone or more. Tone is not untouched, however. GTCRN lowers it in all three recognisers ($-2.0$ to $-3.9$), and in babble at 0\,dB so does DPDFNet2 ($-2.1$ to $-4.7$).
 
 Fig.~\ref{fig:layers} shows where the gain goes. At the input of the encoder and in its first layers, DPDFNet2 still helps tone, by up to 3.8 points. Further in, the recogniser learns to hear tone through the noise. In PhoWhisper, tone accuracy on noisy speech climbs from 59\% at the input to 87\% at the output. The help of the enhancer is then gone, but the damage to the onset, which in PhoWhisper shows from the second layer on, remains. Noise still costs the two Whisper models 7 to 8 points of tone accuracy there (clean speech: 94.6 and 94.7\%), but enhancement does not win them back. One caution: encoder states also carry context, so the probes show what the recogniser knows about a syllable, not what is audible in it.
 
@@ -87,4 +80,4 @@ The equal mix lowers WER against the noisy signal for both registered recogniser
 
 %%JOINTRES%%
 
-\textbf{Dual view.} We had also registered a simple method for tone: classify the noisy and the enhanced recording and average the two outputs. It is not better than the enhanced recording alone ($-0.3$ points, $-0.7$ to $+0.1$), although it had looked better on the easier development set (84.0\% against 83.0\%). We do not propose it.
+\textbf{Dual view.} We had also registered a simple method for tone: average the classifier outputs for the noisy and the enhanced recording. It is not better than the enhanced recording alone ($-0.3$ points, $-0.7$ to $+0.1$), although it had looked better on the easier development set (84.0\% against 83.0\%). We do not propose it.

@@ -6,7 +6,11 @@ Each sentence is mixed at 0 and 5\,dB	docs/protocol_500.md
 (0.05\,M parameters)	GTCRN repository: 48.2 K parameters
 (2.5\,M)	DPDFNet paper, arXiv:2512.16420
 (11.5\,M)	docs/04_harmochrono.md, counted from the released weights
-with a fixed weight of 50\%	docs/protocol_500.md
+A 75\% mix consists of 75\% enhanced and 25\% noisy signal	code/mix.py, kaggle/mech_body.py
+The main weight, 50\%, was chosen in a pilot	docs/protocol_500.md
+Zipformer runs with 8-bit weights	code/run.py (int8 files of the model release)
+PhoWhisper runs with 8-bit weights for the registered test	code/pho5.py (int8 export)
+all additions reuse the 500 sentences	results/list_500.csv
 trained on about 70,000 hours	VietASR, arXiv:2505.21527
 tuned on 844 hours of Vietnamese	PhoWhisper, arXiv:2406.02555
 from a 0.8\,s window	code/tdata.py: 80 frames of 10 ms
@@ -23,7 +27,7 @@ with 95\% intervals	caption
 the 95\% interval includes zero	caption
 Bands: 95\% intervals	caption
 in environmental noise at 0\,dB	caption, code/paper_example.py
-in babble at 0\,dB, where variant C	condition name
+In babble at 0\,dB variant C	condition name
 up to a share of 75\%	condition name, checked with the 75% mix
 The 75\% mix is	condition name
 (0.18\,M weights)	docs/protocol_mechanism.md, amendment 3 (177,008)

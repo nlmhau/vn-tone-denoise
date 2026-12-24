@@ -26,6 +26,7 @@ Ba phép thử sau cần kết quả thô tải từ Kaggle; thống kê đã l�
 | M5, chèn nhiễu | `kaggle/fill_body.py` | `code/fill_ana.py . <thư mục đã giải nén> results/mechanism` |
 | J1 đến J4, huấn luyện chung | `kaggle/joint_body.py` | `code/joint_ana.py . <thư mục đã giải nén> results/mechanism` |
 | Bổ sung 4, bản trộn 25% và 75% | `kaggle/large75_body.py` | `code/large75_ana.py . <thư mục đã giải nén> results/mechanism` |
+| Bổ sung 5 (M6), hai phần của bản trộn 75% | `kaggle/split_body.py` | `code/split_ana.py . <thư mục đã giải nén> results/mechanism <thư mục của bổ sung 4>` |
 
 Kiểm tra mọi con số trong lời văn của cả hai bản: `.venv/bin/python scripts/check_paper.py` (phải in "ALL OK"). Con số mới trong bài phải có một câu kiểm tra trong `scripts/paper_statements.py`, hoặc một dòng ghi nguồn trong `scripts/paper_setup.txt` nếu là thông số thiết lập.
 

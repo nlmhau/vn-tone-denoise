@@ -4,6 +4,7 @@
 import subprocess,sys,os,glob,json,time,zipfile,hashlib,lzma,base64,threading,shutil
 IN=os.environ.get('VT_IN','/kaggle/input'); OUT=os.environ.get('VT_OUT','/kaggle/working'); TMP=os.environ.get('VT_TMP','/tmp'); LOCAL=os.environ.get('VT_LOCAL')=='1'; LIM=int(os.environ.get('VT_LIMIT','0')); UP=int(os.environ.get('VT_UP','1000')); BS=int(os.environ.get('VT_BS','16')); T0=time.time()
 STAGE=os.environ.get('VT_STAGE',''); SHARD,SHARDS=map(int,os.environ.get('VT_SHARD','0/1').split('/')); NTR=int(os.environ.get('VT_NTR','8' if LOCAL else '0')); NW=2 if LOCAL else 4          # stage 'mix': only the training clips of one shard, saved as output; a later run takes them as input
+PART=os.environ.get('VT_PART',''); BASE=int(os.environ.get('VT_BASE','0'))          # stage 'mix': part 0 = sentences of amendment 3, part 1 = the ones added by amendment 6, '' = all; BASE = number of the first piece
 REL='https://github.com/k2-fsa/sherpa-onnx/releases/download/'; ZN='sherpa-onnx-zipformer-vi-int8-2025-04-20'
 def say(*a): print(f'[{time.time()-T0:6.0f}s]',*a,flush=True)
 def sh(c):
@@ -14,9 +15,9 @@ un=lambda b:lzma.decompress(base64.b85decode(b)); open(SC+'/meta.json','wb').wri
 for k,t,d,y in json.loads(un(TRAIN)):                           # key, text, development flag, syllables as (gap, length, tone) in ms
     e=0; S=[]
     for j in range(0,len(y),3): a=e+y[j]; e=a+y[j+1]; S.append((a/1000,e/1000,y[j+2]))
-    TL.append(dict(k=k,t=t,s='dev' if d else 'train',y=S,p=f'vivos/vivos/train/waves/{k[2:].rsplit("_",1)[0]}/{k[2:]}.wav' if k[0]=='V' else f'fleurs/vi_vn/audio/test/{k[7:]}.wav'))
-if NTR: TL=[t for t in TL if t['s']=='train' and t['y']][-NTR:]+[t for t in TL if t['s']=='dev'][:3]
-json.dump(TL,open(SC+'/train.json','w',encoding='utf-8'),ensure_ascii=False); find=lambda n:sorted(glob.glob(IN+'/**/'+n,recursive=True)); h16=lambda f:hashlib.sha256(open(f,'rb').read()).hexdigest()[:16]
+    TL.append(dict(k=k,t=t,s='dev' if d else 'train',y=S,p=f'vivos/vivos/train/waves/{k[2:].rsplit("_",1)[0]}/{k[2:]}.wav' if k[0]=='V' else f'fleurs/vi_vn/audio/{k.split("_",2)[1]}/{k.split("_",2)[2]}.wav'))
+if NTR: TL=[t for t in TL if t['s']=='train' and t['y']][-(NTR-NTR//4):]+[t for t in TL if t['s']=='dev' and t['k'][0]=='V'][:2]+[t for t in TL if t['s']=='dev' and t['k'][0]=='F'][:1]+[t for t in TL if t['s']=='train' and not t['y'] and t['k'].startswith('F_train_')][:NTR//4]
+json.dump(TL,open(SC+'/train.json','w',encoding='utf-8'),ensure_ascii=False); find=lambda n:sorted(glob.glob(IN+'/**/'+n,recursive=True)); h16=lambda f:hashlib.sha256(open(f,'rb').read()).hexdigest()[:16]; PRE=len(find('mix_*.npz'))
 if LOCAL: DATA=os.environ['VT_DATA']; ZF=f'{DATA}/models/{ZN}'
 else:
     DATA=TMP+'/data'; ZF=f'{DATA}/models/{ZN}'
@@ -25,13 +26,14 @@ else:
         if sh(f'{sys.executable} -m pip install -q {pk}'): sh(f'{sys.executable} -m pip install -q {pk.split("==")[0]}')
     get=lambda u,f:f'curl -sfL --retry 5 -o {f} "{u}"'
     J=[get('https://huggingface.co/datasets/AILAB-VNUHCM/vivos/resolve/main/data/vivos.tar.gz',f'{DATA}/v.tgz')+f' && tar xzf {DATA}/v.tgz -C {DATA}/vivos && rm {DATA}/v.tgz',
-       get('https://storage.googleapis.com/xtreme_translations/FLEURS102/vi_vn.tar.gz',f'{DATA}/f.tgz')+f' && tar xzf {DATA}/f.tgz -C {DATA}/fleurs --wildcards "*audio/test*" && rm {DATA}/f.tgz',
+       get('https://storage.googleapis.com/xtreme_translations/FLEURS102/vi_vn.tar.gz',f'{DATA}/f.tgz')+f' && tar xzf {DATA}/f.tgz -C {DATA}/fleurs --wildcards "*audio/test*" "*audio/train*" && rm {DATA}/f.tgz',
        get('https://codeload.github.com/karolpiczak/ESC-50/zip/refs/heads/master',f'{DATA}/e.zip')+f' && unzip -q {DATA}/e.zip "*/audio/*" "*/meta/esc50.csv" -d {DATA}/esc',
        get(REL+'speech-enhancement-models/dpdfnet2.onnx',f'{DATA}/models/dpdfnet2.onnx'), get(REL+f'asr-models/{ZN}.tar.bz2',f'{DATA}/z.tar.bz2')+f' && tar xjf {DATA}/z.tar.bz2 -C {DATA}/models',
        sys.executable+' -c "from huggingface_hub import snapshot_download as s; s(\'openai/whisper-large-v3\',allow_patterns=[\'*.json\',\'*.txt\',\'model.safetensors\'])"']
     if STAGE=='mix': J=J[:4]
+    elif PRE: J=J[4:]+[get(REL+'speech-enhancement-models/dpdfnet2.onnx',f'{DATA}/models/dpdfnet2.onnx')]          # the clips are ready made: no training recordings needed
     RC=[None]*len(J); th=[threading.Thread(target=lambda i=i:RC.__setitem__(i,sh(J[i]))) for i in range(len(J))]; [t.start() for t in th]; [t.join() for t in th]; assert not any(RC),RC
-PRE=len(find('mix_*.npz')); NM=PRE or NW*SHARDS
+NM=PRE or NW*SHARDS
 if PRE:                                                        # training clips made by earlier runs of stage 'mix'
     E_=find('enh_*.npz'); assert len(E_)==PRE and sorted(int(os.path.basename(f)[4:-4]) for f in E_)==list(range(PRE)); [os.symlink(f,f'{FT}/{os.path.basename(f)}') for f in find('mix_*.npz')+E_]
 say('pieces of the training clips',NM,'ready made' if PRE else 'to be made','| stage',STAGE or 'all','shard',SHARD,'of',SHARDS)
@@ -46,7 +48,7 @@ else:
     chk={n:h16(PATH[n])==x for n,x in SHA.items()}; say('files identical to the ones used for the main results:',chk); assert len(chk)==9 and all(chk.values())
     AUD=[f for _,f in sorted({os.path.basename(f):f for f in find('part*.npz')}.items())]; say('audio parts',len(AUD)); assert LIM or len(AUD)==10
     PHO=[os.path.dirname(f) for f in find('preprocessor_config.json') if os.path.exists(os.path.dirname(f)+'/model.safetensors')][0]
-json.dump(dict(OUT=OUT,TMP=TMP,SC=SC,FT=FT,ZF=ZF,MD=MD,NAT=NATF[0],DATA=DATA,PHO=PHO,LARGE=PHO if LOCAL else 'openai/whisper-large-v3',AUD=AUD,LIM=LIM,UP=UP,BS=BS,NC=NM,OFF=SHARD*NW,PRE=PRE,STAGE=STAGE,LOCAL=LOCAL),open(TMP+'/cfg.json','w'))
+json.dump(dict(OUT=OUT,TMP=TMP,SC=SC,FT=FT,ZF=ZF,MD=MD,NAT=NATF[0],DATA=DATA,PHO=PHO,LARGE=PHO if LOCAL else 'openai/whisper-large-v3',AUD=AUD,LIM=LIM,UP=UP,BS=BS,NC=NM,OFF=SHARD*NW,PRE=PRE,STAGE=STAGE,PART=PART,BASE=BASE,LOCAL=LOCAL),open(TMP+'/cfg.json','w'))
 
 COMMON='''
 import sys,os,json,time,zlib,glob,numpy as np; C=json.load(open(sys.argv[1])); g=int(sys.argv[2]); T0=time.time(); sys.path.insert(0,C["SC"]); LIM,FT,NP=C["LIM"],C["FT"],len(C["AUD"]); CO=[f"{a}_{b}" for a in("babble","env") for b in(0,5)]; ARMS=["jgate","jtone","jfull"]
@@ -105,6 +107,7 @@ def tone_loss(w,K):
         fr=F.pad(w[j,:len(A["n|"+k])],(120,400)).unfold(0,400,160)[:n]*HN; M=torch.log(pw(torch.fft.rfft(fr))@M40.T+1e-6); M=F.pad(M-M.mean(0),(0,0,H,H)); tt=(np.arange(-H,n+H)+.5)/100; oth=np.zeros(n+2*H,bool); val=(tt>0)&(tt<n/100)
         for a,b,_ in S: oth|=(tt>=a)&(tt<=b)
         for a,b,t in S: q=min(max(int(round((a+b)/2*100)),0),n-1); sl=slice(q,q+2*H+1); ins=(tt[sl]>=a)&(tt[sl]<=b); XM.append(M[sl]); XX.append(np.c_[ins,oth[sl]&~ins,val[sl]]); Y.append(t); DU.append(b-a)
+    if not Y: return w.sum()*0,0                                 # sentences without syllable boundaries
     o=TN(torch.cat([torch.stack(XM)/3,torch.from_numpy(np.stack(XX).astype("float32")).to(dev)],2).transpose(1,2),torch.tensor(DU,dtype=torch.float32,device=dev)); return F.cross_entropy(o,torch.tensor(Y,device=dev),reduction="sum"),len(Y)
 # ---- decoding of test clips, as in the main runs
 def decode(m,pr,D,f):
@@ -142,15 +145,15 @@ def dev_loss(m,G,arm):
     o={}
     with torch.no_grad():
         for w in(["gate"] if arm in("jgate","jtone") else dict(ftn=["clean","noisy"],fte=["clean","noisy","dpdfnet2","mix50"],jfull=["clean","noisy","gate"])[arm]):
-            L=[0,0,0,0]
-            for a in range(0,len(KD),MB):
-                K=KD[a:a+MB]; Y,E=[pad([fl(s,k) for k in K]) for s in("n","e" if "e|"+K[0] in A else "n")]
+            L=[0,0,0,0]; V={"V":[0,0],"F":[0,0]}
+            for K in [Q[a:a+MB] for z_ in "VF" for Q in [[k for k in KD if k[0]==z_]] for a in range(0,len(Q),MB)]:
+                Y,E=[pad([fl(s,k) for k in K]) for s in("n","e" if "e|"+K[0] in A else "n")]
                 if w=="gate": S,_=G(stft(Y),stft(E))
                 else: S=stft(dict(clean=pad([fl("c",k) for k in K]) if w=="clean" else None,noisy=Y,dpdfnet2=E,mix50=.5*Y+.5*E)[w])
                 with torch.autocast(dev,dtype=torch.float16,enabled=dev=="cuda"): l,n=ce(m,logmel(S).to(next(m.parameters()).dtype),K)
-                L[0]+=l.item(); L[1]+=n
+                L[0]+=l.item(); L[1]+=n; V[K[0][0]][0]+=l.item(); V[K[0][0]][1]+=n
                 if w=="gate": l,n=tone_loss(wave(S),K); L[2]+=l.item(); L[3]+=n
-            o[w]=dict(asr=L[0]/L[1],**(dict(tone=L[2]/L[3]) if L[3] else {}))
+            o[w]=dict(asr=L[0]/L[1],**(dict(tone=L[2]/L[3]) if L[3] else {}),**{n_:V[z_][0]/V[z_][1] for z_,n_ in(("V","vivos"),("F","fleurs")) if V[z_][1]})
     return o
 def train(arm):
     t1=time.time(); torch.manual_seed(0); need_enh() if arm!="ftn" else None; ft=arm in("ftn","fte","jfull"); G=Gate().to(dev) if arm[0]=="j" else None; log=dict(arm=arm,dev={},loss=[])
@@ -182,7 +185,7 @@ try:
     K=KT[:2]; f1=logmel(stft(pad([fl("n",k) for k in K]))).cpu(); f2=fe([fl("n",k) for k in K],sampling_rate=16000,return_tensors="pt").input_features; say("log-mel against the Whisper extractor, largest difference",float((f1-f2).abs().max())); assert float((f1-f2).abs().max())<.02
     if g==0: decode(released(),p,test(0,["mix50"]),"chk_0")
     for arm in(["ftn","jgate","jtone"],["fte","jfull"])[g] if not C["LOCAL"] else["ftn","jgate","jtone","fte","jfull"]: train(arm)
-    rel=None; torch.cuda.empty_cache() if dev=="cuda" else None; pl=WP.from_pretrained(C["LARGE"]); ml=WM.from_pretrained(C["LARGE"],torch_dtype=dt).to(dev).eval()
+    rel=None; A.clear(); torch.cuda.empty_cache() if dev=="cuda" else None; pl=WP.from_pretrained(C["LARGE"]); ml=WM.from_pretrained(C["LARGE"],torch_dtype=dt).to(dev).eval()
     for arm in("jgate","jtone"):
         wait([f"{FT}/sig_{arm}_{k}.npz" for k in range(NP)])
         for k in range(NP):
@@ -216,7 +219,7 @@ def main():
     if not C["PRE"]: clips()
     if C["STAGE"]!="mix": score()
 def clips():
-    t1=time.time(); N=JNoise(); M={}; me=C["OFF"]+g; mine=[r for n,r in enumerate(TR) if n%C["NC"]==me]; say("noise recordings: talkers",len(N.b),"other classes",len(N.cl))
+    t1=time.time(); N=JNoise(); M={}; me=C["OFF"]+g; SEL=[r for r in TR if C["PART"] in("",str(int(r["k"].startswith("F_train_"))))]; mine=[r for n,r in enumerate(SEL) if n%C["NC"]==me]; me+=C["BASE"]; say("noise recordings: talkers",len(N.b),"other classes",len(N.cl))
     for r in mine:
         x=c.load(DA+"/"+r["p"]); x=x/(np.abs(x).max()+1e-9)*.5
         if len(x)>20*16000: continue

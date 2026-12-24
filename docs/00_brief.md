@@ -22,7 +22,7 @@ Bốn câu hỏi của bài:
 1. **Thanh dễ phân loại hơn, từ khó nhận dạng hơn**, trên cùng tín hiệu, với cả ba mô hình khử nhiễu và cả ba hệ nhận dạng.
 2. **Không phải do huấn luyện khớp điều kiện:** bộ phân loại chưa từng thấy tiếng nói khử nhiễu vẫn tăng 9,3 điểm (DPDFNet2). Thanh phục hồi nhiều hơn nguyên âm, âm cuối và âm đầu.
 3. **Giới hạn quan trọng:** lợi ích này chỉ có ở đặc trưng âm học. Bên trong các hệ nhận dạng, thanh đã đọc được từ tín hiệu nhiễu với độ đúng 87 đến 88%, và khử nhiễu không nâng thêm; âm đầu thì mất 3 đến 5 điểm.
-4. Giữ lại một phần tư tín hiệu gốc (trộn 75%) là đủ để WER không tăng mà vẫn còn 10,4 điểm lợi về thanh.
+4. Giữ lại một phần tư tín hiệu gốc (trộn 75%) là đủ để WER trung bình không tăng ở cả ba hệ nhận dạng mà vẫn còn 10,4 điểm lợi về thanh. Khi có tiếng nhiều người nói, Zipformer vẫn thiệt 0,8 điểm, nên trộn 50% an toàn hơn.
 <!-- M5 -->
 <!-- JOINT -->
 
