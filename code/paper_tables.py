@@ -45,7 +45,7 @@ def probes():
     s.append('\\bottomrule\\end{tabular}'); write('tab_probes','\n'.join(s)+'\n')
 def joint():
     # PhoWhisper-small as released and after tuning (amendments 3 to 10): WER by input, four noise conditions pooled, mean of the training runs. 'Both' = noisy and enhanced signal together: the 50% mix, the gate output for (v), two streams for (vi) and (vii). 'Noisy' of (vi) and (vii) = the noisy signal in both streams. Without long_stats.json only the block for 1,000 updates is written
-    J=json.load(open(JS)); c=lambda k,p:dec(J[k]['wer'][p]) if k in J and p in J[k]['wer'] else '--'; e4='@{\\hspace{4.5pt}}'; h=L('Clean & Noisy & DP & Both','Sạch & Nhiễu & DP & Cả hai')
+    J=json.load(open(JS)); c=lambda k,p:dec(J[k]['wer'][p]) if k in J and p in J[k]['wer'] else '--'; e4='@{\\hspace{'+L('4.5','3.5')+'pt}}'; h=L('Clean & Noisy & DP & Both','Sạch & Nhiễu & DP & Cả hai')
     H=[(up,D) for up,D in((1000,json.load(open(TS))['wer'] if os.path.exists(TS) else {}),(4000,json.load(open(LS))['wer']['4000'] if os.path.exists(LS) else {})) if D]; two=len(H)>1
     s=['\\begin{tabular}{@{}l'+f'{e4}c'*4+('@{\\hspace{10pt}}c'+f'{e4}c'*3 if two else '')+'@{}}\\toprule',f'PhoWhisper & {h}'+f' & {h}'*two+'\\\\ \\midrule',L('As released','Bản phát hành')+' & '+' & '.join(c('PhoWhisper fp16',p) for p in('clean','noisy','dpdfnet2','mix50'))+' & & & & '*two+'\\\\ \\midrule']
     s.append(L('Tuned with','Tinh chỉnh với')+''.join(' & \\multicolumn{4}{c}{\\emph{'+L(f'{up:,} updates',f'{up:,} bước'.replace(',','.'))+'}}' for up,_ in H)+'\\\\')
