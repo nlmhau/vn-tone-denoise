@@ -49,3 +49,13 @@ Expected beforehand: the signs of H1 to H3, with much smaller effects than at 0 
 
 ## What is not done
 No model is trained or tuned on these recordings. No choice of recordings, thresholds or measures is changed after results are seen; anything added later is labelled exploratory.
+
+## Details of the implementation, fixed 09:59 UTC before the first run (no recording has been processed by any model)
+- Corpus files: revision `3a5b30157034e7eadd5c75fae1a820c6f9383398` of `nguyendv02/ViMD_Dataset` on Hugging Face, the 14 files of the test split. The original transcript is stored unchanged with the list of chosen recordings; lower-casing and removal of punctuation happen in the analysis code.
+- Eligibility of a transcript: at least 5 words after normalisation; no digit; none of the letters f, j, w, z; none of the symbols % $ & @ # + = < > * / \ ^ ~ | _ ° € £ (they are read aloud as words that the transcript does not contain); every remaining letter in the vocabulary of the alignment model. Recordings with a peak below 0.001 are not eligible.
+- Order of selection: the 2,026 recordings are sorted by file name; one NumPy generator with seed 2026 draws a permutation for North, then Central, then South.
+- Floor of the threshold: T is not lowered below 20 dB. If a region still has fewer than 100 recordings at T = 20, every region keeps what it has at T = 20 (at most 100) and the numbers are reported.
+- Natural-noise sets: sorted by SNR estimate, lowest first, ties by file name. For FLEURS a recording also needs a gender label, and neither its file nor its text may be among the 150 FLEURS recordings of the 500 test sentences.
+- Every signal is scaled so that the clean (or unprocessed) recording has a peak of 0.5, and stored with 16 bits; all recognisers and the classifiers read the stored version. Zipformer transcribes all clips in one notebook run, on one machine.
+- Whisper-large-v3, if it is run, uses the decoder settings of the main run (half precision, greedy) and is reported as secondary.
+- Analysis: WER and tone accuracy are computed as in `code/paper_asr.py` and `code/paper_tone.py`. A recording without a usable syllable after alignment counts for WER but not for tone accuracy; their number is reported.
