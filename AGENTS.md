@@ -38,7 +38,7 @@ Mọi script trong `code/` nhận thư mục dữ liệu làm tham số đầu, 
 - Kaggle: chỉ dùng **một** tài khoản của chính người dùng. Không gộp nhiều tài khoản để lấy thêm GPU.
 - **Quy tắc 10 phút (người dùng đặt ngày 23/12/2026):** việc nào dự kiến chạy trên 10 phút và GPU làm nhanh hơn được (ASR Whisper, wav2vec2, huấn luyện mạng, mô hình khử nhiễu có bản GPU) thì chạy trên GPU Kaggle. Việc chạy cục bộ đã quá 10 phút mà chưa xong 70% thì dừng và chuyển sang Kaggle. Vì vậy mọi việc dài phải in tiến độ.
   Ngoại lệ: bước chỉ chạy được trên CPU (Praat, sherpa-onnx bản CPU, zipformer) thì Kaggle không nhanh hơn; giữ cục bộ và nói rõ với người dùng.
-  Kaggle giới hạn số lần gọi API: hỏi trạng thái tối đa 1 lần mỗi 90 giây.
+  Kaggle giới hạn số lần gọi API: hỏi trạng thái tối đa 1 lần mỗi 90 giây. Chỉ một luồng gọi Kaggle tại một thời điểm (người dùng yêu cầu ngày 24/12/2026).
 - Trước khi chạy việc dài hơn 30 phút: chạy thử trên vài câu, ước tính thời gian, lưu kết quả từng phần để chạy tiếp được.
 - Sau mỗi mốc: cập nhật `docs/STATUS.md`, commit với thông điệp rõ ràng.
 
@@ -60,6 +60,8 @@ Mọi script trong `code/` nhận thư mục dữ liệu làm tham số đầu, 
 | `tdata.py`, `tscore.py`, `ttrain.py` | Cắt cửa sổ quanh âm tiết; chấm một lần trên 500 câu; bản huấn luyện CPU (chậm, chỉ để dự phòng) |
 | `hc_try.py` | Thử HarmoChrono trên 48 câu phát triển |
 | `kaggle/kalign.py`, `align500_body.py`, `hc500_worker.py`, `hc500_main.py`, `kbuild.py` | Căn chỉnh trên từng tín hiệu và HarmoChrono trên 500 câu; `kbuild.py` ghép thành hai script một file cho Kaggle |
+| `.mcp.json` | Kết nối máy chủ MCP chính thức của Kaggle (`https://www.kaggle.com/mcp`). Trong Claude Code trên máy: chạy `/mcp`, chọn `kaggle`, đăng nhập. Không chứa khóa |
+| `kaggle/kmcp.py`, `kget_mcp.py`, `kwait_mcp.py` | Hỏi trạng thái và tải output qua MCP, từng lượt một (cần `KAGGLE_USERNAME`; khóa ở `KAGGLE_API_TOKEN` hoặc do proxy của phiên đám mây thêm). Dùng cách này khi API thường trả lỗi 429 |
 | `kaggle/kgo.py`, `kaggle/kwatch.py` | Đẩy script riêng tư lên Kaggle; chờ (1 lần hỏi mỗi 90 giây) và tải kết quả |
 | `tnet.py`, `tscore_own.py` | Chấm ba mô hình đã chốt với ranh giới lấy từ chính tín hiệu |
 | `kaggle/hc500b_body.py`, `kaggle/kds.py` | Chấm ngay trên Kaggle sau `hc500`: zipformer và ba bộ phân loại thanh trên các đoạn HarmoChrono, gói mọi kết quả nhỏ vào `hc500_results.zip`. Không cần dataset: mã và ranh giới âm tiết nằm trong script, mô hình lấy từ output của notebook `tonecnn` và được kiểm tra bằng mã băm. `kds.py` tạo dataset riêng tư (không dùng ở đây) |
