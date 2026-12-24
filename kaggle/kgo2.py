@@ -15,7 +15,8 @@ def call(f):
         except Exception as e:
             if not any(c in str(e) for c in('429','500','502','503','504')): raise
             say('busy/rate limited, waiting',w,'s'); time.sleep(w); w=min(w*2,900)
-who=call(user); assert who==u,'the key on this address belongs to another account than the expected one'
+# The check asks for the list of notebooks, which Kaggle often answers with 429. VT_KCHECK=0 leaves it out: a push names its owner, so Kaggle refuses it if the key belongs to another account.
+if os.environ.get('VT_KCHECK','1')!='0': who=call(user); assert who==u,'the key on this address belongs to another account than the expected one'
 if KN=='-': say('account check passed'); sys.exit()
 a=KaggleApi(); a.config_values.update({a.CONFIG_NAME_TOKEN:P,a.CONFIG_NAME_USER:u,a.CONFIG_NAME_AUTH_METHOD:str(AuthMethod.ACCESS_TOKEN)}); KD=f'{W}/kg/{KN}'
 json.dump(dict(id=f'{u}/vn-tone-{KN}',title=f'vn-tone-{KN}',code_file=f'{KN}.py',language='python',kernel_type='script',is_private=True,enable_gpu=gpu=='gpu',enable_internet=True,dataset_sources=[f'{u}/{d}' for d in DS if ':' not in d],kernel_sources=[f'{u}/{d[2:]}' for d in DS if d.startswith('k:')]+[f'{uA}/{d[3:]}' for d in DS if d.startswith('kA:')],competition_sources=[]),open(KD+'/kernel-metadata.json','w'))

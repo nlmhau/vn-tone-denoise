@@ -3,6 +3,6 @@
 import sys,json,time; from kmcp import tool
 W,KN,gpu=sys.argv[1:4]; DS=sys.argv[4:]; u=open(W+'/kg/.user').read().strip(); say=lambda *x:print(time.strftime('%T',time.gmtime()),*x,flush=True)
 req=dict(slug=f'{u}/vn-tone-{KN}',newTitle=f'vn-tone-{KN}',text=open(f'{W}/kg/{KN}/{KN}.py',encoding='utf-8').read(),language='python',kernelType='script',isPrivate=True,enableGpu=gpu=='gpu',enableInternet=True,
-         datasetDataSources=[f'{u}/{d}' for d in DS if ':' not in d],kernelDataSources=[f'{u}/{d[2:]}' for d in DS if d.startswith('k:')],competitionDataSources=[],modelDataSources=[],categoryIds=[],kernelExecutionType='SaveAndRunAll')
+         datasetDataSources=[f'{u}/{d}' for d in DS if ':' not in d],kernelDataSources=[f'{u}/{d[2:]}' for d in DS if d.startswith('k:')],competitionDataSources=[],modelDataSources=[],categoryIds=[],kernelExecutionType=__import__('os').environ.get('VT_EXEC','SaveAndRunAll'))
 if gpu=='gpu': req['machineShape']='NvidiaTeslaT4'
-ok,x=tool('save_notebook',**req); say('save_notebook',KN,'| ok',ok,'| answer',(x if isinstance(x,str) else json.dumps(x))[:700])
+ok,x=tool('save_notebook',**req); say('save_notebook',KN,'| ok',ok,'| answer',' '.join((x if isinstance(x,str) else json.dumps(x)).split())[:700])
