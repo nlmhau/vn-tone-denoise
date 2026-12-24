@@ -5,6 +5,7 @@ import subprocess,sys,os,glob,json,time,zipfile,hashlib,lzma,base64,threading,sh
 IN=os.environ.get('VT_IN','/kaggle/input'); OUT=os.environ.get('VT_OUT','/kaggle/working'); TMP=os.environ.get('VT_TMP','/tmp'); LOCAL=os.environ.get('VT_LOCAL')=='1'; LIM=int(os.environ.get('VT_LIMIT','0')); UP=int(os.environ.get('VT_UP','1000')); BS=int(os.environ.get('VT_BS','16')); T0=time.time()
 STAGE=os.environ.get('VT_STAGE',''); SHARD,SHARDS=map(int,os.environ.get('VT_SHARD','0/1').split('/')); NTR=int(os.environ.get('VT_NTR','8' if LOCAL else '0')); NW=2 if LOCAL else 4          # stage 'mix': only the training clips of one shard, saved as output; a later run takes them as input
 PLAN=[[a for a in q.split(',') if a] for q in os.environ.get('VT_ARMS','ftn,jgate,jtone;fte,jfull').split(';')]          # training arms per GPU; two notebooks can share the work
+SEED=int(os.environ.get('VT_SEED','0')); WL=os.environ.get('VT_LARGE','1')!='0'          # amendment 7: training runs 1 and 2, without Whisper-large-v3
 PART=os.environ.get('VT_PART',''); BASE=int(os.environ.get('VT_BASE','0'))          # stage 'mix': part 0 = sentences of amendment 3, part 1 = the ones added by amendment 6, '' = all; BASE = number of the first piece
 REL='https://github.com/k2-fsa/sherpa-onnx/releases/download/'; ZN='sherpa-onnx-zipformer-vi-int8-2025-04-20'
 def say(*a): print(f'[{time.time()-T0:6.0f}s]',*a,flush=True)
@@ -32,7 +33,7 @@ else:
        get(REL+'speech-enhancement-models/dpdfnet2.onnx',f'{DATA}/models/dpdfnet2.onnx'), get(REL+f'asr-models/{ZN}.tar.bz2',f'{DATA}/z.tar.bz2')+f' && tar xjf {DATA}/z.tar.bz2 -C {DATA}/models',
        sys.executable+' -c "from huggingface_hub import snapshot_download as s; s(\'openai/whisper-large-v3\',allow_patterns=[\'*.json\',\'*.txt\',\'model.safetensors\'])"']
     if STAGE=='mix': J=J[:4]
-    elif PRE: J=J[4:]+[get(REL+'speech-enhancement-models/dpdfnet2.onnx',f'{DATA}/models/dpdfnet2.onnx')]          # the clips are ready made: no training recordings needed
+    elif PRE: J=J[4:5]+J[5:]*WL+[get(REL+'speech-enhancement-models/dpdfnet2.onnx',f'{DATA}/models/dpdfnet2.onnx')]          # the clips are ready made: no training recordings needed
     RC=[None]*len(J); th=[threading.Thread(target=lambda i=i:RC.__setitem__(i,sh(J[i]))) for i in range(len(J))]; [t.start() for t in th]; [t.join() for t in th]; assert not any(RC),RC
 NM=PRE or NW*SHARDS
 if PRE:                                                        # training clips made by earlier runs of stage 'mix'
@@ -49,7 +50,7 @@ else:
     chk={n:h16(PATH[n])==x for n,x in SHA.items()}; say('files identical to the ones used for the main results:',chk); assert len(chk)==9 and all(chk.values())
     AUD=[f for _,f in sorted({os.path.basename(f):f for f in find('part*.npz')}.items())]; say('audio parts',len(AUD)); assert LIM or len(AUD)==10
     PHO=[os.path.dirname(f) for f in find('preprocessor_config.json') if os.path.exists(os.path.dirname(f)+'/model.safetensors')][0]
-json.dump(dict(OUT=OUT,TMP=TMP,SC=SC,FT=FT,ZF=ZF,MD=MD,NAT=NATF[0],DATA=DATA,PHO=PHO,LARGE=PHO if LOCAL else 'openai/whisper-large-v3',AUD=AUD,LIM=LIM,UP=UP,BS=BS,NC=NM,OFF=SHARD*NW,PRE=PRE,STAGE=STAGE,PART=PART,BASE=BASE,PLAN=PLAN,LOCAL=LOCAL),open(TMP+'/cfg.json','w'))
+json.dump(dict(OUT=OUT,TMP=TMP,SC=SC,FT=FT,ZF=ZF,MD=MD,NAT=NATF[0],DATA=DATA,PHO=PHO,LARGE=PHO if LOCAL else 'openai/whisper-large-v3',AUD=AUD,LIM=LIM,UP=UP,BS=BS,NC=NM,OFF=SHARD*NW,PRE=PRE,STAGE=STAGE,PART=PART,BASE=BASE,PLAN=PLAN,SEED=SEED,WL=WL,LOCAL=LOCAL),open(TMP+'/cfg.json','w'))
 
 COMMON='''
 import sys,os,json,time,zlib,glob,numpy as np; C=json.load(open(sys.argv[1])); g=int(sys.argv[2]); T0=time.time(); sys.path.insert(0,C["SC"]); LIM,FT,NP=C["LIM"],C["FT"],len(C["AUD"]); CO=[f"{a}_{b}" for a in("babble","env") for b in(0,5)]; ARMS=[a for q in C["PLAN"] for a in q if a[0]=="j"]
@@ -136,7 +137,7 @@ def released():
     if rel is None: rel=WM.from_pretrained(C["PHO"],torch_dtype=dt).to(dev).eval().requires_grad_(False)
     return rel
 # ---- one training arm
-order=np.concatenate([np.random.default_rng(s).permutation(len(KT)) for s in range(1+UP*BS//len(KT))])
+order=np.concatenate([np.random.default_rng(1000*C["SEED"]+s).permutation(len(KT)) for s in range(1+UP*BS//len(KT))])
 def feats(arm,G,K,pos):                                          # input features of the recogniser and, for the gates, the waveform. pos: position of each clip in the batch
     kind=lambda j:"g" if arm in("jgate","jtone") else ("c" if j<BS//2 else "n") if arm=="ftn" else ("c" if j<BS//3 else "n" if j<BS//3+(BS-BS//3)//2 else "e") if arm=="fte" else ("c" if j<BS//2 else "g")
     t=[kind(j) for j in pos]
@@ -157,7 +158,7 @@ def dev_loss(m,G,arm):
             o[w]=dict(asr=L[0]/L[1],**(dict(tone=L[2]/L[3]) if L[3] else {}),**{n_:V[z_][0]/V[z_][1] for z_,n_ in(("V","vivos"),("F","fleurs")) if V[z_][1]})
     return o
 def train(arm):
-    t1=time.time(); torch.manual_seed(0); need_enh() if arm!="ftn" else None; ft=arm in("ftn","fte","jfull"); G=Gate().to(dev) if arm[0]=="j" else None; log=dict(arm=arm,dev={},loss=[])
+    t1=time.time(); torch.manual_seed(C["SEED"]); need_enh() if arm!="ftn" else None; ft=arm in("ftn","fte","jfull"); G=Gate().to(dev) if arm[0]=="j" else None; log=dict(arm=arm,seed=C["SEED"],dev={},loss=[])
     if G is not None:                                            # at the start the gate must be the fixed mix
         K=KD[:2]; S,_=G(*[stft(pad([fl(s,k) for k in K])) for s in("n","e")]); w=wave(S)[0,:len(A["n|"+K[0]])]; d=float((w.detach()-torch.from_numpy(.5*fl("n",K[0])+.5*fl("e",K[0])).to(dev)).abs().max()); say(arm,"gate parameters",sum(q.numel() for q in G.parameters()),"| largest difference from the 50% mix before training",d); assert d<1e-3
     m=WM.from_pretrained(C["PHO"],torch_dtype=torch.float32).to(dev).train() if ft else released(); P=([dict(params=list(m.parameters()),lr=1e-5)] if ft else [])+([dict(params=list(G.parameters()),lr=1e-3)] if G is not None else []); opt=torch.optim.AdamW(P,weight_decay=.01); wu=max(1,UP//10); sch=torch.optim.lr_scheduler.LambdaLR(opt,lambda u:min((u+1)/wu,max(0.,(UP-u)/(UP-wu+1)))); sc=torch.amp.GradScaler(dev,init_scale=2.**12,enabled=dev=="cuda")
@@ -186,7 +187,7 @@ try:
     K=KT[:2]; f1=logmel(stft(pad([fl("n",k) for k in K]))).cpu(); f2=fe([fl("n",k) for k in K],sampling_rate=16000,return_tensors="pt").input_features; say("log-mel against the Whisper extractor, largest difference",float((f1-f2).abs().max())); assert float((f1-f2).abs().max())<.02
     if g==0: decode(released(),p,test(0,["mix50"]),"chk_0")
     for arm in C["PLAN"][g] if not C["LOCAL"] else sum(C["PLAN"],[]): train(arm)
-    rel=None; A.clear(); torch.cuda.empty_cache() if dev=="cuda" else None; LG=[a for a in("jgate","jtone") if a in ARMS]
+    rel=None; A.clear(); torch.cuda.empty_cache() if dev=="cuda" else None; LG=[a for a in("jgate","jtone") if a in ARMS and C["WL"]]
     if LG: pl=WP.from_pretrained(C["LARGE"]); ml=WM.from_pretrained(C["LARGE"],torch_dtype=dt).to(dev).eval()
     for arm in LG:
         wait([f"{FT}/sig_{arm}_{k}.npz" for k in range(NP)])
