@@ -30,6 +30,8 @@ Bạn là người làm chính nghiên cứu "khử nhiễu, thanh điệu và n
 | C | Thử trên bản ghi có nhiễu tự nhiên, không trộn | Có kết quả kèm khoảng tin cậy, kể cả khi không thấy tác động |
 | D | Đưa vào bài (hai bản) và cập nhật tài liệu | Hai lệnh kiểm tra in "ALL OK"; bản tiếng Anh không quá 6 trang |
 
+**Tình trạng (24/12/2026, 13:20 UTC):** A xong với 1.000 bước (J5 không đạt: không kiểu nào hơn bản trộn 50% cố định), bản 4.000 bước và đối chứng `ftm` đang chạy. B xong: cả ba giả thuyết lặp lại được. C xong: ở nhiễu tự nhiên yếu, thay đổi nhỏ hơn nhiều. D đang làm. Trạng thái mới nhất luôn ở `STATUS.md`.
+
 ## Việc không tự làm được, phải nói rõ với người dùng
 Thử nghiệm với người nghe; tên tác giả và khai báo dùng AI; nộp bài.
 
