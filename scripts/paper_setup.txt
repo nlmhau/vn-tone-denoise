@@ -5,7 +5,7 @@ of at least 32\,dB	threshold in code/mklist.py and docs/protocol_500.md
 Each sentence is mixed at 0 and 5\,dB	docs/protocol_500.md
 (0.05\,M parameters)	GTCRN repository: 48.2 K parameters
 (2.5\,M)	DPDFNet paper, arXiv:2512.16420
-(11.5\,M)	docs/04_harmochrono.md, counted from the released weights
+(11.5\,M, 16\,kHz version)	docs/04_harmochrono.md, counted from the released weights (base_16k)
 A 75\% mix consists of 75\% enhanced and 25\% noisy signal	code/mix.py, kaggle/mech_body.py
 The main weight, 50\%, was chosen in a pilot	docs/protocol_500.md
 Zipformer runs with 8-bit weights	code/run.py (int8 files of the model release)
