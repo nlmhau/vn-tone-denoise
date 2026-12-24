@@ -1,6 +1,6 @@
 # Trạng thái
 
-Cập nhật: 24/12/2026, 11:32 UTC.
+Cập nhật: 24/12/2026, 12:55 UTC.
 
 ## Tóm tắt một dòng
 Thí nghiệm, phân tích và bài báo (tiếng Anh theo mẫu IEEE, 6 trang, và bản tiếng Việt cùng nội dung) đã hoàn chỉnh với các kết quả đến huấn luyện chung; hai lệnh kiểm tra đều in "ALL OK". **Đang làm thêm ba phần để tăng giá trị bài** (xem "Đang chạy"), rồi mới giao bản cuối.
@@ -21,19 +21,20 @@ Thí nghiệm, phân tích và bài báo (tiếng Anh theo mẫu IEEE, 6 trang, 
 | Bổ sung 4: bản trộn 25% và 75% với Whisper-large-v3 | Bản trộn 75% không làm WER cao hơn tín hiệu nhiễu ở cả ba hệ nhận dạng (tính trung bình) | mục 13 |
 | M6: hai phần của bản trộn 75% | Riêng nhiễu gốc không có ích (WER +4,0 đến +5,9 điểm so với DPDFNet2); riêng tiếng nói làm WER giảm 9,0 đến 15,1 điểm. Trộn có ích nhờ tiếng nói được trả lại | mục 14 |
 | Huấn luyện chung (J1 đến J4) | Cổng trộn học qua hệ nhận dạng **không hơn** bản trộn 50% cố định (PhoWhisper +0,2 [0,0; +0,5], Zipformer 0,0); thêm mục tiêu thanh thì thanh tăng 1,6 điểm nhưng WER tăng 0,5 điểm: không đề xuất cổng nào. Tinh chỉnh PhoWhisper trên tiếng nói khử nhiễu làm tác hại của DPDFNet2 giảm từ +4,2 xuống +1,7 điểm, **không hết**. Huấn luyện cùng cổng trộn lợi 1,5 điểm so với chỉ tinh chỉnh trên nhiễu, nhưng bản trộn 50% cố định đã cho gần bằng (1,3). Trung bình 3 lượt huấn luyện | mục 15 |
+| Hệ nhận dạng đọc cả hai tín hiệu, 1.000 bước (J5, J6) | **Không đạt J5:** hợp nhất sớm kém bản trộn 50% cố định 1,2 điểm WER, hợp nhất muộn ngang bằng (+0,2 [−0,2; +0,7]). J6 đạt: cả hai có dùng tín hiệu đã khử nhiễu. 3 lượt | mục 16 |
 
-Thiết kế ghi trước: `protocol_500.md`, `protocol_tone_v2.md`, `protocol_mechanism.md` (M1 đến M3, bổ sung 1 đến 9), `protocol_replication.md`.
+Thiết kế ghi trước: `protocol_500.md`, `protocol_tone_v2.md`, `protocol_mechanism.md` (M1 đến M3, bổ sung 1 đến 10 và các quy tắc đọc kết quả), `protocol_replication.md`.
 
 ## Đang chạy (24/12/2026)
 Thiết kế của cả ba phần đã commit trước khi có kết quả nào.
 
 | Phần | Thiết kế | Ở đâu | Bước tiếp theo |
 |---|---|---|---|
-| Hệ nhận dạng hai luồng, 1.000 bước, 3 lượt (J5, J6) | `protocol_mechanism.md`, bổ sung 8 | Kaggle, tài khoản chính: `vn-tone-two0`, `two1` (xong, file thô ở `results/mechanism/two/`), `two2` | đủ 3 lượt rồi chạy `code/two_ana.py .` |
-| Lặp lại H1 đến H3 trên ViMD theo ba vùng, và trên bản ghi có nhiễu tự nhiên | `protocol_replication.md` | Kaggle, tài khoản chính: `vn-tone-rep` (CPU), sau đó `vn-tone-repg` (GPU) | giải nén vào `results/replication/`, chạy `code/rep_ana.py .` |
+| Lặp lại H1 đến H3 trên ViMD theo ba vùng, và trên bản ghi có nhiễu tự nhiên | `protocol_replication.md` | phần thanh điệu và Zipformer đã xong (`results/replication/`); PhoWhisper và Whisper-large-v3 đang chạy ở `vn-tone-repg` (tài khoản chính) | thêm `rep_asr.zip` vào `results/replication/`, chạy `code/rep_ana.py .` |
 | Huấn luyện dài gấp 4 (4.000 bước) cho `ftn`, `fte`, `dual`, `late`, 3 lượt | `protocol_mechanism.md`, bổ sung 9 | sáu notebook `vn-tone-long{0,1,2}{a,b}` trên hai tài khoản (a: `ftn;fte`, b: `dual;late`) | giải nén vào `results/mechanism/long/run<r>/`, chạy `code/long_ana.py .` |
+| Đối chứng `ftm`: tinh chỉnh trên tiếng nói sạch và chính bản trộn 50%, 1.000 và 4.000 bước, 3 lượt (J7) | `protocol_mechanism.md`, bổ sung 10 | notebook `vn-tone-ftmx`, chạy cuối hàng đợi | 1.000 bước vào `results/mechanism/two/run<r>/`, 4.000 bước vào `long/run<r>/`; chạy lại `code/two_ana.py .` và `code/long_ana.py .` |
 
-Cách tiếp tục nếu phiên làm việc bị ngắt: các notebook vẫn chạy và giữ kết quả trên Kaggle (`joint_results.zip`, `rep_results.zip`, `rep_asr.zip`). Tải về, giải nén bằng `python -I` vào một thư mục trống, rồi chạy các script phân tích ở cột cuối. **Không xem kết quả hai luồng của từng lượt trước khi đủ ba lượt.**
+Cách tiếp tục nếu phiên làm việc bị ngắt: các notebook vẫn chạy và giữ kết quả trên Kaggle (`joint_results.zip`, `rep_results.zip`, `rep_asr.zip`). Tải về, giải nén bằng `python -I` vào một thư mục trống, rồi chạy các script phân tích ở cột cuối. **Không xem WER của từng lượt 4.000 bước trước khi đủ ba lượt.**
 
 ## Kiểm tra
 ```bash

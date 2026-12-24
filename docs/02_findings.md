@@ -243,3 +243,20 @@ Câu hỏi: (1) học tỷ lệ trộn qua hệ nhận dạng có hơn tỷ lệ
 - **Dự đoán ghi trước và kết quả:** J1 dự đoán thấp hơn ở PhoWhisper: sai. J3 dự đoán lớn hơn 0 nhưng nhỏ hơn trước: đúng. J4 dự đoán chứa 0: sai.
 - **Giới hạn:** một hệ nhận dạng được huấn luyện (PhoWhisper-small), một mô hình khử nhiễu (DPDFNet2), 3 lượt mỗi biến thể. PhoWhisper đã biết các câu huấn luyện của VIVOS; FLEURS không có nhãn người nói nên có thể trùng người nói với tập kiểm tra.
 - **Ghi chú kỹ thuật:** (a) các biến thể chạy trong hai notebook mỗi lượt. (b) Nửa sau của lượt 0 dừng giữa chừng ở bước áp dụng cổng trộn: một câu kiểm tra dài 42 giây, mã chỉ nhận tới 30 giây. Sửa xong thì chạy lại; cổng đã huấn luyện xong được dùng tiếp sau khi kiểm tra sai số trên tập phát triển đúng bằng số đã lưu. Trước khi sửa chỉ mới thấy sai số trên tập phát triển trong nhật ký, chưa xem kết quả nào trên tập kiểm tra. (c) Số đoạn huấn luyện thật là 6.795 và phát triển là 238 (kế hoạch: 6.834 và 240), vì script bỏ các bản ghi dài hơn 20 giây đúng như bộ lọc đã ghi. (d) Với PhoWhisper, mỗi lượt giải mã lại 200 đoạn trộn 50% đã biết: đúng lời cũ ở 200 trên 200 đoạn, cả ba lượt.
+
+## 16. Hệ nhận dạng đọc cả hai tín hiệu: KHÔNG hơn bản trộn 50% cố định (J5, J6) [A; tiêu chí ghi trước]
+Thiết kế: `protocol_mechanism.md`, bổ sung 8 và phần "Reading rules". PhoWhisper-small tinh chỉnh 1.000 bước, 3 lượt (hạt giống 0 đến 2), kiểm tra trên 500 câu × 4 điều kiện nhiễu. File: `results/mechanism/two_stats.txt`, dữ liệu thô ở `results/mechanism/two/`.
+
+WER (%), trung bình 3 lượt. Mốc so sánh: `fte` (tinh chỉnh trên tiếng nói sạch, nhiễu, đã khử nhiễu) nghe bản trộn 50% cố định = 14,85.
+
+| Mô hình | Sạch | Tín hiệu nhiễu ở cả hai luồng | Nhiễu + DPDFNet2 | J5: so với mốc, khoảng 97,5% | Từng lượt |
+|---|---|---|---|---|---|
+| `dual`, hợp nhất sớm | 5,04 | 17,75 | 16,07 | **+1,22** [+0,78; +1,72] | +1,20; +1,49; +0,97 |
+| `late`, hợp nhất muộn | 4,82 | 16,53 | 15,07 | +0,22 [−0,18; +0,67] | +0,26; +0,01; +0,38 |
+
+- **J5 không đạt** với cả hai kiến trúc, đúng như dự đoán ghi trước. Hợp nhất sớm kém hơn bản trộn cố định ở cả ba lượt và ở cả bốn điều kiện nhiễu; hợp nhất muộn ngang bằng.
+- **J6 đạt so với chính mô hình đó khi hai luồng đều là tín hiệu nhiễu:** −1,68 [−2,25; −1,13] và −1,46 [−1,93; −1,02]. Vậy cả hai mô hình có dùng được tín hiệu đã khử nhiễu.
+- So với `ftn` (tinh chỉnh trên sạch và nhiễu) nghe tiếng nói nhiễu: hợp nhất sớm −0,44 [−1,02; +0,14] (chưa rõ), hợp nhất muộn −1,44 [−1,93; −0,96].
+- Giá phải trả trên tiếng nói sạch: hợp nhất sớm +0,33 [+0,13; +0,54]; hợp nhất muộn +0,11 [−0,04; +0,28].
+- **Cách hiểu:** đọc cả hai tín hiệu mang lại đúng mức lợi mà phép trộn 50% đơn giản đã cho (khoảng 1,5 điểm). Không cần kiến trúc phức tạp hơn. Các bài báo thấy hệ hai luồng tốt hơn thường so với mốc *chỉ nghe tín hiệu đã khử nhiễu* và huấn luyện lâu hơn, nên kết quả này không bác bỏ chúng.
+- Còn chờ: huấn luyện 4.000 bước (bổ sung 9) và đối chứng `ftm`, tinh chỉnh trên chính bản trộn 50% (bổ sung 10, J7).
