@@ -19,7 +19,7 @@ Bạn là người làm chính nghiên cứu "khử nhiễu, thanh điệu và n
 - Thiết kế của mỗi thí nghiệm mới phải nằm trong `docs/` và được commit **trước khi chạy**.
 - Một kiến trúc mới không được hứa là sẽ thắng. Thắng thì đề xuất; thua thì báo là thua và giữ khuyến nghị cũ.
 - Dữ liệu mới: chỉ bộ công khai, cho phép dùng trong nghiên cứu; ghi nguồn và giấy phép vào `NOTICE.md`.
-- Việc nặng chạy trên Kaggle: mỗi lúc một yêu cầu, tối đa hai notebook GPU cùng lúc cho mỗi tài khoản. Ngày 24/12/2026 người dùng quyết định dùng thêm tài khoản của một thành viên trong nhóm.
+- Việc nặng chạy trên Kaggle: mỗi lúc một yêu cầu, tối đa hai notebook GPU cùng lúc cho mỗi tài khoản. Ngày 24/12/2026 người dùng quyết định dùng thêm tài khoản của hai thành viên còn lại trong nhóm (mỗi người một tài khoản).
 - Bài: tiếng Anh, mẫu IEEE, tối đa 6 trang, ẩn danh; bản tiếng Việt cùng nội dung.
 
 ## Các gói việc và tiêu chí hoàn thành
