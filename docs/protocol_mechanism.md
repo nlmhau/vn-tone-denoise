@@ -48,3 +48,11 @@ Why: an enhancer cannot add information about the speech, it can only make the i
   - Segments: the same calls. If they are harmed here although M2 showed no fall on log-mel input, the loss arises inside the recogniser.
 - Secondary: change for tone minus change for each segment at the final layer, in points; all layers as a curve; GTCRN, HarmoChrono and (PhoWhisper, Zipformer) the 50% mixes.
 - Check of the Zipformer extraction: a greedy search written on top of the extracted encoder output must reproduce the transcripts of sherpa-onnx on a sample of clips.
+
+### Details fixed before extraction (2026-12-24 03:50 UTC)
+- Time of an encoder frame: Whisper models 20 ms × k. Zipformer 55 ms + 40 ms × k (from the strides and kernels of its front end). A part of a syllable without any frame takes the frame nearest to its centre.
+- "Layer 0" of the Whisper models is taken before the position embedding is added. The last layer is the encoder output after its final normalisation, which is what the decoder reads. Both Whisper models run in half precision on 30 s windows, as in the transcription runs.
+- Weights start at zero, so a probe has no random part. Classes are the labels that occur in the 500 sentences.
+- Folds: the 19 VIVOS speakers and the 150 FLEURS sentences are shuffled (seed 0) and dealt out in turn over five folds.
+- Robustness, reported whatever it shows: the final-layer natural-regime probes trained for 100 steps instead of 400 (a stronger regularisation).
+- Whisper-large-v3 gets no 50% mixes, as registered above.
