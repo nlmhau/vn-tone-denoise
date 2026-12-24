@@ -1,0 +1,116 @@
+{
+ "revision": "3a5b30157034e7eadd5c75fae1a820c6f9383398",
+ "threshold_steps": [
+  [
+   32,
+   {
+    "North": 35,
+    "Central": 54,
+    "South": 32
+   }
+  ],
+  [
+   30,
+   {
+    "North": 51,
+    "Central": 61,
+    "South": 42
+   }
+  ],
+  [
+   28,
+   {
+    "North": 66,
+    "Central": 72,
+    "South": 53
+   }
+  ],
+  [
+   26,
+   {
+    "North": 79,
+    "Central": 81,
+    "South": 67
+   }
+  ],
+  [
+   24,
+   {
+    "North": 95,
+    "Central": 86,
+    "South": 80
+   }
+  ],
+  [
+   22,
+   {
+    "North": 100,
+    "Central": 94,
+    "South": 100
+   }
+  ],
+  [
+   20,
+   {
+    "North": 100,
+    "Central": 100,
+    "South": 100
+   }
+  ]
+ ],
+ "threshold": 20,
+ "chosen": {
+  "NF": 150,
+  "NV": 150,
+  "R": 300
+ },
+ "by_region": {
+  "NF|": 150,
+  "NV|Central": 31,
+  "NV|North": 71,
+  "NV|South": 48,
+  "R|Central": 100,
+  "R|North": 100,
+  "R|South": 100
+ },
+ "no_syllables": [],
+ "clips": 6300,
+ "syllable_rows": 238817,
+ "files_identical": {
+  "model_A_cw0_w128.pt": true,
+  "model_B_cw0_w128.pt": true,
+  "model_C_cw0_w128.pt": true,
+  "encoder-epoch-12-avg-8.int8.onnx": true,
+  "decoder-epoch-12-avg-8.onnx": true,
+  "joiner-epoch-12-avg-8.int8.onnx": true,
+  "tokens.txt": true,
+  "gtcrn.onnx": true,
+  "dpdfnet2.onnx": true,
+  "w2v": true
+ },
+ "vimd_records": 2026,
+ "vimd_eligible": 541,
+ "fleurs_records": 2994,
+ "fleurs_eligible": 1786,
+ "shards": {
+  "test-00000.parquet": "e3df51b347bb4909",
+  "test-00001.parquet": "0520fb3d6666e180",
+  "test-00002.parquet": "c484bb6496563d5d",
+  "test-00003.parquet": "a7e24f9f4fc7b9be",
+  "test-00004.parquet": "560557ff21b7d1ee",
+  "test-00005.parquet": "e9890171776d4376",
+  "test-00006.parquet": "965f53016e364c73",
+  "test-00007.parquet": "1b2090a1b93c657e",
+  "test-00008.parquet": "d617472eb2880ed1",
+  "test-00009.parquet": "fadb8b19c8bc2bc6",
+  "test-00010.parquet": "32ae6182cdc09e91",
+  "test-00011.parquet": "2cd7184e665811b6",
+  "test-00012.parquet": "ee1cfccae0618ec5",
+  "test-00013.parquet": "4f83997a860facdf"
+ },
+ "cpu": [
+  "Intel(R) Xeon(R) CPU @ 2.20GHz"
+ ],
+ "python": "3.13.18",
+ "limit": 0
+}
