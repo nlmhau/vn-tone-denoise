@@ -18,13 +18,13 @@
 for l in en vi; do .venv/bin/python code/paper_figs.py . paper/figs $l; .venv/bin/python code/paper_tables.py . paper/tables $l; done
 cd paper && latexmk -pdf main.tex main_vi.tex
 ```
-Ba phép thử sau cần kết quả thô tải từ Kaggle; thống kê đã lưu sẵn trong `results/mechanism/`, nên bình thường không phải chạy lại:
+Các phép thử sau cần kết quả thô tải từ Kaggle; thống kê đã lưu sẵn trong `results/mechanism/`, nên bình thường không phải chạy lại:
 
 | Phép thử | Script Kaggle | Phân tích |
 |---|---|---|
 | M4, bộ dò trong bộ mã hóa | `kaggle/enc_body.py` | `code/enc_ana.py . <thư mục đã giải nén> results/mechanism` |
 | M5, chèn nhiễu | `kaggle/fill_body.py` | `code/fill_ana.py . <thư mục đã giải nén> results/mechanism` |
-| J1 đến J4, huấn luyện chung | `kaggle/joint_body.py` | `code/joint_ana.py . <thư mục đã giải nén> results/mechanism` |
+| J1 đến J4, huấn luyện chung | `kaggle/joint_body.py` | `code/joint_ana.py . <thư mục lần 0>,<lần 1>,<lần 2> results/mechanism` (mỗi lần chạy một thư mục; đặt `VT_SEED` khi chạy trên Kaggle) |
 | Bổ sung 4, bản trộn 25% và 75% | `kaggle/large75_body.py` | `code/large75_ana.py . <thư mục đã giải nén> results/mechanism` |
 | Bổ sung 5 (M6), hai phần của bản trộn 75% | `kaggle/split_body.py` | `code/split_ana.py . <thư mục đã giải nén> results/mechanism <thư mục của bổ sung 4>` |
 
