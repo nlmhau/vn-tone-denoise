@@ -23,7 +23,7 @@ Cập nhật 24/12/2026. Danh mục dùng trong bài nằm ở `paper/refs.bib`.
 | [Bharadwaj và cộng sự, 2024](https://arxiv.org/abs/2412.08306) | Gần nhất về cách làm: khử nhiễu và trọng âm tiếng Anh, dùng bộ phát hiện trọng âm |
 | [PESEM-VS, 2026](https://github.com/hkha0801-sketch/PESEM-VS) | Gần nhất về tiếng Việt: 10 mô hình khử nhiễu, 20 câu, 10 dB, đo F0 và chất lượng; không nhận dạng thanh, không ASR. Mới là bản thảo kèm mã, chưa có thông tin xuất bản |
 | [GTCRN](https://github.com/Xiaobin-Rong/gtcrn), [DPDFNet](https://arxiv.org/abs/2512.16420), [HarmoChrono](https://github.com/vovanphuc/HarmoChrono) | Ba mô hình khử nhiễu đang dùng |
-| [VietASR](https://arxiv.org/abs/2505.21527), [Zipformer](https://arxiv.org/abs/2310.11230), [PhoWhisper](https://arxiv.org/abs/2406.02555), [Whisper](https://arxiv.org/abs/2212.04356) | Các hệ nhận dạng và dữ liệu huấn luyện của chúng |
+| [VietASR](https://arxiv.org/abs/2505.21527), [Zipformer](https://arxiv.org/abs/2310.11230), [PhoWhisper](https://arxiv.org/abs/2406.02555), [Whisper](https://arxiv.org/abs/2212.04356) | Các hệ nhận dạng và dữ liệu huấn luyện của chúng. VietASR trích theo bản chính thức: [Interspeech 2025, tr. 1163–1167](https://www.isca-archive.org/interspeech_2025/zhuo25_interspeech.html) (số trang thấy qua kết quả tìm kiếm, trang gốc không mở được từ môi trường này) |
 | [FLEURS](https://arxiv.org/abs/2205.12446), [wav2vec 2.0](https://arxiv.org/abs/2006.11477), [CTC-segmentation](https://arxiv.org/abs/2007.09127) | Dữ liệu và căn chỉnh |
 
 ## Nhóm 2: chỉ đọc được tóm tắt, qua kết quả tìm kiếm
