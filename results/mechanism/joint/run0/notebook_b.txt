@@ -1,0 +1,72 @@
+[    36s] gate taken from an earlier run: jgate
+[    36s] pieces of the training clips 16 ready made | stage all shard 0 of 1
+[    38s] files identical to the ones used for the main results: {'model_A_cw0_w128.pt': True, 'model_B_cw0_w128.pt': True, 'model_C_cw0_w128.pt': True, 'encoder-epoch-12-avg-8.int8.onnx': True, 'decoder-epoch-12-avg-8.onnx': True, 'joiner-epoch-12-avg-8.int8.onnx': True, 'tokens.txt': True, 'dpdfnet2.onnx': True, 'tone_B_nat': True}
+[    38s] audio parts 10
+[06:54:47 gpu0] training clips 6795 dev 238 hours 12.86
+[06:54:47 gpu1] training clips 6795 dev 238 hours 12.86
+[06:54:48 gpu0] log-mel against the Whisper extractor, largest difference 1.0132789611816406e-05
+[06:54:48 gpu1] log-mel against the Whisper extractor, largest difference 1.0132789611816406e-05
+[06:55:07 gpu1] enhanced training clips ready
+[06:55:11 gpu1] jfull gate parameters 177008 | largest difference from the 50% mix before training 1.1920928955078125e-07
+[07:01:17 gpu1] jfull dev loss before training {'clean': {'asr': 0.113, 'vivos': 0.009, 'fleurs': 0.318}, 'noisy': {'asr': 0.511, 'vivos': 0.392, 'fleurs': 0.746}, 'gate': {'asr': 0.478, 'tone': 0.648, 'vivos': 0.374, 'fleurs': 0.683}}
+[07:01:39 gpu1] jfull update 10 loss [0.329, 0.0] s per update 41.11 scale 4096.0
+[07:01:59 gpu0] enhanced training clips ready
+[07:02:09 gpu0] jgate gate of an earlier run, dev loss 0.4595 stored 0.4595
+[07:03:08 gpu1] jfull update 50 loss [0.328, 0.0] s per update 10.0 scale 4096.0
+[07:05:00 cpu2] Zipformer and tone jgate part 0 200 clips 73 s
+[07:07:21 cpu3] Zipformer and tone jgate part 1 200 clips 85 s
+[07:08:43 cpu0] Zipformer and tone jgate part 2 200 clips 69 s
+[07:08:44 gpu1] jfull update 200 loss [0.244, 0.0] s per update 4.18 scale 4096.0
+[07:10:22 cpu0] Zipformer and tone jgate part 3 200 clips 59 s
+[07:12:38 cpu2] Zipformer and tone jgate part 4 200 clips 77 s
+[07:14:19 cpu3] Zipformer and tone jgate part 5 200 clips 64 s
+[07:16:10 gpu1] jfull update 400 loss [0.249, 0.0] s per update 3.2 scale 4096.0
+[07:16:24 cpu1] Zipformer and tone jgate part 6 200 clips 79 s
+[07:18:17 cpu3] Zipformer and tone jgate part 7 200 clips 73 s
+[07:19:57 cpu0] Zipformer and tone jgate part 8 200 clips 65 s
+[07:20:27 gpu1] jfull dev loss after 500 {'clean': {'asr': 0.088, 'vivos': 0.015, 'fleurs': 0.233}, 'noisy': {'asr': 0.342, 'vivos': 0.264, 'fleurs': 0.497}, 'gate': {'asr': 0.315, 'tone': 0.678, 'vivos': 0.24, 'fleurs': 0.464}}
+[07:22:07 cpu1] Zipformer and tone jgate part 9 200 clips 79 s
+[07:23:50 gpu0] jgate trained and scored in 1315 s
+[07:23:50 gpu0] jtone gate parameters 177008 | largest difference from the 50% mix before training 1.1920928955078125e-07
+[07:24:01 gpu0] jtone dev loss before training {'gate': {'asr': 0.478, 'tone': 0.648, 'vivos': 0.374, 'fleurs': 0.683}}
+[07:24:09 gpu1] jfull update 600 loss [0.131, 0.0] s per update 2.94 scale 4096.0
+[07:24:17 gpu0] jtone update 10 loss [0.509, 0.497] s per update 2.7 scale 4096.0
+[07:25:23 gpu0] jtone update 50 loss [0.507, 0.483] s per update 1.85 scale 4096.0
+[07:29:36 gpu0] jtone update 200 loss [0.537, 0.466] s per update 1.73 scale 4096.0
+[07:31:31 gpu1] jfull update 800 loss [0.107, 0.0] s per update 2.75 scale 4096.0
+[07:35:14 gpu0] jtone update 400 loss [0.622, 0.471] s per update 1.71 scale 4096.0
+[07:38:14 gpu0] jtone dev loss after 500 {'gate': {'asr': 0.473, 'tone': 0.634, 'vivos': 0.371, 'fleurs': 0.675}}
+[07:38:49 gpu1] jfull update 1000 loss [0.071, 0.0] s per update 2.64 scale 4096.0
+[07:39:23 gpu1] jfull dev loss after 1000 {'clean': {'asr': 0.087, 'vivos': 0.014, 'fleurs': 0.229}, 'noisy': {'asr': 0.329, 'vivos': 0.255, 'fleurs': 0.474}, 'gate': {'asr': 0.303, 'tone': 0.672, 'vivos': 0.233, 'fleurs': 0.442}}
+[07:41:12 gpu0] jtone update 600 loss [0.581, 0.482] s per update 1.74 scale 4096.0
+[07:41:54 cpu2] Zipformer and tone jfull part 3 200 clips 145 s
+[07:42:09 cpu0] Zipformer and tone jfull part 2 200 clips 162 s
+[07:42:12 cpu1] Zipformer and tone jfull part 0 200 clips 167 s
+[07:42:48 cpu3] Zipformer and tone jfull part 1 200 clips 202 s
+[07:44:44 cpu0] Zipformer and tone jfull part 5 200 clips 155 s
+[07:44:59 cpu2] Zipformer and tone jfull part 4 200 clips 185 s
+[07:45:23 cpu1] Zipformer and tone jfull part 6 200 clips 191 s
+[07:45:44 cpu3] Zipformer and tone jfull part 7 200 clips 177 s
+[07:46:42 cpu0] Zipformer and tone jfull part 8 200 clips 118 s
+[07:46:51 cpu2] Zipformer and tone jfull part 9 200 clips 112 s
+[07:47:15 gpu0] jtone update 800 loss [0.529, 0.472] s per update 1.76 scale 4096.0
+[07:52:53 gpu0] jtone update 1000 loss [0.532, 0.465] s per update 1.74 scale 4096.0
+[07:53:04 gpu0] jtone dev loss after 1000 {'gate': {'asr': 0.466, 'tone': 0.608, 'vivos': 0.365, 'fleurs': 0.665}}
+[07:54:19 gpu1] jfull trained and scored in 3571 s
+[07:55:34 cpu2] Zipformer and tone jtone part 3 200 clips 144 s
+[07:55:56 cpu1] Zipformer and tone jtone part 2 200 clips 167 s
+[07:56:00 cpu0] Zipformer and tone jtone part 0 200 clips 174 s
+[07:56:38 cpu3] Zipformer and tone jtone part 1 200 clips 209 s
+[07:58:35 cpu1] Zipformer and tone jtone part 5 200 clips 159 s
+[07:58:40 cpu2] Zipformer and tone jtone part 4 200 clips 187 s
+[07:59:07 cpu0] Zipformer and tone jtone part 6 200 clips 186 s
+[07:59:37 cpu3] Zipformer and tone jtone part 7 200 clips 179 s
+[07:59:39 gpu0] jtone trained and scored in 2148 s
+[08:00:38 cpu1] Zipformer and tone jtone part 8 200 clips 123 s
+[08:00:46 cpu2] Zipformer and tone jtone part 9 200 clips 126 s
+[08:02:51 gpu0] Whisper-large-v3 jgate done
+[08:03:41 gpu1] Whisper-large-v3 jgate done
+[08:08:03 gpu1] Whisper-large-v3 jtone done
+[08:08:40 gpu0] Whisper-large-v3 jtone done
+[  4618s] exit codes [0, 0, 0, 0, 0, 0]
+[  4618s] packed joint_results.zip 3764 KB | done

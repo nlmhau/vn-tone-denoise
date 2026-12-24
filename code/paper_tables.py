@@ -45,7 +45,7 @@ def probes():
     s.append('\\bottomrule\\end{tabular}'); write('tab_probes','\n'.join(s)+'\n')
 def joint():
     # joint training: WER by training of the recogniser (rows) and by input (columns), four noise conditions pooled; last row: tone accuracy of the frozen classifier C on the same signals
-    J=json.load(open(JS)); c=lambda k,p:dec(J[k]['wer'][p]) if k in J and p in J[k]['wer'] else '--'; s=['\\begin{tabular}{@{}l'+'@{\\hspace{6pt}}c'*6+'@{}}\\toprule',' & & & & & \\multicolumn{2}{c}{'+L('Learned gate','Cổng trộn')+'}\\\\ \\cmidrule(l){6-7}',L('Recogniser & Clean & Noisy & DP & 50\\% & R & R+T','Hệ nhận dạng & Sạch & Nhiễu & DP & 50\\% & R & R+T')+'\\\\ \\midrule']
+    J=json.load(open(JS)); c=lambda k,p:dec(J[k]['wer'][p]) if k in J and p in J[k]['wer'] else '--'; s=['\\begin{tabular}{@{}l'+'@{\\hspace{6pt}}c'*6+'@{}}\\toprule',L('Recogniser & Clean & Noisy & DP & 50\\% & Gate R & Gate R+T','Hệ nhận dạng & Sạch & Nhiễu & DP & 50\\% & Cổng R & Cổng R+T')+'\\\\ \\midrule']
     for k,n in(('zipformer','Zipformer'),('PhoWhisper fp16','PhoWhisper'),('Whisper-large-v3','Whisper-large-v3')): s.append(n+' & '+' & '.join(c(k,p) for p in('clean','noisy','dpdfnet2','mix50','jgate','jtone'))+'\\\\')
     s.append('\\midrule'); s.append(L('\\multicolumn{7}{@{}l}{\\emph{PhoWhisper, tuned on}}','\\multicolumn{7}{@{}l}{\\emph{PhoWhisper, tinh chỉnh trên}}')+'\\\\')
     for k,n in(('own ftn',L('clean, noisy','sạch, nhiễu')),('own fte',L('clean, noisy, DP','sạch, nhiễu, DP')),('own jfull',L('clean, gate output','sạch, đầu ra cổng trộn'))): s.append(n+' & '+' & '.join(c(k,p) for p in('clean','noisy','dpdfnet2','mix50','jfull'))+' & --\\\\')

@@ -1,0 +1,146 @@
+run 0: transcripts {'zipformer': 6000, 'PhoWhisper fp16': 6000, 'Whisper-large-v3': 4000, 'own ftn': 6500, 'own fte': 6500, 'own jfull': 4500} | 50% mix transcribed again, same transcript 200 of 200
+   jgate: updates 1000 | development loss {'0': {'gate': {'asr': 0.478, 'tone': 0.648, 'vivos': 0.374, 'fleurs': 0.683}}, '500': {'gate': {'asr': 0.47, 'tone': 0.665, 'vivos': 0.361, 'fleurs': 0.685}}, '1000': {'gate': {'asr': 0.46, 'tone': 0.66, 'vivos': 0.353, 'fleurs': 0.67}}}
+   jtone: updates 1000 | development loss {'0': {'gate': {'asr': 0.478, 'tone': 0.648, 'vivos': 0.374, 'fleurs': 0.683}}, '500': {'gate': {'asr': 0.473, 'tone': 0.634, 'vivos': 0.371, 'fleurs': 0.675}}, '1000': {'gate': {'asr': 0.466, 'tone': 0.608, 'vivos': 0.365, 'fleurs': 0.665}}}
+   jfull: updates 1000 | development loss {'0': {'clean': {'asr': 0.113, 'vivos': 0.009, 'fleurs': 0.318}, 'noisy': {'asr': 0.511, 'vivos': 0.392, 'fleurs': 0.746}, 'gate': {'asr': 0.478, 'tone': 0.648, 'vivos': 0.374, 'fleurs': 0.683}}, '500': {'clean': {'asr': 0.088, 'vivos': 0.015, 'fleurs': 0.233}, 'noisy': {'asr': 0.342, 'vivos': 0.264, 'fleurs': 0.497}, 'gate': {'asr': 0.315, 'tone': 0.678, 'vivos': 0.24, 'fleurs': 0.464}}, '1000': {'clean': {'asr': 0.087, 'vivos': 0.014, 'fleurs': 0.229}, 'noisy': {'asr': 0.329, 'vivos': 0.255, 'fleurs': 0.474}, 'gate': {'asr': 0.303, 'tone': 0.672, 'vivos': 0.233, 'fleurs': 0.442}}}
+   ftn: updates 1000 | development loss {'0': {'clean': {'asr': 0.113, 'vivos': 0.009, 'fleurs': 0.318}, 'noisy': {'asr': 0.511, 'vivos': 0.392, 'fleurs': 0.746}}, '500': {'clean': {'asr': 0.087, 'vivos': 0.014, 'fleurs': 0.232}, 'noisy': {'asr': 0.329, 'vivos': 0.255, 'fleurs': 0.477}}, '1000': {'clean': {'asr': 0.085, 'vivos': 0.014, 'fleurs': 0.227}, 'noisy': {'asr': 0.322, 'vivos': 0.251, 'fleurs': 0.461}}}
+   fte: updates 1000 | development loss {'0': {'clean': {'asr': 0.113, 'vivos': 0.009, 'fleurs': 0.318}, 'noisy': {'asr': 0.511, 'vivos': 0.392, 'fleurs': 0.746}, 'dpdfnet2': {'asr': 0.844, 'vivos': 0.794, 'fleurs': 0.942}, 'mix50': {'asr': 0.478, 'vivos': 0.374, 'fleurs': 0.683}}, '500': {'clean': {'asr': 0.086, 'vivos': 0.016, 'fleurs': 0.226}, 'noisy': {'asr': 0.33, 'vivos': 0.258, 'fleurs': 0.471}, 'dpdfnet2': {'asr': 0.495, 'vivos': 0.457, 'fleurs': 0.571}, 'mix50': {'asr': 0.316, 'vivos': 0.252, 'fleurs': 0.442}}, '1000': {'clean': {'asr': 0.085, 'vivos': 0.014, 'fleurs': 0.224}, 'noisy': {'asr': 0.319, 'vivos': 0.247, 'fleurs': 0.461}, 'dpdfnet2': {'asr': 0.48, 'vivos': 0.445, 'fleurs': 0.551}, 'mix50': {'asr': 0.304, 'vivos': 0.239, 'fleurs': 0.433}}}
+
+WER, 4 noise conditions pooled, mean of 1 training run(s)
+zipformer         clean 4.89 | noisy 12.03 | dpdfnet2 15.39 | mix50 11.50 | mix75 12.01 | jgate 11.50 | jtone 11.76 | jfull 11.47
+   jgate - mix50: -0.01 [-0.13,+0.11] | {'babble 0': '-0.18 [-0.55,+0.19]', 'babble 5': '-0.09 [-0.30,+0.11]', 'env 0': '+0.24 [-0.01,+0.49]', 'env 5': '-0.01 [-0.17,+0.14]'} {'vivos': 0.0, 'fleurs': -0.02}
+   jgate - mix75: -0.51 [-0.75,-0.29] |  {'vivos': -0.36, 'fleurs': -0.64}
+   jgate - noisy: -0.53 [-0.78,-0.29] | {'babble 0': '-0.34 [-1.00,+0.32]', 'babble 5': '-0.24 [-0.57,+0.08]', 'env 0': '-1.18 [-1.70,-0.70]', 'env 5': '-0.36 [-0.68,-0.09]'} {'vivos': -0.46, 'fleurs': -0.59}
+   jgate - dpdfnet2: -3.90 [-4.40,-3.40] |  {'vivos': -3.2, 'fleurs': -4.48}
+   jtone - mix50: +0.25 [+0.07,+0.44] | {'babble 0': '+0.76 [+0.21,+1.32]', 'babble 5': '+0.06 [-0.22,+0.33]', 'env 0': '+0.13 [-0.12,+0.38]', 'env 5': '+0.06 [-0.14,+0.26]'} {'vivos': 0.39, 'fleurs': 0.14}
+   jtone - mix75: -0.25 [-0.41,-0.09] |  {'vivos': 0.03, 'fleurs': -0.48}
+   jtone - noisy: -0.27 [-0.58,+0.05] | {'babble 0': '+0.60 [-0.19,+1.41]', 'babble 5': '-0.09 [-0.50,+0.33]', 'env 0': '-1.29 [-1.93,-0.70]', 'env 5': '-0.29 [-0.58,-0.01]'} {'vivos': -0.08, 'fleurs': -0.43}
+   jtone - dpdfnet2: -3.63 [-4.12,-3.14] |  {'vivos': -2.81, 'fleurs': -4.32}
+   jfull - mix50: -0.03 [-0.16,+0.09] | {'babble 0': '-0.31 [-0.69,+0.05]', 'babble 5': '-0.03 [-0.28,+0.18]', 'env 0': '+0.21 [-0.01,+0.46]', 'env 5': '+0.00 [-0.13,+0.14]'} {'vivos': -0.01, 'fleurs': -0.05}
+   jfull - mix75: -0.54 [-0.79,-0.30] |  {'vivos': -0.36, 'fleurs': -0.68}
+   jfull - noisy: -0.55 [-0.78,-0.33] | {'babble 0': '-0.48 [-1.09,+0.14]', 'babble 5': '-0.18 [-0.52,+0.19]', 'env 0': '-1.20 [-1.70,-0.75]', 'env 5': '-0.35 [-0.63,-0.11]'} {'vivos': -0.47, 'fleurs': -0.62}
+   jfull - dpdfnet2: -3.92 [-4.40,-3.43] |  {'vivos': -3.2, 'fleurs': -4.51}
+   jtone - jgate: +0.26 [+0.07,+0.46] |  {'vivos': 0.39, 'fleurs': 0.16}
+   dpdfnet2 - noisy: +3.37 [+2.85,+3.89] | {'babble 0': '+8.04 [+6.72,+9.43]', 'babble 5': '+2.86 [+2.20,+3.57]', 'env 0': '+1.50 [+0.82,+2.17]', 'env 5': '+1.07 [+0.61,+1.54]'} {'vivos': 2.74, 'fleurs': 3.89}
+   mix50 - noisy: -0.52 [-0.77,-0.27] | {'babble 0': '-0.16 [-0.78,+0.47]', 'babble 5': '-0.15 [-0.51,+0.20]', 'env 0': '-1.42 [-1.98,-0.89]', 'env 5': '-0.35 [-0.64,-0.09]'} {'vivos': -0.46, 'fleurs': -0.57}
+   mix50 - dpdfnet2: -3.89 [-4.38,-3.40] |  {'vivos': -3.2, 'fleurs': -4.46}
+PhoWhisper fp16   clean 5.04 | noisy 18.76 | dpdfnet2 22.99 | mix50 17.18 | mix75 17.93 | jgate 17.64 | jtone 17.74 | jfull 17.37
+   jgate - mix50: +0.46 [-0.01,+1.17] | {'babble 0': '+1.33 [-0.40,+4.08]', 'babble 5': '-0.21 [-0.69,+0.23]', 'env 0': '+0.58 [+0.22,+0.97]', 'env 5': '+0.15 [-0.15,+0.46]'} {'vivos': 0.19, 'fleurs': 0.69}
+   jgate - mix75: -0.29 [-0.89,+0.51] |  {'vivos': -0.48, 'fleurs': -0.13}
+   jgate - noisy: -1.12 [-1.78,-0.28] | {'babble 0': '-0.94 [-3.02,+2.23]', 'babble 5': '-1.52 [-2.34,-0.79]', 'env 0': '-1.53 [-2.21,-0.88]', 'env 5': '-0.49 [-0.92,-0.09]'} {'vivos': -1.34, 'fleurs': -0.93}
+   jgate - dpdfnet2: -5.35 [-6.13,-4.45] |  {'vivos': -5.81, 'fleurs': -4.97}
+   jtone - mix50: +0.56 [+0.26,+0.86] | {'babble 0': '+0.99 [+0.14,+1.83]', 'babble 5': '+0.48 [-0.01,+0.98]', 'env 0': '+0.49 [-0.02,+1.00]', 'env 5': '+0.28 [-0.05,+0.64]'} {'vivos': 0.81, 'fleurs': 0.35}
+   jtone - mix75: -0.19 [-0.55,+0.17] |  {'vivos': 0.14, 'fleurs': -0.47}
+   jtone - noisy: -1.02 [-1.52,-0.56] | {'babble 0': '-1.28 [-2.50,-0.03]', 'babble 5': '-0.83 [-1.67,+0.00]', 'env 0': '-1.62 [-2.41,-0.85]', 'env 5': '-0.36 [-0.86,+0.12]'} {'vivos': -0.72, 'fleurs': -1.27}
+   jtone - dpdfnet2: -5.26 [-5.83,-4.68] |  {'vivos': -5.19, 'fleurs': -5.31}
+   jfull - mix50: +0.19 [-0.06,+0.45] | {'babble 0': '+0.16 [-0.65,+1.00]', 'babble 5': '+0.16 [-0.29,+0.60]', 'env 0': '+0.34 [+0.00,+0.69]', 'env 5': '+0.11 [-0.14,+0.38]'} {'vivos': 0.22, 'fleurs': 0.17}
+   jfull - mix75: -0.55 [-0.97,-0.15] |  {'vivos': -0.45, 'fleurs': -0.64}
+   jfull - noisy: -1.39 [-1.82,-0.96] | {'babble 0': '-2.11 [-3.23,-0.95]', 'babble 5': '-1.14 [-1.89,-0.47]', 'env 0': '-1.77 [-2.45,-1.09]', 'env 5': '-0.53 [-0.99,-0.09]'} {'vivos': -1.31, 'fleurs': -1.45}
+   jfull - dpdfnet2: -5.62 [-6.25,-4.99] |  {'vivos': -5.78, 'fleurs': -5.48}
+   jtone - jgate: +0.10 [-0.60,+0.62] |  {'vivos': 0.62, 'fleurs': -0.34}
+   dpdfnet2 - noisy: +4.23 [+3.53,+4.98] | {'babble 0': '+9.85 [+7.97,+11.76]', 'babble 5': '+3.94 [+2.90,+5.00]', 'env 0': '+1.84 [+0.90,+2.78]', 'env 5': '+1.30 [+0.65,+1.98]'} {'vivos': 4.47, 'fleurs': 4.04}
+   mix50 - noisy: -1.58 [-2.02,-1.18] | {'babble 0': '-2.27 [-3.37,-1.16]', 'babble 5': '-1.30 [-2.10,-0.59]', 'env 0': '-2.11 [-2.81,-1.43]', 'env 5': '-0.64 [-1.10,-0.22]'} {'vivos': -1.53, 'fleurs': -1.62}
+   mix50 - dpdfnet2: -5.81 [-6.43,-5.20] |  {'vivos': -6.0, 'fleurs': -5.65}
+Whisper-large-v3  clean 7.26 | noisy 19.90 | dpdfnet2 25.23 | mix50 19.19 | jgate 18.68 | jtone 18.43
+   jgate - mix50: -0.51 [-1.60,+0.44] | {'babble 0': '+0.21 [-0.58,+1.20]', 'babble 5': '-2.88 [-6.91,-0.22]', 'env 0': '+0.86 [-0.41,+2.91]', 'env 5': '-0.23 [-0.71,+0.09]'} {'vivos': -0.76, 'fleurs': -0.29}
+   jgate - noisy: -1.21 [-2.47,-0.19] | {'babble 0': '-2.23 [-5.95,+0.51]', 'babble 5': '-1.19 [-3.62,+0.28]', 'env 0': '-0.34 [-1.84,+1.76]', 'env 5': '-1.09 [-1.99,-0.44]'} {'vivos': -0.84, 'fleurs': -1.53}
+   jgate - dpdfnet2: -6.54 [-8.16,-4.98] |  {'vivos': -5.96, 'fleurs': -7.03}
+   jtone - mix50: -0.76 [-2.10,+0.28] | {'babble 0': '+1.29 [-0.40,+2.75]', 'babble 5': '-2.63 [-6.61,+0.05]', 'env 0': '-0.16 [-0.84,+0.43]', 'env 5': '-1.54 [-4.87,+0.25]'} {'vivos': -0.64, 'fleurs': -0.86}
+   jtone - noisy: -1.47 [-2.90,-0.32] | {'babble 0': '-1.15 [-4.80,+1.47]', 'babble 5': '-0.94 [-3.48,+0.64]', 'env 0': '-1.37 [-2.27,-0.53]', 'env 5': '-2.41 [-5.96,-0.38]'} {'vivos': -0.72, 'fleurs': -2.1}
+   jtone - dpdfnet2: -6.79 [-8.24,-5.50] |  {'vivos': -5.83, 'fleurs': -7.6}
+   jtone - jgate: -0.25 [-1.33,+0.55] |  {'vivos': 0.12, 'fleurs': -0.57}
+   dpdfnet2 - noisy: +5.33 [+3.48,+7.11] | {'babble 0': '+16.12 [+10.58,+22.21]', 'babble 5': '+3.71 [+1.06,+5.75]', 'env 0': '+2.06 [+0.81,+3.34]', 'env 5': '-0.58 [-4.05,+1.58]'} {'vivos': 5.12, 'fleurs': 5.5}
+   mix50 - noisy: -0.71 [-2.10,+0.70] | {'babble 0': '-2.44 [-6.16,+0.20]', 'babble 5': '+1.69 [-2.01,+6.23]', 'env 0': '-1.20 [-1.92,-0.55]', 'env 5': '-0.86 [-1.81,-0.08]'} {'vivos': -0.08, 'fleurs': -1.23}
+   mix50 - dpdfnet2: -6.03 [-7.84,-4.16] |  {'vivos': -5.19, 'fleurs': -6.74}
+zip again         clean 4.85 | noisy 12.07 | dpdfnet2 15.43 | mix50 11.50 | mix75 12.01 | jgate 11.50 | jtone 11.76 | jfull 11.47
+   jgate - mix50: -0.01 [-0.13,+0.12] | {'babble 0': '-0.10 [-0.47,+0.26]', 'babble 5': '-0.04 [-0.25,+0.17]', 'env 0': '+0.16 [-0.06,+0.40]', 'env 5': '-0.05 [-0.20,+0.10]'} {'vivos': -0.04, 'fleurs': 0.02}
+   jgate - mix75: -0.51 [-0.75,-0.29] |  {'vivos': -0.36, 'fleurs': -0.64}
+   jgate - noisy: -0.57 [-0.82,-0.33] | {'babble 0': '-0.43 [-1.08,+0.23]', 'babble 5': '-0.25 [-0.59,+0.06]', 'env 0': '-1.17 [-1.67,-0.70]', 'env 5': '-0.44 [-0.75,-0.17]'} {'vivos': -0.52, 'fleurs': -0.61}
+   jgate - dpdfnet2: -3.93 [-4.42,-3.46] |  {'vivos': -3.19, 'fleurs': -4.55}
+   jtone - mix50: +0.26 [+0.07,+0.45] | {'babble 0': '+0.84 [+0.31,+1.37]', 'babble 5': '+0.11 [-0.21,+0.45]', 'env 0': '+0.05 [-0.22,+0.31]', 'env 5': '+0.03 [-0.18,+0.24]'} {'vivos': 0.34, 'fleurs': 0.18}
+   jtone - mix75: -0.25 [-0.41,-0.09] |  {'vivos': 0.03, 'fleurs': -0.48}
+   jtone - noisy: -0.31 [-0.63,+0.01] | {'babble 0': '+0.51 [-0.29,+1.35]', 'babble 5': '-0.10 [-0.52,+0.31]', 'env 0': '-1.28 [-1.91,-0.69]', 'env 5': '-0.36 [-0.66,-0.10]'} {'vivos': -0.14, 'fleurs': -0.45}
+   jtone - dpdfnet2: -3.67 [-4.14,-3.21] |  {'vivos': -2.81, 'fleurs': -4.39}
+   jfull - mix50: -0.03 [-0.15,+0.09] | {'babble 0': '-0.24 [-0.61,+0.12]', 'babble 5': '+0.03 [-0.17,+0.20]', 'env 0': '+0.14 [-0.08,+0.37]', 'env 5': '-0.04 [-0.19,+0.12]'} {'vivos': -0.05, 'fleurs': -0.01}
+   jfull - mix75: -0.54 [-0.79,-0.30] |  {'vivos': -0.36, 'fleurs': -0.68}
+   jfull - noisy: -0.59 [-0.81,-0.38] | {'babble 0': '-0.56 [-1.16,+0.05]', 'babble 5': '-0.19 [-0.52,+0.15]', 'env 0': '-1.19 [-1.68,-0.74]', 'env 5': '-0.43 [-0.70,-0.19]'} {'vivos': -0.53, 'fleurs': -0.64}
+   jfull - dpdfnet2: -3.95 [-4.43,-3.49] |  {'vivos': -3.2, 'fleurs': -4.58}
+   jtone - jgate: +0.26 [+0.07,+0.46] |  {'vivos': 0.39, 'fleurs': 0.16}
+   dpdfnet2 - noisy: +3.36 [+2.86,+3.87] | {'babble 0': '+7.96 [+6.63,+9.36]', 'babble 5': '+2.71 [+2.04,+3.41]', 'env 0': '+1.70 [+1.01,+2.39]', 'env 5': '+1.07 [+0.62,+1.52]'} {'vivos': 2.67, 'fleurs': 3.94}
+   mix50 - noisy: -0.56 [-0.80,-0.33] | {'babble 0': '-0.33 [-0.97,+0.34]', 'babble 5': '-0.21 [-0.55,+0.10]', 'env 0': '-1.33 [-1.86,-0.83]', 'env 5': '-0.39 [-0.68,-0.12]'} {'vivos': -0.48, 'fleurs': -0.63}
+   mix50 - dpdfnet2: -3.92 [-4.40,-3.46] |  {'vivos': -3.15, 'fleurs': -4.57}
+own ftn           clean 4.73 | noisy 16.82 | dpdfnet2 20.92 | mix50 15.10
+   dpdfnet2 - noisy: +4.11 [+3.17,+4.94] | {'babble 0': '+9.58 [+6.74,+11.93]', 'babble 5': '+4.16 [+3.24,+5.07]', 'env 0': '+1.30 [-0.31,+2.53]', 'env 5': '+1.38 [+0.74,+2.03]'} {'vivos': 4.48, 'fleurs': 3.79}
+   mix50 - noisy: -1.72 [-2.54,-1.07] | {'babble 0': '-2.77 [-4.94,-1.14]', 'babble 5': '-1.09 [-1.77,-0.49]', 'env 0': '-2.24 [-3.62,-1.24]', 'env 5': '-0.78 [-1.18,-0.40]'} {'vivos': -1.06, 'fleurs': -2.27}
+   mix50 - dpdfnet2: -5.83 [-6.38,-5.27] |  {'vivos': -5.54, 'fleurs': -6.07}
+own fte           clean 4.96 | noisy 16.57 | dpdfnet2 18.52 | mix50 14.80
+   dpdfnet2 - noisy: +1.95 [+1.19,+2.87] | {'babble 0': '+7.40 [+4.91,+10.72]', 'babble 5': '+1.99 [+1.20,+2.80]', 'env 0': '-1.25 [-2.12,-0.43]', 'env 5': '-0.34 [-0.93,+0.27]'} {'vivos': 1.66, 'fleurs': 2.19}
+   mix50 - noisy: -1.77 [-2.14,-1.42] | {'babble 0': '-2.39 [-3.33,-1.50]', 'babble 5': '-1.52 [-2.15,-0.92]', 'env 0': '-1.97 [-2.68,-1.29]', 'env 5': '-1.20 [-1.67,-0.75]'} {'vivos': -1.62, 'fleurs': -1.9}
+   mix50 - dpdfnet2: -3.72 [-4.57,-3.05] |  {'vivos': -3.28, 'fleurs': -4.09}
+own jfull         clean 4.59 | noisy 16.81 | jfull 14.91
+   jfull - noisy: -1.90 [-2.57,-1.39] | {'babble 0': '-2.91 [-3.81,-2.04]', 'babble 5': '-2.18 [-4.31,-0.91]', 'env 0': '-1.49 [-2.22,-0.81]', 'env 5': '-1.00 [-1.38,-0.65]'} {'vivos': -1.64, 'fleurs': -2.11}
+
+J1 {'PhoWhisper fp16': '+0.46 [-0.01,+1.17]', 'zipformer': '-0.01 [-0.13,+0.11]', 'zip again': '-0.01 [-0.13,+0.12]'} -> ['includes zero', 'includes zero'] no gain over the fixed mix
+
+J2: tone accuracy of the frozen classifiers, boundaries from clean speech
+C {'noisy': 64.0, 'mix50': 71.1, 'mix75': 74.4, 'dpdfnet2': 75.9, 'jgate': 70.0, 'jtone': 72.5, 'jfull': 69.4}
+   jgate - mix50: -1.04 [-1.31,-0.77]
+   jgate - mix75: -4.37 [-4.83,-3.88]
+   jgate - noisy: +6.06 [+5.51,+6.59]
+   jgate - dpdfnet2: -5.84 [-6.53,-5.11]
+   jtone - mix50: +1.45 [+1.11,+1.80]
+   jtone - mix75: -1.87 [-2.26,-1.47]
+   jtone - noisy: +8.56 [+7.90,+9.18]
+   jtone - dpdfnet2: -3.34 [-3.96,-2.70]
+   jfull - mix50: -1.64 [-1.98,-1.30]
+   jfull - mix75: -4.96 [-5.46,-4.46]
+   jfull - noisy: +5.46 [+4.95,+5.96]
+   jfull - dpdfnet2: -6.43 [-7.15,-5.66]
+A {'noisy': 63.4, 'mix50': 71.1, 'mix75': 74.9, 'dpdfnet2': 77.4, 'jgate': 70.2, 'jtone': 72.2, 'jfull': 69.8}
+   jgate - mix50: -0.95 [-1.23,-0.67]
+   jgate - mix75: -4.69 [-5.20,-4.20]
+   jgate - noisy: +6.82 [+6.27,+7.35]
+   jgate - dpdfnet2: -7.24 [-7.99,-6.48]
+   jtone - mix50: +1.07 [+0.74,+1.40]
+   jtone - mix75: -2.68 [-3.08,-2.29]
+   jtone - noisy: +8.83 [+8.19,+9.51]
+   jtone - dpdfnet2: -5.22 [-5.88,-4.55]
+   jfull - mix50: -1.36 [-1.74,-0.97]
+   jfull - mix75: -5.11 [-5.61,-4.61]
+   jfull - noisy: +6.40 [+5.86,+6.97]
+   jfull - dpdfnet2: -7.65 [-8.44,-6.90]
+B {'noisy': 64.3, 'mix50': 69.2, 'mix75': 71.4, 'dpdfnet2': 72.9, 'jgate': 68.1, 'jtone': 70.4, 'jfull': 67.6}
+   jgate - mix50: -1.08 [-1.30,-0.85]
+   jgate - mix75: -3.28 [-3.65,-2.90]
+   jgate - noisy: +3.87 [+3.50,+4.25]
+   jgate - dpdfnet2: -4.80 [-5.54,-4.05]
+   jtone - mix50: +1.22 [+0.89,+1.55]
+   jtone - mix75: -0.98 [-1.27,-0.69]
+   jtone - noisy: +6.17 [+5.61,+6.73]
+   jtone - dpdfnet2: -2.50 [-3.19,-1.82]
+   jfull - mix50: -1.64 [-1.90,-1.37]
+   jfull - mix75: -3.84 [-4.28,-3.41]
+   jfull - noisy: +3.31 [+2.98,+3.64]
+   jfull - dpdfnet2: -5.36 [-6.17,-4.55]
+rule for proposing jgate as a method: WER against the 50% mix (PhoWhisper, Zipformer) ['includes zero', 'includes zero'] | tone (C, A) ['below zero', 'below zero'] -> not met
+rule for proposing jtone as a method: WER against the 50% mix (PhoWhisper, Zipformer) ['above zero', 'above zero'] | tone (C, A) ['above zero', 'above zero'] -> not met
+
+J3, recogniser tuned on clean, noisy and enhanced speech, DPDFNet2 minus noisy: +1.95 [+1.19,+2.87] above zero | tuned on clean and noisy speech: +4.11 [+3.17,+4.94] | released: +4.23 [+3.53,+4.98]
+J4, gate and recogniser trained together against the recogniser tuned on clean and noisy speech, each on its own input: -1.90 [-2.74,-1.25] below zero
+   fte on dpdfnet2 minus ftn on noisy: +1.70 [+0.62,+2.76]
+   fte on mix50 minus ftn on noisy: -2.02 [-2.86,-1.33]
+   ftn on mix50 minus ftn on noisy: -1.72 [-2.54,-1.07]
+   fte on noisy minus ftn on noisy: -0.25 [-0.98,+0.34]
+   ftn on noisy minus released on noisy: -1.94 [-2.60,-1.22]
+   ftn on noisy minus released on mix50: -0.36 [-1.08,+0.46]
+   fte on mix50 minus released on mix50: -2.38 [-2.90,-1.87]
+   ftn on clean minus released on clean: -0.31 [-0.72,+0.09]
+   fte on clean minus released on clean: -0.08 [-0.46,+0.31]
+   jfull on clean minus released on clean: -0.45 [-0.82,-0.10]
+   jfull on jfull minus released on mix50: -2.27 [-2.78,-1.77]
+   jfull on jfull minus ftn on mix50: -0.18 [-0.49,+0.12]
+   jfull on jfull minus fte on mix50: +0.12 [-0.23,+0.46]
+   fte on dpdfnet2 minus ftn on dpdfnet2: -2.41 [-3.07,-1.51]
+   fte on dpdfnet2 minus released on dpdfnet2: -4.48 [-5.24,-3.55]
+jgate: mean share of the enhanced signal 0.43, runs [0.43] | by condition {np.str_('babble_0'): 0.43, np.str_('babble_5'): 0.43, np.str_('env_0'): 0.42, np.str_('env_5'): 0.43} | by band (low to high, 8 groups) [0.41, 0.5, 0.5, 0.45, 0.47, 0.38, 0.34, 0.39]
+jtone: mean share of the enhanced signal 0.61, runs [0.61] | by condition {np.str_('babble_0'): 0.61, np.str_('babble_5'): 0.61, np.str_('env_0'): 0.6, np.str_('env_5'): 0.61} | by band (low to high, 8 groups) [0.67, 0.69, 0.71, 0.66, 0.6, 0.53, 0.45, 0.53]
+jfull: mean share of the enhanced signal 0.47, runs [0.47] | by condition {np.str_('babble_0'): 0.46, np.str_('babble_5'): 0.47, np.str_('env_0'): 0.47, np.str_('env_5'): 0.47} | by band (low to high, 8 groups) [0.37, 0.47, 0.5, 0.52, 0.53, 0.49, 0.46, 0.41]

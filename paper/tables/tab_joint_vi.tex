@@ -1,0 +1,14 @@
+% written by code/paper_tables.py, do not edit
+\begin{tabular}{@{}l@{\hspace{6pt}}c@{\hspace{6pt}}c@{\hspace{6pt}}c@{\hspace{6pt}}c@{\hspace{6pt}}c@{\hspace{6pt}}c@{}}\toprule
+Hệ nhận dạng & Sạch & Nhiễu & DP & 50\% & Cổng R & Cổng R+T\\ \midrule
+Zipformer & 4,9 & 12,0 & 15,4 & 11,5 & 11,5 & 11,8\\
+PhoWhisper & 5,0 & 18,8 & 23,0 & 17,2 & 17,6 & 17,7\\
+Whisper-large-v3 & 7,3 & 19,9 & 25,2 & 19,2 & 18,7 & 18,4\\
+\midrule
+\multicolumn{7}{@{}l}{\emph{PhoWhisper, tinh chỉnh trên}}\\
+sạch, nhiễu & 4,7 & 16,8 & 20,9 & 15,1 & -- & --\\
+sạch, nhiễu, DP & 5,0 & 16,6 & 18,5 & 14,8 & -- & --\\
+sạch, đầu ra cổng trộn & 4,6 & 16,8 & -- & -- & 14,9 & --\\
+\midrule
+Độ đúng thanh (C) & 83,5 & 64,0 & 75,9 & 71,1 & 70,0 & 72,5\\
+\bottomrule\end{tabular}
