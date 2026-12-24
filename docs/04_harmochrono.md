@@ -69,6 +69,21 @@ Gộp 4 điều kiện, so với không xử lý: GTCRN +6,2 (4,1 đến 8,5); D
 - Tốc độ trên máy này: khoảng 1,0–1,2 lần thời gian thực với 2 luồng, trong lúc máy bận việc khác.
 - Mẫu nhỏ, một ASR, chưa đo thanh điệu. Chưa đủ để đưa vào bài.
 
+## Kế hoạch chạy trên 500 câu (ghi ngày 24/12/2026, trước khi chạy)
+Người dùng đồng ý chạy ngày 24/12/2026. Đây là phần **mở rộng sau thí nghiệm xác nhận**: 500 câu này đã được dùng cho các hệ khác, nhưng chưa từng chạy qua HarmoChrono.
+
+- **Mô hình:** `base_16k`, bản trọng số `e9262370079b3ab80a59e26f38d2263635498d32`, mã ở commit `22514d9b`. Chạy trên GPU Kaggle với biến thể mặc định của thư viện cho GPU (`block64_fp16`), mức triệt nhiễu mặc định. Bản thử 48 câu dùng `int8` trên CPU; sẽ so đầu ra của `fp32`, `block64_fp16` và `int8` trên 50 đoạn. Nếu GPU không chạy được mô hình này trên Kaggle thì dùng `int8` trên CPU và ghi rõ.
+- **Dữ liệu:** 2.000 đoạn nhiễu của 500 câu (2 loại nhiễu × 2 mức SNR). Hai xử lý mới: `hc` và `mix50_hc` (0,5 × hc + 0,5 × tín hiệu nhiễu, cùng công thức với `mix50`).
+- **ASR:** zipformer chạy tại máy, cùng cấu hình với kết quả chính. PhoWhisper-small và Whisper-large-v3 chạy trên GPU Kaggle bằng transformers fp16; vì PhoWhisper ở kết quả chính chạy bằng CTranslate2 int8, tín hiệu nhiễu được giải mã lại trong cùng cấu hình và mọi so sánh là trong cùng cấu hình.
+- **Thanh điệu:** ba bộ phân loại v2 đã chốt, với ranh giới từ giọng sạch (như kết quả chính) và ranh giới từ chính tín hiệu (`protocol_tone_v2.md`, Amendment 2).
+- **Cách gọi kết quả** (gộp 4 điều kiện, khoảng tin cậy 95% theo câu, so với không xử lý): "giúp" nếu cả khoảng nằm về phía tốt hơn, "hại" nếu cả khoảng nằm về phía xấu hơn, còn lại là "không rõ".
+- **Dự đoán ghi trước, từ bản thử 48 câu:**
+  - K1: HarmoChrono **không giúp** WER của zipformer (kết quả "không rõ" hoặc "hại").
+  - K2: HarmoChrono làm WER tăng ít hơn DPDFNet2 khi nhiều người nói (hc trừ dpdfnet2 < 0, khoảng tin cậy không chứa 0).
+  - K3: `mix50_hc` **giúp** WER của zipformer và PhoWhisper.
+  - K4: HarmoChrono **giúp** độ đúng thanh điệu (biến thể C, ranh giới giọng sạch).
+- Báo cáo riêng theo loại nhiễu: ESC-50 có trong dữ liệu huấn luyện của HarmoChrono, nên điều kiện tạp âm môi trường không phải phép thử công bằng; điều kiện nhiều người nói thì công bằng hơn.
+
 ## Việc cần làm nếu đồng ý
 1. Thử trên người nói phát triển của VIVOS (không phải 500 câu): đo thời gian chạy và WER zipformer.
 2. Nếu chạy được: ghi bổ sung vào `protocol_500.md`, rồi chạy `base_16k` trên 2.000 đoạn nhiễu của 500 câu, thêm cả bản trộn 50%.

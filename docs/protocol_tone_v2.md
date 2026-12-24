@@ -50,3 +50,14 @@ Development set (6 held-out VIVOS speakers and 73 held-out FLEURS sentences; 68,
 | C_cw0_w64 | 80.36 | 88.1 | 74.0 | 77.4 | 81.8 | 81.5 |
 
 Note seen on the development set before scoring the test set: the gain from enhancement is smaller than with v1, and for the spectral variant B GTCRN gives no gain over noisy.
+
+## Amendment 2 (2026-12-24 00:45 UTC): boundaries from the signal being scored. Written before running.
+Why: in the scoring above, syllable boundaries come from an alignment of the reference text on the CLEAN recording and are reused for every version of the sentence. That isolates the effect of enhancement on the tone cues, but a system that only has the noisy recording cannot do this.
+
+- Alignment: the same wav2vec2 CTC forced alignment with the reference text, now run separately on each of the 17 clips of each test sentence (and on the HarmoChrono clips, see `04_harmochrono.md`). Run on a Kaggle GPU; one clip at a time, no batching.
+- Syllables: the same 7,883 syllables per clip set. If the alignment of a clip fails, all its syllables count as wrong.
+- Models: the three frozen classifiers A, B, C. No retraining, no tuning. The ExtraTrees ablation is not repeated.
+- Primary test: variant C, DPDFNet2 minus noisy, pooled over the four noise conditions, 95% bootstrap interval by sentence. The claim "enhancement helps a tone recogniser that only sees the noisy recording" is made only if the interval excludes zero.
+- Also reported: GTCRN and the 50% mix; each noise condition; variants A and B; accuracy with clean boundaries next to accuracy with own boundaries; how far syllable centres move relative to the clean alignment (median and 90th percentile, per processing).
+- Consistency check: the Kaggle alignment of the clean clips is compared with the local clean alignment.
+- The text is still known. This is the setting of read speech and pronunciation assessment, not of open recognition.
