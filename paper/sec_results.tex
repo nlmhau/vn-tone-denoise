@@ -20,13 +20,13 @@ Fig.~\ref{fig:paradox} shows the effect of enhancement over all four noise condi
 
 \begin{table}[t]
 \centering
-\caption{Recall by tone (\%, variant C): share of the syllables with this tone, recall in clean and noisy speech, and change in points after GTCRN (GT), DPDFNet2 (DP) and HarmoChrono (HC). All 18 intervals lie above zero.}
+\caption{Recall by tone (\%, variant C), with the share of each tone, and change in points after GTCRN (GT), DPDFNet2 (DP) and HarmoChrono (HC). All 18 intervals lie above zero.}
 \label{tab:tones}
 \footnotesize
 \input{tables/tab_tones_en}
 \end{table}
 
-With DPDFNet2 and HarmoChrono, the direction of the tone gain does not depend on how we measure it; its size does. Variant B, which has no pitch tracker, gains 1.4 points with GTCRN, 8.7 with DPDFNet2 and 5.4 with HarmoChrono. If syllable boundaries are aligned on the scored signal itself instead of the clean recording, variant C gains 5.3, 11.9 and 10.4 points. H1 was registered with an earlier and weaker classifier (33.2\% on noisy speech); it gained 9.2 points with GTCRN and 19.8 with DPDFNet2. GTCRN is the weak case. In babble at 0\,dB variant C does not change ($+0.3$, $-0.8$ to $+1.5$) and variant B loses 3.0 points (2.0 to 4.0). All six tones gain from all three enhancers (Table~\ref{tab:tones}, exploratory). The rarest tone, \vi{ngã}, stays the hardest, with a recall of 52\% in clean speech, 27\% in noise and 38\% after DPDFNet2. In all three cases about a quarter of its syllables are taken for \vi{hỏi}, the tone it merges with in Southern speech \cite{brunelle2009tone}.
+With DPDFNet2 and HarmoChrono, the direction of the tone gain does not depend on how we measure it; its size does. Variant B, which has no pitch tracker, gains 1.4 points with GTCRN, 8.7 with DPDFNet2 and 5.4 with HarmoChrono. If syllable boundaries are aligned on the scored signal itself instead of the clean recording, variant C gains 5.3, 11.9 and 10.4 points. H1 was registered with an earlier and weaker classifier (33.2\% on noisy speech); it gained 9.2 points with GTCRN and 19.8 with DPDFNet2. GTCRN is the weak case. In babble at 0\,dB variant C does not change ($+0.3$, $-0.8$ to $+1.5$) and variant B loses 3.0 points (2.0 to 4.0). All six tones gain from all three enhancers (Table~\ref{tab:tones}, exploratory). The rarest tone, \vi{ngã}, stays the hardest. In clean, noisy and enhanced speech alike, 26 to 31\% of its syllables are taken for \vi{hỏi}, the tone it merges with in Southern speech \cite{brunelle2009tone}.
 
 \subsection{Tone-only errors do not increase}
 Enhanced speech leads to more deletions and more substitutions. Within substituted syllables, errors in the onset, the vowel, the coda and the tone all become more frequent, for each of the nine pairs of enhancer and recogniser. The transcripts therefore contain more wrong tones, although the tones themselves have become easier to classify. An exploratory count suggests why. Syllables in which \emph{only} the tone is wrong are rare, 0.3 to 1.0 per 100 words, and enhancement changes their number by at most 0.13 per 100 words. What increases is the number of syllables with a wrong consonant or vowel, by 1.1 to 7.3 per 100 words. Between one third and two thirds of these additional errors also carry a wrong tone. This fits a loss of whole words that takes the tone along, although a language model could also hide damage to the tone alone.
@@ -51,7 +51,7 @@ The second control swaps the tone label for a segment label and keeps everything
 \label{fig:example}
 \end{figure}
 
-\textbf{The same words} (exploratory). Fig.~\ref{fig:example} shows one word that is lost. Consider all 2,549 syllables that PhoWhisper gets right from the noisy signal and wrong after DPDFNet2. In exactly these syllables, with the same input and training for both probes (B, natural), tone stays level ($+0.2$ points, $-2.3$ to $+2.6$) while the onset falls by 11.7 (9.3 to 14.0). Whisper-large-v3 shows the same split ($+0.8$ and $-12.2$). With Zipformer tone falls too, but less ($-3.4$ and $-11.9$). The main classifier (C, multi) even gains in tone, by 9.8, 7.6 and 5.9 points. These words were selected because recognition got worse, so some loss is no surprise.
+\textbf{The same words} (exploratory). Fig.~\ref{fig:example} shows one word that is lost. Consider all 2,549 syllables that PhoWhisper gets right from the noisy signal and wrong after DPDFNet2. In exactly these syllables, with the same input and training for both probes (B, natural), tone stays level ($+0.2$ points, $-2.3$ to $+2.6$) while the onset falls by 11.7 (9.3 to 14.0). Whisper-large-v3 shows the same split ($+0.8$ and $-12.2$). With Zipformer tone falls too, but less ($-3.4$ and $-11.9$). These words were selected because recognition got worse, so some loss is no surprise.
 
 \subsection{Inside the recognisers}
 \label{sec:inside}
@@ -80,4 +80,4 @@ The 50\% mix lowers WER against the noisy signal for both registered recognisers
 
 %%JOINTRES%%
 
-\textbf{Dual view.} We had also registered a simple method for tone: average the classifier outputs for the noisy and the enhanced recording. It is not better than the enhanced recording alone ($-0.3$ points, $-0.7$ to $+0.1$), so we do not propose it.
+\textbf{Dual view.} We had also registered a method for tone, which averages the classifier outputs for the noisy and the enhanced recording. It is not better than the enhanced recording alone ($-0.3$ points, $-0.7$ to $+0.1$), so we do not propose it.
