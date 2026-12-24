@@ -223,3 +223,15 @@ Why: rule 7. If J5 is below zero, the match between tuning and test could be the
 - Nothing is tuned and all runs are reported.
 
 Expected beforehand: J7 includes zero for both arms at both amounts; `ftm` minus `fte` is smaller than half a point and its interval includes zero.
+
+## Addition to amendment 9 (2026-12-24 13:16 UTC): J3 with four times the training
+Known at this time: all results of amendments 3 to 8 (among them J3 with 1,000 updates, +1.72 [+1.03, +2.42]) and of the replication. Not known: anything about the runs with 4,000 updates. Four of the six notebooks were running, none had ended, and no file of them had been downloaded.
+
+Why: the paper says that tuning on enhanced speech reduces the harm of the enhanced signal but does not remove it. This rests on 1,000 updates. A reader can say that the recogniser needed longer.
+
+- **J3 at 4,000 updates:** for `fte` with 4,000 updates, WER on DPDFNet2 output minus WER on noisy speech; pooled, mean of the runs, 95% interval. Above zero: four times the training does not remove the harm either. Including zero: the paper writes that the harm is found with 1,000 updates and not with 4,000. Below zero, and negative in every run: enhancement helps a recogniser that was trained long enough for it, and the abstract has to say so.
+- **The mix against the enhanced signal at 4,000 updates:** `fte` on the 50% mix minus `fte` on DPDFNet2 output (95%). Below zero, and negative in every run: the advice to use the mix also holds after four times the training. Otherwise the advice is limited to 1,000 updates.
+- The change of J3 from 1,000 to 4,000 updates is reported (95%). The same differences for `ftn` are printed as not registered.
+- Nothing else changes, and nothing new is trained.
+
+Expected beforehand: J3 stays above zero and close to its value with 1,000 updates; the mix stays better than the enhanced signal.

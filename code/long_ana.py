@@ -27,6 +27,15 @@ def main():
             q=D.full([(1,4000,g,p),(-1,1000,g,p)])
             if q is None: continue
             q['registered']=p in(OWN[g],'clean') and g!='ftm'; J['more'].setdefault(g,{})[p]=q; say(f"  {g} on {p}{'' if q['registered'] else ' (not registered)'}:",fm(q),'| OVER-FITTING: the interval lies above zero' if q['interval']==Ab else '',f"| whole interval between -1 and +1: {max(map(abs,q['ci']))<1}" if p==OWN[g] else ''); q['registered'] and say('     ',det(q))
+    # addition to amendment 9: does longer training on enhanced speech remove its harm (J3), and is the mix still the better input?
+    say('\n===== J3 at both amounts of training: DPDFNet2 output minus noisy speech, same recogniser (95%)'); J['J3']={}
+    for g in('fte','ftn'):
+        reg='' if g=='fte' else ' (not registered)'; q={str(u_):D.full([(1,u_,g,'dpdfnet2'),(-1,u_,g,'noisy')]) for u_ in(1000,4000)}; q['change']=D.full([(1,4000,g,'dpdfnet2'),(-1,4000,g,'noisy'),(-1,1000,g,'dpdfnet2'),(1,1000,g,'noisy')])
+        q['mix50 minus dpdfnet2']={str(u_):D.full([(1,u_,g,'mix50'),(-1,u_,g,'dpdfnet2')]) for u_ in(1000,4000)}; q['mix50 minus noisy']={str(u_):D.full([(1,u_,g,'mix50'),(-1,u_,g,'noisy')]) for u_ in(1000,4000)}; J['J3'][g]=q
+        for u_ in('1000','4000'): say(f'{g}{reg}, {u_} updates, DPDFNet2 minus noisy:',fm(q[u_])); say('     ',det(q[u_])); say('      50% mix minus DPDFNet2:',fm(q['mix50 minus dpdfnet2'][u_])); say('      50% mix minus noisy (not registered):',fm(q['mix50 minus noisy'][u_]))
+        say(f'{g}{reg}, change of DPDFNet2 minus noisy from 1,000 to 4,000 updates:',fm(q['change']))
+    z=J['J3']['fte']['4000']; m_=J['J3']['fte']['mix50 minus dpdfnet2']['4000']; J['J3']['verdict']=dict(harm={Ab:'four times the training does not remove the harm either',Z0:'harm found with 1,000 updates and not with 4,000'}.get(z['interval'],'enhancement helps after 4,000 updates, the abstract has to say so' if z['result']==Bl else 'interval below zero, but the runs disagree in sign: no call'),mix='the advice to use the mix also holds after four times the training' if m_['result']==Bl else 'the advice to use the mix is limited to 1,000 updates')
+    say('   ->',J['J3']['verdict']['harm'],'|',J['J3']['verdict']['mix'])
     say('\n===== J5 at both amounts of training'); J['verdict']={}
     for a in('dual','late'):
         x={u_:J[str(u_)].get(a,{}) for u_ in(1000,4000)}; j5=[(x[u_].get('J5') or {}).get('result') for u_ in(1000,4000)]; j7=[(x[u_].get('J7') or {}).get('result') for u_ in(1000,4000)]
