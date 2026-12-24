@@ -56,4 +56,16 @@ for r in csv.DictReader(gzip.open(R+'/results/harmochrono/hc_tone_syllables.csv.
     p=r['cond'].split('_')[2]; M[p]+=1
     for v in 'ABC': K[p,v]+=r[v+'_clean']==r['ref']
 for (p,v),x in {('hc','C'):74.2,('hc','A'):76.8,('hc','B'):69.7,('mix50hc','C'):70.4}.items(): w=100*K[p,v]/M[p]; ok=abs(w-x)<=.06; bad+=not ok; print('OK  ' if ok else 'FAIL','HarmoChrono tone',v,p,f'{w:.2f}','expected',x)
+# Mechanism tests (docs/protocol_mechanism.md): point estimates recounted from the stored predictions, without code/mech_ana.py
+import numpy as np
+_m=np.load(R+'/results/mechanism/mech_pred.npz'); _nm=[str(x) for x in _m['names']]; _cn=np.array([str(x) for x in _m['conds']])[_m['row'][:,1]]; _nz=np.array([not c.startswith('none') for c in _cn]); _pr=np.array([c.split('_')[2] for c in _cn]); _col=dict(tone=3,onset=4,vowel=5,coda=6)
+def _acc(name,p):
+    s=(_nz|(p=='clean'))&(_pr==p); y=_m['row'][s,_col[name.split('_')[0]]]; h=_m['pred_clean'][s,_nm.index(name)]; k=y>=0; return 100*float((h[k]==y[k]).mean())
+def _share(name,p): c,n,e=_acc(name,'clean'),_acc(name,'noisy'),_acc(name,p); return 100*(e-n)/(c-n)
+def chk(what,v,x,tol):
+    global bad
+    ok=abs(v-x)<=tol; bad+=not ok; print('OK  ' if ok else 'FAIL',what,f'{v:.2f}','expected',x)
+for p,x in dict(dpdfnet2=9.3,hc=9.6,gtcrn=2.9).items(): chk(f'M1 tone C, natural training, {p} minus noisy',_acc('tone_C_nat',p)-_acc('tone_C_nat','noisy'),x,.06)
+for t,x in dict(tone=29,vowel=21,coda=10,onset=-2).items(): chk(f'M2 share of the noise loss recovered by dpdfnet2, {t}',_share(t+'_B_nat','dpdfnet2'),x,.6)
+for p,x in dict(noisy=64.0,mix25=67.5,mix50=71.1,mix75=74.4,dpdfnet2=75.9).items(): chk(f'S1 tone C frozen, {p}',_acc('tone_C_frozen',p),x,.06)
 print('ALL OK' if not bad else f'{bad} MISMATCH'); sys.exit(bool(bad))
