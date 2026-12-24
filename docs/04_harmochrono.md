@@ -84,6 +84,22 @@ Người dùng đồng ý chạy ngày 24/12/2026. Đây là phần **mở rộn
   - K4: HarmoChrono **giúp** độ đúng thanh điệu (biến thể C, ranh giới giọng sạch).
 - Báo cáo riêng theo loại nhiễu: ESC-50 có trong dữ liệu huấn luyện của HarmoChrono, nên điều kiện tạp âm môi trường không phải phép thử công bằng; điều kiện nhiều người nói thì công bằng hơn.
 
+## Kết quả trên 500 câu (24/12/2026)
+Chạy trên GPU Kaggle: `base_16k`, biến thể `block64_fp16`, 2.000 đoạn nhiễu, không đoạn nào thiếu. Biến thể này gần như trùng `fp32` (SDR trung vị 73 dB trên 30 đoạn); `int8` lệch nhiều hơn (39 dB, thấp nhất 20 dB).
+
+**PhoWhisper-small và Whisper-large-v3** (`results/harmochrono/wer_pho_large_500.txt`), WER gộp 4 điều kiện, so với không xử lý, khoảng tin cậy 95% theo câu:
+
+| ASR | Không xử lý | HarmoChrono | Trộn 50% HarmoChrono |
+|---|---|---|---|
+| PhoWhisper-small | 18,8 | **+2,5** (2,0 đến 3,1) | **−1,3** (−1,7 đến −0,9) |
+| Whisper-large-v3 | 19,9 | **+3,4** (1,6 đến 5,3) | **−1,4** (−2,8 đến −0,3) |
+| Whisper-large-v3, WER chặn 100% mỗi câu | 18,8 | +3,5 (2,8 đến 4,2) | −0,6 (−1,2 đến −0,2) |
+
+- Theo cách gọi ghi trước, HarmoChrono **hại** cả hai ASR này. Riêng khi nhiều người nói: PhoWhisper +1,1 (0,2 đến 2,0), Whisper-large-v3 +2,2 (0,2 đến 3,9).
+- Bản thử 48 câu (zipformer) cho kết quả "không rõ"; trên 500 câu với hai ASR này thì mức hại nhỏ nhưng rõ.
+- **K3, phần PhoWhisper: đạt.** K1, K2, K4 và phần zipformer của K3 cần kết quả từ notebook `vn-tone-hc500b`.
+- Kiểm tra: Whisper-large-v3 giải mã lại 2.000 đoạn nhiễu trùng 100% lần chạy trước. PhoWhisper fp16 cho 18,8/5,0 (nhiễu/sạch) so với 19,0/5,2 của bản int8 ở kết quả chính.
+
 ## Việc cần làm nếu đồng ý
 1. Thử trên người nói phát triển của VIVOS (không phải 500 câu): đo thời gian chạy và WER zipformer.
 2. Nếu chạy được: ghi bổ sung vào `protocol_500.md`, rồi chạy `base_16k` trên 2.000 đoạn nhiễu của 500 câu, thêm cả bản trộn 50%.

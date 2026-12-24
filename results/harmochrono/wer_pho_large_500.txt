@@ -1,0 +1,54 @@
+===== PhoWhisper-small, transformers fp16 on Kaggle GPU: WER % | clips 6500
+proc        clean  noisy    hc  mix50hc
+noise  snr                             
+babble 0      NaN   33.6  35.0     30.7
+       5      NaN   15.6  16.4     15.0
+env    0      NaN   16.5  21.9     15.3
+       5      NaN    9.4  11.8      9.0
+none   99     5.0    NaN   NaN      NaN
+pooled 4 conditions    noisy 18.8 | hc +2.5 [+2.0,+3.1] | mix50hc -1.3 [-1.7,-0.9]
+babble only            noisy 24.6 | hc +1.1 [+0.2,+2.0] | mix50hc -1.8 [-2.4,-1.2]
+env only               noisy 12.9 | hc +3.9 [+3.2,+4.7] | mix50hc -0.8 [-1.2,-0.5]
+babble 0 dB            noisy 33.6 | hc +1.4 [+0.0,+2.8] | mix50hc -2.9 [-3.9,-1.9]
+babble 5 dB            noisy 15.6 | hc +0.8 [-0.1,+1.8] | mix50hc -0.6 [-1.3,+0.1]
+env 0 dB               noisy 16.5 | hc +5.4 [+4.3,+6.5] | mix50hc -1.2 [-1.8,-0.6]
+env 5 dB               noisy 9.4 | hc +2.4 [+1.6,+3.3] | mix50hc -0.4 [-0.8,-0.0]
+corpus fleurs          noisy 21.3 | hc +2.6 [+1.8,+3.5] | mix50hc -1.4 [-2.0,-0.8]
+corpus vivos           noisy 15.7 | hc +2.4 [+1.7,+3.2] | mix50hc -1.2 [-1.6,-0.7]
+setup check, PhoWhisper WER: main run (CTranslate2 int8, CPU) {'clean': 5.2, 'noisy': 19.0} | this run {'clean': 5.0, 'noisy': 18.8} | identical transcripts 1645 of 2500
+
+Whisper-large-v3 noisy clips decoded again: identical to the earlier run 2000 of 2000
+
+===== Whisper-large-v3, transformers fp16 on Kaggle GPU: WER % | clips 6000
+proc        clean  noisy    hc  mix50hc
+noise  snr                             
+babble 0      NaN   30.7  34.1     28.7
+       5      NaN   16.8  17.8     15.7
+env    0      NaN   18.7  26.7     18.0
+       5      NaN   13.4  14.5     11.7
+pooled 4 conditions    noisy 19.9 | hc +3.4 [+1.6,+5.3] | mix50hc -1.4 [-2.8,-0.3]
+babble only            noisy 23.7 | hc +2.2 [+0.2,+3.9] | mix50hc -1.5 [-3.6,+0.1]
+env only               noisy 16.1 | hc +4.6 [+1.8,+8.1] | mix50hc -1.2 [-3.0,-0.1]
+babble 0 dB            noisy 30.7 | hc +3.4 [-0.0,+6.0] | mix50hc -2.0 [-5.6,+0.7]
+babble 5 dB            noisy 16.8 | hc +1.1 [-1.5,+2.8] | mix50hc -1.1 [-3.6,+0.5]
+env 0 dB               noisy 18.7 | hc +8.0 [+4.4,+14.3] | mix50hc -0.7 [-1.4,+0.0]
+env 5 dB               noisy 13.4 | hc +1.1 [-2.5,+3.4] | mix50hc -1.8 [-5.3,+0.3]
+corpus fleurs          noisy 20.8 | hc +3.2 [+0.1,+6.6] | mix50hc -2.3 [-4.8,-0.3]
+corpus vivos           noisy 18.8 | hc +3.6 [+2.6,+4.7] | mix50hc -0.3 [-0.9,+0.3]
+
+===== Whisper-large-v3: WER % (capped at 100% per sentence) | clips 6000
+proc        clean  noisy    hc  mix50hc
+noise  snr                             
+babble 0      NaN   29.1  33.2     27.8
+       5      NaN   15.6  17.5     15.5
+env    0      NaN   18.4  24.1     17.7
+       5      NaN   12.0  14.4     11.6
+pooled 4 conditions    noisy 18.8 | hc +3.5 [+2.8,+4.2] | mix50hc -0.6 [-1.2,-0.2]
+babble only            noisy 22.4 | hc +3.0 [+2.1,+3.8] | mix50hc -0.7 [-1.4,-0.1]
+env only               noisy 15.2 | hc +4.0 [+3.1,+5.1] | mix50hc -0.5 [-1.1,-0.0]
+babble 0 dB            noisy 29.1 | hc +4.1 [+2.7,+5.5] | mix50hc -1.4 [-2.5,-0.4]
+babble 5 dB            noisy 15.6 | hc +1.8 [+1.0,+2.6] | mix50hc -0.1 [-0.9,+0.6]
+env 0 dB               noisy 18.4 | hc +5.7 [+4.3,+7.2] | mix50hc -0.7 [-1.3,-0.0]
+env 5 dB               noisy 12.0 | hc +2.4 [+1.2,+3.4] | mix50hc -0.4 [-1.3,+0.3]
+corpus fleurs          noisy 19.1 | hc +3.8 [+2.7,+4.9] | mix50hc -0.8 [-1.7,-0.1]
+corpus vivos           noisy 18.4 | hc +3.1 [+2.3,+3.9] | mix50hc -0.4 [-0.9,+0.0]
