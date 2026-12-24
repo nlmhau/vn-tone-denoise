@@ -32,7 +32,7 @@ Syllable boundaries: from clean speech (same window for every version of a sente
 - S4. Same words, two machines: reference syllables that an ASR system gets right on the noisy clip and wrong on the enhanced clip. Accuracy of the tone, onset, vowel and coda classifiers on exactly these syllables, noisy against enhanced.
 - M1 and M2 for GTCRN, HarmoChrono and the 50% mixes; dual view with GTCRN and HarmoChrono.
 
-## Amendment 1 (2026-12-24 03:50 UTC): reading tone and segments inside the recognisers
+## Amendment 1 (2026-12-24 03:45 UTC): reading tone and segments inside the recognisers
 Written after M1, M2 and M3 were computed (M1 met, M2 met, M3 not met) and before any encoder state was extracted.
 
 Why: an enhancer cannot add information about the speech, it can only make the information easier to use for a given listener. The tone classifier (64% in noise) is a much weaker listener than the recognisers. The two opposite directions could therefore reflect a weak against a strong listener instead of tone against words. Test: read tone, onset, vowel and coda from the recognisers' own encoder states.
