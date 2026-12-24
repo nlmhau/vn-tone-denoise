@@ -370,6 +370,8 @@ WER so với tín hiệu có nhiễu, điểm; cột cuối là mức tăng khi 
 ## 19. Huấn luyện dài gấp 4 (4.000 bước) và đối chứng tinh chỉnh trên chính bản trộn (J3, J5, J6, J7) [A; tiêu chí ghi trước]
 Thiết kế: `protocol_mechanism.md`, bổ sung 9 (kèm phần thêm về J3), bổ sung 10 và các quy tắc đọc kết quả. File: `results/mechanism/long_stats.txt` (4.000 bước và mọi so sánh giữa hai mức), `two_stats.txt` (1.000 bước). PhoWhisper-small, 3 lượt huấn luyện mỗi mô hình, 500 câu, gộp bốn điều kiện nhiễu.
 
+Quyết định chạy được đưa ra lúc 10:55 UTC ngày 24/12, trước khi kết quả 1.000 bước của hệ hai luồng được tải về hay xem. Phép kiểm tra khởi đầu đã hẹn trước đều đạt: cả 15 lượt 4.000 bước bắt đầu giống hệt lượt 1.000 bước cùng hạt giống. Không lượt nào bỏ sót bước cập nhật.
+
 WER (%), trung bình các lượt:
 
 | Mô hình | 1.000 bước: sạch | nhiễu | DPDFNet2 | trộn 50% / hai luồng | 4.000 bước: sạch | nhiễu | DPDFNet2 | trộn 50% / hai luồng |
@@ -405,12 +407,12 @@ Với cùng mô hình, bản trộn 50% trừ DPDFNet2: −3,81 [−4,40; −3,2
 **Kết luận theo quy tắc ghi trước:**
 - **J5 và J7 không đạt:** không kiểu hai luồng nào hơn bản trộn 50% cố định. So với `fte`, hợp nhất sớm kém hơn ở mức 1.000 bước và không khác biệt rõ ở mức 4.000 bước; hợp nhất muộn không khác biệt ở cả hai mức. So với `ftm`, hợp nhất sớm kém hơn ở cả hai mức, hợp nhất muộn ngang bằng. Khuyến nghị dùng bản trộn 50% giữ nguyên, kể cả khi huấn luyện lâu gấp bốn.
 - **J3:** huấn luyện lâu gấp bốn cũng không xóa được tác hại của tín hiệu đã khử nhiễu, và bản trộn vẫn tốt hơn tín hiệu đó ở mức 4.000 bước.
-- **Thay đổi của J5 từ 1.000 lên 4.000 bước** (97,5%): hợp nhất sớm −0,71 [−1,53; −0,04], cùng dấu ở cả ba lượt; hợp nhất muộn −0,50 [−1,28; +0,12]. Khoảng cách của hợp nhất sớm hẹp lại không phải vì nó đã tốt hơn: ở 4.000 bước nó vẫn kém `fte` 1.000 bước 0,93 điểm [0,46; 1,46]. Phần lớn là do `fte` kém đi trên bản trộn (+0,42 [+0,02; +1,01]), điều mà tiêu chí ghi trước gọi là quá khớp.
+- **Thay đổi của J5 từ 1.000 lên 4.000 bước** (97,5%): hợp nhất sớm −0,71 [−1,53; −0,04], cùng dấu ở cả ba lượt; hợp nhất muộn −0,50 [−1,28; +0,12]. Khoảng cách của hợp nhất sớm hẹp lại, nhưng chưa thể nói nó tốt hơn nhờ huấn luyện lâu hơn: ở 4.000 bước nó vẫn kém `fte` 1.000 bước 0,93 điểm [+0,46; +1,46]. Hơn một nửa mức hẹp lại là do `fte` kém đi trên bản trộn (+0,42 [+0,02; +1,01]), điều mà tiêu chí ghi trước gọi là quá khớp.
 - **Giá trên tiếng nói sạch** (chỉ xét khoảng tin cậy): hợp nhất sớm ở 1.000 bước (+0,33 [+0,13; +0,54]), hợp nhất muộn ở 4.000 bước (+0,29 [+0,10; +0,49]), `ftm` ở 1.000 bước (+0,16 [+0,01; +0,32], một trong ba lượt trái dấu).
-- **So với dự đoán ghi trước:** J5 ở 4.000 bước chứa 0 với cả hai kiểu, J3 vẫn trên 0, `ftm` cách `fte` dưới nửa điểm, và mọi mô hình thay đổi dưới một điểm khi huấn luyện lâu hơn: đều đúng (riêng khoảng tin cậy của `fte` chạm +1,01). Sai một chỗ: J7 của hợp nhất sớm được dự đoán là chứa 0, thực tế nằm trên 0.
+- **So với dự đoán ghi trước.** Đúng: J5 ở 4.000 bước chứa 0 với cả hai kiểu; J3 vẫn trên 0; bản trộn vẫn tốt hơn tín hiệu đã khử nhiễu; `ftm` cách `fte` dưới nửa điểm và khoảng tin cậy chứa 0; `ftn` và `fte` thay đổi dưới một điểm (cả khoảng tin cậy của `ftn` nằm trong −1 đến +1, của `fte` thì chạm +1,01). Đúng một phần: J3 được dự đoán là gần mức 1.000 bước, thực tế thấp hơn 0,57 điểm nhưng mức thay đổi chưa rõ. Sai: J7 của hợp nhất sớm được dự đoán là chứa 0, thực tế nằm trên 0 ở cả hai mức.
 
 **Cách hiểu:**
-- Tín hiệu đã khử nhiễu có ích cho hệ nhận dạng khi đi kèm tín hiệu nhiễu (J6), nhưng một phép cộng hai tín hiệu đã lấy được hết phần lợi đó. Mạng hai luồng nặng hơn mà không lấy thêm được gì.
+- Tín hiệu đã khử nhiễu có ích cho hệ nhận dạng khi đi kèm tín hiệu nhiễu (J6), nhưng một phép cộng đơn giản hai tín hiệu đã cho mức lợi không kém. Chưa thấy mạng hai luồng, vốn nặng hơn, lấy thêm được gì.
 - Nếu muốn tinh chỉnh, tinh chỉnh trên chính bản trộn (`ftm`) cho WER gần như không đổi giữa hai mức huấn luyện (14,93% và 14,99%). So với `fte` thì chưa thấy khác biệt rõ.
 - Thăm dò: khi giới hạn WER mỗi câu ở 100%, hợp nhất sớm vẫn kém `fte` ở 4.000 bước (+0,51 [+0,17; +0,84], khoảng 97,5%). Vậy chữ "không còn rõ" ở trên một phần do vài câu bị bịa chữ làm khoảng tin cậy rộng ra.
 - Giới hạn: 4.000 bước là nghe lại cùng 12,9 giờ tiếng nói nhiều vòng hơn, không phải có thêm dữ liệu; mới thử một hệ nhận dạng và một mô hình khử nhiễu.
