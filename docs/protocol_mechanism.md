@@ -70,3 +70,25 @@ Why: the 75% mix undoes the harm to ASR (secondary result S1). It gives back spe
 - Secondary: share of the benefit of the 75% mix that noise alone reaches, (WER(e) - WER(fill25)) / (WER(e) - WER(mix75)); `fill50` in the same way against the 50% mix; Whisper-large-v3; accuracy of the frozen tone classifiers on the new clips (boundaries from clean speech).
 - Control: `cfill25` against the clean recording. If the added noise also lowered WER there, the test could not be read as above.
 - Decoder check: the DPDFNet2 clips of the first 50 sentences are transcribed again and compared with the stored transcripts.
+
+## Amendment 3 (2026-12-24 04:36 UTC): joint training of a mixing gate and the recogniser
+Asked for by the user at 04:18 UTC. Written after M4 was computed, before M5 was known, and before any training (the code was tested with a tiny random model and with six updates of the gate on three training clips).
+
+Why: two rounds of adaptive mixing without training failed to beat the fixed 50% mix. Learning the mix through the recogniser is the option that is left. The same run answers a question that M1 leaves open: the tone classifier was tested with and without enhanced speech in training, the recogniser only without.
+
+- **Training clips:** 4,881 sentences (4,390 from the training part of VIVOS, 40 speakers; 491 from FLEURS), the sentences of the tone classifier without the FLEURS recordings that serve as babble in the test. No test sentence and no VIVOS test speaker. Each sentence is mixed once, at 0 or 5 dB, with environmental noise or babble. No noise recording of the test is used: other ESC-50 classes (recordings with sound throughout), and babble of six VIVOS talkers from recordings that are not training sentences. PhoWhisper was itself trained on the training part of VIVOS; this is said in the paper.
+- **Gate:** three dilated convolutions of 96 channels and an output layer (177,008 weights). Input: log-mel spectra (80 bands) of the noisy and of the DPDFNet2 signal. Output: the share of the enhanced signal, between 0 and 1, for each 10 ms frame and mel band; the two complex spectra are mixed with it. Before training the gate is exactly the fixed 50% mix.
+- **Arms:** 1,000 updates of 16 clips each, the same sentences in the same order, AdamW, learning rate 0.001 for the gate and 0.00001 for the recogniser, 100 updates of warm-up, linear decay to zero, weight decay 0.01, gradient norm at most 1, seed 0, last weights used. Nothing is tuned.
+  1. `jgate`: only the gate is trained, with the recognition loss of the released PhoWhisper-small, whose weights stay fixed.
+  2. `jtone`: as 1, plus the loss of the log-mel tone classifier trained without enhanced speech (variant B, natural regime, fixed weights), with weight 1.
+  3. `ftn`: PhoWhisper tuned on half clean and half noisy clips, no enhancement.
+  4. `fte`: PhoWhisper tuned on clean, noisy and DPDFNet2 clips, one third each.
+  5. `jfull`: gate and PhoWhisper trained together on half clean clips and half gate output.
+- **J1 (gate against the fixed mix):** WER of `jgate` minus WER of the 50% mix, released PhoWhisper-small (half precision) and Zipformer (never seen in training), pooled over the 4 noise conditions, paired bootstrap by sentence, 95% interval. Below zero in both: a learned mix is better in general. Below zero in PhoWhisper only: better only for the recogniser it was trained with. Otherwise the fixed mix stays the recommendation.
+- **J2 (tone):** accuracy of the frozen tone classifiers on `jgate` and `jtone` minus the 50% mix. C is the primary variant; A (pitch) is the check, because `jtone` was trained against a log-mel classifier.
+- **Rule for proposing a gate as a method:** against the 50% mix either WER is lower in PhoWhisper and in Zipformer, or WER is not higher in either and tone accuracy is higher for both C and A. "Lower" and "higher" mean that the interval excludes zero. The 75% mix is reported next to it.
+- **J3 (does the harm vanish when the recogniser has seen enhanced speech?):** for `fte`, WER on DPDFNet2 output minus WER on noisy speech. Above zero: the harm is not only a matter of training. Including zero: it is. Below zero: enhancement helps a recogniser that was trained for it, and the abstract has to say so.
+- **J4 (fully joint):** WER of `jfull` on its own gate output minus WER of `ftn` on noisy speech. Below zero: the enhancer brings something that training on noise does not. Including zero: it brings nothing. Above zero: it harms.
+- Expected: J1 below zero for PhoWhisper, unclear for Zipformer; J3 above zero but much smaller than for the released model; J4 includes zero.
+- Secondary: DPDFNet2 minus noisy for `ftn`; `fte` on the 50% mix; Whisper-large-v3 on `jgate` and `jtone`; released PhoWhisper on the signal of `jfull`; results per corpus; the mean share of the enhanced signal per mel band.
+- Everything is reported whatever it shows. One seed per arm, so the variation between training runs is not measured.

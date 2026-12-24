@@ -1,0 +1,121 @@
+{
+"clips": 500,
+"same": 477,
+"different": [
+[
+"31|babble_5_dpdfnet2",
+"trên là núi và dưới là sông",
+"với trên là núi và dưới là sông"
+],
+[
+"41|env_0_mix50hc",
+"phía trước còn vô và khó khăn đối với con",
+"tuy phía trước còn vô và khó khăn đối với con"
+],
+[
+"6|babble_5_dpdfnet2",
+"hà dung cực vẫn cứ lần ở một số tụ điểm",
+"kiểu hài cực vẫn cứ lần ở một số tụ điểm"
+],
+[
+"51|babble_0_gtcrn",
+"bị đẩy từ hà nội vào sài gòn",
+"anh bị đẩy từ hà nội vào sài gòn"
+],
+[
+"86|babble_5_noisy",
+"đứng trước hai lối rẽ và tôi chọn con đường ít người đi hơn",
+"tôi đứng trước hai lối rẽ và tôi chọn con đường ít người đi hơn"
+],
+[
+"101|babble_0_gtcrn",
+"nhu cầu gặp phải những đồng ngay mà ở quê nhà của mình",
+"những du khách có thể gặp phải những đồng ngay mà ở quê nhà của mình"
+],
+[
+"146|env_5_mix50",
+"ray đã thua hiệp đầu tiên trong loạt tiberic sau khi cả hai tay vợt đều giành điểm khi giao bóng",
+"mo ray đã thua hiệp đầu tiên trong loạt tiberic sau khi cả hai tay vợt đều giành điểm khi giao bóng"
+],
+[
+"149|none_99_clean",
+"yển tháng ngày bao nhiêu",
+"tiền yển tháng ngày bao nhiêu"
+],
+[
+"154|babble_0_mix50hc",
+"tương đối có hiệu quả",
+"đã tương đối có hiệu quả"
+],
+[
+"158|babble_5_hc",
+"lên tiếng ủng hộ các kiến nghị này",
+"cũng lên tiếng ủng hộ các kiến nghị này"
+],
+[
+"177|babble_0_hc",
+"được nhiều người biết đến",
+"ông được nhiều người biết đến"
+],
+[
+"200|babble_0_dpdfnet2",
+"như không có cả một trong tài và đức",
+"hình như không có cả một trong tài và đức"
+],
+[
+"201|babble_0_gtcrn",
+"thưa bà ngày thường bài",
+"ngày thường bài"
+],
+[
+"203|babble_0_mix50",
+"căng bậc hai chỉ diễn ra chín lần trong một thế kỷ",
+"ngày cắt bậc hai chỉ diễn ra chín lần trong một thế kỷ"
+],
+[
+"258|babble_5_hc",
+"nữa mãi mới gặp được tuyên",
+"lần nữa mãi mới gặp được tuyên"
+],
+[
+"322|env_5_mix50hc",
+"làng nguyễn mạnh tường trả lời phỏng vấn báo giới ảnh trung dân",
+"nhà làng nguyễn mạnh tường trả lời phỏng vấn báo giới ảnh trung dân"
+],
+[
+"341|env_0_mix50hc",
+"may mắn các tài xế có phương hướng hành xử trong phạm vi phù hợp vì thế các dòng giao thông có xu hướng nhất quán một cách hợp lý và có sự đại khái để đạt về mặt toán học",
+"thật may mắn các tài xế có phương hướng hành xử trong phạm vi phù hợp vì thế các dòng giao thông có xu hướng nhất quán một cách hợp lý và có sự đại khái để đạt về mặt toán học"
+],
+[
+"343|env_5_dpdfnet2",
+"cướp đại đường công an chỉ lo sạch",
+"vụ cướp đại đường công an chỉ lo sạch"
+],
+[
+"363|env_0_gtcrn",
+"tôi mãnh diện nói chuyện với số học sinh cùng lên xe",
+"ba tôi mãnh diện nói chuyện với số học sinh cùng lên xe"
+],
+[
+"376|babble_0_gtcrn",
+"cả khi đứng giữa các di tích hàng nghìn năm tuổi bạn vẫn có thể dễ dàng cảm nhận âm thanh và màu của các cuộc chiến đã kết thúc từ lâu gần như khi tiếng rẳng trên đá bụi và cảm thấy mùi từ hầm bình thường",
+"ngay cả khi đứng giữa các di tích hàng nghìn năm tuổi bạn vẫn có thể dễ dàng cảm nhận âm thanh và màu của các cuộc chiến đã kết thúc từ lâu gần như khi tiếng rẳng trên đá bụi và cảm thấy mùi từ hầm bình thường"
+],
+[
+"377|babble_0_hc",
+"đó chị tưởng làm như vậy cũng làm má vui",
+"lúc đó chị tưởng làm như vậy cũng làm má vui"
+],
+[
+"408|babble_5_hc",
+"con được lắp",
+"còn không thể chất lượng khi phải đọc lớp nhờ"
+],
+[
+"457|babble_5_gtcrn",
+"đúng không tính cho",
+"tôi chạy tính cho"
+]
+]
+}

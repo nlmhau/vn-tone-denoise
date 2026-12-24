@@ -18,7 +18,15 @@
 
 Hình~\ref{fig:paradox} cho thấy tác động của khử nhiễu trên cả bốn điều kiện nhiễu, và bảng~\ref{tab:main} là giá trị theo từng điều kiện. Nhiễu làm độ đúng thanh điệu giảm từ 83,5\% xuống 64,0\%. Mô hình khử nhiễu nào cũng lấy lại được một phần: $+5{,}5$ điểm với GTCRN (khoảng tin cậy 95\% từ 4,7 đến 6,3), $+11{,}9$ với DPDFNet2 (10,9 đến 12,9) và $+10{,}2$ với HarmoChrono (9,4 đến 11,0). Cũng các tín hiệu đó làm WER của mọi hệ nhận dạng tăng. Mức tăng từ $+2{,}0$ điểm (HarmoChrono, Zipformer) đến $+12{,}0$ điểm (GTCRN, Whisper-large-v3), và cả chín khoảng tin cậy đều nằm trên 0. H1 và H2 được xác nhận. Lấy mẫu lại theo 19 người nói của VIVOS thay vì theo câu, mọi khoảng tin cậy vẫn nằm trên 0. HarmoChrono, mô hình lớn hơn hẳn hai mô hình kia, gây hại ít nhất nhưng cũng không giúp gì. Với DPDFNet2 và HarmoChrono, STOI \cite{taal2011stoi} và PESQ tăng ở cả bốn điều kiện, nên các độ đo chất lượng này không báo trước được tác hại.
 
-Mức tăng về thanh không phụ thuộc vào cách đo. Biến thể B, không dùng bộ dò cao độ, tăng 1,4 điểm với GTCRN, 8,7 với DPDFNet2 và 5,4 với HarmoChrono. Khi ranh giới âm tiết được căn trên chính tín hiệu đang chấm thay vì trên bản sạch, biến thể C tăng 5,3; 11,9 và 10,4 điểm. H1 được chốt trước với một bộ phân loại cũ và yếu hơn (đúng 33,2\% trên tiếng nói có nhiễu); với bộ đó, mức tăng là 9,2 điểm cho GTCRN và 19,8 điểm cho DPDFNet2. Ngoại lệ duy nhất là GTCRN khi có tiếng nhiều người nói ở 0\,dB: biến thể C không thay đổi ($+0{,}3$; $-0{,}8$ đến $+1{,}5$). Cả sáu thanh đều được lợi với cả ba mô hình khử nhiễu (thăm dò). Thanh hiếm nhất, \emph{ngã}, vẫn khó nhất: tỷ lệ nhận ra là 52\% trên giọng sạch, 27\% khi có nhiễu và 38\% sau DPDFNet2. Trong cả ba trường hợp, khoảng một phần tư số âm tiết thanh ngã bị nhận thành \emph{hỏi}, thanh mà nó nhập vào trong giọng miền Nam \cite{brunelle2009tone}.
+\begin{table}[t]
+\centering
+\caption{Tỷ lệ nhận ra theo từng thanh (\%, biến thể C): tỷ trọng của thanh, tỷ lệ nhận ra trên giọng sạch và khi có nhiễu, và thay đổi (điểm) sau GTCRN (GT), DPDFNet2 (DP) và HarmoChrono (HC). Cả 18 khoảng tin cậy đều nằm trên 0.}
+\label{tab:tones}
+\footnotesize
+\input{tables/tab_tones_vi}
+\end{table}
+
+Mức tăng về thanh không phụ thuộc vào cách đo. Biến thể B, không dùng bộ dò cao độ, tăng 1,4 điểm với GTCRN, 8,7 với DPDFNet2 và 5,4 với HarmoChrono. Khi ranh giới âm tiết được căn trên chính tín hiệu đang chấm thay vì trên bản sạch, biến thể C tăng 5,3; 11,9 và 10,4 điểm. H1 được chốt trước với một bộ phân loại cũ và yếu hơn (đúng 33,2\% trên tiếng nói có nhiễu); với bộ đó, mức tăng là 9,2 điểm cho GTCRN và 19,8 điểm cho DPDFNet2. Ngoại lệ duy nhất là GTCRN khi có tiếng nhiều người nói ở 0\,dB: biến thể C không thay đổi ($+0{,}3$; $-0{,}8$ đến $+1{,}5$). Cả sáu thanh đều được lợi với cả ba mô hình khử nhiễu (bảng~\ref{tab:tones}, thăm dò). Thanh hiếm nhất, \emph{ngã}, vẫn khó nhất: tỷ lệ nhận ra là 52\% trên giọng sạch, 27\% khi có nhiễu và 38\% sau DPDFNet2. Trong cả ba trường hợp, khoảng một phần tư số âm tiết thanh ngã bị nhận thành \emph{hỏi}, thanh mà nó nhập vào trong giọng miền Nam \cite{brunelle2009tone}.
 
 \subsection{Hệ nhận dạng mất từ, không phải mất thanh}
 Tiếng nói đã khử nhiễu làm tăng cả số từ bị bỏ sót lẫn số từ bị nhận sai. Trong các âm tiết bị nhận sai, lỗi ở âm đầu, nguyên âm, âm cuối và thanh đều nhiều hơn, ở cả chín cặp mô hình khử nhiễu và hệ nhận dạng. Như vậy văn bản có nhiều thanh sai hơn, dù bản thân các thanh đã rõ hơn. Một phép đếm thăm dò giải thích điều này. Âm tiết \emph{chỉ} sai thanh rất ít, từ 0,3 đến 1,0 trên 100 từ, và khử nhiễu chỉ làm con số này thay đổi không quá 0,13 trên 100 từ. Phần tăng lên là các âm tiết sai phụ âm hoặc nguyên âm, thêm từ 1,1 đến 7,3 trên 100 từ. Từ một phần ba đến hai phần ba số lỗi tăng thêm này sai cả thanh. Hệ nhận dạng mất cả từ, và thanh mất theo từ.
@@ -36,7 +44,14 @@ Bảng~\ref{tab:controls} trình bày cả hai phép đối chứng. Phép thứ
 
 Phép thứ hai thay nhãn thanh bằng nhãn âm đoạn và giữ nguyên mọi thứ khác. Bốn bài toán khó dễ khác nhau, nên chúng tôi chia mỗi thay đổi cho phần độ đúng bị nhiễu lấy mất. Với DPDFNet2, huấn luyện tự nhiên và đầu vào log-mel, khử nhiễu trả lại 29\% phần mất cho thanh, 21\% cho nguyên âm, 10\% cho âm cuối và không trả lại gì cho âm đầu ($-2$\%). Thanh đứng trước từng âm đoạn với cả ba mô hình khử nhiễu, và cả chín khoảng tin cậy đều nằm trên 0. Khi huấn luyện có cả tiếng nói khử nhiễu, âm đầu phục hồi ($+5{,}7$ điểm với DPDFNet2). Như vậy dấu hiệu của âm đầu không bị xóa, mà bị biến đổi thành dạng mà một hệ quen với tiếng nói tự nhiên không đọc được. GTCRN lại là ngoại lệ: âm đầu vẫn thấp hơn mức của tín hiệu nhiễu 1,5 điểm.
 
-\textbf{Cùng một từ.} Sự tương phản này có ngay trong từng từ. Xét 2.549 âm tiết mà PhoWhisper nhận đúng từ tín hiệu nhiễu nhưng nhận sai sau DPDFNet2. Ở đúng các âm tiết đó, độ đúng thanh tăng 9,8 điểm (7,1 đến 12,6), còn độ đúng âm đầu giảm 11,7 điểm (9,3 đến 14,0). Zipformer ($+5{,}9$ và $-11{,}9$) và Whisper-large-v3 ($+7{,}6$ và $-12{,}2$) cũng tách ra như vậy.
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{figs/fig_example_vi.pdf}
+\caption{Một từ, \emph{chim}, trong nhiễu môi trường 0\,dB. Chữ nghiêng: Zipformer, PhoWhisper và Whisper-large-v3 viết ra gì cho từ này. Sau DPDFNet2, các họa âm và đường cao độ trở lại, nhưng tiếng bật của \emph{ch} biến mất. Ví dụ được chọn tay để minh họa.}
+\label{fig:example}
+\end{figure}
+
+\textbf{Cùng một từ.} Sự tương phản này có ngay trong từng từ. Hình~\ref{fig:example} cho một ví dụ. Xét 2.549 âm tiết mà PhoWhisper nhận đúng từ tín hiệu nhiễu nhưng nhận sai sau DPDFNet2. Ở đúng các âm tiết đó, độ đúng của bộ phân loại thanh (C, đa điều kiện) tăng 9,8 điểm (7,1 đến 12,6), còn độ đúng của bộ dò âm đầu (B, tự nhiên) giảm 11,7 điểm (9,3 đến 14,0). Zipformer ($+5{,}9$ và $-11{,}9$) và Whisper-large-v3 ($+7{,}6$ và $-12{,}2$) cũng tách ra như vậy. Các từ này được chọn vì nhận dạng kém đi, nên âm đầu giảm là điều dễ đoán. Thanh lại tăng mới là điều đáng chú ý.
 
 %%M4%%
 

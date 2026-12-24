@@ -11,7 +11,7 @@ Tên tạm: *Khử nhiễu giúp thanh điệu nhưng làm hại nhận dạng: 
 1. `docs/STATUS.md`: việc gì đã xong, việc gì đang dở. **Đây là nguồn đúng nhất về trạng thái.**
 2. `docs/01_context.md`: đề tài hình thành ra sao, đã quyết định gì, bỏ gì và vì sao.
 3. `docs/02_findings.md`: mọi con số, kèm mức độ chắc chắn.
-4. `docs/protocol_500.md`: thiết kế đã chốt trước khi chạy thí nghiệm xác nhận.
+4. `docs/protocol_500.md` và `docs/protocol_mechanism.md` (kèm hai bổ sung): thiết kế đã chốt trước khi chạy thí nghiệm.
 5. `docs/03_next_steps.md`: các giai đoạn tiếp theo và tiêu chí hoàn thành.
 6. `paper/README.md`: bài báo (bản tiếng Anh và tiếng Việt) và cách dựng lại.
 
@@ -71,7 +71,10 @@ Mọi script trong `code/` nhận thư mục dữ liệu làm tham số đầu, 
 | `hc_local.py` | Cách cũ (chạy zipformer và đặc trưng tại máy); giữ để tham khảo |
 | `seglab.py`, `mnet.py`, `kaggle/mech_body.py`, `kaggle/kbuild_mech.py` | Thí nghiệm cơ chế (`docs/protocol_mechanism.md`): nhãn âm đầu, nguyên âm, âm cuối; mạng với số lớp tùy ý; script Kaggle huấn luyện 15 bộ phân loại, giải mã PhoWhisper fp16 và chấm mọi đoạn |
 | `mech_ana.py`, `mech_extra.py` | Các phép kiểm tra M1, M2, M3 đã chốt trước; phân tích thăm dò theo loại phụ âm và cách ghép nhiều bản |
+| `kaggle/enc_body.py`, `kaggle/kbuild_enc.py`, `enc_ana.py` | Phép thử M4 (bổ sung 1): bộ dò tuyến tính đọc thanh và âm đoạn từ trạng thái bộ mã hóa của ba ASR |
+| `kaggle/fill_body.py`, `kaggle/kbuild_fill.py`, `fill_ana.py` | Phép thử M5 (bổ sung 2): cộng nhiễu của câu khác vào tín hiệu đã khử nhiễu |
 | `paper_asr.py`, `paper_tone.py` | Thống kê dùng trong bài: WER và lỗi theo phần âm tiết; độ đúng thanh, tỷ lệ nhận ra từng thanh |
+| `paper_speaker.py`, `paper_example.py` | Bootstrap theo 19 người nói VIVOS; dữ liệu của hình minh họa một từ |
 | `paper_figs.py`, `paper_tables.py` | Hình và bảng của bài, sinh từ `results/` (`en` hoặc `vi`) |
 | `scripts/check_paper.py`, `scripts/paper_statements.py` | So mọi con số trong lời văn hai bản với `results/`; phải in "ALL OK" |
 
