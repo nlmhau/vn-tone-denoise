@@ -7,13 +7,13 @@ Cập nhật 24/12/2026. Danh mục dùng trong bài nằm ở `paper/refs.bib`.
 |---|---|
 | [Iwamoto và cộng sự, Interspeech 2022](https://arxiv.org/abs/2201.06685) | Méo do xử lý là nguyên nhân chính làm ASR kém đi; cộng lại tín hiệu gốc ("observation adding") giảm tác hại. **Trộn 50% của ta chính là kỹ thuật này**, không phải ý mới |
 | [Ochiai và cộng sự, 2024](https://arxiv.org/abs/2404.14860) | Phân tích đầy đủ hơn của cùng nhóm. Chưa xác nhận được số tập, số trang của bản tạp chí nên trích bản arXiv |
-| [Iwamoto và cộng sự, ICASSP 2024](https://arxiv.org/abs/2311.11599) | Trộn lại tín hiệu gốc vẫn có lợi với ASR mạnh hơn |
+| [Iwamoto và cộng sự, ICASSP 2024](https://arxiv.org/abs/2311.11599) | Trộn lại tín hiệu gốc vẫn có lợi với ASR mạnh hơn. Huấn luyện bộ khử nhiễu qua ASR làm giảm méo và tăng nhiễu còn sót, giống như trộn |
 | [Li và cộng sự, Interspeech 2026](https://arxiv.org/abs/2602.20967) | Tỷ lệ trộn lấy từ ước lượng độ dễ hiểu của chính ASR |
 | [Chondhekar và cộng sự, 2025](https://arxiv.org/abs/2512.17562) | Khử nhiễu làm tăng lỗi ở cả 40 cấu hình ASR y khoa |
 | [Islam và cộng sự, 2026](https://arxiv.org/abs/2603.04710) | WER tăng ở mọi cấu hình, tiếng Bengal và tiếng Anh |
 | [Huo và cộng sự, 2026](https://arxiv.org/abs/2607.11157) | Mức khử nhiễu tốt nhất tùy hệ nhận dạng; có hệ được lợi |
 | [Ho và cộng sự, NAaLoss, 2023](https://arxiv.org/abs/2308.12615) | Ca minh họa: méo rơi đúng dải tần của phụ âm và nguyên âm bị nhận sai |
-| [Fan và cộng sự, 2020](https://arxiv.org/abs/2011.04249), [Hu và cộng sự, ICASSP 2022](https://arxiv.org/abs/2110.05267) | Đưa cả đặc trưng nhiễu và đặc trưng đã khử nhiễu vào một ASR huấn luyện chung. **Tiền lệ của "hai góc nhìn"** |
+| [Fan và cộng sự, 2020](https://arxiv.org/abs/2011.04249), [Hu và cộng sự, ICASSP 2022](https://arxiv.org/abs/2110.05267) | Đưa cả đặc trưng nhiễu và đặc trưng đã khử nhiễu vào một ASR huấn luyện chung. **Tiền lệ của "hai góc nhìn"** Số tập và số trang lấy từ DBLP ([Fan](https://dblp.org/rec/journals/taslp/FanYTTLW21), [Hu](https://dblp1.uni-trier.de/rec/conf/icassp/HuHCC22.html)) |
 | [Liang và Levow, SIGTYP 2025](https://aclanthology.org/2025.sigtyp-1.11) | San phẳng cao độ làm ASR ngôn ngữ có thanh điệu kém đi nhiều hơn |
 | [Kim và cộng sự, ICASSP 2026](https://arxiv.org/abs/2511.12285) | Mô hình tiếng nói mã hóa thanh điệu; tiếng Việt cần khoảng 180 ms |
 | [Bharadwaj và cộng sự, 2024](https://arxiv.org/abs/2412.08306) | Gần nhất về cách làm: khử nhiễu và trọng âm tiếng Anh, dùng bộ phát hiện trọng âm |
