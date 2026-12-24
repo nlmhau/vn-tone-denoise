@@ -1,6 +1,6 @@
 # Trạng thái
 
-Cập nhật: 24/12/2026, 13:55 UTC.
+Cập nhật: 24/12/2026, 15:25 UTC.
 
 ## Tóm tắt một dòng
 Bài báo (tiếng Anh theo mẫu IEEE, 6 trang, và bản tiếng Việt cùng nội dung) đã có mọi kết quả đến phép lặp lại trên ViMD; hai lệnh kiểm tra đều in "ALL OK". **Còn chờ hai phép thử huấn luyện** (xem "Đang chạy"), rồi mới giao bản cuối.
@@ -34,8 +34,8 @@ Thiết kế của cả hai phần đã commit trước khi có kết quả nào
 
 | Phần | Thiết kế | Ở đâu | Bước tiếp theo |
 |---|---|---|---|
-| Huấn luyện dài gấp 4 (4.000 bước) cho `ftn`, `fte`, `dual`, `late`, 3 lượt | `protocol_mechanism.md`, bổ sung 9 | sáu notebook `vn-tone-long{0,1,2}{a,b}` trên hai tài khoản (a: `ftn;fte`, b: `dual;late`) | giải nén vào `results/mechanism/long/run<r>/`, chạy `code/long_ana.py .` |
-| Đối chứng `ftm`: tinh chỉnh trên tiếng nói sạch và chính bản trộn 50%, 1.000 và 4.000 bước, 3 lượt (J7) | `protocol_mechanism.md`, bổ sung 10 | notebook `vn-tone-ftmx`, chạy cuối hàng đợi | 1.000 bước vào `results/mechanism/two/run<r>/`, 4.000 bước vào `long/run<r>/`; chạy lại `code/two_ana.py .` và `code/long_ana.py .` |
+| Huấn luyện dài gấp 4 (4.000 bước) cho `ftn`, `fte`, `dual`, `late`, 3 lượt | `protocol_mechanism.md`, bổ sung 9 | sáu notebook `vn-tone-long{0,1,2}{a,b}` (a: `ftn;fte`, b: `dual;late`): `long1b`, `long2b` ở tài khoản 1; `long0a` (xong), `long0b`, `long1a` ở tài khoản 2; `long2a` ở tài khoản 3 | giải nén vào `results/mechanism/long/run<r>/`, chạy `code/long_ana.py .` |
+| Đối chứng `ftm`: tinh chỉnh trên tiếng nói sạch và chính bản trộn 50%, 1.000 và 4.000 bước, 3 lượt (J7) | `protocol_mechanism.md`, bổ sung 10 | notebook `vn-tone-ftmx` ở tài khoản 3 (thêm lúc 15:21 UTC); hai lượt `ftm` 4.000 bước với hạt giống 1 và 2 nằm trong `long1b` và `long2b` | 1.000 bước vào `results/mechanism/two/run<r>/`, 4.000 bước vào `long/run<r>/`; chạy lại `code/two_ana.py .` và `code/long_ana.py .` |
 
 Cách tiếp tục nếu phiên làm việc bị ngắt: các notebook vẫn chạy và giữ kết quả trên Kaggle (`joint_results.zip`). Tải về, giải nén bằng `python -I` vào một thư mục trống, rồi chạy các script phân tích ở cột cuối. **Không xem WER của từng lượt 4.000 bước trước khi đủ ba lượt.**
 
