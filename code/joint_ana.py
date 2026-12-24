@@ -49,6 +49,9 @@ def main():
         for v in 'ABC': C={p:sum(TN[r,v,p] for r in R if (r,v,p) in TN) for p in('noisy','mix50','mix75','dpdfnet2')+GATES if any((r,v,p) in TN for r in R)}; J['tone_'+v]=dict(acc={p:float(w(x)) for p,x in C.items()},**{f'{x} - {y}':dif(C[x],C[y]) for x in GATES if x in C for y in('mix50','mix75','noisy','dpdfnet2')})
         J['J3']=J['own fte']['dpdfnet2 - noisy']; J['J4']=dif(cell('own jfull','jfull'),cell('own ftn','noisy')); P_='PhoWhisper fp16'
         J['cross']={f'{n[4:]} on {p} minus {m_[4:] if m_!=P_ else "released"} on {q}':dif(cell(n,p),cell(m_,q)) for n,p,m_,q in(('own fte','dpdfnet2','own ftn','noisy'),('own fte','mix50','own ftn','noisy'),('own ftn','mix50','own ftn','noisy'),('own fte','noisy','own ftn','noisy'),('own ftn','noisy',P_,'noisy'),('own ftn','noisy',P_,'mix50'),('own fte','mix50',P_,'mix50'),('own ftn','clean',P_,'clean'),('own fte','clean',P_,'clean'),('own jfull','clean',P_,'clean'),('own jfull','jfull',P_,'mix50'),('own jfull','jfull','own ftn','mix50'),('own jfull','jfull','own fte','mix50'),('own fte','dpdfnet2','own ftn','dpdfnet2'),('own fte','dpdfnet2',P_,'dpdfnet2'))}
+        cp=lambda t:np.stack([np.minimum(t[0],t[1]),t[1]])          # exploratory: errors of a sentence capped at its number of words, clip by clip, so that invented text cannot decide a result
+        def ccell(a,p): K=[k for k in E if k[0] in R and k[1:3]==(a,p)]; return sum(cp(E[k]) for k in K)
+        J['capped']={n:dif(ccell(*x),ccell(*y)) for n,x,y in(('J1 PhoWhisper',(P_,'jgate'),(P_,'mix50')),('jtone PhoWhisper',(P_,'jtone'),(P_,'mix50')),('J3',('own fte','dpdfnet2'),('own fte','noisy')),('J3 released',(P_,'dpdfnet2'),(P_,'noisy')),('J4',('own jfull','jfull'),('own ftn','noisy')),('ftn on mix50 minus ftn on noisy',('own ftn','mix50'),('own ftn','noisy')))}
         return J
     J=stat(range(len(RUNS_))); one_=[stat([r]) for r in range(len(RUNS_))] if len(RUNS_)>1 else []
     def walk(x,Y):                                               # adds the values of the single runs to every difference
@@ -67,11 +70,12 @@ def main():
     for k in('J3','J4'): J[k]=dict(value=J[k],result=ans(J[k]))
     say('\nJ3, recogniser tuned on clean, noisy and enhanced speech, DPDFNet2 minus noisy:',fm(J['J3']['value']),J['J3']['result'],'| tuned on clean and noisy speech:',fm(J['own ftn']['dpdfnet2 - noisy']),'| released:',fm(J['PhoWhisper fp16']['dpdfnet2 - noisy']))
     say('J4, gate and recogniser trained together against the recogniser tuned on clean and noisy speech, each on its own input:',fm(J['J4']['value']),J['J4']['result']); [say('  ',k+':',fm(v)) for k,v in J['cross'].items()]
+    say('\nexploratory: the same differences with the errors of every clip capped at its number of words'); [say('  ',k+':',fm(v)) for k,v in J['capped'].items()]
     for g in GATES:
         H=[]
         for K in RUNS_:
             f=f'{K}/share_{g}.json'
-            if os.path.exists(f): s=json.load(open(f)); q=np.array([x[1] for x in s]); c=np.array([x[0].split('|')[1] for x in s]); H.append((q.mean(0),{k:float(q[c==k].mean()) for k in sorted(set(c))}))
+            if os.path.exists(f): s=json.load(open(f)); q=np.array([x[1] for x in s]); c=np.array([x[0].split('|')[1] for x in s]); H.append((q.mean(0),{str(k):float(q[c==k].mean()) for k in sorted(set(c))}))
         if H: q=np.mean([h[0] for h in H],0); J['share '+g]=dict(mean=float(q.mean()),runs=[float(h[0].mean()) for h in H],bands=q.round(3).tolist(),cond={k:float(np.mean([h[1][k] for h in H])) for k in H[0][1]}); say(f'{g}: mean share of the enhanced signal {q.mean():.2f}, runs',[round(x,2) for x in J["share "+g]['runs']],'| by condition',{k:round(v,2) for k,v in J["share "+g]['cond'].items()},'| by band (low to high, 8 groups)',[round(float(x),2) for x in q.reshape(8,10).mean(1)])
     json.dump(J,open(OUT+'/joint_stats.json','w',encoding='utf-8'),indent=0,ensure_ascii=False,default=float); log.close()
 if __name__=='__main__': main()
