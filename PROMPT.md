@@ -1,49 +1,46 @@
 # Prompt để tiếp tục nghiên cứu
 
-Mở thư mục repo này trong VS Code (Claude Code) hoặc Antigravity, rồi dán prompt đầu tiên. `CLAUDE.md` / `AGENTS.md` chứa quy tắc nền nên không cần dán lại.
+Mở thư mục repo này trong VS Code (Claude Code) hoặc Antigravity, rồi dán prompt đầu tiên. `CLAUDE.md` / `AGENTS.md` chứa quy tắc nền nên không cần dán lại. Bài báo đã viết xong ở `paper/`; các prompt dưới đây dành cho việc rà soát, nộp bài và làm bài mạnh hơn.
 
 ## 1. Prompt khởi động (dán đầu tiên)
 ```text
-Bạn tiếp quản nghiên cứu về khử nhiễu, thanh điệu và nhận dạng tiếng Việt trong repo này.
+Bạn tiếp quản nghiên cứu về khử nhiễu, thanh điệu và nhận dạng tiếng Việt trong repo này. Bài báo đã có bản tiếng Anh và tiếng Việt.
 
 Trước khi làm gì, hãy:
-1. git pull, rồi đọc AGENTS.md, docs/STATUS.md, docs/01_context.md, docs/02_findings.md, docs/protocol_500.md, docs/03_next_steps.md.
-2. Chạy `bash scripts/setup.sh core` và `scripts/verify_results.py`. Nếu không ra "ALL OK" thì dừng lại và báo tôi.
-3. Đọc results/results_500.txt và đối chiếu với docs/02_findings.md mục 5.
+1. Đọc AGENTS.md, docs/00_brief.md, docs/STATUS.md, docs/02_findings.md (mục 5 trở đi) và docs/03_next_steps.md.
+2. Đọc paper/main.pdf từ đầu tới cuối.
+3. Chạy `bash scripts/setup.sh core`, rồi `scripts/verify_results.py` và `scripts/check_paper.py`. Nếu một trong hai không ra "ALL OK" thì dừng lại và báo tôi.
 
 Sau đó báo cáo cho tôi, tối đa một trang:
-- Nghiên cứu đang ở đâu, kết luận nào đã chắc, kết luận nào mới là gợi ý.
-- H1, H2, H3 trên 500 câu: bạn có đồng ý với kết luận đã ghi không, dựa trên tiêu chí trong protocol_500.md? Nêu chỗ nào diễn giải quá mức.
-- Ba rủi ro lớn nhất nếu nộp bài ngay bây giờ.
-- Việc bạn đề nghị làm tiếp và vì sao.
+- Bài khẳng định gì, bằng chứng nào chắc, bằng chứng nào mới là thăm dò.
+- Chỗ nào trong bài diễn giải quá mức so với docs/02_findings.md.
+- Ba rủi ro lớn nhất nếu nộp ngay bây giờ, và việc bạn đề nghị làm tiếp.
 
-Chờ tôi đồng ý rồi mới chạy thí nghiệm mới hoặc sửa mã.
+Chờ tôi đồng ý rồi mới chạy thí nghiệm mới hoặc sửa bài.
 ```
 
-## 2. Viết đề cương và bản thảo
+## 2. Kiểm tra bằng người nghe
 ```text
-Viết đề cương bài báo 6–8 trang vào paper/outline.md theo giai đoạn 1 trong docs/03_next_steps.md.
-Mỗi luận điểm ghi rõ bằng chứng nằm ở file nào trong results/ và mức độ chắc chắn. Đánh dấu [CẦN THÊM] ở chỗ thiếu bằng chứng.
-Với tài liệu tham khảo: mở và đọc bản gốc từng bài trong docs/references.md, sửa lại mô tả nếu sai, và tìm thêm bài liên quan. Không trích bài bạn chưa đọc.
-Đóng vai phản biện khó tính: liệt kê 5 câu hỏi khó nhất sẽ bị hỏi và cách trả lời.
+Thiết kế một phép thử nghe cho câu hỏi: khử nhiễu có giúp người Việt nhận ra thanh điệu trong nhiễu không?
+Viết protocol vào docs/protocol_listening.md trước khi thu dữ liệu: số người nghe, vùng miền, cách chọn âm tiết, các bản tín hiệu (nhiễu, DPDFNet2, trộn 75%), cách tránh học thuộc câu, giả thuyết, tiêu chí đạt, phép kiểm định, và cách xin đồng ý của người tham gia.
+Tính cỡ mẫu từ dữ liệu có sẵn trong results/tone_v2/. Làm trang thử nghe chạy được trên trình duyệt, thử với 5 âm tiết, rồi chờ tôi duyệt.
 ```
 
-## 3. Cải thiện bộ phân loại thanh điệu
+## 3. Nhiễu thật Việt Nam và vùng miền
 ```text
-Làm giai đoạn 2 trong docs/03_next_steps.md. Chia train/dev/test theo người nói hoặc theo câu, không để câu trong results/list_500.csv lọt vào tập huấn luyện.
-Chốt mô hình trên tập dev, ghi vào docs/ trước, rồi mới chấm test một lần.
-Báo cáo recall từng thanh, đặc biệt hỏi và ngã, so với bản cũ.
+Đọc docs/03_next_steps.md mục 2. Viết protocol mới vào docs/ trước khi chạy: nguồn nhiễu, cách thu, dữ liệu có nhãn vùng miền, giấy phép, giả thuyết, tiêu chí.
+Dùng nguyên các mô hình đã chốt, không huấn luyện lại. Chạy thử 8 câu, cho tôi biết thời gian dự kiến, chờ tôi đồng ý rồi mới chạy đủ. Việc dài hơn 10 phút thì chạy trên GPU Kaggle.
 ```
 
-## 4. Mở rộng thí nghiệm
+## 4. Chuyển bài sang mẫu của hội nghị khác
 ```text
-Làm giai đoạn 3 trong docs/03_next_steps.md. Viết protocol mới vào docs/ trước khi chạy: dữ liệu, nhiễu, mô hình, giả thuyết, tiêu chí.
-Chạy thử 8 câu, cho tôi biết thời gian dự kiến, chờ tôi đồng ý rồi mới chạy đủ.
+Hội nghị tôi chọn: <tên, đường dẫn trang chính thức>. Mở trang đó, đọc yêu cầu về mẫu, số trang, ẩn danh, ngôn ngữ và quy định khai báo dùng AI, rồi ghi lại nguồn và ngày đọc.
+Chuyển paper/ sang mẫu của hội nghị mà không đổi nội dung khoa học. Nếu phải cắt, đề nghị tôi chọn giữa các phương án cắt. Cuối cùng chạy scripts/check_paper.py và xem lại từng trang PDF.
 ```
 
 ## 5. Rà soát trước khi nộp
 ```text
-Đọc bản thảo như một phản biện độc lập. Kiểm tra từng con số trong bài với results/, từng trích dẫn với bản gốc, và từng câu khẳng định có vượt quá bằng chứng không.
+Đọc bản thảo như một phản biện độc lập. Kiểm tra từng con số trong bài với results/, từng trích dẫn với bản gốc, và từng câu khẳng định có vượt quá bằng chứng không. docs/references.md ghi tài liệu nào mới xem qua tóm tắt: ưu tiên đọc bản gốc các tài liệu đó.
 Liệt kê lỗi theo mức độ nghiêm trọng, kèm vị trí và cách sửa. Chưa sửa gì cho đến khi tôi đồng ý.
 ```
 

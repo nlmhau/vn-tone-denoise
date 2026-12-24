@@ -1,10 +1,10 @@
 # Hướng dẫn cho AI agent: khử nhiễu, thanh điệu và nhận dạng tiếng Việt
 
-Bạn tiếp quản một nghiên cứu đang làm dở. Luôn trả lời người dùng bằng **tiếng Việt**, ngắn gọn, kết luận trước, số liệu sau.
+Bạn tiếp quản một nghiên cứu đã có bài báo hoàn chỉnh. Luôn trả lời người dùng bằng **tiếng Việt**, ngắn gọn, kết luận trước, số liệu sau.
 
 ## Mục tiêu
 Viết một bài báo phân tích thực nghiệm cho hội nghị trong nước (FAIR, RIVF, KSE, NICS, ATC, VLSP), dùng dữ liệu tiếng Việt.
-Tên tạm: *Khử nhiễu giúp thanh điệu nhưng làm hại nhận dạng: phân tích theo cấu trúc âm tiết tiếng Việt trên nhiều hệ ASR*.
+Bài đã viết: *Clearer Tones, Worse Transcripts: What Neural Speech Enhancement Does to Vietnamese Speech* (tiếng Anh, mẫu IEEE, tối đa 6 trang kể cả tài liệu tham khảo, ẩn danh) và bản tiếng Việt cùng nội dung. Sửa bản này thì sửa cả bản kia.
 
 ## Đọc theo thứ tự này trước khi làm gì
 0. `docs/00_brief.md`: chủ đề, hướng đi, mục tiêu và trạng thái trong một trang.
