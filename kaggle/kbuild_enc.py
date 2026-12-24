@@ -1,0 +1,7 @@
+# build the single-file Kaggle script of amendment 1 in docs/protocol_mechanism.md. usage: kbuild_enc.py <work dir> <repo root>   (needs kg/score/meta.json and kg/score/seg.b85 from mkseg.py)
+import sys,os,csv,hashlib,numpy as np; W,R=sys.argv[1:3]; h16=lambda f:hashlib.sha256(open(f,'rb').read()).hexdigest()[:16]; Z=W+'/models/sherpa-onnx-zipformer-vi-int8-2025-04-20/'; rd=lambda p:open(p,encoding='utf-8').read()
+SHA={n:h16(Z+n) for n in('encoder-epoch-12-avg-8.int8.onnx','decoder-epoch-12-avg-8.onnx','joiner-epoch-12-avg-8.int8.onnx','tokens.txt')}
+L=list(csv.DictReader(open(R+'/results/list_500.csv',encoding='utf-8'))); g=np.random.default_rng(0); sp=sorted({r['spk'] for r in L if r['corpus']=='vivos'}); fl=[i for i,r in enumerate(L) if r['corpus']!='vivos']
+D={sp[k]:n%5 for n,k in enumerate(g.permutation(len(sp)))}; F={fl[k]:n%5 for n,k in enumerate(g.permutation(len(fl)))}; FOLD=[D[r['spk']] if r['corpus']=='vivos' else F[i] for i,r in enumerate(L)]; print('speakers',len(sp),'sentences per fold',np.bincount(FOLD).tolist())
+os.makedirs(W+'/kg/enc',exist_ok=True); f=W+'/kg/enc/enc.py'; open(f,'w',encoding='utf-8').write('SEGLAB='+repr(rd(R+'/code/seglab.py'))+'\nMETA='+repr(rd(W+'/kg/score/meta.json'))+'\nSEG='+repr(rd(W+'/kg/score/seg.b85'))+'\nFOLD='+repr(FOLD)+'\nSHA='+repr(SHA)+'\n'+rd(R+'/kaggle/enc_body.py'))
+compile(rd(f),f,'exec'); print(f,os.path.getsize(f)//1024,'KB')
