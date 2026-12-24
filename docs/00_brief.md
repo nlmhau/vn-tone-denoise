@@ -24,16 +24,17 @@ Bốn câu hỏi của bài:
 3. **Giới hạn quan trọng:** lợi ích này chỉ có ở đặc trưng âm học. Bên trong các hệ nhận dạng, thanh đã đọc được từ tín hiệu nhiễu với độ đúng 87 đến 88%, và khử nhiễu không nâng thêm; âm đầu thì mất 3 đến 5 điểm.
 4. Giữ lại một phần tư tín hiệu gốc (trộn 75%) là đủ để WER trung bình không tăng ở cả ba hệ nhận dạng mà vẫn còn 10,4 điểm lợi về thanh. Khi có tiếng nhiều người nói, Zipformer vẫn thiệt 0,8 điểm, nên trộn 50% an toàn hơn.
 5. Trộn có ích nhờ **phần tiếng nói** mà tín hiệu gốc trả lại, không phải nhờ nhiễu che méo (M5, M6): chỉ thêm nhiễu làm WER tăng 4,0 đến 5,9 điểm so với DPDFNet2, chỉ thêm tiếng nói làm WER giảm 9,0 đến 15,1 điểm.
-<!-- JOINT -->
+6. **Huấn luyện không thay được việc trộn** (J1 đến J4, 3 lượt mỗi cách): tinh chỉnh PhoWhisper trên tiếng nói khử nhiễu làm tác hại của DPDFNet2 giảm từ +4,2 xuống +1,7 điểm WER nhưng không hết; tỷ lệ trộn học qua hệ nhận dạng không hơn mức cố định 50%; huấn luyện chung cổng trộn và hệ nhận dạng không hơn việc đưa bản trộn 50% cho hệ đã tinh chỉnh.
 
 Chi tiết và khoảng tin cậy: `02_findings.md`.
 
 ## Loại bài
-**Bài phân tích**, có thêm phần thử phương pháp. Hai phương pháp tự đề xuất trong quá trình làm không đạt tiêu chí đã ghi trước và được báo là không đạt: trộn thích nghi (hai vòng) và "hai góc nhìn" (M3).
+**Bài phân tích**, có thêm phần thử phương pháp. Ba phương pháp tự đề xuất trong quá trình làm không đạt tiêu chí đã ghi trước và được báo là không đạt: trộn thích nghi (hai vòng), "hai góc nhìn" (M3) và cổng trộn học qua hệ nhận dạng (J1, J2).
 
 ## Bài báo không được khẳng định
 - "Người nghe nhận thanh tốt hơn": mới đo bằng máy, chưa có người nghe.
 - "Hệ nhận dạng nghe thanh rõ hơn": M4 cho thấy không.
+- "Huấn luyện hệ nhận dạng trên tiếng nói khử nhiễu là đủ": J3 cho thấy tác hại chỉ giảm; và mới thử một hệ nhận dạng với một mô hình khử nhiễu.
 - Âm đầu là âm mũi giải thích WER tăng: số từ mất trải đều trên mọi loại âm đầu.
 - "Trộn 50% luôn tốt": mức giảm nhỏ và chưa rõ trên Whisper-large-v3. Kỹ thuật này là observation adding, không phải ý mới.
 - Kết quả cho nhiễu thật: mới thử nhiễu trộn nhân tạo ở 0 và 5 dB.

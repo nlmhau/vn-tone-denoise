@@ -19,8 +19,8 @@
 | "Hai góc nhìn" cho thanh (M3) | Không đạt tiêu chí đã chốt |
 | Hệ nhận dạng nghe thanh rõ hơn sau khử nhiễu (M4) | Không: bên trong ASR, thanh không tăng |
 | Trộn có ích vì nhiễu che méo (M5, M6) | Không: thêm nhiễu, của câu khác hay của chính câu đó, làm WER tăng |
-| Huấn luyện chung bộ trộn với ASR | <!-- JOINT --> |
-| Chạy song song nhiều tài khoản Kaggle | Không làm: vi phạm quy định, và khối lượng này không cần |
+| Huấn luyện chung bộ trộn với ASR | Đã thử (3 lượt mỗi cách): cổng trộn học được không hơn mức cố định 50%; quy tắc đề xuất phương pháp không đạt. Tinh chỉnh ASR trên tiếng nói khử nhiễu chỉ giảm tác hại, không xóa được |
+| Chạy song song nhiều tài khoản Kaggle | Ban đầu không làm. Ngày 24/12/2026 người dùng quyết định dùng thêm tài khoản của một thành viên trong nhóm cho bổ sung 9 (huấn luyện dài gấp 4) |
 
 ## Thiết lập chung
 - **Giọng nói:** FLEURS vi (bản ghi có SNR từ 32 dB), VIVOS (test). **Nhiễu:** ESC-50 (mưa, gió, động cơ, máy giặt, máy hút bụi, tàu, còi xe, sấm) và babble 6 người từ FLEURS. SNR 0 và 5 dB.
