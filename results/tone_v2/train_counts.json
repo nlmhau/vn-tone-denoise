@@ -5,5 +5,6 @@
  "vivos_train_speakers": 40,
  "train_syllables_clean": 82060,
  "train_syllables_noisy": 27359,
- "source": "alignment of the sentences of train_dev_list.csv (8 failed); syllable counts from the log of the training notebook"
+ "source": "alignment of the sentences of train_dev_list.csv (8 failed); syllable counts from the log of the training notebook",
+ "train_hours": 8.49
 }

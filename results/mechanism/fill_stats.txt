@@ -1,0 +1,58 @@
+clips per recogniser {'zipformer': 6200, 'PhoWhisper fp16': 6200, 'Whisper-large-v3': 6200} | correlation of the added noise with the original noise: largest absolute value 0.999 mean -0.0002 | mixtures 2000
+zipformer: DPDFNet2 clips transcribed again, same transcript 178 of 200
+PhoWhisper fp16: DPDFNet2 clips transcribed again, same transcript 200 of 200
+Whisper-large-v3: DPDFNet2 clips transcribed again, same transcript 200 of 200
+
+WER, 4 noise conditions pooled
+zipformer         clean 4.89 | noisy 12.03 | dpdfnet2 15.39 | fill25 16.74 | fill50 19.28 | cfill25 5.48 | mix75 12.01 | mix50 11.50
+   fill25 minus dpdfnet2: +1.34 [+0.91,+1.78]
+   fill50 minus dpdfnet2: +3.89 [+3.26,+4.53]
+   fill25 minus noisy: +4.71 [+4.13,+5.30]
+   fill50 minus noisy: +7.26 [+6.47,+8.07]
+   fill25 minus mix75: +4.73 [+4.10,+5.34]
+   fill50 minus mix50: +7.78 [+6.96,+8.61]
+   mix75 minus dpdfnet2: -3.38 [-3.83,-2.94]
+   mix50 minus dpdfnet2: -3.89 [-4.38,-3.40]
+   cfill25 minus clean: +0.59 [+0.25,+1.07]
+   share of the benefit of mix75 reached by fill25: -40% [-55,-26]
+   share of the benefit of mix50 reached by fill50: -100% [-122,-82]
+      babble 0 dB: fill25 minus dpdfnet2 +4.24 [+3.19,+5.31]
+      babble 5 dB: fill25 minus dpdfnet2 +0.84 [+0.13,+1.56]
+      env 0 dB: fill25 minus dpdfnet2 +0.46 [-0.24,+1.22]
+      env 5 dB: fill25 minus dpdfnet2 -0.16 [-0.68,+0.36]
+PhoWhisper fp16   clean 5.04 | noisy 18.76 | dpdfnet2 22.99 | fill25 24.95 | fill50 28.69 | cfill25 5.97 | mix75 17.93 | mix50 17.18
+   fill25 minus dpdfnet2: +1.96 [+1.40,+2.52]
+   fill50 minus dpdfnet2: +5.69 [+5.01,+6.38]
+   fill25 minus noisy: +6.19 [+5.46,+6.93]
+   fill50 minus noisy: +9.93 [+9.17,+10.70]
+   fill25 minus mix75: +7.02 [+6.37,+7.69]
+   fill50 minus mix50: +11.51 [+10.76,+12.28]
+   mix75 minus dpdfnet2: -5.06 [-5.65,-4.49]
+   mix50 minus dpdfnet2: -5.81 [-6.43,-5.20]
+   cfill25 minus clean: +0.93 [+0.58,+1.31]
+   share of the benefit of mix75 reached by fill25: -39% [-53,-26]
+   share of the benefit of mix50 reached by fill50: -98% [-118,-82]
+      babble 0 dB: fill25 minus dpdfnet2 +4.01 [+2.52,+5.54]
+      babble 5 dB: fill25 minus dpdfnet2 +1.42 [+0.59,+2.26]
+      env 0 dB: fill25 minus dpdfnet2 +1.69 [+0.62,+2.75]
+      env 5 dB: fill25 minus dpdfnet2 +0.71 [+0.06,+1.39]
+Whisper-large-v3  clean 7.26 | noisy 19.90 | dpdfnet2 25.23 | fill25 26.34 | fill50 30.43 | cfill25 7.87 | mix50 19.19
+   fill25 minus dpdfnet2: +1.11 [-0.36,+2.39]
+   fill50 minus dpdfnet2: +5.21 [+3.58,+6.72]
+   fill25 minus noisy: +6.44 [+4.85,+7.92]
+   fill50 minus noisy: +10.54 [+8.81,+12.21]
+   fill50 minus mix50: +11.24 [+9.53,+12.85]
+   mix50 minus dpdfnet2: -6.03 [-7.84,-4.16]
+   cfill25 minus clean: +0.61 [+0.27,+0.96]
+   share of the benefit of mix50 reached by fill50: -86% [-147,-49]
+      babble 0 dB: fill25 minus dpdfnet2 +1.34 [-4.11,+5.70]
+      babble 5 dB: fill25 minus dpdfnet2 +0.66 [-0.57,+1.89]
+      env 0 dB: fill25 minus dpdfnet2 +1.48 [+0.21,+2.81]
+      env 5 dB: fill25 minus dpdfnet2 +0.97 [+0.23,+1.72]
+
+M5 (registered, Zipformer and PhoWhisper): none below zero {'zipformer': False, 'PhoWhisper fp16': False, 'Whisper-large-v3': False}
+
+tone accuracy of the frozen classifiers, boundaries from clean speech
+A {'fill25': np.float64(73.8), 'fill50': np.float64(68.3), 'cfill25': np.float64(79.6), 'noisy': np.float64(63.4), 'mix50': np.float64(71.1), 'mix75': np.float64(74.9), 'dpdfnet2': np.float64(77.4), 'clean': np.float64(83.0)} | fill25 minus noisy +10.36 [+9.53,+11.22] | fill25 minus dpdfnet2 -3.69 [-4.24,-3.13]
+B {'fill25': np.float64(69.3), 'fill50': np.float64(65.6), 'cfill25': np.float64(77.0), 'noisy': np.float64(64.3), 'mix50': np.float64(69.2), 'mix75': np.float64(71.4), 'dpdfnet2': np.float64(72.9), 'clean': np.float64(80.5)} | fill25 minus noisy +5.01 [+4.17,+5.81] | fill25 minus dpdfnet2 -3.66 [-4.33,-3.00]
+C {'fill25': np.float64(72.2), 'fill50': np.float64(67.7), 'cfill25': np.float64(79.9), 'noisy': np.float64(64.0), 'mix50': np.float64(71.1), 'mix75': np.float64(74.4), 'dpdfnet2': np.float64(75.9), 'clean': np.float64(83.5)} | fill25 minus noisy +8.20 [+7.32,+9.05] | fill25 minus dpdfnet2 -3.70 [-4.33,-3.07]

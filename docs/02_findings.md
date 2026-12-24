@@ -3,6 +3,8 @@
 Mức độ chắc chắn: **[A]** lặp lại trên nhiều hệ hoặc dữ liệu mới; **[B]** rõ trên một tập nhỏ; **[C]** gợi ý, cần kiểm chứng.
 Trừ khi ghi khác: 73 câu FLEURS, WER (%), khoảng tin cậy 95% bootstrap ghép cặp theo câu.
 
+> **Đọc trước:** các câu "khử nhiễu giúp thanh điệu" ở mục 1, 5, 6, 7, 8 nói về **bộ phân loại làm việc trên đặc trưng âm học**. Bên trong các hệ nhận dạng thì không có lợi ích này (mục 11, kết quả ngày 24/12/2026). Bài báo dùng mục 6 trở đi; mục 1 đến 4 là thí nghiệm thử.
+
 ## 1. Khử nhiễu giúp thanh điệu [B]
 Độ đúng thanh (%), bộ phân loại huấn luyện đa điều kiện. Giọng sạch: 58,0. Nguồn: `results/logs/02_tone_classifier.txt`
 
@@ -161,3 +163,19 @@ Bộ dò tuyến tính trên trạng thái bộ mã hóa, huấn luyện trên t
 - Nguyên âm và âm cuối giảm trong hệ nhận dạng dù M2 cho thấy đặc trưng âm học của chúng không kém đi: phần tác hại này nảy sinh bên trong hệ nhận dạng.
 - **Lưu ý:** trạng thái bộ mã hóa chứa cả ngữ cảnh, nên bộ dò cho biết hệ nhận dạng *biết* gì, không cho biết *nghe được* gì.
 - Kiểm tra trích xuất Zipformer: 477 trên 500 bản chép lời trùng khớp với sherpa-onnx.
+
+## 12. Chèn nhiễu của câu khác: M5 KHÔNG đạt, và cho biết vì sao trộn có ích [A; tiêu chí ghi trước]
+Thiết kế: `protocol_mechanism.md`, bổ sung 2. Số: `results/mechanism/fill_stats.txt`; bản chép lời: `results/mechanism/fill/`. Mã: `code/fill_ana.py`; đếm lại độc lập trong `scripts/verify_results.py`. Chạy trên Kaggle ngày 24/12/2026.
+
+Câu hỏi: trộn lại 25% tín hiệu gốc xóa được tác hại với ASR. Đó là nhờ **tiếng nói** được trả lại, hay nhờ **nhiễu** che bớt méo và khoảng lặng? Thử bằng cách cộng vào đầu ra DPDFNet2 nhiễu của một câu khác, đúng bằng mức nhiễu có trong bản trộn 75%.
+
+| WER, gộp 4 điều kiện | DPDFNet2 | + nhiễu câu khác (mức 25%) | Trộn 75% | Chênh khi thêm nhiễu |
+|---|---|---|---|---|
+| Zipformer | 15,4 | 16,7 | 12,0 | +1,3 [0,9; 1,8] |
+| PhoWhisper-small | 23,0 | 25,0 | 17,9 | +2,0 [1,4; 2,5] |
+| Whisper-large-v3 | 25,2 | 26,3 | chưa chạy | +1,1 [−0,4; +2,4] |
+
+- **Theo quy tắc đã ghi:** không khoảng tin cậy nào nằm dưới 0, nên cách giải thích "nhiễu che méo" không được ủng hộ. Lợi ích của việc trộn đến từ **phần tiếng nói được trả lại**. Thêm nhiễu ở mức 50% còn hại nhiều hơn (+3,9 và +5,7).
+- Đối chứng: thêm cùng lượng nhiễu vào giọng sạch làm WER tăng 0,6 và 0,9 điểm, tức nhiễu này không tự làm giảm WER.
+- Độ đúng thanh (C) giảm 3,7 điểm so với DPDFNet2 nhưng vẫn cao hơn tín hiệu nhiễu 8,2 điểm.
+- Kiểm tra: 4 trên 2.000 đoạn có nhiễu thêm vào tương quan trên 0,1 với nhiễu gốc (hai câu bốc trúng cùng bản ghi nhiễu); nhiễu vẫn không chứa tiếng nói của câu. Chép lại 200 đoạn cũ: PhoWhisper và Whisper-large giống hệt 200/200; Zipformer giống 178/200 do CPU khác nhau, nhưng tổng lỗi gần như không đổi (495 so với 493).

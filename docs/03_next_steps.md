@@ -1,30 +1,21 @@
 # Các bước tiếp theo
 
-## Giai đoạn 0. Đọc kết quả 500 câu: ĐÃ XONG
-Xem `02_findings.md` mục 5.
+Cập nhật 24/12/2026. Phần thí nghiệm và viết bài đã xong (xem `STATUS.md`). Dưới đây là việc còn lại, theo thứ tự nên làm.
 
-## Giai đoạn 1. Đề cương và rà soát tài liệu
-Ba đóng góp dự kiến:
-1. Phép đo thanh điệu bằng âm học, tách khỏi ngữ cảnh của ASR.
-2. Phát hiện: khử nhiễu giúp thanh nhưng hại ASR, phân tích theo âm đầu, nguyên âm, âm cuối, thanh, trên nhiều ASR.
-3. Khuyến nghị: trộn cố định 50%; và kết quả "thích nghi không giúp thêm".
+## 1. Việc chỉ tác giả làm được, trước khi nộp
+- Điền tên, đơn vị, email, lời cảm ơn, nguồn tài trợ. Giữ ẩn danh nếu hội nghị phản biện ẩn danh.
+- **Khai báo dùng AI.** Phần lớn mã, phân tích và câu chữ được viết với trợ giúp của AI. IEEE yêu cầu ghi điều này trong lời cảm ơn; xem quy định của hội nghị rồi tự viết câu khai báo.
+- Đọc bản gốc năm tài liệu mới xem qua tóm tắt (`references.md`, nhóm 2).
+- Mở trang chính thức của hội nghị để xác nhận hạn nộp, số trang, mẫu bài. Các trang này chưa mở được từ môi trường làm việc.
+- Đọc lại toàn bài và chịu trách nhiệm về nội dung.
 
-**Xong khi:** mỗi luận điểm trỏ tới một file trong `results/`, và mọi trích dẫn đã được đọc từ bản gốc.
+## 2. Làm bài mạnh hơn (nếu còn thời gian trước hạn)
+| Việc | Vì sao | Xong khi |
+|---|---|---|
+| Người nghe | Mọi kết luận về thanh hiện do máy đo. Phản biện sẽ hỏi điều này đầu tiên | 15 đến 20 người chọn thanh của âm tiết trong ba bản (nhiễu, đã khử nhiễu, trộn 75%), thiết kế viết trước |
+| Nhiễu thật Việt Nam | Hiện chỉ có nhiễu trộn nhân tạo ở 0 và 5 dB | Xe máy, chợ, quán cà phê, mưa; mỗi loại 30 đến 60 phút, ghi thiết bị và địa điểm, tránh ghi rõ lời người lạ |
+| Vùng miền | Giọng Nam nhập hỏi và ngã; bài mới chỉ thử gộp hai thanh | Tách kết quả theo vùng, ví dụ với ViMD (63 tỉnh thành, giấy phép CC BY-NC-ND: không công bố bản đã trộn nhiễu) |
+| Lặp lại huấn luyện chung với nhiều hạt giống | Mỗi cách huấn luyện mới chạy một lần | Ít nhất ba lần chạy mỗi cách, báo cả dao động |
 
-## Giai đoạn 2. Bộ phân loại thanh tốt hơn: ĐÃ XONG
-Xem `02_findings.md` mục 6 và `protocol_tone_v2.md`. Còn lại: thanh ngã vẫn yếu; chênh lệch 5–7 điểm giữa tập phát triển và tập kiểm tra chưa được giải thích.
-
-## Giai đoạn 3. Độ vững
-- **Nhiễu thật Việt Nam:** thu xe máy, chợ, quán cà phê, mưa; mỗi loại 30–60 phút, ghi thiết bị và địa điểm. Tránh ghi rõ lời người lạ.
-- **Vùng miền:** ViMD (63 tỉnh thành). Giấy phép CC BY-NC-ND: không công bố bản đã trộn nhiễu.
-- **Người nghe:** 15–20 người nghe âm tiết hoặc cụm từ và chọn thanh, có xin đồng ý. Dùng để kiểm chứng phép đo bằng máy.
-- **Mô hình lớn hơn** nếu có GPU: PhoWhisper-medium/large.
-
-**Xong khi:** có protocol viết trước, và kết quả báo cả trường hợp không lặp lại.
-
-### Mô hình khử nhiễu thứ ba: HarmoChrono (ĐÃ XONG trên 500 câu, xem `04_harmochrono.md`)
-Xem `04_harmochrono.md`. Thử trên người nói phát triển trước, ghi bổ sung protocol rồi mới chạy trên 500 câu.
-
-## Giai đoạn 4. Viết và nộp
-Kiểm tra hạn nộp năm 2027 trên trang chính thức của từng hội nghị (FAIR, RIVF, KSE, NICS, ATC, VLSP). Thông tin này **chưa được xác nhận**.
-**Xong khi:** từng con số trong bài khớp `results/`, mã và danh sách câu công bố được, giấy phép dữ liệu được ghi rõ.
+## 3. Đã làm, đừng làm lại
+Thí nghiệm 500 câu, bộ phân loại thanh v2, HarmoChrono, đối chứng huấn luyện, bộ dò âm đoạn, bộ dò trong bộ mã hóa, chèn nhiễu, huấn luyện chung. Số liệu ở `02_findings.md`.

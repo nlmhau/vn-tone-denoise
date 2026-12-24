@@ -77,4 +77,14 @@ for f,X in (('probe_zip_1',dict(tone=(86.7,-1.1),onset=(78.1,-3.2),vowel=(75.3,-
             H[pr,'n']+=1
             for q,t in enumerate(('tone','onset','vowel','coda')): H[pr,t]+=y[q]==h[q]
     for t,(a,d) in X.items(): x,w=(100*H[pr,t]/H[pr,'n'] for pr in('noisy','dpdfnet2')); ok=abs(x-a)<=.06 and abs(w-x-d)<=.06; bad+=not ok; print('OK  ' if ok else 'FAIL','M4',f,t,f'noisy {x:.2f} change {w-x:+.2f}','expected',a,d)
+# M5 recount: noise of another sentence added to the DPDFNet2 output, plain Levenshtein distance
+for f,o,(a,b) in (('zip','results_500',(16.7,1.3)),('pho','mechanism/mech_pho_fp16',(25.0,2.0))):
+    H={}
+    for l in gzip.open(R+f'/results/mechanism/fill/fill_{f}.jsonl.gz','rt',encoding='utf-8'): r=json.loads(l); H[r['k']]=r['hyp']
+    D={}
+    for l in open(R+f'/results/{o}.jsonl',encoding='utf-8'):
+        r=json.loads(l)
+        if f=='zip' and r['proc']=='dpdfnet2': D[f"{r['i']}|{r['noise']}_{r['snr']}_dpdfnet2"]=r['hyp']
+        if f=='pho' and r['k'].endswith('_dpdfnet2'): D[r['k']]=r['hyp']
+    w=lambda h,p:(lambda x:100*sum(_ed(_ref[int(k.split('|')[0])],_cl(v)) for k,v in x)/sum(len(_ref[int(k.split('|')[0])]) for k,_ in x))([(k,v) for k,v in h.items() if k.endswith('_'+p)]); x,y=w(H,'fill25'),w(D,'dpdfnet2'); assert len([k for k in H if k.endswith('_fill25')])==len(D)==2000; chk(f'M5 {f}, WER with added noise',x,a,.1); chk(f'M5 {f}, change against DPDFNet2',x-y,b,.06)
 print('ALL OK' if not bad else f'{bad} MISMATCH'); sys.exit(bool(bad))
