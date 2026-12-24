@@ -1,0 +1,183 @@
+syllable rows 260139 | sentences 500 | clips 16500 | rows per condition [7883] | clips without a usable own alignment 0
+
+######## accuracy (%) of every classifier: clean speech, noisy, enhanced; pooled over the 4 noise conditions, boundaries from clean speech
+               clean  noisy  gtcrn  dpdfnet2    hc  mix25  mix50  mix75  mix50hc
+model                                                                           
+tone_A_frozen   83.0   63.4   69.9      77.4  76.8   67.2   71.1   74.9     70.3
+tone_B_frozen   80.5   64.3   65.7      72.9  69.7   66.7   69.2   71.4     68.0
+tone_C_frozen   83.5   64.0   69.5      75.9  74.2   67.5   71.1   74.4     70.4
+coda_B_multi    89.8   76.5   76.3      80.0  79.7   77.6   78.7   79.6     78.5
+coda_B_nat      89.9   76.1   73.5      77.5  78.0   77.4   78.4   79.0     78.2
+coda_C_multi    89.2   75.8   76.8      80.1  80.4   77.3   78.7   79.9     78.5
+coda_C_nat      89.1   75.8   73.5      76.7  78.3   76.9   78.2   78.9     78.1
+onset_B_multi   86.4   62.0   60.4      67.6  66.5   63.9   65.7   67.2     65.4
+onset_B_nat     86.4   60.8   54.4      60.3  60.9   62.7   64.1   64.5     64.0
+onset_C_multi   85.7   60.8   61.1      68.2  67.2   63.3   65.7   67.6     65.3
+onset_C_nat     86.0   60.1   54.8      60.9  61.8   62.2   64.0   64.9     64.0
+tone_A_nat      81.2   62.0   66.5      74.9  75.4   65.6   69.2   72.6     68.8
+tone_B_nat      79.4   62.8   62.0      67.6  67.8   65.5   68.3   70.6     67.3
+tone_C_nat      80.7   62.2   65.1      71.5  71.8   65.6   69.3   72.5     68.4
+vowel_B_multi   78.3   61.2   61.9      67.6  65.5   63.0   64.8   66.2     64.1
+vowel_B_nat     78.6   61.0   59.0      64.7  63.0   62.8   64.2   65.4     63.7
+vowel_C_multi   78.0   60.1   61.7      67.6  65.6   61.9   64.1   65.9     63.5
+vowel_C_nat     78.3   59.9   58.4      64.5  62.9   62.1   63.7   65.3     63.0
+
+change against the noisy clips [95% interval], boundaries from clean speech
+tone_A_frozen    noisy  63.4 | gtcrn +6.5 [+5.8,+7.2] | dpdfnet2 +14.1 [+13.1,+15.0] | hc +13.4 [+12.6,+14.3] | mix50 +7.8 [+7.2,+8.3] | mix50hc +6.9 [+6.4,+7.5]
+tone_B_frozen    noisy  64.3 | gtcrn +1.4 [+0.8,+2.0] | dpdfnet2 +8.7 [+7.7,+9.6] | hc +5.4 [+4.7,+6.2] | mix50 +4.9 [+4.5,+5.4] | mix50hc +3.8 [+3.4,+4.2]
+tone_C_frozen    noisy  64.0 | gtcrn +5.5 [+4.7,+6.3] | dpdfnet2 +11.9 [+10.9,+12.9] | hc +10.2 [+9.4,+11.0] | mix50 +7.1 [+6.5,+7.6] | mix50hc +6.4 [+5.9,+7.0]
+coda_B_multi     noisy  76.5 | gtcrn -0.2 [-0.7,+0.3] | dpdfnet2 +3.5 [+2.9,+4.0] | hc +3.2 [+2.7,+3.7] | mix50 +2.2 [+1.9,+2.5] | mix50hc +2.0 [+1.8,+2.3]
+coda_B_nat       noisy  76.1 | gtcrn -2.6 [-3.2,-2.0] | dpdfnet2 +1.4 [+0.7,+2.0] | hc +1.9 [+1.3,+2.5] | mix50 +2.3 [+2.0,+2.6] | mix50hc +2.1 [+1.9,+2.4]
+coda_C_multi     noisy  75.8 | gtcrn +1.0 [+0.6,+1.5] | dpdfnet2 +4.3 [+3.7,+5.0] | hc +4.6 [+4.0,+5.1] | mix50 +2.9 [+2.6,+3.2] | mix50hc +2.7 [+2.4,+3.0]
+coda_C_nat       noisy  75.8 | gtcrn -2.3 [-2.9,-1.8] | dpdfnet2 +0.9 [+0.3,+1.6] | hc +2.4 [+1.9,+3.0] | mix50 +2.4 [+2.0,+2.7] | mix50hc +2.3 [+2.0,+2.6]
+onset_B_multi    noisy  62.0 | gtcrn -1.5 [-2.2,-0.8] | dpdfnet2 +5.7 [+4.9,+6.4] | hc +4.6 [+3.9,+5.3] | mix50 +3.7 [+3.3,+4.1] | mix50hc +3.4 [+3.1,+3.8]
+onset_B_nat      noisy  60.8 | gtcrn -6.4 [-7.2,-5.7] | dpdfnet2 -0.5 [-1.2,+0.3] | hc +0.1 [-0.7,+1.0] | mix50 +3.3 [+2.9,+3.6] | mix50hc +3.2 [+2.8,+3.5]
+onset_C_multi    noisy  60.8 | gtcrn +0.3 [-0.4,+1.0] | dpdfnet2 +7.4 [+6.6,+8.3] | hc +6.3 [+5.6,+7.2] | mix50 +4.9 [+4.5,+5.4] | mix50hc +4.5 [+4.1,+4.9]
+onset_C_nat      noisy  60.1 | gtcrn -5.2 [-6.0,-4.4] | dpdfnet2 +0.8 [-0.0,+1.7] | hc +1.7 [+0.9,+2.5] | mix50 +3.9 [+3.5,+4.4] | mix50hc +3.9 [+3.6,+4.3]
+tone_A_nat       noisy  62.0 | gtcrn +4.5 [+3.7,+5.2] | dpdfnet2 +12.9 [+11.9,+13.8] | hc +13.4 [+12.5,+14.2] | mix50 +7.2 [+6.6,+7.8] | mix50hc +6.8 [+6.2,+7.3]
+tone_B_nat       noisy  62.8 | gtcrn -0.8 [-1.6,-0.1] | dpdfnet2 +4.8 [+3.7,+5.8] | hc +5.0 [+4.1,+5.8] | mix50 +5.5 [+5.0,+5.9] | mix50hc +4.5 [+4.0,+4.9]
+tone_C_nat       noisy  62.2 | gtcrn +2.9 [+2.1,+3.7] | dpdfnet2 +9.3 [+8.3,+10.2] | hc +9.6 [+8.8,+10.4] | mix50 +7.2 [+6.6,+7.7] | mix50hc +6.2 [+5.8,+6.7]
+vowel_B_multi    noisy  61.2 | gtcrn +0.7 [+0.1,+1.2] | dpdfnet2 +6.4 [+5.7,+7.1] | hc +4.4 [+3.7,+5.0] | mix50 +3.6 [+3.2,+3.9] | mix50hc +2.9 [+2.6,+3.2]
+vowel_B_nat      noisy  61.0 | gtcrn -2.0 [-2.7,-1.4] | dpdfnet2 +3.7 [+2.9,+4.4] | hc +2.1 [+1.3,+2.8] | mix50 +3.3 [+2.9,+3.6] | mix50hc +2.7 [+2.4,+3.0]
+vowel_C_multi    noisy  60.1 | gtcrn +1.6 [+1.0,+2.2] | dpdfnet2 +7.5 [+6.7,+8.2] | hc +5.6 [+4.8,+6.3] | mix50 +4.0 [+3.7,+4.4] | mix50hc +3.5 [+3.1,+3.8]
+vowel_C_nat      noisy  59.9 | gtcrn -1.5 [-2.2,-0.9] | dpdfnet2 +4.5 [+3.7,+5.3] | hc +3.0 [+2.2,+3.7] | mix50 +3.8 [+3.4,+4.2] | mix50hc +3.0 [+2.7,+3.4]
+
+######## M1: tone, variant C, trained without enhanced speech: DPDFNet2 minus noisy
+tone_C_nat     boundaries clean +9.3 [+8.3,+10.2] (M1, primary)
+   -> MET
+tone_C_nat     boundaries own   +9.2 [+8.2,+10.1] 
+tone_B_nat     boundaries clean +4.8 [+3.7,+5.8] 
+tone_B_nat     boundaries own   +4.9 [+3.9,+6.0] 
+tone_A_nat     boundaries clean +12.9 [+11.9,+13.8] 
+tone_A_nat     boundaries own   +13.2 [+12.3,+14.1] 
+tone_C_frozen  boundaries clean +11.9 [+10.9,+12.9] 
+tone_C_frozen  boundaries own   +11.9 [+11.0,+12.9] 
+  tone_C_nat babble 0 dB: noisy 52.4 | gtcrn -3.5 [-4.8,-2.2] | dpdfnet2 +10.0 [+8.4,+11.5] | hc +11.0 [+9.5,+12.4]
+  tone_C_nat babble 5 dB: noisy 63.7 | gtcrn +1.2 [+0.1,+2.3] | dpdfnet2 +9.3 [+7.9,+10.7] | hc +9.2 [+8.0,+10.4]
+  tone_C_nat env 0 dB: noisy 62.2 | gtcrn +8.6 [+7.3,+9.9] | dpdfnet2 +11.9 [+10.5,+13.2] | hc +11.3 [+10.0,+12.6]
+  tone_C_nat env 5 dB: noisy 70.4 | gtcrn +5.2 [+4.1,+6.4] | dpdfnet2 +6.0 [+4.6,+7.4] | hc +6.9 [+5.7,+8.2]
+
+######## M2: tone against segments. Share of the noise loss recovered = (enhanced - noisy)/(clean - noisy), %
+
+variant B, training nat
+  gtcrn     change, points: tone -0.8 [-1.6,-0.1] | onset -6.4 [-7.2,-5.7] | vowel -2.0 [-2.7,-1.4] | coda -2.6 [-3.2,-2.0]
+            share recovered: tone -5% [-10,-1] | onset -25% [-29,-22] | vowel -11% [-16,-8] | coda -19% [-24,-14]
+            tone minus: onset +20 [+14,+26] | vowel +6 [+1,+12] | coda +14 [+8,+19] 
+  dpdfnet2  change, points: tone +4.8 [+3.7,+5.8] | onset -0.5 [-1.2,+0.3] | vowel +3.7 [+2.9,+4.4] | coda +1.4 [+0.7,+2.0]
+            share recovered: tone 29% [23,34] | onset -2% [-5,1] | vowel 21% [17,25] | coda 10% [6,14]
+            tone minus: onset +31 [+24,+37] | vowel +8 [+1,+14] | coda +19 [+12,+25] (M2, primary)
+   -> MET
+  hc        change, points: tone +5.0 [+4.1,+5.8] | onset +0.1 [-0.7,+1.0] | vowel +2.1 [+1.3,+2.8] | coda +1.9 [+1.3,+2.5]
+            share recovered: tone 30% [25,35] | onset 1% [-3,4] | vowel 12% [7,16] | coda 14% [10,18]
+            tone minus: onset +29 [+24,+35] | vowel +18 [+12,+24] | coda +16 [+11,+22] 
+  mix50     change, points: tone +5.5 [+5.0,+5.9] | onset +3.3 [+2.9,+3.6] | vowel +3.3 [+2.9,+3.6] | coda +2.3 [+2.0,+2.6]
+            share recovered: tone 33% [30,36] | onset 13% [11,14] | vowel 18% [17,21] | coda 17% [15,19]
+            tone minus: onset +20 [+17,+23] | vowel +14 [+11,+18] | coda +16 [+13,+20] 
+  mix50hc   change, points: tone +4.5 [+4.0,+4.9] | onset +3.2 [+2.8,+3.5] | vowel +2.7 [+2.4,+3.0] | coda +2.1 [+1.9,+2.4]
+            share recovered: tone 27% [24,30] | onset 12% [11,14] | vowel 15% [13,17] | coda 16% [14,17]
+            tone minus: onset +14 [+12,+18] | vowel +12 [+9,+15] | coda +11 [+8,+14] 
+
+variant B, training multi
+  gtcrn     change, points: tone +1.4 [+0.8,+2.0] | onset -1.5 [-2.2,-0.8] | vowel +0.7 [+0.1,+1.2] | coda -0.2 [-0.7,+0.3]
+            share recovered: tone 9% [5,12] | onset -6% [-9,-3] | vowel 4% [1,7] | coda -1% [-5,2]
+            tone minus: onset +15 [+11,+19] | vowel +5 [+0,+9] | coda +10 [+5,+15] 
+  dpdfnet2  change, points: tone +8.7 [+7.7,+9.6] | onset +5.7 [+4.9,+6.4] | vowel +6.4 [+5.7,+7.1] | coda +3.5 [+2.9,+4.0]
+            share recovered: tone 53% [49,58] | onset 23% [21,26] | vowel 37% [34,41] | coda 26% [22,30]
+            tone minus: onset +30 [+26,+35] | vowel +16 [+12,+21] | coda +27 [+22,+33] 
+  hc        change, points: tone +5.4 [+4.7,+6.2] | onset +4.6 [+3.9,+5.3] | vowel +4.4 [+3.7,+5.0] | coda +3.2 [+2.7,+3.7]
+            share recovered: tone 34% [29,38] | onset 19% [16,21] | vowel 25% [22,29] | coda 24% [21,28]
+            tone minus: onset +15 [+10,+19] | vowel +8 [+3,+13] | coda +9 [+4,+14] 
+  mix50     change, points: tone +4.9 [+4.5,+5.4] | onset +3.7 [+3.3,+4.1] | vowel +3.6 [+3.2,+3.9] | coda +2.2 [+1.9,+2.5]
+            share recovered: tone 31% [28,34] | onset 15% [14,17] | vowel 21% [19,23] | coda 17% [14,19]
+            tone minus: onset +15 [+12,+18] | vowel +10 [+7,+13] | coda +14 [+11,+17] 
+  mix50hc   change, points: tone +3.8 [+3.4,+4.2] | onset +3.4 [+3.1,+3.8] | vowel +2.9 [+2.6,+3.2] | coda +2.0 [+1.8,+2.3]
+            share recovered: tone 23% [21,26] | onset 14% [13,16] | vowel 17% [15,19] | coda 15% [13,17]
+            tone minus: onset +9 [+7,+12] | vowel +6 [+3,+9] | coda +8 [+5,+11] 
+
+variant C, training nat
+  gtcrn     change, points: tone +2.9 [+2.1,+3.7] | onset -5.2 [-6.0,-4.4] | vowel -1.5 [-2.2,-0.9] | coda -2.3 [-2.9,-1.8]
+            share recovered: tone 16% [12,19] | onset -20% [-24,-17] | vowel -8% [-12,-5] | coda -18% [-23,-13]
+            tone minus: onset +36 [+31,+41] | vowel +24 [+18,+30] | coda +33 [+28,+39] 
+  dpdfnet2  change, points: tone +9.3 [+8.3,+10.2] | onset +0.8 [-0.0,+1.7] | vowel +4.5 [+3.7,+5.3] | coda +0.9 [+0.3,+1.6]
+            share recovered: tone 50% [46,54] | onset 3% [-0,6] | vowel 25% [21,28] | coda 7% [2,12]
+            tone minus: onset +47 [+42,+52] | vowel +25 [+20,+31] | coda +43 [+38,+49] 
+  hc        change, points: tone +9.6 [+8.8,+10.4] | onset +1.7 [+0.9,+2.5] | vowel +3.0 [+2.2,+3.7] | coda +2.4 [+1.9,+3.0]
+            share recovered: tone 52% [48,55] | onset 7% [4,9] | vowel 16% [12,20] | coda 18% [14,22]
+            tone minus: onset +45 [+41,+50] | vowel +36 [+31,+41] | coda +34 [+28,+39] 
+  mix50     change, points: tone +7.2 [+6.6,+7.7] | onset +3.9 [+3.5,+4.4] | vowel +3.8 [+3.4,+4.2] | coda +2.4 [+2.0,+2.7]
+            share recovered: tone 39% [36,41] | onset 15% [14,17] | vowel 21% [19,23] | coda 18% [15,20]
+            tone minus: onset +23 [+21,+26] | vowel +18 [+15,+21] | coda +21 [+18,+24] 
+  mix50hc   change, points: tone +6.2 [+5.8,+6.7] | onset +3.9 [+3.6,+4.3] | vowel +3.0 [+2.7,+3.4] | coda +2.3 [+2.0,+2.6]
+            share recovered: tone 34% [31,36] | onset 15% [14,17] | vowel 17% [15,19] | coda 17% [15,19]
+            tone minus: onset +18 [+16,+21] | vowel +17 [+14,+20] | coda +16 [+13,+20] 
+
+variant C, training multi
+  gtcrn     change, points: tone +5.5 [+4.7,+6.3] | onset +0.3 [-0.4,+1.0] | vowel +1.6 [+1.0,+2.2] | coda +1.0 [+0.6,+1.5]
+            share recovered: tone 28% [25,32] | onset 1% [-2,4] | vowel 9% [5,12] | coda 8% [4,11]
+            tone minus: onset +27 [+23,+31] | vowel +20 [+15,+24] | coda +21 [+16,+25] 
+  dpdfnet2  change, points: tone +11.9 [+10.9,+12.9] | onset +7.4 [+6.6,+8.3] | vowel +7.5 [+6.7,+8.2] | coda +4.3 [+3.7,+5.0]
+            share recovered: tone 61% [57,65] | onset 30% [27,32] | vowel 42% [38,45] | coda 32% [29,36]
+            tone minus: onset +31 [+27,+36] | vowel +19 [+15,+24] | coda +29 [+24,+33] 
+  hc        change, points: tone +10.2 [+9.4,+11.0] | onset +6.3 [+5.6,+7.2] | vowel +5.6 [+4.8,+6.3] | coda +4.6 [+4.0,+5.1]
+            share recovered: tone 53% [49,56] | onset 25% [23,28] | vowel 31% [28,34] | coda 34% [31,38]
+            tone minus: onset +27 [+22,+32] | vowel +22 [+17,+26] | coda +18 [+14,+23] 
+  mix50     change, points: tone +7.1 [+6.5,+7.6] | onset +4.9 [+4.5,+5.4] | vowel +4.0 [+3.7,+4.4] | coda +2.9 [+2.6,+3.2]
+            share recovered: tone 36% [34,39] | onset 20% [18,21] | vowel 22% [21,24] | coda 22% [20,24]
+            tone minus: onset +17 [+14,+19] | vowel +14 [+11,+17] | coda +15 [+12,+18] 
+  mix50hc   change, points: tone +6.4 [+5.9,+7.0] | onset +4.5 [+4.1,+4.9] | vowel +3.5 [+3.1,+3.8] | coda +2.7 [+2.4,+3.0]
+            share recovered: tone 33% [30,36] | onset 18% [17,19] | vowel 19% [17,21] | coda 20% [18,22]
+            tone minus: onset +15 [+12,+18] | vowel +14 [+10,+17] | coda +13 [+10,+16] 
+
+######## M3: dual view. Mean of the class probabilities from the noisy and from the enhanced clip, frozen classifiers, boundaries from the clip itself
+variant C, boundaries own: noisy 63.5 | dpdfnet2 alone 75.4, dual 75.1: -0.3 [-0.7,+0.1] | hc alone 73.9, dual 73.2: -0.7 [-1.1,-0.3] | gtcrn alone 68.8, dual 69.3: +0.5 [+0.1,+0.9] (M3, primary)
+   -> NOT MET
+      cond|babble|0 {'noisy': np.float64(53.4), 'alone': np.float64(65.6), 'dual': np.float64(65.5), 'diff': np.float64(-0.1), 'ci': (-0.9, 0.7)}
+      cond|babble|5 {'noisy': np.float64(66.8), 'alone': np.float64(75.3), 'dual': np.float64(75.2), 'diff': np.float64(-0.1), 'ci': (-0.7, 0.6)}
+      cond|env|0 {'noisy': np.float64(62.2), 'alone': np.float64(79.5), 'dual': np.float64(78.6), 'diff': np.float64(-1.0), 'ci': (-1.5, -0.4)}
+      cond|env|5 {'noisy': np.float64(71.5), 'alone': np.float64(81.4), 'dual': np.float64(81.2), 'diff': np.float64(-0.2), 'ci': (-0.8, 0.4)}
+variant C, boundaries clean: noisy 64.0 | dpdfnet2 alone 75.9, dual 75.3: -0.6 [-0.9,-0.2] | hc alone 74.2, dual 73.6: -0.6 [-0.9,-0.2] | gtcrn alone 69.5, dual 69.7: +0.2 [-0.2,+0.6] 
+variant A, boundaries own: noisy 63.1 | dpdfnet2 alone 77.0, dual 76.6: -0.4 [-0.7,-0.1] | hc alone 76.4, dual 75.6: -0.8 [-1.2,-0.5] | gtcrn alone 69.3, dual 69.7: +0.4 [-0.0,+0.7] 
+variant A, boundaries clean: noisy 63.4 | dpdfnet2 alone 77.4, dual 77.0: -0.4 [-0.8,-0.1] | hc alone 76.8, dual 75.7: -1.0 [-1.4,-0.7] | gtcrn alone 69.9, dual 69.9: +0.0 [-0.3,+0.4] 
+variant B, boundaries own: noisy 64.1 | dpdfnet2 alone 72.6, dual 72.6: -0.0 [-0.4,+0.4] | hc alone 69.4, dual 69.5: +0.1 [-0.3,+0.5] | gtcrn alone 65.1, dual 66.6: +1.6 [+1.2,+1.9] 
+variant B, boundaries clean: noisy 64.3 | dpdfnet2 alone 72.9, dual 72.8: -0.2 [-0.6,+0.3] | hc alone 69.7, dual 69.7: +0.0 [-0.3,+0.4] | gtcrn alone 65.7, dual 66.8: +1.1 [+0.8,+1.5] 
+development set, variant C (syllables with both versions: 17205 ) | noisy 76.5 | dpdfnet2 83.0 | dual view 84.0
+
+######## S1: tone accuracy by weight of the enhanced signal (DPDFNet2), boundaries from clean speech
+tone_C_frozen  {0: np.float64(64.0), 25: np.float64(67.5), 50: np.float64(71.1), 75: np.float64(74.4), 100: np.float64(75.9)}
+tone_A_frozen  {0: np.float64(63.4), 25: np.float64(67.2), 50: np.float64(71.1), 75: np.float64(74.9), 100: np.float64(77.4)}
+tone_B_frozen  {0: np.float64(64.3), 25: np.float64(66.7), 50: np.float64(69.2), 75: np.float64(71.4), 100: np.float64(72.9)}
+tone_C_nat     {0: np.float64(62.2), 25: np.float64(65.6), 50: np.float64(69.3), 75: np.float64(72.5), 100: np.float64(71.5)}
+tone_B_nat     {0: np.float64(62.8), 25: np.float64(65.5), 50: np.float64(68.3), 75: np.float64(70.6), 100: np.float64(67.6)}
+
+######## S3: STOI and wide-band PESQ of the HarmoChrono clips
+                   stoi         pesq      
+                   mean count   mean count
+cond                                      
+babble_0_hc       0.771   500  1.383   500
+babble_0_mix50hc  0.741   500  1.239   500
+babble_5_hc       0.871   500  1.781   500
+babble_5_mix50hc  0.842   500  1.513   500
+env_0_hc          0.867   500  1.944   500
+env_0_mix50hc     0.815   500  1.327   500
+env_5_hc          0.915   500  2.304   500
+env_5_mix50hc     0.884   500  1.600   500
+
+######## S4: reference syllables by what the recogniser does with them. Sentences whose word index could not be matched: []
+zipformer, gtcrn: right on noisy, wrong on enhanced, 1984 syllables | tone_C_frozen 51.4->52.2 (+0.8 [-1.9,+3.5]) | tone_B_nat 53.2->47.7 (-5.4 [-7.8,-3.0]) | onset_B_nat 44.4->29.4 (-15.0 [-17.9,-12.2]) | vowel_B_nat 47.2->36.1 (-11.0 [-13.7,-8.4]) | coda_B_nat 63.6->54.6 (-9.0 [-11.1,-6.9])
+zipformer, gtcrn: wrong on noisy, right on enhanced, 232 syllables | tone_C_frozen 55.6->64.2 (+8.6 [+2.4,+14.6]) | tone_B_nat 59.9->56.5 (-3.4 [-9.0,+1.9]) | onset_B_nat 47.0->41.8 (-5.2 [-11.2,+0.8]) | vowel_B_nat 46.6->45.3 (-1.3 [-7.5,+4.5]) | coda_B_nat 66.8->65.9 (-0.9 [-7.1,+5.2])
+zipformer, dpdfnet2: right on noisy, wrong on enhanced, 1483 syllables | tone_C_frozen 53.6->59.5 (+5.9 [+2.8,+9.0]) | tone_B_nat 55.4->52.0 (-3.4 [-6.5,-0.4]) | onset_B_nat 42.5->30.5 (-11.9 [-14.8,-8.9]) | vowel_B_nat 46.5->39.9 (-6.6 [-9.4,-3.8]) | coda_B_nat 66.1->59.3 (-6.8 [-9.6,-4.0])
+zipformer, dpdfnet2: wrong on noisy, right on enhanced, 457 syllables | tone_C_frozen 52.5->72.0 (+19.5 [+14.0,+24.6]) | tone_B_nat 54.0->67.2 (+13.1 [+8.4,+17.9]) | onset_B_nat 40.7->47.9 (+7.2 [+2.0,+12.6]) | vowel_B_nat 46.8->52.5 (+5.7 [+0.8,+10.4]) | coda_B_nat 62.4->67.8 (+5.5 [+1.0,+10.0])
+zipformer, hc: right on noisy, wrong on enhanced, 1073 syllables | tone_C_frozen 51.0->60.0 (+9.0 [+5.9,+12.3]) | tone_B_nat 52.0->56.9 (+4.9 [+1.6,+8.3]) | onset_B_nat 40.8->32.7 (-8.1 [-11.5,-4.7]) | vowel_B_nat 44.8->40.5 (-4.3 [-7.5,-1.2]) | coda_B_nat 63.7->63.7 (-0.1 [-3.1,+3.0])
+zipformer, hc: wrong on noisy, right on enhanced, 422 syllables | tone_C_frozen 55.2->66.1 (+10.9 [+5.7,+16.0]) | tone_B_nat 55.5->60.7 (+5.2 [+0.6,+9.7]) | onset_B_nat 43.1->45.5 (+2.4 [-2.4,+7.1]) | vowel_B_nat 43.4->45.7 (+2.4 [-1.5,+6.4]) | coda_B_nat 60.4->67.5 (+7.1 [+2.8,+11.5])
+PhoWhisper fp16, gtcrn: right on noisy, wrong on enhanced, 3404 syllables | tone_C_frozen 55.8->57.4 (+1.7 [-0.2,+3.5]) | tone_B_nat 56.8->51.4 (-5.4 [-7.1,-3.7]) | onset_B_nat 49.1->34.6 (-14.5 [-16.5,-12.4]) | vowel_B_nat 51.2->43.6 (-7.6 [-9.9,-5.4]) | coda_B_nat 68.9->61.0 (-7.8 [-9.4,-6.3])
+PhoWhisper fp16, gtcrn: wrong on noisy, right on enhanced, 689 syllables | tone_C_frozen 57.8->64.6 (+6.8 [+2.8,+10.7]) | tone_B_nat 57.5->56.3 (-1.2 [-4.6,+2.3]) | onset_B_nat 47.0->46.3 (-0.7 [-4.9,+3.4]) | vowel_B_nat 52.2->51.5 (-0.7 [-4.8,+3.1]) | coda_B_nat 65.3->66.0 (+0.7 [-2.8,+4.5])
+PhoWhisper fp16, dpdfnet2: right on noisy, wrong on enhanced, 2549 syllables | tone_C_frozen 54.7->64.6 (+9.8 [+7.1,+12.6]) | tone_B_nat 56.0->56.2 (+0.2 [-2.3,+2.6]) | onset_B_nat 47.5->35.8 (-11.7 [-14.0,-9.3]) | vowel_B_nat 49.2->45.3 (-3.8 [-6.1,-1.6]) | coda_B_nat 69.0->62.7 (-6.4 [-8.6,-4.1])
+PhoWhisper fp16, dpdfnet2: wrong on noisy, right on enhanced, 1087 syllables | tone_C_frozen 52.2->69.4 (+17.2 [+13.6,+20.8]) | tone_B_nat 52.3->61.6 (+9.4 [+6.1,+12.9]) | onset_B_nat 47.6->50.5 (+2.9 [-0.7,+6.6]) | vowel_B_nat 47.4->57.4 (+10.0 [+6.8,+13.1]) | coda_B_nat 63.4->69.4 (+6.0 [+3.0,+9.1])
+PhoWhisper fp16, hc: right on noisy, wrong on enhanced, 2023 syllables | tone_C_frozen 54.3->63.3 (+9.0 [+6.4,+11.6]) | tone_B_nat 53.4->59.5 (+6.1 [+3.9,+8.5]) | onset_B_nat 45.2->39.3 (-5.9 [-8.1,-3.6]) | vowel_B_nat 48.4->45.7 (-2.8 [-5.4,-0.2]) | coda_B_nat 67.5->65.4 (-2.0 [-4.0,+0.0])
+PhoWhisper fp16, hc: wrong on noisy, right on enhanced, 1072 syllables | tone_C_frozen 55.8->68.5 (+12.7 [+9.6,+16.0]) | tone_B_nat 56.6->62.8 (+6.2 [+3.0,+9.3]) | onset_B_nat 47.7->50.3 (+2.6 [-0.9,+6.1]) | vowel_B_nat 48.5->54.7 (+6.2 [+2.9,+9.3]) | coda_B_nat 63.0->68.8 (+5.9 [+2.8,+9.0])
+Whisper-large-v3, gtcrn: right on noisy, wrong on enhanced, 3858 syllables | tone_C_frozen 56.0->58.6 (+2.5 [+0.4,+4.6]) | tone_B_nat 57.0->53.5 (-3.5 [-5.4,-1.6]) | onset_B_nat 50.4->36.2 (-14.2 [-16.2,-12.2]) | vowel_B_nat 53.0->45.6 (-7.4 [-9.5,-5.2]) | coda_B_nat 69.3->62.1 (-7.2 [-8.8,-5.5])
+Whisper-large-v3, gtcrn: wrong on noisy, right on enhanced, 586 syllables | tone_C_frozen 57.2->66.2 (+9.0 [+5.0,+13.2]) | tone_B_nat 57.7->58.2 (+0.5 [-3.6,+4.3]) | onset_B_nat 50.2->48.0 (-2.2 [-6.8,+3.0]) | vowel_B_nat 57.0->56.3 (-0.7 [-4.8,+3.3]) | coda_B_nat 70.0->67.6 (-2.4 [-6.5,+1.6])
+Whisper-large-v3, dpdfnet2: right on noisy, wrong on enhanced, 2568 syllables | tone_C_frozen 58.1->65.7 (+7.6 [+5.2,+10.1]) | tone_B_nat 57.5->58.3 (+0.8 [-1.6,+3.3]) | onset_B_nat 47.9->35.7 (-12.2 [-14.4,-9.9]) | vowel_B_nat 49.2->46.3 (-2.9 [-5.1,-0.8]) | coda_B_nat 69.0->64.4 (-4.6 [-6.7,-2.5])
+Whisper-large-v3, dpdfnet2: wrong on noisy, right on enhanced, 1029 syllables | tone_C_frozen 53.6->73.2 (+19.5 [+16.1,+22.9]) | tone_B_nat 54.6->64.7 (+10.1 [+6.7,+13.5]) | onset_B_nat 49.3->55.0 (+5.7 [+2.3,+9.3]) | vowel_B_nat 51.4->59.2 (+7.8 [+4.3,+11.3]) | coda_B_nat 67.5->72.9 (+5.3 [+2.0,+8.6])
+Whisper-large-v3, hc: right on noisy, wrong on enhanced, 1967 syllables | tone_C_frozen 54.7->65.0 (+10.3 [+7.8,+12.8]) | tone_B_nat 54.0->59.6 (+5.6 [+3.3,+7.8]) | onset_B_nat 46.6->39.2 (-7.3 [-9.8,-4.9]) | vowel_B_nat 48.2->47.2 (-1.0 [-3.5,+1.6]) | coda_B_nat 69.8->70.4 (+0.7 [-1.5,+2.8])
+Whisper-large-v3, hc: wrong on noisy, right on enhanced, 873 syllables | tone_C_frozen 56.0->68.4 (+12.4 [+8.5,+16.1]) | tone_B_nat 56.7->64.9 (+8.2 [+4.5,+11.8]) | onset_B_nat 47.7->51.1 (+3.4 [+0.0,+6.9]) | vowel_B_nat 51.9->56.0 (+4.1 [+0.7,+7.5]) | coda_B_nat 67.0->70.2 (+3.2 [-0.1,+6.6])
