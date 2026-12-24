@@ -1,10 +1,13 @@
 # Tests J1-J4 of docs/protocol_mechanism.md (amendments 3, 6 and 7): joint training of a mixing gate and the recogniser, one or several training runs.
-# usage: joint_ana.py <repo root> <folder of run 0[,folder of run 1,...]> [out folder]       (folders with the unpacked joint_results.zip of a run)
+# usage: joint_ana.py <repo root> <folder of run 0[,folder of run 1,...]> [out folder]
+#   a folder is either the unpacked joint_results.zip of a run or what the repository keeps of it: code/joint_ana.py . results/mechanism/joint/run0,results/mechanism/joint/run1,results/mechanism/joint/run2
 # Several runs: errors of each sentence are averaged over the runs. "below zero" / "above zero" need an interval without zero and the same sign in every run.
 import sys,os,json,glob; RR=sys.argv[1]; RUNS_=sys.argv[2].split(','); OUT=sys.argv[3] if len(sys.argv)>3 else RR+'/results/mechanism'; SD=os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0,SD); sys.argv=['x',RR]
 exec(open(SD+'/paper_asr.py',encoding='utf-8').read().split("if __name__=='__main__':")[0])          # one(): errors of one transcript, same alignment as in the paper
 from concurrent.futures import ProcessPoolExecutor
 import gzip
+fl=lambda d_,stem,ext:sorted(glob.glob(f'{d_}/{stem}_[0-9]*.{ext}'))+sorted(glob.glob(f'{d_}/{stem}.{ext}*'))          # the parts found in an unpacked joint_results.zip, or the single file kept in the repository
+rz=lambda f:{(r:=json.loads(l))['k']:r['hyp'] for l in (gzip.open(f,'rt',encoding='utf-8') if f.endswith('.gz') else open(f,encoding='utf-8')) if l.strip()}
 REL=dict(zip='zipformer',pho='PhoWhisper fp16',large='Whisper-large-v3'); GATES=('jgate','jtone','jfull'); COND=[(n,s) for n in('babble','env') for s in(0,5)]; ZK='zip again'      # ZK: Zipformer transcripts of the known signals made on Kaggle (amendment 4)
 def main():
     log=open(OUT+'/joint_stats.txt','w',encoding='utf-8')
@@ -15,10 +18,10 @@ def main():
         N={}
         for k,a in REL.items():
             for g in GATES:
-                for f in glob.glob(f'{K}/{k}_{g}_*.jsonl'): N.setdefault(a,{}).update(rd(f))
+                for f in fl(K,f'{k}_{g}','jsonl'): N.setdefault(a,{}).update(rz(f))
         for g in('ftn','fte','jfull'):
-            for f in glob.glob(f'{K}/own_{g}_*.jsonl'): N.setdefault('own '+g,{}).update(rd(f))
-        c0=rd(K+'/chk_0.jsonl'); same=sum(cl(h)==cl(S['PhoWhisper fp16'][k]) for k,h in c0.items()); say(f'run {r}: transcripts',{a:len(h) for a,h in N.items()},'| 50% mix transcribed again, same transcript',same,'of',len(c0))
+            for f in fl(K,f'own_{g}','jsonl'): N.setdefault('own '+g,{}).update(rz(f))
+        c0={}; [c0.update(rz(f)) for f in fl(K,'chk','jsonl')]; assert c0,K; same=sum(cl(h)==cl(S['PhoWhisper fp16'][k]) for k,h in c0.items()); say(f'run {r}: transcripts',{a:len(h) for a,h in N.items()},'| 50% mix transcribed again, same transcript',same,'of',len(c0))
         for g in GATES+('ftn','fte'):
             f=f'{K}/log_{g}.json'
             if os.path.exists(f): l=json.load(open(f)); assert l.get('seed',0)==r,(f,l.get('seed')); dev[f'{r} {g}']=l['dev']; say(f'   {g}: updates',len(l['loss']),'| development loss',{u:{a:{x:round(y,3) for x,y in b.items()} for a,b in v.items()} for u,v in l['dev'].items()})
@@ -36,7 +39,7 @@ def main():
         for p in('noisy','mix50','mix75','dpdfnet2'): TN[-1,v,p]=ct(o,m['row'][:,0].astype(int),(mp==p)&nz)
         for r,K in enumerate(RUNS_):
             for g in GATES:
-                Z=[np.load(f) for f in sorted(glob.glob(f'{K}/tone_{g}_*.npz'))]
+                Z=[np.load(f) for f in fl(K,f'tone_{g}','npz')]
                 if Z: ok=np.concatenate([z['pred'][:,k]==z['ref'] for z in Z]); i=np.concatenate([z['i'] for z in Z]).astype(int); assert len(ok)==TN[-1,v,'noisy'][1].sum(),(r,g,len(ok)); TN[r,v,g]=ct(ok,i,slice(None))
     B=np.random.default_rng(0).integers(500,size=(5000,500)); viv=(pd.read_csv(RR+'/results/list_500.csv').corpus=='vivos').values; w=lambda t:100*t[0].sum()/t[1].sum(); bs=lambda t:100*t[0][B].sum(1)/t[1][B].sum(1); dif=lambda x,y:dict(diff=float(w(x)-w(y)),ci=[float(np.percentile(bs(x)-bs(y),q)) for q in(2.5,97.5)])
     def stat(runs):
@@ -77,8 +80,10 @@ def main():
     for g in GATES:
         H=[]
         for K in RUNS_:
-            f=f'{K}/share_{g}.json'
-            if os.path.exists(f): s=json.load(open(f)); q=np.array([x[1] for x in s]); c=np.array([x[0].split('|')[1] for x in s]); H.append((q.mean(0),{str(k):float(q[c==k].mean()) for k in sorted(set(c))}))
+            f=f'{K}/share_{g}.json'; f2=f'{K}/share_{g}.npz'; q=None          # share of the enhanced signal per clip and mel band: as written by the notebook, or as kept in the repository
+            if os.path.exists(f): s=json.load(open(f)); q=np.array([x[1] for x in s]); c=np.array([x[0].split('|')[1] for x in s])
+            elif os.path.exists(f2): z=np.load(f2); q=z['q'].astype(float); c=np.array([str(x).split('|')[1] for x in z['k']])
+            if q is not None: H.append((q.mean(0),{str(k):float(q[c==k].mean()) for k in sorted(set(c))}))
         if H: q=np.mean([h[0] for h in H],0); J['share '+g]=dict(mean=float(q.mean()),runs=[float(h[0].mean()) for h in H],bands=q.round(3).tolist(),cond={k:float(np.mean([h[1][k] for h in H])) for k in H[0][1]}); say(f'{g}: mean share of the enhanced signal {q.mean():.2f}, runs',[round(x,2) for x in J["share "+g]['runs']],'| by condition',{k:round(v,2) for k,v in J["share "+g]['cond'].items()},'| by band (low to high, 8 groups)',[round(float(x),2) for x in q.reshape(8,10).mean(1)])
     json.dump(J,open(OUT+'/joint_stats.json','w',encoding='utf-8'),indent=0,ensure_ascii=False,default=float); log.close()
 if __name__=='__main__': main()
