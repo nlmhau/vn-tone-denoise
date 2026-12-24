@@ -53,7 +53,25 @@ The second control swaps the tone label for a segment label and keeps everything
 
 \textbf{The same words.} The contrast holds within single words. Fig.~\ref{fig:example} shows one of them. Consider the 2,549 syllables that PhoWhisper gets right from the noisy signal and wrong after DPDFNet2. In exactly these syllables, the accuracy of the tone classifier (C, multi) rises by 9.8 points (7.1 to 12.6) and that of the onset probe (B, natural) falls by 11.7 (9.3 to 14.0). Zipformer ($+5.9$ and $-11.9$) and Whisper-large-v3 ($+7.6$ and $-12.2$) show the same split. These words were selected because recognition got worse, so a fall in onset accuracy is no surprise. The rise in tone accuracy is.
 
-%%M4%%
+\subsection{Inside the recognisers}
+\label{sec:inside}
+\begin{table}[t]
+\centering
+\caption{Linear probes on the final encoder layer of the recognisers: accuracy (\%) on noisy speech and change in points after DPDFNet2 (DP), four noise conditions pooled. In parentheses: the 95\% interval includes zero.}
+\label{tab:probes}
+\footnotesize
+\input{tables/tab_probes_en}
+\end{table}
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{figs/fig_layers_en.pdf}
+\caption{Change after DPDFNet2 in the accuracy of linear probes, by depth of the encoder. Bands: 95\% intervals.}
+\label{fig:layers}
+\end{figure}
+
+Do the recognisers also hear clearer tones? Table~\ref{tab:probes} says no. In their final encoder layer, tone accuracy on noisy speech is already 87 to 88\%, far above the 64\% of our classifier, and enhancement does not raise it. It falls slightly in Zipformer ($-1.1$ points, $-1.5$ to $-0.7$) and in Whisper-large-v3 ($-1.2$, $-1.7$ to $-0.7$), and does not change in PhoWhisper ($-0.3$, $-0.7$ to $+0.2$). By the rule that we had fixed in advance, this limits our first finding. Enhancement makes tone clearer for a listener that works on acoustic features. It does not make tone clearer for the recognisers. Consonants and vowels lose as much as tone or more, and the onset loses most, in all nine pairs of enhancer and recogniser.
+
+Fig.~\ref{fig:layers} shows where the gain goes. At the input of the encoder and in its first layers, DPDFNet2 still helps tone, by up to 3.8 points. Further in, the recogniser learns to hear tone through the noise. In PhoWhisper, tone accuracy on noisy speech climbs from 59\% at the input to 87\% at the output. The help of the enhancer is then no longer needed, but the damage to the onset, which shows from the second layer on, remains. One caution: encoder states also carry context, so the probes show what the recogniser knows about a syllable, not what is audible in it.
 
 \subsection{Which signal should a system use?}
 \begin{figure}[t]

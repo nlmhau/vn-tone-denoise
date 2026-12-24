@@ -50,3 +50,14 @@ def fig3():
     f.savefig(f'{OUT}/fig_example_{LG}.pdf',bbox_inches='tight',pad_inches=.02,dpi=300); plt.close(f)
 if os.path.exists(ROOT+'/results/paper/example.npz'): fig3()
 if os.path.exists(ROOT+'/results/mechanism/mech_stats.json'): fig2()
+def fig4():
+    # DPDFNet2 minus noisy in accuracy of linear probes, by depth of the encoder
+    E=json.load(open(ROOT+'/results/mechanism/enc_stats.json')); f,A=plt.subplots(1,2,figsize=(3.5,1.6),sharey=True,gridspec_kw=dict(wspace=.06)); N=dict(tone=(COL['tone'],'D',L('Tone','Thanh')),coda=('#008a17','^',L('Coda','Âm cuối')),vowel=('#f2a600','s',L('Vowel','Nguyên âm')),onset=('#6a4ce2','o',L('Onset','Âm đầu')))
+    for a,(m,t) in zip(A,(('pho','PhoWhisper-small'),('large','Whisper-large-v3'))):
+        X=sorted(int(k.split('|')[1]) for k in E if k.startswith(m+'|') and k.endswith('|nat|tone')); a.axhline(0,color=MUTE,lw=.8,ls=(0,(6,4)),zorder=1); a.grid(axis='y',color=GRID,lw=.5,zorder=0); a.set_axisbelow(True)
+        for q,(c,mk,n) in N.items(): r=[E[f'{m}|{x}|nat|{q}']['dpdfnet2'] for x in X]; a.fill_between(X,[v['ci'][0] for v in r],[v['ci'][1] for v in r],color=c,alpha=.13,lw=0,zorder=2); a.plot(X,[v['diff'] for v in r],color=c,lw=1.5,marker=mk,ms=4,mec='white',mew=.5,zorder=4 if q=='tone' else 3,label=n)
+        a.set_xticks(X[::2] if m=='pho' else X); a.set_title(t,fontsize=7.6,loc='left',pad=4,weight='bold'); a.set_ylim(-6.6,4.9); a.set_yticks([-6,-4,-2,0,2,4]); a.tick_params(labelsize=7)
+        for z in('top','right','left'): a.spines[z].set_visible(False)
+    A[0].set_yticklabels(['−6','−4','−2','0','+2','+4']); A[0].set_ylabel(L('Change (points)','Thay đổi (điểm)'),fontsize=7.6); f.supxlabel(L('Encoder layer (0 = input to the first layer)','Lớp của bộ mã hóa (0 = đầu vào của lớp thứ nhất)'),fontsize=7.6,y=-.07); f.legend(*A[0].get_legend_handles_labels(),loc='lower center',ncol=4,frameon=False,fontsize=7.2,handlelength=1.8,columnspacing=1.4,borderpad=0,bbox_to_anchor=(.51,.985))
+    f.savefig(f'{OUT}/fig_layers_{LG}.pdf',bbox_inches='tight',pad_inches=.02); plt.close(f)
+if os.path.exists(ROOT+'/results/mechanism/enc_stats.json'): fig4()
