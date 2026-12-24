@@ -116,3 +116,12 @@ Chi tiết và bảng: `04_harmochrono.md`. Trên 500 câu, HarmoChrono làm WER
 - Nghịch lý "thanh rõ hơn nhưng ASR kém hơn" giờ đúng với **ba** mô hình khử nhiễu × **ba** ASR.
 - Gộp 4 điều kiện nhiễu, cách trộn 50% giúp ở mọi tổ hợp đã đo, trừ DPDFNet2 với Whisper-large-v3 (−0,7; −2,1 đến +0,7). Mức giúp nhỏ: 0,5 đến 1,7 điểm WER.
 - Trộn 50% là đánh đổi: thanh điệu chỉ được khoảng 60% mức tăng của tín hiệu khử nhiễu hoàn toàn (C: 7,1 so với 11,9; 6,4 so với 10,2).
+
+## 9. Phân tích bổ sung khi viết bài [C: thăm dò, trừ khi ghi khác]
+Nguồn: `results/paper/asr_stats.json`, `tone_stats.json`, `speaker_stats.json`; mã `code/paper_asr.py`, `paper_tone.py`, `paper_speaker.py`. Gộp 4 điều kiện nhiễu, khoảng tin cậy 95%.
+
+- **ASR mất từ, không phải mất thanh.** Âm tiết *chỉ* sai thanh rất ít: 0,3 đến 1,0 trên 100 từ, và khử nhiễu làm con số này đổi không quá 0,13 (8 trong 9 cặp có khoảng tin cậy chứa 0; ngoại lệ PhoWhisper với GTCRN: +0,13; 0,01 đến 0,24). Phần lỗi tăng thêm là âm tiết sai phụ âm hoặc nguyên âm: +1,1 đến +7,3 trên 100 từ; 34 đến 64% trong số đó sai cả thanh.
+- **Cả sáu thanh đều được lợi** với cả ba mô hình khử nhiễu (18/18 khoảng tin cậy trên 0, biến thể C). Thanh ngã khó nhất: nhận ra 52% trên giọng sạch, 27% trong nhiễu, 38% sau DPDFNet2; khoảng 26% bị nhận thành hỏi trong cả ba trường hợp.
+- **Gộp hỏi và ngã thành một lớp** không đổi mức tăng: GTCRN +5,6; DPDFNet2 +12,1; HarmoChrono +10,7.
+- **Lấy mẫu lại theo người nói** (19 người của VIVOS): cả 9 khoảng tin cậy của WER và cả 3 của thanh điệu vẫn trên 0.
+- **Riêng điều kiện nhiều người nói** (không trùng dữ liệu huấn luyện của HarmoChrono và PhoWhisper): cả 12 khoảng tin cậy vẫn cùng chiều.
