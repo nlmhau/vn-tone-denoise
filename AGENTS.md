@@ -11,7 +11,7 @@ Bài đã viết: *Clearer Tones, Worse Transcripts: What Neural Speech Enhancem
 1. `docs/STATUS.md`: việc gì đã xong, việc gì đang dở. **Đây là nguồn đúng nhất về trạng thái.**
 2. `docs/01_context.md`: đề tài hình thành ra sao, đã quyết định gì, bỏ gì và vì sao.
 3. `docs/02_findings.md`: mọi con số, kèm mức độ chắc chắn.
-4. `docs/protocol_500.md` và `docs/protocol_mechanism.md` (kèm bảy bổ sung): thiết kế đã chốt trước khi chạy thí nghiệm.
+4. `docs/protocol_500.md`, `docs/protocol_mechanism.md` (kèm tám bổ sung) và `docs/protocol_replication.md`: thiết kế đã chốt trước khi chạy thí nghiệm.
 5. `docs/03_next_steps.md`: các giai đoạn tiếp theo và tiêu chí hoàn thành.
 6. `paper/README.md`: bài báo (bản tiếng Anh và tiếng Việt) và cách dựng lại.
 
@@ -74,6 +74,8 @@ Mọi script trong `code/` nhận thư mục dữ liệu làm tham số đầu, 
 | `kaggle/enc_body.py`, `kaggle/kbuild_enc.py`, `enc_ana.py` | Phép thử M4 (bổ sung 1): bộ dò tuyến tính đọc thanh và âm đoạn từ trạng thái bộ mã hóa của ba ASR |
 | `kaggle/fill_body.py`, `kaggle/kbuild_fill.py`, `fill_ana.py` | Phép thử M5 (bổ sung 2): cộng nhiễu của câu khác vào tín hiệu đã khử nhiễu |
 | `kaggle/joint_body.py`, `kaggle/kbuild_joint.py`, `joint_ana.py` | Huấn luyện chung (bổ sung 3, 6 và 7, J1 đến J4): cổng trộn học qua PhoWhisper, PhoWhisper tinh chỉnh trên tiếng nói nhiễu hoặc đã khử nhiễu. Chạy hai bước: các notebook CPU với `VT_STAGE=mix` tạo đoạn huấn luyện, rồi notebook GPU dùng output của chúng |
+| `two_ana.py` | Bổ sung 8 (J5, J6): hệ nhận dạng hai luồng, đọc cả tín hiệu nhiễu và tín hiệu đã khử nhiễu (hợp nhất sớm `dual`, hợp nhất muộn `late`). Huấn luyện bằng chính `kaggle/joint_body.py` với `VT_ARMS='dual;late'`, mỗi hạt giống một notebook |
+| `kaggle/rep_body.py`, `kaggle/kbuild_rep.py`, `rep_ana.py` | Lặp lại H1 đến H3 (`docs/protocol_replication.md`): ViMD thêm nhiễu theo ba vùng miền, và các bản ghi có SNR ước lượng thấp không thêm nhiễu (ViMD, FLEURS). Chạy hai bước: notebook CPU chọn bản ghi, trộn, khử nhiễu, căn chỉnh, chấm thanh và Zipformer; notebook GPU với `VT_STAGE=gpu` chép lời bằng PhoWhisper (và Whisper-large-v3 nếu `VT_LARGE=1`) |
 | `kaggle/large75_body.py`, `kaggle/kbuild_large75.py`, `large75_ana.py` | Bổ sung 4: bản trộn 25% và 75% với Whisper-large-v3; chép lại bằng Zipformer trên CPU khác |
 | `kaggle/split_body.py`, `kaggle/kbuild_split.py`, `split_ana.py` | Bổ sung 5 (phép thử M6): tách bản trộn 75% thành phần tiếng nói trả lại và phần nhiễu trả lại |
 | `paper_asr.py`, `paper_tone.py` | Thống kê dùng trong bài: WER và lỗi theo phần âm tiết; độ đúng thanh, tỷ lệ nhận ra từng thanh |
