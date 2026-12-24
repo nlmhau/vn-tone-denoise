@@ -104,8 +104,10 @@ def ids(K):
     I=[tok(R[k]["t"]+".").input_ids for k in K]; n=max(map(len,I)); X=torch.full((len(I),n),tok.eos_token_id); Y=torch.full((len(I),n),-100)
     for j,q in enumerate(I): X[j,:len(q)]=torch.tensor(q); Y[j,4:len(q)]=torch.tensor(q[4:])
     return X[:,:-1].to(dev),Y[:,1:].to(dev)
-def ce(m,f,K):                                                   # summed cross-entropy and number of tokens
-    x,y=ids(K); o=m(input_features=f,decoder_input_ids=x,use_cache=False).logits; return F.cross_entropy(o.float().transpose(1,2),y,ignore_index=-100,reduction="sum"),int((y>=0).sum())
+def mem2(m,f,SE):                                                # late fusion (amendment 8): both spectrograms through the encoder, a learned vector per stream, one sequence after the other
+    n=len(f); h_=f.shape[1]//2; h=m.model.encoder(torch.cat([f[:,:h_],f[:,h_:]])).last_hidden_state; return torch.cat([h[:n]+SE[0].to(h.dtype),h[n:]+SE[1].to(h.dtype)],1)
+def ce(m,f,K,SE=None):                                           # summed cross-entropy and number of tokens
+    x,y=ids(K); o=(m(input_features=f,decoder_input_ids=x,use_cache=False) if SE is None else m(encoder_outputs=(mem2(m,f,SE),),decoder_input_ids=x,use_cache=False)).logits; return F.cross_entropy(o.float().transpose(1,2),y,ignore_index=-100,reduction="sum"),int((y>=0).sum())
 # ---- tone loss: the log-mel tone classifier trained without enhanced speech, on the output waveform
 z=torch.load(C["NAT"],map_location="cpu",weights_only=False); TN=Net(z["cin"],z["width"],6); TN.load_state_dict(z["state"]); TN=TN.to(dev).eval().requires_grad_(False); M40=torch.from_numpy(c.melfb()).to(dev); HN=torch.from_numpy(np.hanning(400).astype("float32")).to(dev); H=40
 def tone_loss(w,K):
@@ -124,6 +126,39 @@ def decode(m,pr,D,f):
     for a in range(0,len(K),24):
         b=K[a:a+24]; x=pr.feature_extractor([D[q].astype("float32")/32768 for q in b],sampling_rate=16000,return_tensors="pt").input_features.to(dev,dt)
         with torch.no_grad(): r=m.generate(x,language="vi",task="transcribe",num_beams=1,do_sample=False,max_new_tokens=225)
+        o+=[json.dumps({"k":q,"hyp":h},ensure_ascii=False) for q,h in zip(b,pr.batch_decode(r,skip_special_tokens=True))]
+    open(f"{FT}/{f}.jsonl","w",encoding="utf-8").write(chr(10).join(o)+chr(10))
+PRE4=tok("a").input_ids[:4]; GMODE=[None]; GEN=[True]
+def greedy(m,mem,cache=True):                                    # greedy decoding as in generate(num_beams=1): the four prefix tokens, the suppressed tokens, stop at the end token. The decoder may read any encoder sequence
+    gc=m.generation_config; sup=list(getattr(gc,"suppress_tokens",None) or getattr(m.config,"suppress_tokens",None) or []); bsp=list(getattr(gc,"begin_suppress_tokens",None) or getattr(m.config,"begin_suppress_tokens",None) or []); eos=tok.eos_token_id; n=len(mem); I=torch.tensor([PRE4]*n,device=dev); done=torch.zeros(n,dtype=torch.bool,device=dev); pk=None
+    for t in range(225):
+        o=m.model.decoder(input_ids=I if pk is None else I[:,-1:],encoder_hidden_states=mem,past_key_values=pk,use_cache=cache); pk=o.past_key_values if cache else None; lg=m.proj_out(o.last_hidden_state[:,-1]).float()
+        if sup: lg[:,sup]=-1e9
+        if t==0 and bsp: lg[:,bsp]=-1e9
+        nx=lg.argmax(-1).masked_fill(done,eos); I=torch.cat([I,nx[:,None]],1); done|=nx==eos
+        if bool(done.all()): break
+    return I[:,4:]
+def check_greedy():                                              # amendment 8: the own decoder must give the transcripts of the library routine (released model, one stream, the 200 clips of the machine check)
+    D=test(0,["mix50"]); K=sorted(D,key=lambda q:len(D[q])); R1=[]; R2={True:[],False:[]}; m=released()
+    for a in range(0,len(K),24):
+        b=K[a:a+24]; x=p.feature_extractor([D[q].astype("float32")/32768 for q in b],sampling_rate=16000,return_tensors="pt").input_features.to(dev,dt)
+        with torch.no_grad():
+            R1+=p.batch_decode(m.generate(x,language="vi",task="transcribe",num_beams=1,do_sample=False,max_new_tokens=225),skip_special_tokens=True); h=m.model.encoder(x).last_hidden_state
+            for c_ in(True,False):
+                try: R2[c_]+=p.batch_decode(greedy(m,h,c_),skip_special_tokens=True)
+                except Exception as e: R2[c_]+=[None]*len(b); say("own decoder","with" if c_ else "without","cache failed:",repr(e)[:160]) if a==0 else None
+    for c_ in(True,False):
+        n=sum(u==v for u,v in zip(R1,R2[c_])); say("own greedy decoder","with" if c_ else "without","cache: same transcript as the library routine on",n,"of",len(R1),"clips")
+        if n>=len(R1)-2 and GMODE[0] is None: GMODE[0]=c_
+def decode2(m,pr,D,f,arm,SE):                                    # D: key -> the two signals of a clip
+    K=sorted(D,key=lambda q:len(D[q][0])); o=[]
+    for a in range(0,len(K),24):
+        b=K[a:a+24]; x=torch.cat([pr.feature_extractor([D[q][s].astype("float32")/32768 for q in b],sampling_rate=16000,return_tensors="pt").input_features for s in(0,1)],1).to(dev,dt); r=None
+        with torch.no_grad():
+            if arm=="dual" and GEN[0]:
+                try: r=m.generate(x,language="vi",task="transcribe",num_beams=1,do_sample=False,max_new_tokens=225)
+                except Exception as e: GEN[0]=False; say("the library routine refuses two spectrograms, own decoder used:",repr(e)[:200]); assert GMODE[0] is not None
+            if r is None: r=greedy(m,mem2(m,x,SE) if arm=="late" else m.model.encoder(x).last_hidden_state,GMODE[0])
         o+=[json.dumps({"k":q,"hyp":h},ensure_ascii=False) for q,h in zip(b,pr.batch_decode(r,skip_special_tokens=True))]
     open(f"{FT}/{f}.jsonl","w",encoding="utf-8").write(chr(10).join(o)+chr(10))
 def test(k,want):                                                # want: processings to read, as int16
@@ -146,48 +181,67 @@ def released():
 # ---- one training arm
 order=np.concatenate([np.random.default_rng(1000*C["SEED"]+s).permutation(len(KT)) for s in range(1+UP*BS//len(KT))])
 def feats(arm,G,K,pos):                                          # input features of the recogniser and, for the gates, the waveform. pos: position of each clip in the batch
+    if arm in("dual","late"): return torch.cat([logmel(stft(pad([fl("c" if j<BS//2 else s,k) for j,k in zip(pos,K)]))) for s in("n","e")],1),None          # two streams: a clean clip twice, or a noisy clip and its enhanced version
     kind=lambda j:"g" if arm in("jgate","jtone") else ("c" if j<BS//2 else "n") if arm=="ftn" else ("c" if j<BS//3 else "n" if j<BS//3+(BS-BS//3)//2 else "e") if arm=="fte" else ("c" if j<BS//2 else "g")
     t=[kind(j) for j in pos]
     if "g" not in t: return logmel(stft(pad([fl(q,k) for q,k in zip(t,K)]))),None
     Y,E=[stft(pad([fl("c" if q=="c" else s,k) for q,k in zip(t,K)])) for s in("n","e")]; S,_=G(Y,E); f=logmel(S); return f,S     # clean clips: Y = E = clean, so the gate leaves them as they are
-def dev_loss(m,G,arm):
-    o={}
+def dev_loss(m,G,arm,SE=None):
+    o={}; two_=arm in("dual","late")
     with torch.no_grad():
-        for w in(["gate"] if arm in("jgate","jtone") else dict(ftn=["clean","noisy"],fte=["clean","noisy","dpdfnet2","mix50"],jfull=["clean","noisy","gate"])[arm]):
+        for w in(["gate"] if arm in("jgate","jtone") else dict(ftn=["clean","noisy"],fte=["clean","noisy","dpdfnet2","mix50"],jfull=["clean","noisy","gate"],dual=["clean","pair","nn"],late=["clean","pair","nn"])[arm]):
             L=[0,0,0,0]; V={"V":[0,0],"F":[0,0]}
             for K in [Q[a:a+MB] for z_ in "VF" for Q in [[k for k in KD if k[0]==z_]] for a in range(0,len(Q),MB)]:
                 Y,E=[pad([fl(s,k) for k in K]) for s in("n","e" if "e|"+K[0] in A else "n")]
                 if w=="gate": S,_=G(stft(Y),stft(E))
+                elif two_: Cc=pad([fl("c",k) for k in K]) if w=="clean" else None; f2=torch.cat([logmel(stft(q)) for q in dict(clean=(Cc,Cc),pair=(Y,E),nn=(Y,Y))[w]],1)
                 else: S=stft(dict(clean=pad([fl("c",k) for k in K]) if w=="clean" else None,noisy=Y,dpdfnet2=E,mix50=.5*Y+.5*E)[w])
-                with torch.autocast(dev,dtype=torch.float16,enabled=dev=="cuda"): l,n=ce(m,logmel(S).to(next(m.parameters()).dtype),K)
+                with torch.autocast(dev,dtype=torch.float16,enabled=dev=="cuda"): l,n=ce(m,(f2 if two_ else logmel(S)).to(next(m.parameters()).dtype),K,SE)
                 L[0]+=l.item(); L[1]+=n; V[K[0][0]][0]+=l.item(); V[K[0][0]][1]+=n
                 if w=="gate": l,n=tone_loss(wave(S),K); L[2]+=l.item(); L[3]+=n
             o[w]=dict(asr=L[0]/L[1],**(dict(tone=L[2]/L[3]) if L[3] else {}),**{n_:V[z_][0]/V[z_][1] for z_,n_ in(("V","vivos"),("F","fleurs")) if V[z_][1]})
     return o
+def two(m,arm):                                                  # amendment 8: the released model becomes a two-stream model; with the same signal in both streams nothing may change
+    if arm not in("dual","late"): return None
+    K=KD[:2]; f1=logmel(stft(pad([fl("c",k) for k in K]))); x,_=ids(K); m.eval(); SE=None
+    with torch.no_grad(): a=m(input_features=f1,decoder_input_ids=x,use_cache=False).logits
+    if arm=="dual": c1=m.model.encoder.conv1; n1=nn.Conv1d(2*c1.in_channels,c1.out_channels,c1.kernel_size[0],padding=c1.padding[0]).to(dev); n1.weight.data.copy_(torch.cat([c1.weight.data,c1.weight.data],1)/2); n1.bias.data.copy_(c1.bias.data); m.model.encoder.conv1=n1
+    else: SE=nn.Parameter(torch.zeros(2,m.config.d_model,device=dev))
+    with torch.no_grad(): f2=torch.cat([f1,f1],1); b=(m(input_features=f2,decoder_input_ids=x,use_cache=False) if SE is None else m(encoder_outputs=(mem2(m,f2,SE),),decoder_input_ids=x,use_cache=False)).logits
+    d=float((a-b).abs().max()); say(arm,"two streams with the same signal: largest difference of the logits from the single-stream model",d,"| parameters",sum(q.numel() for q in m.parameters())+(SE.numel() if SE is not None else 0)); assert d<1e-2; m.train(); return SE
 def train(arm):
-    t1=time.time(); torch.manual_seed(C["SEED"]); need_enh() if arm!="ftn" else None; ft=arm in("ftn","fte","jfull"); G=Gate().to(dev) if arm[0]=="j" else None; log=dict(arm=arm,seed=C["SEED"],dev={},loss=[]); old=not ft and os.path.exists(f"{FT}/gate_{arm}.pt")
+    if arm=="late" and GMODE[0] is None: say("late: the own decoder does not reproduce the library routine, the arm is not trained"); json.dump(dict(arm=arm,seed=C["SEED"],skipped="own decoder differs from the library routine"),open(f"{FT}/log_{arm}.json","w")); return
+    t1=time.time(); torch.manual_seed(C["SEED"]); need_enh() if arm!="ftn" else None; ft=arm in("ftn","fte","jfull","dual","late"); G=Gate().to(dev) if arm[0]=="j" else None; log=dict(arm=arm,seed=C["SEED"],dev={},loss=[]); old=not ft and os.path.exists(f"{FT}/gate_{arm}.pt")
     if G is not None and not old:                                            # at the start the gate must be the fixed mix
         K=KD[:2]; S,_=G(*[stft(pad([fl(s,k) for k in K])) for s in("n","e")]); w=wave(S)[0,:len(A["n|"+K[0]])]; d=float((w.detach()-torch.from_numpy(.5*fl("n",K[0])+.5*fl("e",K[0])).to(dev)).abs().max()); say(arm,"gate parameters",sum(q.numel() for q in G.parameters()),"| largest difference from the 50% mix before training",d); assert d<1e-3
-    m=WM.from_pretrained(C["PHO"],torch_dtype=torch.float32).to(dev).train() if ft else released(); P=([dict(params=list(m.parameters()),lr=1e-5)] if ft else [])+([dict(params=list(G.parameters()),lr=1e-3)] if G is not None else []); opt=torch.optim.AdamW(P,weight_decay=.01); wu=max(1,UP//10); sch=torch.optim.lr_scheduler.LambdaLR(opt,lambda u:min((u+1)/wu,max(0.,(UP-u)/(UP-wu+1)))); sc=torch.amp.GradScaler(dev,init_scale=2.**12,enabled=dev=="cuda")
+    m=WM.from_pretrained(C["PHO"],torch_dtype=torch.float32).to(dev).train() if ft else released(); SE=two(m,arm); P=([dict(params=list(m.parameters()),lr=1e-5)] if ft else [])+([dict(params=list(G.parameters()),lr=1e-3)] if G is not None else [])+([dict(params=[SE],lr=1e-3)] if SE is not None else []); opt=torch.optim.AdamW(P,weight_decay=.01); wu=max(1,UP//10); sch=torch.optim.lr_scheduler.LambdaLR(opt,lambda u:min((u+1)/wu,max(0.,(UP-u)/(UP-wu+1)))); sc=torch.amp.GradScaler(dev,init_scale=2.**12,enabled=dev=="cuda")
     if old:                                                      # gate of an earlier run with the same seed, its development loss must be found again
         q=json.load(open(f"{FT}/log_{arm}.json")); assert q.get("seed",0)==C["SEED"] and len(q["loss"])==UP; G.load_state_dict(torch.load(f"{FT}/gate_{arm}.pt",map_location=dev,weights_only=True)); a,b=[x["gate"]["asr"] for x in(dev_loss(m,G,arm),q["dev"][str(UP)])]; say(arm,"gate of an earlier run, dev loss",round(a,4),"stored",round(b,4)); assert abs(a-b)<.003; log=q
-    else: log["dev"][0]=dev_loss(m,G,arm); say(arm,"dev loss before training",{k:{a:round(b,3) for a,b in v.items()} for k,v in log["dev"][0].items()})
+    else: log["dev"][0]=dev_loss(m,G,arm,SE); say(arm,"dev loss before training",{k:{a:round(b,3) for a,b in v.items()} for k,v in log["dev"][0].items()})
     for u in range(0 if old else UP):
         K=[KT[j] for j in order[u*BS:(u+1)*BS]]; nt=sum(len(tok(R[k]["t"]+".").input_ids)-4 for k in K); ns=max(1,sum(len(R[k]["y"]) for k in K)); s=[0.,0.]
-        for a in range(0,len(K),MB):
-            b=K[a:a+MB]; f,S=feats(arm,G,b,range(a,a+len(b)))
-            with torch.autocast(dev,dtype=torch.float16,enabled=ft and dev=="cuda"): l,_=ce(m,f if ft else f.to(dt),b)
+        mb=MB//2 if arm=="late" else MB                       # two encoder passes per clip
+        for a in range(0,len(K),mb):
+            b=K[a:a+mb]; f,S=feats(arm,G,b,range(a,a+len(b)))
+            with torch.autocast(dev,dtype=torch.float16,enabled=ft and dev=="cuda"): l,_=ce(m,f if ft else f.to(dt),b,SE)
             l=l/nt; s[0]+=l.item()
             if arm=="jtone": lt=tone_loss(wave(S),b)[0]/ns; s[1]+=lt.item(); l=l+lt
             sc.scale(l).backward()
         sc.unscale_(opt); torch.nn.utils.clip_grad_norm_([q for r in P for q in r["params"]],1.); sc.step(opt); sc.update(); opt.zero_grad(set_to_none=True); sch.step(); log["loss"].append(s)
         if u in(9,49) or (u+1)%200==0: say(arm,"update",u+1,"loss",np.round(np.mean(log["loss"][-50:],0),3).tolist(),"s per update",round((time.time()-t1)/(u+1),2),"scale",sc.get_scale() if dev=="cuda" else 1)
-        if u+1 in(UP//2,UP): log["dev"][u+1]=dev_loss(m,G,arm); say(arm,"dev loss after",u+1,{k:{a:round(b,3) for a,b in v.items()} for k,v in log["dev"][u+1].items()})
+        if u+1 in(UP//2,UP): log["dev"][u+1]=dev_loss(m,G,arm,SE); say(arm,"dev loss after",u+1,{k:{a:round(b,3) for a,b in v.items()} for k,v in log["dev"][u+1].items()})
+    if arm=="dual": w_=m.model.encoder.conv1.weight.detach().float(); h_=w_.shape[1]//2; log["streams"]=dict(norm=[float(w_[:,:h_].norm()),float(w_[:,h_:].norm())],apart=float((w_[:,:h_]-w_[:,h_:]).norm()))
+    if arm=="late": log["streams"]=dict(norm=[float(q) for q in SE.detach().float().norm(dim=1)])
     json.dump(log,open(f"{FT}/log_{arm}.json","w"))
     if G is not None: torch.save({k:v.cpu() for k,v in G.state_dict().items()},f"{FT}/gate_{arm}.pt"); run_gate(G.eval(),arm)
     if ft:
-        m=m.eval().to(dt)
-        for k in range(NP): D=test(k,["clean","noisy"]+(["dpdfnet2","mix50"] if arm!="jfull" else [])); D.update({q:v for q,v in np.load(f"{FT}/sig_{arm}_{k}.npz").items()} if arm=="jfull" else {}); decode(m,p,D,f"own_{arm}_{k}")
+        m=m.eval().to(dt); SH=SE.detach().to(dt) if SE is not None else None
+        for k in range(NP) if arm in("dual","late") else []:      # amendment 8: clean speech in both streams; (noisy, DPDFNet2); and (noisy, noisy) to see whether the second stream is used
+            D=test(k,["clean","noisy","dpdfnet2"]); D2={q:(v,v) for q,v in D.items() if q.endswith("_clean")}
+            for q in [q[:-6] for q in D if q.endswith("_noisy")]: D2[q+"_pair"]=(D[q+"_noisy"],D[q+"_dpdfnet2"]); D2[q+"_nn"]=(D[q+"_noisy"],D[q+"_noisy"])
+            decode2(m,p,D2,f"own_{arm}_{k}",arm,SH)
+        if arm in("dual","late"): log["decoder"]="library routine" if arm=="dual" and GEN[0] else "own greedy decoder "+("with" if GMODE[0] else "without")+" cache"; json.dump(log,open(f"{FT}/log_{arm}.json","w"))
+        for k in [] if arm in("dual","late") else range(NP): D=test(k,["clean","noisy"]+(["dpdfnet2","mix50"] if arm!="jfull" else [])); D.update({q:v for q,v in np.load(f"{FT}/sig_{arm}_{k}.npz").items()} if arm=="jfull" else {}); decode(m,p,D,f"own_{arm}_{k}")
         del m,opt; torch.cuda.empty_cache() if dev=="cuda" else None
     if G is not None:
         for k in range(NP): decode(released(),p,dict(np.load(f"{FT}/sig_{arm}_{k}.npz")),f"pho_{arm}_{k}")
@@ -195,6 +249,7 @@ def train(arm):
 try:
     K=KT[:2]; f1=logmel(stft(pad([fl("n",k) for k in K]))).cpu(); f2=fe([fl("n",k) for k in K],sampling_rate=16000,return_tensors="pt").input_features; say("log-mel against the Whisper extractor, largest difference",float((f1-f2).abs().max())); assert float((f1-f2).abs().max())<.02
     if g==0: decode(released(),p,test(0,["mix50"]),"chk_0")
+    if any(a in("dual","late") for a in(C["PLAN"][g] if not C["LOCAL"] else sum(C["PLAN"],[]))): check_greedy()
     for arm in C["PLAN"][g] if not C["LOCAL"] else sum(C["PLAN"],[]): train(arm)
     rel=None; A.clear(); torch.cuda.empty_cache() if dev=="cuda" else None; LG=[a for a in("jgate","jtone") if a in ARMS and C["WL"]]
     if LG: pl=WP.from_pretrained(C["LARGE"]); ml=WM.from_pretrained(C["LARGE"],torch_dtype=dt).to(dev).eval()
