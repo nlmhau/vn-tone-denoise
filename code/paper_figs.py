@@ -28,6 +28,8 @@ def fig2():
     M=json.load(open(ROOT+'/results/mechanism/mech_stats.json'))['acc']; X=[0,25,50,75,100]; P=['mix25','mix50','mix75','dpdfnet2']; t=[M[f'tone_C_frozen|clean|{p}'] for p in P]
     S=[(COL['tone'],'D',[0]+[r['diff'] for r in t],[0]+[r['ci'][0] for r in t],[0]+[r['ci'][1] for r in t],L('Tone accuracy','Độ đúng thanh điệu'))]
     for a,k,n in(('PhoWhisper fp16','pho','PhoWhisper WER'),('zipformer','zipformer','Zipformer WER')): r=[asr(a,p) for p in P]; S.append((COL[k],MK[k],[0]+[x['diff'] for x in r],[0]+[x.lo for x in r],[0]+[x.hi for x in r],n))
+    LF=ROOT+'/results/mechanism/large75_stats.json'         # amendment 4: the 25% and 75% mixes with Whisper-large-v3
+    if os.path.exists(LF): q=json.load(open(LF))['Whisper-large-v3']; r=[q[f'{p} - noisy'] for p in P]; S.append((COL['large'],MK['large'],[0]+[x['diff'] for x in r],[0]+[x['ci'][0] for x in r],[0]+[x['ci'][1] for x in r],'Whisper-large-v3 WER'))
     f,a=plt.subplots(figsize=(3.5,1.95)); a.axhline(0,color=MUTE,lw=.8,ls=(0,(6,4)),zorder=1); a.grid(axis='y',color=GRID,lw=.5,zorder=0); a.set_axisbelow(True)
     for c,m,y,lo,hi,n in S: a.fill_between(X,lo,hi,color=c,alpha=.14,lw=0,zorder=2); a.plot(X,y,color=c,lw=1.5,marker=m,ms=4.4,mec='white',mew=.5,zorder=3,label=n)
     for s in('top','right','left'): a.spines[s].set_visible(False)
