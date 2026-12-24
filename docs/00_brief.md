@@ -26,10 +26,14 @@ Bốn câu hỏi của bài:
 5. Trộn có ích nhờ **phần tiếng nói** mà tín hiệu gốc trả lại, không phải nhờ nhiễu che méo (M5, M6): chỉ thêm nhiễu làm WER tăng 4,0 đến 5,9 điểm so với DPDFNet2, chỉ thêm tiếng nói làm WER giảm 9,0 đến 15,1 điểm.
 6. **Huấn luyện không thay được việc trộn** (J1 đến J4, 3 lượt mỗi cách): tinh chỉnh PhoWhisper trên tiếng nói khử nhiễu làm tác hại của DPDFNet2 giảm từ +4,2 xuống +1,7 điểm WER nhưng không hết; tỷ lệ trộn học qua hệ nhận dạng không hơn mức cố định 50%; huấn luyện chung cổng trộn và hệ nhận dạng không hơn việc đưa bản trộn 50% cho hệ đã tinh chỉnh.
 
+7. **Lặp lại được trên dữ liệu khác:** 300 đoạn phỏng vấn người dân ở cả 63 tỉnh thành (ViMD), trộn cùng loại nhiễu. Thanh tăng 4,4 (GTCRN) và 8,9 điểm (DPDFNet2); WER tăng 6,1 và 4,3 điểm với Zipformer, 9,4 và 4,9 điểm với PhoWhisper; bản trộn 50% làm WER giảm 0,8 và 1,9 điểm. Thanh tăng và WER tăng ở cả ba vùng Bắc, Trung, Nam.
+8. **Bản ghi có nhiễu tự nhiên yếu (không trộn thêm):** thay đổi nhỏ hơn nhiều. DPDFNet2 làm thanh tăng khoảng 2 điểm, WER của Zipformer tăng 0,4 đến 0,5 điểm; với PhoWhisper không thấy WER tăng.
+9. **Kiến trúc hai luồng không hơn bản trộn 50% cố định** (J5, 3 lượt, 1.000 bước): hợp nhất sớm kém hơn 1,2 điểm WER, hợp nhất muộn ngang bằng. Cả hai có dùng tín hiệu đã khử nhiễu (J6), nhưng chỉ đạt mức lợi mà phép trộn đơn giản đã cho. Đang chờ bản huấn luyện dài gấp 4.
+
 Chi tiết và khoảng tin cậy: `02_findings.md`.
 
 ## Loại bài
-**Bài phân tích**, có thêm phần thử phương pháp. Ba phương pháp tự đề xuất trong quá trình làm không đạt tiêu chí đã ghi trước và được báo là không đạt: trộn thích nghi (hai vòng), "hai góc nhìn" (M3) và cổng trộn học qua hệ nhận dạng (J1, J2).
+**Bài phân tích**, có thêm phần thử phương pháp. Bốn phương pháp tự đề xuất hoặc thử lại trong quá trình làm không đạt tiêu chí đã ghi trước và được báo là không đạt: trộn thích nghi (hai vòng), "hai góc nhìn" (M3), cổng trộn học qua hệ nhận dạng (J1, J2) và hệ nhận dạng đọc cả hai tín hiệu (J5).
 
 ## Bài báo không được khẳng định
 - "Người nghe nhận thanh tốt hơn": mới đo bằng máy, chưa có người nghe.
@@ -37,10 +41,11 @@ Chi tiết và khoảng tin cậy: `02_findings.md`.
 - "Huấn luyện hệ nhận dạng trên tiếng nói khử nhiễu là đủ": J3 cho thấy tác hại chỉ giảm; và mới thử một hệ nhận dạng với một mô hình khử nhiễu.
 - Âm đầu là âm mũi giải thích WER tăng: số từ mất trải đều trên mọi loại âm đầu.
 - "Trộn 50% luôn tốt": mức giảm nhỏ và chưa rõ trên Whisper-large-v3. Kỹ thuật này là observation adding, không phải ý mới.
-- Kết quả cho nhiễu thật: mới thử nhiễu trộn nhân tạo ở 0 và 5 dB.
+- Kết quả cho nhiễu lớn thu thật: nhiễu ở 0 và 5 dB đều là trộn nhân tạo; các bản ghi có nhiễu tự nhiên chỉ có nhiễu yếu (trung vị khoảng 18 đến 20 dB).
+- "Phương ngữ": vùng của ViMD là nhãn nhóm tỉnh của bộ dữ liệu, không phải phương ngữ đã kiểm chứng.
 - "Đầu tiên": chỉ viết "theo hiểu biết của chúng tôi", vì chưa có tổng quan tài liệu có hệ thống.
 
 ## Điểm yếu phản biện sẽ hỏi trước
 1. Phép đo thanh là bằng máy; cần người nghe để chốt.
-2. Nhiễu nhân tạo, giọng đọc; chưa có nhiễu thật và chưa tách vùng miền.
+2. Nhiễu lớn đều là trộn nhân tạo. (Giọng đọc và vùng miền đã được giải quyết một phần bằng ViMD.)
 3. Luận điểm "khử nhiễu hại ASR" không mới; điểm mới là đo thanh và ASR trên cùng tín hiệu, các đối chứng, và phần nhìn vào bên trong hệ nhận dạng.

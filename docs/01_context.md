@@ -20,10 +20,11 @@
 | Hệ nhận dạng nghe thanh rõ hơn sau khử nhiễu (M4) | Không: bên trong ASR, thanh không tăng |
 | Trộn có ích vì nhiễu che méo (M5, M6) | Không: thêm nhiễu, của câu khác hay của chính câu đó, làm WER tăng |
 | Huấn luyện chung bộ trộn với ASR | Đã thử (3 lượt mỗi cách): cổng trộn học được không hơn mức cố định 50%; quy tắc đề xuất phương pháp không đạt. Tinh chỉnh ASR trên tiếng nói khử nhiễu chỉ giảm tác hại, không xóa được |
+| Hệ nhận dạng đọc cả hai tín hiệu, hợp nhất sớm hoặc muộn (J5) | Không hơn bản trộn 50% cố định với 1.000 bước, 3 lượt: hợp nhất sớm kém 1,2 điểm WER, hợp nhất muộn ngang bằng |
 | Chạy song song nhiều tài khoản Kaggle | Ban đầu không làm. Ngày 24/12/2026 người dùng quyết định dùng thêm tài khoản của một thành viên trong nhóm cho bổ sung 9 (huấn luyện dài gấp 4) |
 
 ## Thiết lập chung
-- **Giọng nói:** FLEURS vi (bản ghi có SNR từ 32 dB), VIVOS (test). **Nhiễu:** ESC-50 (mưa, gió, động cơ, máy giặt, máy hút bụi, tàu, còi xe, sấm) và babble 6 người từ FLEURS. SNR 0 và 5 dB.
+- **Giọng nói:** FLEURS vi (bản ghi có SNR từ 32 dB), VIVOS (test). Phép lặp lại: ViMD, 300 đoạn phỏng vấn người dân ở 63 tỉnh thành (SNR ước lượng từ 20 dB), và 300 bản ghi có nhiễu tự nhiên yếu (ViMD, FLEURS). **Nhiễu:** ESC-50 (mưa, gió, động cơ, máy giặt, máy hút bụi, tàu, còi xe, sấm) và babble 6 người từ FLEURS. SNR 0 và 5 dB.
 - **Khử nhiễu:** GTCRN, DPDFNet2, HarmoChrono (dùng sẵn, không huấn luyện lại).
 - **ASR:** zipformer tiếng Việt 2025-04-20 (int8), PhoWhisper-small (int8 cho phép kiểm tra chính, bán chính xác cho phần sau), Whisper-large-v3.
 - **Thanh điệu:** mạng CNN nhỏ (v2) trên cao độ và năng lượng (A), phổ mel (B) hoặc cả hai (C, chính); ranh giới âm tiết lấy bằng căn chỉnh CTC. Không dùng ngữ cảnh từ. Bộ v1 (ExtraTrees) chỉ còn dùng cho H1 đã đăng ký.
@@ -31,8 +32,8 @@
 ## Hạn chế đã biết
 - Mọi phép đo thanh đều do máy. Chưa có người nghe kiểm chứng.
 - Thanh **ngã** khó nhất: tỷ lệ nhận ra 52% trên giọng sạch, 27% trong nhiễu. Gộp hỏi và ngã thì kết luận không đổi.
-- Nhiễu trộn nhân tạo ở 0 và 5 dB, giọng đọc; không phải thu thật tại Việt Nam.
-- Chưa phân tích theo vùng miền. Giọng miền Nam thường nhập hỏi và ngã.
+- Nhiễu lớn (0 và 5 dB) đều là trộn nhân tạo; nhiễu tự nhiên trong các bản ghi đã thử thì yếu.
+- Vùng miền: đã lặp lại theo ba vùng trên ViMD, nhưng vùng là nhãn nhóm tỉnh của bộ dữ liệu. Giọng miền Nam thường nhập hỏi và ngã; gộp hai thanh thì kết luận không đổi ở cả ba vùng.
 - PhoWhisper đã huấn luyện trên phần train của VIVOS và với nhiễu từ cùng bộ ESC; HarmoChrono cũng đã dùng ESC-50. Bài có nêu, kèm kết quả riêng với tiếng nhiều người nói (không trùng).
 - Zipformer (dự án VietASR) huấn luyện trên khoảng 70.000 giờ; chưa xác định được dữ liệu đó có trùng VIVOS hay FLEURS không.
 - Zipformer int8 cho bản chép lời hơi khác nhau giữa các loại CPU (22 trên 200 đoạn), tổng lỗi gần như không đổi.
