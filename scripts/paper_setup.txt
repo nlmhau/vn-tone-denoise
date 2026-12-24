@@ -44,4 +44,5 @@ draws 100 test recordings for each region label	docs/protocol_replication.md, ch
 3 to 15\,s long	docs/protocol_replication.md
 It takes the 150 recordings	docs/protocol_replication.md
 are also trained for 4,000 updates	docs/protocol_mechanism.md, amendments 9 and 10
+a gain from the 50\% mix only for PhoWhisper	condition name
 neither beats the fixed 50\% mix	docs/protocol_mechanism.md, amendment 8

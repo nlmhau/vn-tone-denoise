@@ -78,3 +78,17 @@ Bản trộn 50\% làm WER giảm so với tín hiệu nhiễu 0,5 điểm với
 
 \textbf{Đọc cả hai tín hiệu} (đã chốt trước). Các biến thể hai luồng có dùng được tín hiệu đã khử nhiễu: khi có nó, WER của chúng thấp hơn 1,7 điểm (vi) và 1,5 điểm (vii) so với khi cả hai luồng đều nhận tín hiệu nhiễu. Chúng cũng tốt hơn (iv) nghe riêng tín hiệu đã khử nhiễu, phép so sánh thường gặp \cite{fan2020gated}, 2,6 và 3,6 điểm (thăm dò). Nhưng không biến thể nào hơn bản trộn 50\% cố định đưa vào (iv). Hợp nhất sớm kém hơn 1,2 điểm (khoảng tin cậy 97,5\% từ 0,8 đến 1,7) và thiệt 0,3 điểm trên tiếng nói sạch; hợp nhất muộn không khác biệt ($+0{,}2$; $-0{,}2$ đến $+0{,}7$). Với bộ phân loại thanh, lấy trung bình kết quả trên hai tín hiệu (đã chốt trước) không tốt hơn dùng riêng tín hiệu đã khử nhiễu ($-0{,}3$ điểm; $-0{,}7$ đến $+0{,}1$).
 %JT
+
+\subsection{Lời phỏng vấn, vùng miền và nhiễu tự nhiên yếu}
+\label{sec:rep}
+\begin{table}[t]
+\centering
+\caption{Phép lặp lại: thay đổi (điểm) trên lời phỏng vấn trộn thêm nhiễu (ViMD) và trên các bản ghi SNR thấp không trộn thêm nhiễu ($^{\dagger}$). Ký hiệu tín hiệu, cách gộp và dấu ngoặc như ở Bảng~\ref{tab:controls}.}
+\label{tab:rep}
+\footnotesize
+\input{tables/tab_rep_vi}
+\end{table}
+
+Trên lời phỏng vấn, cả H1, H2 và H3 đều lặp lại được (Bảng~\ref{tab:rep}). Độ đúng thanh, vốn thấp hơn với kiểu nói này (61,3\% khi sạch, 47,6\% khi có nhiễu), tăng 4,4 điểm với GTCRN và 8,9 điểm với DPDFNet2. WER tăng 6,1 và 4,3 điểm với Zipformer, 9,4 và 4,9 điểm với PhoWhisper; bản trộn 50\% làm WER giảm 0,8 và 1,9 điểm. Mức tăng về thanh và mức tăng WER đều có ở cả ba vùng; mức lợi từ bản trộn không rõ ràng với Zipformer ở miền Bắc ($-0{,}6$; $-1{,}2$ đến $0{,}0$). Whisper-large-v3 (phép thử phụ) cũng thay đổi theo cùng hướng ($+9{,}6$ và $+5{,}3$; $-3{,}0$ với bản trộn).
+
+Khi không trộn thêm nhiễu, các thay đổi nhỏ hơn nhiều. DPDFNet2 vẫn làm độ đúng thanh tăng 2,1 điểm trên ViMD (1,0 đến 3,3) và 2,0 điểm trên FLEURS (0,8 đến 3,1), dù không thấy với biến thể B (thăm dò), và vẫn làm WER của Zipformer tăng 0,4 và 0,5 điểm. Ở mức nhiễu này chúng tôi không thấy WER của PhoWhisper tăng, và chỉ thấy bản trộn 50\% có lợi với PhoWhisper trên ViMD ($-0{,}5$; $-1{,}0$ đến $-0{,}1$).

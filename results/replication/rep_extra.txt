@@ -1,0 +1,21 @@
+zip clips over 100%: {'clean': '0.0%', 'noisy': '0.0%', 'gtcrn': '0.0%', 'dpdfnet2': '0.0%', 'mix50': '0.0%'}
+   zip all raw    noisy 18.8 gtcrn +6.1 dpdfnet2 +4.3 mix50 -0.8
+   zip all capped noisy 18.8 gtcrn +6.1 dpdfnet2 +4.3 mix50 -0.8
+   zip babble raw    noisy 23.2 gtcrn +8.6 dpdfnet2 +6.9 mix50 -0.8
+   zip babble capped noisy 23.2 gtcrn +8.6 dpdfnet2 +6.9 mix50 -0.8
+   zip env raw    noisy 14.4 gtcrn +3.5 dpdfnet2 +1.7 mix50 -0.8
+   zip env capped noisy 14.4 gtcrn +3.5 dpdfnet2 +1.7 mix50 -0.8
+pho clips over 100%: {'clean': '0.0%', 'noisy': '0.9%', 'gtcrn': '1.5%', 'dpdfnet2': '0.5%', 'mix50': '0.5%'}
+   pho all raw    noisy 36.0 gtcrn +9.4 dpdfnet2 +4.9 mix50 -1.9
+   pho all capped noisy 35.9 gtcrn +9.4 dpdfnet2 +4.9 mix50 -1.8
+   pho babble raw    noisy 42.9 gtcrn +11.9 dpdfnet2 +7.6 mix50 -1.9
+   pho babble capped noisy 42.6 gtcrn +11.8 dpdfnet2 +7.8 mix50 -1.8
+   pho env raw    noisy 29.1 gtcrn +7.0 dpdfnet2 +2.2 mix50 -1.8
+   pho env capped noisy 29.1 gtcrn +7.0 dpdfnet2 +2.1 mix50 -1.8
+whi clips over 100%: {'clean': '0.0%', 'noisy': '0.9%', 'gtcrn': '1.6%', 'dpdfnet2': '1.1%', 'mix50': '0.5%'}
+   whi all raw    noisy 37.5 gtcrn +9.6 dpdfnet2 +5.3 mix50 -3.0
+   whi all capped noisy 35.9 gtcrn +8.9 dpdfnet2 +5.0 mix50 -2.0
+   whi babble raw    noisy 43.9 gtcrn +12.8 dpdfnet2 +10.3 mix50 -3.3
+   whi babble capped noisy 41.3 gtcrn +11.4 dpdfnet2 +9.9 mix50 -1.7
+   whi env raw    noisy 31.2 gtcrn +6.5 dpdfnet2 +0.3 mix50 -2.7
+   whi env capped noisy 30.6 gtcrn +6.4 dpdfnet2 +0.1 mix50 -2.2

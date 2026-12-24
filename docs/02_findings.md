@@ -260,3 +260,63 @@ WER (%), trung bình 3 lượt. Mốc so sánh: `fte` (tinh chỉnh trên tiến
 - Giá phải trả trên tiếng nói sạch: hợp nhất sớm +0,33 [+0,13; +0,54]; hợp nhất muộn +0,11 [−0,04; +0,28].
 - **Cách hiểu:** đọc cả hai tín hiệu mang lại đúng mức lợi mà phép trộn 50% đơn giản đã cho (khoảng 1,5 điểm). Không cần kiến trúc phức tạp hơn. Các bài báo thấy hệ hai luồng tốt hơn thường so với mốc *chỉ nghe tín hiệu đã khử nhiễu* và huấn luyện lâu hơn, nên kết quả này không bác bỏ chúng.
 - Còn chờ: huấn luyện 4.000 bước (bổ sung 9) và đối chứng `ftm`, tinh chỉnh trên chính bản trộn 50% (bổ sung 10, J7).
+
+## 17. Lặp lại trên ViMD theo ba vùng, và trên bản ghi có nhiễu tự nhiên [A; tiêu chí ghi trước]
+Thiết kế: `protocol_replication.md`. File: `results/replication/rep_stats.txt`, dữ liệu thô cùng thư mục. ViMD: lời phỏng vấn người dân, cắt từ chương trình của đài ở 63 tỉnh thành (trước khi sáp nhập năm 2025). Khoảng tin cậy 95%, bootstrap theo bản ghi (mỗi người nói một bản).
+
+**Tập có trộn nhiễu:** 300 bản ghi, ngưỡng SNR cuối cùng T = 20 dB. Bắc 100 bản ghi, 25 tỉnh, 29 nữ, SNR ước lượng 20,0 đến 41,8 dB (trung vị 27,5); Trung 100, 19, 33, 20,0 đến 48,8 (32,0); Nam 100, 19, 34, 20,2 đến 97,4 (26,4). Không bản ghi nào thiếu âm tiết dùng được.
+
+Độ đúng thanh, bộ phân loại C đã chốt (%), gộp bốn điều kiện nhiễu:
+
+| Vùng | Sạch | Nhiễu | GTCRN | DPDFNet2 | Trộn 50% |
+|---|---|---|---|---|---|
+| Tất cả | 61,3 | 47,6 | +4,4 [+3,8; +5,0] | +8,9 [+8,1; +9,8] | +5,3 [+4,9; +5,8] |
+| Bắc | 58,8 | 45,8 | +4,7 [+3,5; +5,8] | +8,6 [+7,2; +10,1] | +4,8 [+4,1; +5,6] |
+| Trung | 56,6 | 45,8 | +2,9 [+1,8; +4,0] | +7,1 [+5,6; +8,6] | +4,4 [+3,7; +5,2] |
+| Nam | 68,5 | 51,2 | +5,6 [+4,5; +6,6] | +11,0 [+9,6; +12,4] | +6,7 [+5,9; +7,6] |
+
+WER (%), gộp bốn điều kiện nhiễu:
+
+| Hệ nhận dạng | Vùng | Sạch | Nhiễu | GTCRN | DPDFNet2 | Trộn 50% |
+|---|---|---|---|---|---|---|
+| Zipformer | Tất cả | 11,0 | 18,8 | +6,1 [+5,4; +6,8] | +4,3 [+3,8; +4,8] | −0,8 [−1,1; −0,5] |
+| Zipformer | Bắc | 9,3 | 18,2 | +6,2 [+5,2; +7,3] | +4,7 [+3,9; +5,6] | −0,6 [−1,2; 0,0] |
+| Zipformer | Trung | 13,2 | 21,5 | +6,9 [+5,6; +8,6] | +4,7 [+3,8; +5,7] | −1,1 [−1,7; −0,5] |
+| Zipformer | Nam | 10,5 | 16,7 | +5,1 [+4,1; +6,1] | +3,5 [+2,7; +4,3] | −0,7 [−1,1; −0,3] |
+| PhoWhisper | Tất cả | 15,8 | 35,9 | +9,4 [+8,7; +10,2] | +4,9 [+4,2; +5,6] | −1,9 [−2,4; −1,4] |
+| PhoWhisper | Bắc | 12,8 | 32,6 | +9,6 [+8,4; +10,8] | +5,6 [+4,4; +6,7] | −1,6 [−2,2; −1,0] |
+| PhoWhisper | Trung | 20,3 | 41,8 | +9,5 [+8,0; +11,0] | +5,1 [+4,0; +6,3] | −1,9 [−3,0; −1,0] |
+| PhoWhisper | Nam | 14,3 | 33,5 | +9,3 [+8,0; +10,6] | +4,0 [+2,7; +5,2] | −2,1 [−2,9; −1,3] |
+| Whisper-large-v3 | Tất cả | 17,8 | 37,5 | +9,6 [+7,2; +12,0] | +5,3 [+2,9; +7,5] | −3,0 [−4,6; −1,4] |
+| Whisper-large-v3 | Bắc | 15,9 | 34,2 | +11,3 [+8,0; +14,9] | +7,0 [+3,7; +10,4] | −1,6 [−4,3; +0,9] |
+| Whisper-large-v3 | Trung | 23,2 | 44,0 | +12,1 [+6,8; +17,7] | +4,6 [+0,1; +9,3] | −1,8 [−4,2; +0,6] |
+| Whisper-large-v3 | Nam | 14,5 | 34,5 | +5,4 [+2,0; +8,8] | +4,1 [+0,2; +8,1] | −5,6 [−9,1; −2,5] |
+
+**Không trộn thêm nhiễu** (bản ghi có SNR ước lượng thấp nhất; 150 bản ghi ViMD, trung vị 19,7 dB; 150 bản ghi FLEURS, trung vị 17,5 dB):
+
+| Tập | Đo gì | Không xử lý | GTCRN | DPDFNet2 | Trộn 50% |
+|---|---|---|---|---|---|
+| ViMD | Độ đúng thanh | 58,6 | +2,2 [+1,2; +3,3] | +2,1 [+1,0; +3,3] | +1,1 [+0,4; +1,8] |
+| ViMD | WER Zipformer | 9,9 | +0,2 [−0,2; +0,6] | +0,4 [0,0; +0,7] | 0,0 [−0,2; +0,2] |
+| ViMD | WER PhoWhisper | 14,0 | +1,7 [+0,9; +2,6] | +0,1 [−0,9; +1,1] | −0,5 [−1,0; −0,1] |
+| ViMD | WER Whisper-large-v3 | 15,1 | +1,1 [−3,0; +5,2] | +1,5 [−2,7; +5,5] | +0,1 [−0,7; +1,4] |
+| FLEURS | Độ đúng thanh | 85,1 | +2,7 [+1,6; +3,8] | +2,0 [+0,8; +3,1] | +1,7 [+1,0; +2,4] |
+| FLEURS | WER Zipformer | 3,3 | +0,1 [0,0; +0,2] | +0,5 [+0,2; +0,8] | 0,0 [0,0; +0,1] |
+| FLEURS | WER PhoWhisper | 4,0 | −0,1 [−0,3; +0,2] | −0,1 [−0,4; +0,1] | 0,0 [−0,1; +0,1] |
+| FLEURS | WER Whisper-large-v3 | 3,5 | 0,0 [−0,2; +0,2] | 0,0 [−0,3; +0,2] | 0,0 [−0,2; +0,1] |
+
+**Kết luận theo quy tắc ghi trước** (không hiệu chỉnh cho số phép thử):
+- **R-H1, R-H2, R-H3 đều lặp lại được** trên cả tập. Vậy hiện tượng "thanh dễ phân loại hơn, từ khó nhận dạng hơn trên cùng tín hiệu" cũng có trên bộ dữ liệu thứ hai, với lời nói tự nhiên hơn.
+- **Cả ba vùng:** mức tăng về thanh và mức tăng WER có ở cả ba vùng, với cả hai mô hình khử nhiễu và cả hai hệ nhận dạng. Lợi ích của bản trộn 50% (R-H3) thì không: với Zipformer ở miền Bắc, khoảng tin cậy chạm 0.
+- **Nhiễu tự nhiên yếu:** N1 (DPDFNet2 làm thanh tăng) thấy ở cả hai nguồn. N2 (WER tăng) thấy với Zipformer ở cả hai nguồn, không thấy với PhoWhisper. N3 (bản trộn làm WER giảm) chỉ thấy với PhoWhisper trên ViMD.
+- Whisper-large-v3 là phép thử phụ: cả tập thì cùng hướng; theo vùng thì lợi ích của bản trộn chỉ rõ ở miền Nam.
+
+**Thăm dò** (`results/replication/rep_stats.txt`, `rep_extra.txt`):
+- Gộp hỏi và ngã thành một thanh: mọi khoảng tin cậy về thanh vẫn trên 0, ở cả ba vùng.
+- Không trộn thêm nhiễu, biến thể B (chỉ phổ mel) không thấy thanh tăng rõ: +0,3 [−0,7; +1,4] trên ViMD, +0,9 [−0,4; +2,2] trên FLEURS.
+- Giới hạn WER mỗi bản ghi ở 100% gần như không đổi kết quả của PhoWhisper (+9,4; +4,9; −1,8) và Whisper-large-v3 (+8,9; +5,0; −2,0). Vậy mức tăng không phải do bịa chữ.
+- Với DPDFNet2, tác hại lớn khi có tiếng nhiều người nói (Zipformer +6,9; PhoWhisper +7,6; Whisper-large-v3 +10,3) và nhỏ hơn nhiều với tạp âm môi trường (+1,7; +2,2; +0,3).
+
+**Đối chiếu:** một kho mã công khai báo WER của PhoWhisper-small trên tập kiểm tra ViMD sạch là 11,6 / 17,0 / 14,0 (Bắc / Trung / Nam). Ở đây là 12,8 / 20,3 / 14,3 trên tập con đoạn 3 đến 15 giây: cùng thứ tự, cùng cỡ.
+
+**Giới hạn:** vùng là nhãn của bộ dữ liệu (nhóm tỉnh), không phải phương ngữ đã kiểm chứng; bản chép lời của ViMD là kết quả nhận dạng tự động đã sửa tay; không loại trừ được việc các hệ nhận dạng đã thấy dữ liệu này khi huấn luyện.

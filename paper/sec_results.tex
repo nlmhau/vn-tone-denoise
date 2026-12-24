@@ -78,3 +78,17 @@ The 50\% mix lowers WER against the noisy signal by 0.5 points for Zipformer (0.
 
 \textbf{Reading both signals} (registered). The two-stream variants do use the enhanced signal: with it, their WER is 1.7 (vi) and 1.5 points (vii) lower than with the noisy signal in both streams. They also beat (iv) on the enhanced signal alone, the comparison usually made \cite{fan2020gated}, by 2.6 and 3.6 points (exploratory). But neither beats the fixed 50\% mix given to (iv). Early fusion is worse by 1.2 points (97.5\% interval 0.8 to 1.7) and costs 0.3 points on clean speech; late fusion does not differ ($+0.2$, $-0.2$ to $+0.7$). For the tone classifier, averaging its outputs for the two signals (registered) is no better than the enhanced signal alone ($-0.3$ points, $-0.7$ to $+0.1$).
 %JT
+
+\subsection{Interviews, regions and weak natural noise}
+\label{sec:rep}
+\begin{table}[t]
+\centering
+\caption{Replication: change in points on interviews with added noise (ViMD) and on recordings with a low SNR and no added noise ($^{\dagger}$). Signals, pooling and parentheses as in Table~\ref{tab:controls}.}
+\label{tab:rep}
+\footnotesize
+\input{tables/tab_rep_en}
+\end{table}
+
+On the interviews, H1, H2 and H3 are replicated (Table~\ref{tab:rep}). Tone accuracy, lower for this speech (61.3\% clean, 47.6\% noisy), rises by 4.4 points with GTCRN and by 8.9 with DPDFNet2. WER rises by 6.1 and 4.3 points for Zipformer and by 9.4 and 4.9 for PhoWhisper; the 50\% mix lowers it by 0.8 and 1.9. The rises in tone accuracy and in WER hold in all three regions; the gain from the mix is not clear for Zipformer in the North ($-0.6$, $-1.2$ to $0.0$). Whisper-large-v3 (secondary) follows the same pattern ($+9.6$ and $+5.3$; $-3.0$ with the mix).
+
+Without added noise the changes are much smaller. DPDFNet2 still raises tone accuracy, by 2.1 points on ViMD (1.0 to 3.3) and 2.0 on FLEURS (0.8 to 3.1), though not for variant B (exploratory), and still raises the WER of Zipformer, by 0.4 and 0.5 points. At this noise level we find no such rise for PhoWhisper, and a gain from the 50\% mix only for PhoWhisper on ViMD ($-0.5$, $-1.0$ to $-0.1$).

@@ -129,4 +129,26 @@ def _tw(a_,p):
 for a_ in XT['arms']:
     chk(f'J5 {a_}: both signals minus the model tuned on enhanced speech on the 50% mix',_tw(a_,'pair')-_jw('own_fte','mix50'),XT[a_,'j5'],.06); chk(f'J6 {a_}: both signals minus the noisy signal on both inputs',_tw(a_,'pair')-_tw(a_,'nn'),XT[a_,'nn'],.06)
     chk(f'J6 {a_}: both signals minus the model tuned on noisy speech, on noisy speech',_tw(a_,'pair')-_jw('own_ftn','noisy'),XT[a_,'ftn'],.06); chk(f'table: {a_} on both signals',_tw(a_,'pair'),XT[a_,'pair'],.16); chk(f'table: {a_} with the noisy signal on both inputs',_tw(a_,'nn'),XT[a_,'nnl'],.16)
+# replication recount (docs/protocol_replication.md): plain Levenshtein distance on the stored transcripts and plain tone accuracy from the stored decisions, without code/rep_ana.py
+XR={'nR':300,'nN':300,('h1','gtcrn'):4.4,('h1','dpdfnet2'):8.9,('zip','gtcrn'):6.1,('zip','dpdfnet2'):4.3,('zip','mix50'):-.8,('pho','gtcrn'):9.4,('pho','dpdfnet2'):4.9,('pho','mix50'):-1.9,('whi','gtcrn'):9.6,('whi','dpdfnet2'):5.3,('whi','mix50'):-3.,('North','tone'):8.6,('Central','tone'):7.1,('South','tone'):11.,('North','zip'):4.7,('Central','zip'):4.7,('South','zip'):3.5,('North','pho'):5.6,('Central','pho'):5.1,('South','pho'):4.,('NV','tone'):2.1,('NF','tone'):2.,('NV','zip','dpdfnet2'):.4,('NV','zip','mix50'):0.,('NF','zip','dpdfnet2'):.5,('NF','zip','mix50'):0.,('NV','pho','dpdfnet2'):.1,('NV','pho','mix50'):-.5,('NF','pho','dpdfnet2'):-.1,('NF','pho','mix50'):0.}
+_rp=R+'/results/replication'; _rl=list(csv.DictReader(open(_rp+'/rep_list.csv',encoding='utf-8'))); _rt={r['key']:_cl(r['text']) for r in _rl}; _rg={r['key']:r['region'] for r in _rl}
+_rh={n_:{(q_:=json.loads(l))['k']:q_['hyp'] for l in open(f'{_rp}/{f}',encoding='utf-8')} for n_,f in(('zip','rep_zip.jsonl'),('pho','rep_pho_fp16.jsonl'),('whi','rep_whisper_large_v3.jsonl'))}
+def _rw(n_,part,p,reg=None):                                     # WER of one recogniser on the clips of one processing (clean clips left out), optionally one region
+    x=[(k.split('|')[0],v_) for k,v_ in _rh[n_].items() if k.startswith(part+'_') and k.endswith('_'+p) and '|none' not in k and (reg is None or _rg[k.split('|')[0]]==reg)]; return 100*sum(_ed(_rt[k],_cl(v_)) for k,v_ in x)/sum(len(_rt[k]) for k,_ in x)
+_ts=collections.defaultdict(lambda:[0,0])
+for r in csv.DictReader(gzip.open(_rp+'/rep_tone_syllables.csv.gz','rt',encoding='utf-8')):
+    if r['cond'].startswith('none'): continue
+    for sc_ in(('all',_rg[r['key']]) if r['key'].startswith('R_') else (r['key'].split('_')[0],)): q_=_ts[sc_,r['cond'].split('_')[2]]; q_[0]+=r['C']==r['ref']; q_[1]+=1
+_ra=lambda sc_,p:100*_ts[sc_,p][0]/_ts[sc_,p][1]
+chk('replication, recordings with added noise',sum(r['part']=='R' for r in _rl),XR['nR'],0); chk('replication, recordings without added noise',sum(r['part']!='R' for r in _rl),XR['nN'],0)
+for p in('gtcrn','dpdfnet2'): chk(f'R-H1 tone C, {p} minus noisy',_ra('all',p)-_ra('all','noisy'),XR['h1',p],.06)
+for n_ in('zip','pho','whi'):
+    for p in('gtcrn','dpdfnet2','mix50'): chk(f'R-H2/R-H3 {n_}, {p} minus noisy',_rw(n_,'R',p)-_rw(n_,'R','noisy'),XR[n_,p],.06)
+for g_ in('North','Central','South'):
+    chk(f'{g_}: tone C, DPDFNet2 minus noisy',_ra(g_,'dpdfnet2')-_ra(g_,'noisy'),XR[g_,'tone'],.06)
+    for n_ in('zip','pho'): chk(f'{g_}: {n_}, DPDFNet2 minus noisy',_rw(n_,'R','dpdfnet2',g_)-_rw(n_,'R','noisy',g_),XR[g_,n_],.06)
+for s_ in('NV','NF'):
+    chk(f'{s_}: tone C, DPDFNet2 minus unprocessed',_ra(s_,'dpdfnet2')-_ra(s_,'noisy'),XR[s_,'tone'],.06)
+    for n_ in('zip','pho'):
+        for p in('dpdfnet2','mix50'): chk(f'{s_}: {n_}, {p} minus unprocessed',_rw(n_,s_,p)-_rw(n_,s_,'noisy'),XR[s_,n_,p],.06)
 print('ALL OK' if not bad else f'{bad} MISMATCH'); sys.exit(bool(bad))
