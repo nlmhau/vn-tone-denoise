@@ -1,0 +1,97 @@
+# Protocol for the interventions, pitch fidelity, unseen noise and natural noise (fixed before running)
+
+Written 2026-12-25 03:28 UTC, after an independent review of the paper. The review made three main points: "clearer tones" had only been shown as higher accuracy of a classifier; the sentence that damage to tone is not the main reason for the higher word error rate (WER) went beyond the evidence, because nothing had been changed on purpose in the signal; and the classifiers had been trained with noise from the same recordings as the test noise. The tests below answer these points and four smaller ones.
+
+What is known at this time: every result on the 500 sentences in `02_findings.md` (sections 1 to 19), the ViMD replication, and five pilots on development sentences (`results/intervention/pilot_dev.json`, Zipformer only, 32 to 198 sentences, none of the 500). The pilots shaped this design; their numbers are given next to each expectation. No signal described here has been made from any of the 500 sentences, except in rehearsals of the code with sentence 0.
+
+One idea was dropped after the pilots and is not tested here: splitting the action of the enhancer into level, spectral envelope and harmonic fine structure, and applying only the harmonic part. On 40 easy sentences it looked harmless for the recogniser (WER 11.0 against 11.2 for noisy speech); on 198 sentences it was not (22.0 against 16.0, enhanced 23.2).
+
+## Common rules
+- Data, noise and conditions: the 500 sentences of `protocol_500.md`, environmental noise and babble at 0 and 5 dB, the stored clips of the main run. Main enhancer: DPDFNet2; GTCRN is reported next to it.
+- Recognisers: Zipformer (int8, CPU), PhoWhisper-small (half precision), Whisper-large-v3 (half precision). Registered tests use the first two, as in H2 and H3; Whisper-large-v3 is reported next to them.
+- All signals of one part are made and transcribed in the same notebook run, the untouched noisy and enhanced clips included, so that no difference comes from the machine.
+- WER: errors divided by reference words, pooled over the sentences and the four noise conditions. A Vietnamese word here is one written syllable.
+- Intervals: 95% percentile bootstrap, 5,000 resamples, seed 0. The unit drawn is the speaker for VIVOS (19) and the sentence for FLEURS (150; its recordings carry no speaker identity); all conditions and signals of a unit stay together. The bootstrap over sentences used so far is printed next to it.
+- Multiple tests: two-sided bootstrap p-values (20,000 resamples) for every registered test of this file, Holm correction over all of them at 5%. A test is called met only if its interval lies on the predicted side of zero (or of the margin in part G) and it survives the correction. H1 to H3 of `protocol_500.md` are recomputed in the same way as a family of their own.
+- Everything not marked as a registered test is an estimate and is described as such.
+
+## Part A: which part of the syllable costs the words?
+Boundaries of onset and rhyme come from the Montreal Forced Aligner (Vietnamese model 3.0.0) on the clean recordings: `results/intervention/regions_500.json`. The medial glide belongs to the rhyme; 96 of 7,977 words (foreign names, abbreviations) have no boundaries and count as "rest". Three regions partition each sentence: onsets (O), rhymes (R), rest (P: pauses and words without boundaries). Regions are exchanged with cross-fades of 10 ms.
+
+Signals: the noisy clip with only some regions taken from the enhanced clip (all combinations of O, R, P); the same with M, the middle part of every rhyme that is as long as the onset of its syllable; the enhanced clip with M taken from the noisy clip; the enhanced clip with O, R or M taken from the clean recording, at the level the speech has in the mixture.
+
+- **A1** (registered): noisy clip with enhanced onsets minus noisy clip, WER > 0, each recogniser.
+- **A2** (registered): noisy clip with enhanced onsets minus noisy clip with M enhanced, WER > 0, each recogniser. Both signals have the same number of joins and the same amount of exchanged time.
+- Estimates: how the rise in WER (enhanced minus noisy) divides over O, R and P (Shapley values over the eight combinations), next to their share of the time; share of the gap between enhanced and clean speech that is recovered by clean onsets, clean rhymes and clean M.
+
+Expected from the pilot (32 sentences, 0 dB; noisy 25.6, enhanced 34.5): enhanced onsets 34.1, enhanced M 30.2, enhanced rhymes 31.6, rest 25.3. Onsets and rhymes each carry about half of the rise although onsets are about a third of the syllable; the effects do not add up. Clean onsets 20.1, clean rhymes 11.7, clean M 21.1.
+
+Reading: if A1 and A2 are met for both recognisers, the paper may say that, for equal time, enhancing the onsets costs more words than enhancing the rhymes. If A2 is not met, it may not single out the onsets as the cause.
+
+## Part B: is it the pitch?
+Two ways of changing the voice without touching the rest:
+1. Pitch alone (overlap-add resynthesis, Praat): the pitch contour of the signal itself (`pEE`, `pNN`, `pCC`), of the clean recording (`pEC`, `pNC`), or flat at the median of the clean recording (`pEF`, `pNF`, `pCF`). First letter: the signal (E enhanced, N noisy, C clean); second letter: the contour.
+2. Source and envelope (WORLD vocoder): voice source (pitch, voicing, aperiodicity) and spectral envelope taken from the enhanced signal or from the clean recording (`wEE`, `wCE`, `wEC`, `wCC`; first letter the source, second the envelope).
+In addition `pEEo` and `pECo`: `pEE` and `pEC` with clean onsets, so that pitch and onset can be restored together.
+
+Check of the manipulation, before reading B2 and B3: the frozen classifier that sees only pitch, energy and voicing (variant A) must be more accurate on `pEC` than on `pEE`, and less accurate on `pEF` than on `pEE`. If not, B2 and B3 are not interpreted.
+
+- **B1** (registered, sensitivity): `pEF` minus `pEE`, WER > 0, each recogniser. If a flat pitch did not matter to a recogniser, nothing could be learned from restoring the pitch.
+- **B2** (registered): `pEC` minus `pNC`, WER > 0, each recogniser: enhancement still costs words when the noisy and the enhanced signal carry the same clean pitch contour. Estimate: the share of the rise that remains, (`pEC` - `pNC`) / (`pEE` - `pNN`).
+- **B3** (registered): `wCE` minus `wEC`, WER > 0, each recogniser: the clean envelope brings back more words than the clean source.
+- Estimates: share of the gap between enhanced and clean speech recovered by the clean pitch, the clean source and the clean envelope (Shapley values for the last two), and by clean onsets with and without the clean pitch.
+
+Expected from the pilots (0 dB): `pEE` 35.8, `pEC` 34.2, `pEF` 59.9 (32 sentences); `pNN` 21.7, `pNC` 20.1, `pNF` 45.7 (40 other sentences); `wEE` 36.0, `wCE` 29.9, `wEC` 8.4, `wCC` 6.5. So all three are expected to be met, with a few percent of the gap recovered by the pitch, about a fifth by the source and nearly all by the envelope.
+
+Reading: the paper may say that damage to pitch does not explain the rise in WER only if the check, B1 and B2 are met for both recognisers and the lower end of the interval of the remaining share is above one half. Known limits: overlap-add cannot repair voicing that the analysis misses; the vocoder itself costs words on noisy speech (pilot: 32.3 against 20.1), so source and envelope are exchanged only between the enhanced signal and the clean recording.
+
+## Part C: is the pitch of the enhanced signal closer to the clean recording?
+Trackers: CREPE (full model, 20 ms steps, no smoothing over time) and Praat (autocorrelation, 10 ms, the settings of the tone features). Reference frames: inside a syllable, voiced in the clean recording, and the two trackers agree on the clean recording within half a semitone. Every tracker is compared with its own track of the clean recording.
+- **C1** (registered): share of reference frames within 50 cents of the clean pitch, CREPE, enhanced minus noisy > 0, for GTCRN and for DPDFNet2.
+- **C2** (registered): the same with Praat (without its voicing decision).
+- Estimates: voicing decision errors, gross pitch errors (more than 20%), correlation of the contour within a syllable, error of the harmonics-to-noise ratio; the same for HarmoChrono and the 50% mix; the difference between the two trackers.
+
+Expected from eight development sentences (Praat): 81% noisy, 88% GTCRN, 96% DPDFNet2.
+
+Reading: only if C1 and C2 are met for an enhancer may the paper say that its output carries pitch closer to the clean recording. No listening test is done, so nothing is said about what listeners hear.
+
+## Part D: noise that the classifiers have not met
+The classifiers of the main run saw noise from the same ESC-50 recordings (307 of 307) and the same FLEURS development recordings (361 of 361) as the test. Here they are trained again with noise that shares no recording, no noise class and no talker with the test: other ESC-50 classes, and babble from VIVOS recordings that are not training sentences (the noise made for amendment 3 of `protocol_mechanism.md`). A twin with the old noise uses the same sentences, the same recipe and the same seeds (0, 1, 2). Recordings of the FLEURS development split are left out of both.
+Models: tone A, B, C trained on clean and noisy speech; tone C trained also on enhanced speech; onset, vowel, coda (variant B) trained on clean and noisy speech.
+- **D1** (registered): tone C, clean and noisy training, unseen noise, mean of the three seeds: accuracy on enhanced minus noisy test clips > 0, for GTCRN and for DPDFNet2.
+- **D2** (registered): the share of the loss through noise that DPDFNet2 recovers, tone (B) minus onset (B), > 0.
+- Estimates: the gain with the old noise minus the gain with the new noise; every seed on its own; variants A and B; vowel and coda.
+
+Expected: D1 and D2 met, with gains somewhat smaller than with the old noise. If D1 is not met for an enhancer, the claim that its output is easier to classify is withdrawn for unseen noise.
+
+## Part E: what does the recogniser itself decide?
+Linear probes show what can be read from the encoder, not what is used. Here PhoWhisper-small chooses between minimal pairs: given the correct words to the left, it scores the correct syllable against the same syllable with every other tone, and against the same rhyme and tone with every other onset. Only syllables that occur in the training transcripts of the tone classifiers compete. The score is the log-probability of the syllable followed by the first token of the next correct word (or the end of the text). A choice is correct if the correct syllable has the highest score. A silent input gives the accuracy that comes from the context alone.
+- **E1** (registered): accuracy of the onset choice, DPDFNet2 minus noisy, < 0.
+- **E2** (registered): change of the tone choice minus change of the onset choice, DPDFNet2 minus noisy, > 0.
+- Estimates: change of the tone choice, next to the change of the tone classifier C on the same words; the same for GTCRN and the 50% mix; the mean margin between the correct syllable and its best competitor.
+
+Expected: E1 and E2 met; a change of the tone choice near zero.
+
+## Part F: how loud must the noise be?
+The 500 sentences with the same noise at 10, 15 and 20 dB (the noise is recovered exactly from the two stored mixtures), unprocessed, GTCRN, DPDFNet2 and the 50% mix; Zipformer, PhoWhisper-small and the frozen tone classifier C.
+- **F1** (registered): rise in WER through DPDFNet2 at 0 dB minus the rise at 20 dB > 0, each recogniser.
+- Estimates: the effect on WER and on tone accuracy at each level; the value that the SNR estimator of `protocol_500.md` gives at each level, to place the natural recordings on the same scale.
+
+Reading: this shows whether weak noise alone would explain the small effects on natural recordings. It cannot separate the level of natural noise from its kind.
+
+## Part G: the 75% mix on the second corpus
+On the 500 sentences the 75% mix does not differ from noisy speech, but for Whisper-large-v3 the interval is wide (-1.8 to +1.6). Test on the 300 ViMD recordings with added noise (four conditions), on which the 75% mix has never been run.
+- **G1** (registered, non-inferiority): WER of the 75% mix minus noisy speech below +1.0 point, i.e. the upper end of the 95% interval below +1.0, for each of the three recognisers. For Whisper-large-v3 the WER of a sentence is capped at 100% (it sometimes repeats itself without end); the raw WER is printed too. The margin was chosen now, after the results on the 500 sentences were known and before any on ViMD.
+
+Reading: "does no harm" is used only for recognisers that meet G1.
+
+## Part V: natural recordings with real background sound
+Data: the test split of ViCocktail (Nguyen et al., arXiv:2506.04635; 1,167 clips of 36 speakers from 20 YouTube videos, transcribed by hand; the authors describe background sound such as other talkers and environmental noise). Only its labels, clip lengths and an estimate of the noise level have been looked at. The data card names no licence: no audio and no transcript is stored in this repository, only error counts per clip.
+All clips with at least 5 words are used, nothing is added. Signals: unprocessed, GTCRN, DPDFNet2, 50% mix. Unit of the bootstrap: the video (20).
+- **V1** (registered): WER, DPDFNet2 minus unprocessed, > 0, Zipformer and PhoWhisper-small.
+- Estimates: the 50% mix minus unprocessed; Whisper-large-v3; the third of the clips with the lowest SNR estimate; a bootstrap over clips.
+
+Expected: a small rise, possibly not separable from zero with 20 videos.
+
+## What is not done
+No listening test: it needs native listeners. No new field recordings. No further recogniser or enhancer is added. Nothing is tuned on the 500 sentences, on ViMD or on ViCocktail.

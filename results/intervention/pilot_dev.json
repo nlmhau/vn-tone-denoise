@@ -1,0 +1,364 @@
+{
+ "pilot": {
+  "what": "regions and voice source (stopped after 10 minutes at 33 of 56 sentences)",
+  "sentences": 32,
+  "wer": {
+   "C": {
+    "clean": 6.6
+   },
+   "world": {
+    "clean": 6.5
+   },
+   "world_flat": {
+    "clean": 17.6
+   },
+   "psola": {
+    "clean": 7.1
+   },
+   "psola_flat": {
+    "clean": 17.6
+   },
+   "N": {
+    "env": 15.5,
+    "noise": 25.6,
+    "babble": 35.7
+   },
+   "E": {
+    "env": 20.8,
+    "noise": 34.5,
+    "babble": 48.2
+   },
+   "N+EO": {
+    "env": 19.8,
+    "noise": 34.1,
+    "babble": 48.5
+   },
+   "N+ER": {
+    "env": 18.2,
+    "noise": 31.6,
+    "babble": 44.9
+   },
+   "N+EP": {
+    "env": 16.3,
+    "noise": 25.3,
+    "babble": 34.2
+   },
+   "N+EM": {
+    "env": 18.0,
+    "noise": 30.2,
+    "babble": 42.4
+   },
+   "N+EOR": {
+    "env": 19.9,
+    "noise": 35.2,
+    "babble": 50.4
+   },
+   "E+NO": {
+    "env": 18.8,
+    "noise": 33.1,
+    "babble": 47.4
+   },
+   "E+NR": {
+    "env": 18.2,
+    "noise": 31.0,
+    "babble": 43.9
+   },
+   "E+CO": {
+    "env": 14.1,
+    "noise": 20.1,
+    "babble": 26.1
+   },
+   "E+CR": {
+    "env": 10.3,
+    "noise": 11.7,
+    "babble": 13.1
+   },
+   "E+CM": {
+    "env": 12.7,
+    "noise": 21.1,
+    "babble": 29.4
+   },
+   "w:EE": {
+    "env": 20.6,
+    "noise": 36.0,
+    "babble": 51.4
+   },
+   "w:CE": {
+    "env": 18.4,
+    "noise": 29.9,
+    "babble": 41.4
+   },
+   "w:EC": {
+    "env": 7.8,
+    "noise": 8.4,
+    "babble": 9.0
+   },
+   "w:FE": {
+    "env": 46.2,
+    "noise": 61.7,
+    "babble": 77.2
+   },
+   "p:own": {
+    "env": 20.5,
+    "noise": 35.8,
+    "babble": 51.1
+   },
+   "p:clean": {
+    "env": 21.1,
+    "noise": 34.2,
+    "babble": 47.4
+   },
+   "p:flat": {
+    "env": 45.7,
+    "noise": 59.9,
+    "babble": 74.1
+   }
+  }
+ },
+ "p2dpdfnet2": {
+  "what": "gain of DPDFNet2 split into level, envelope, fine structure",
+  "sentences": 40,
+  "wer": {
+   "C": {
+    "clean": 4.9
+   },
+   "N": {
+    "env": 7.7,
+    "noise": 11.2,
+    "babble": 14.6
+   },
+   "E": {
+    "env": 7.6,
+    "noise": 12.5,
+    "babble": 17.5
+   },
+   "L": {
+    "env": 12.1,
+    "noise": 14.8,
+    "babble": 17.5
+   },
+   "V": {
+    "env": 11.4,
+    "noise": 16.4,
+    "babble": 21.4
+   },
+   "F": {
+    "env": 7.7,
+    "noise": 11.0,
+    "babble": 14.2
+   },
+   "LV": {
+    "env": 9.5,
+    "noise": 13.6,
+    "babble": 17.7
+   },
+   "LF": {
+    "env": 8.8,
+    "noise": 13.4,
+    "babble": 18.0
+   },
+   "VF": {
+    "env": 8.6,
+    "noise": 12.5,
+    "babble": 16.4
+   },
+   "LVF": {
+    "env": 8.1,
+    "noise": 12.5,
+    "babble": 16.9
+   }
+  }
+ },
+ "p2gtcrn": {
+  "what": "the same for GTCRN",
+  "sentences": 40,
+  "wer": {
+   "C": {
+    "clean": 4.9
+   },
+   "N": {
+    "env": 7.7,
+    "noise": 11.2,
+    "babble": 14.6
+   },
+   "E": {
+    "env": 10.6,
+    "noise": 14.1,
+    "babble": 17.7
+   },
+   "L": {
+    "env": 9.2,
+    "noise": 13.7,
+    "babble": 18.2
+   },
+   "V": {
+    "env": 11.7,
+    "noise": 15.2,
+    "babble": 18.7
+   },
+   "F": {
+    "env": 8.8,
+    "noise": 11.5,
+    "babble": 14.2
+   },
+   "LV": {
+    "env": 10.8,
+    "noise": 13.7,
+    "babble": 16.6
+   },
+   "LF": {
+    "env": 8.6,
+    "noise": 13.2,
+    "babble": 17.7
+   },
+   "VF": {
+    "env": 10.1,
+    "noise": 15.1,
+    "babble": 20.2
+   },
+   "LVF": {
+    "env": 9.5,
+    "noise": 13.6,
+    "babble": 17.7
+   }
+  }
+ },
+ "p3dpdfnet2": {
+  "what": "fine structure alone and with softened level and envelope",
+  "sentences": 198,
+  "wer": {
+   "C": {
+    "clean": 4.7
+   },
+   "N": {
+    "env": 9.1,
+    "noise": 16.0,
+    "babble": 22.9
+   },
+   "E": {
+    "env": 11.0,
+    "noise": 23.2,
+    "babble": 35.4
+   },
+   "M50": {
+    "env": 8.1,
+    "noise": 14.6,
+    "babble": 21.0
+   },
+   "M75": {
+    "env": 8.0,
+    "noise": 15.9,
+    "babble": 23.7
+   },
+   "F": {
+    "env": 12.8,
+    "noise": 22.0,
+    "babble": 31.2
+   },
+   "HM50": {
+    "env": 10.2,
+    "noise": 20.2,
+    "babble": 30.3
+   },
+   "HM75": {
+    "env": 9.5,
+    "noise": 19.7,
+    "babble": 30.0
+   },
+   "F+.25LV": {
+    "env": 9.9,
+    "noise": 20.4,
+    "babble": 30.9
+   },
+   "F+.5LV": {
+    "env": 10.0,
+    "noise": 20.3,
+    "babble": 30.6
+   }
+  }
+ },
+ "p4dpdfnet2": {
+  "what": "voiced-only fine structure; pitch and voice source swapped between noisy and enhanced",
+  "sentences": 40,
+  "wer": {
+   "C": {
+    "clean": 5.7
+   },
+   "N": {
+    "env": 12.6,
+    "noise": 20.1,
+    "babble": 27.6
+   },
+   "E": {
+    "env": 16.9,
+    "noise": 26.2,
+    "babble": 35.4
+   },
+   "F": {
+    "env": 15.5,
+    "noise": 23.2,
+    "babble": 31.0
+   },
+   "Fv": {
+    "env": 15.2,
+    "noise": 23.8,
+    "babble": 32.4
+   },
+   "Fu": {
+    "env": 13.6,
+    "noise": 21.4,
+    "babble": 29.1
+   },
+   "E-Fv": {
+    "env": 17.5,
+    "noise": 27.0,
+    "babble": 36.4
+   },
+   "E-F": {
+    "env": 17.7,
+    "noise": 26.0,
+    "babble": 34.3
+   },
+   "w:NN": {
+    "env": 25.6,
+    "noise": 32.3,
+    "babble": 39.0
+   },
+   "w:EE": {
+    "env": 17.0,
+    "noise": 27.5,
+    "babble": 38.1
+   },
+   "w:EsNe": {
+    "env": 19.0,
+    "noise": 26.9,
+    "babble": 34.8
+   },
+   "w:NsEe": {
+    "env": 20.2,
+    "noise": 32.1,
+    "babble": 44.1
+   },
+   "pN": {
+    "env": 13.9,
+    "noise": 21.7,
+    "babble": 29.4
+   },
+   "pN+Ef0": {
+    "env": 15.9,
+    "noise": 24.1,
+    "babble": 32.2
+   },
+   "pN+Cf0": {
+    "env": 15.3,
+    "noise": 20.1,
+    "babble": 24.9
+   },
+   "pNflat": {
+    "env": 37.6,
+    "noise": 45.7,
+    "babble": 53.8
+   }
+  }
+ }
+}
