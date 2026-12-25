@@ -1,0 +1,46 @@
+<!DOCTYPE html><html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Nghe và chọn âm tiết</title>
+<style>
+:root{--ink:#1d2733;--soft:#5a6675;--line:#d5dbe3;--bg:#f6f7f9;--card:#fff;--act:#1f5fbf;--ok:#1b7f4b;--no:#b3372f}
+@media(prefers-color-scheme:dark){:root{--ink:#e8ecf1;--soft:#a3afbd;--line:#3a4654;--bg:#141a21;--card:#1d252e;--act:#6ea3f0;--ok:#5cc491;--no:#ef8a82}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:18px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+main{max-width:640px;margin:0 auto;padding:24px 16px 48px}h1{font-size:26px;line-height:1.25;margin:8px 0 16px}p,li{margin:0 0 10px}ul{padding-left:22px;margin:0 0 12px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px}label{display:block;margin:14px 0 4px;font-weight:600}select,input[type=text]{width:100%;font:inherit;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink)}
+button{font:inherit;cursor:pointer;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--ink);padding:12px 18px}button:focus-visible{outline:3px solid var(--act);outline-offset:2px}button:disabled{opacity:.45;cursor:default}
+.main{background:var(--act);border-color:var(--act);color:#fff;font-weight:600}@media(prefers-color-scheme:dark){.main{color:#10161d}}.play{display:block;width:100%;padding:18px;font-size:20px;margin:6px 0 4px}
+.opts{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:18px}.opts button{font-size:26px;font-weight:600;padding:18px 6px;min-height:76px}.opts .good{border:3px solid var(--ok)}.opts .bad{border:3px solid var(--no)}
+.bar{height:8px;background:var(--line);border-radius:4px;overflow:hidden;margin:0 0 16px}.bar i{display:block;height:100%;background:var(--act)}small,.soft{color:var(--soft)}.msg{min-height:28px;margin-top:14px}.err{color:var(--no);margin-top:12px}
+</style></head><body><main id="app"></main>
+<script>
+/*ITEMS*/
+const $=s=>document.querySelector(s),app=$('#app'),KEY='nghe_thanh_dieu_v1';let S=null,ctx=null;
+const rng=n=>()=>{n|=0;n=n+0x6D2B79F5|0;let t=Math.imul(n^n>>>15,1|n);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296};const shuf=(a,r)=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(r()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};const el=(h)=>{app.innerHTML=h};
+function plan(code){const r=rng(code*7919+13),list=code%2,first=Math.floor(code/2)%2?'tone':'onset',other=first==='tone'?'onset':'tone';let q=[];
+ for(const t of[first,other]){const p=ITEMS.filter(x=>x.task===t&&x.use==='practice'),m=shuf(ITEMS.filter(x=>x.task===t&&x.use!=='practice'),r);for(const x of[...p,...m])q.push({k:x.k,v:x.use==='test'?(x.first+list)%2:0})}return{list:'AB'[list],q}}
+function start(){let old=null;try{old=JSON.parse(localStorage.getItem(KEY))}catch(e){}
+ el(`<h1>Nghe và chọn âm tiết</h1><div class="card"><p>Bạn sẽ nghe những đoạn rất ngắn cắt từ lời nói tiếng Việt, nhiều đoạn có tiếng ồn. Mỗi lần, hãy chọn âm tiết bạn nghe thấy trong sáu lựa chọn.</p>
+ <ul><li>Mất khoảng 15 đến 20 phút. Nên làm trên máy tính hoặc điện thoại có <b>tai nghe</b>, ở chỗ yên tĩnh.</li><li>Mỗi đoạn được nghe tối đa 3 lần. Nếu không chắc, hãy chọn âm tiết giống nhất.</li><li>Bạn có thể dừng bất cứ lúc nào. Trang này không gửi gì đi: khi xong, bạn tải file kết quả về và gửi lại cho nhóm nghiên cứu. File chỉ có mã số, vùng miền và các câu trả lời, không có tên.</li></ul>
+ <label for="code">Mã số nhóm nghiên cứu đưa cho bạn</label><input id="code" type="text" inputmode="numeric" autocomplete="off">
+ <label for="reg">Bạn nói giọng vùng nào?</label><select id="reg"><option value="">Chọn</option><option value="bac">Bắc</option><option value="trung">Trung</option><option value="nam">Nam</option></select>
+ <label for="nat">Tiếng Việt có phải tiếng mẹ đẻ của bạn không?</label><select id="nat"><option value="">Chọn</option><option value="yes">Có</option><option value="no">Không</option></select>
+ <label for="hear">Bạn có từng được biết là nghe kém không?</label><select id="hear"><option value="">Chọn</option><option value="no">Không</option><option value="yes">Có</option></select>
+ <label for="dev">Bạn nghe bằng gì?</label><select id="dev"><option value="">Chọn</option><option value="headphones">Tai nghe</option><option value="speaker">Loa</option></select>
+ <p class="err" id="err" role="alert"></p><button class="main" id="go">Tôi đồng ý tham gia, bắt đầu</button> ${old&&old.n<old.q.length?'<button id="cont">Làm tiếp bài đang dở</button>':''}</div>
+ <p class="soft" style="margin-top:16px"><small>Âm thanh: VIVOS (CC BY-NC-SA 4.0), FLEURS (CC BY 4.0), ESC-50 (CC BY-NC 3.0); đã cắt ngắn, trộn nhiễu và xử lý. Chỉ dùng cho nghiên cứu.</small></p>`);
+ $('#go').onclick=()=>{const c=parseInt($('#code').value,10),v=['reg','nat','hear','dev'].map(i=>$('#'+i).value);if(!(c>0&&c<1000)||v.some(x=>!x)){$('#err').textContent='Hãy nhập mã số và trả lời đủ bốn câu hỏi.';return}
+  const p=plan(c);S={code:c,list:p.list,region:v[0],native:v[1],hearing_problem:v[2],device:v[3],started:new Date().toISOString(),q:p.q,n:0,ans:[]};save();block()};
+ if($('#cont'))$('#cont').onclick=()=>{S=old;show()}}
+const item=()=>ITEMS.find(x=>x.k===S.q[S.n].k);
+function block(){const t=item().task;el(`<h1>${t==='tone'?'Phần chọn thanh điệu':'Phần chọn âm đầu'}</h1><div class="card"><p>${t==='tone'?'Sáu lựa chọn chỉ khác nhau ở <b>dấu thanh</b>. Hãy chọn đúng dấu bạn nghe thấy.':'Sáu lựa chọn chỉ khác nhau ở <b>âm đầu</b>. Hãy chọn đúng âm đầu bạn nghe thấy.'}</p><p>Hai câu đầu là câu làm quen, có báo đúng sai. Các câu sau thì không.</p><button class="main" id="go">Vào phần này</button></div>`);$('#go').onclick=show}
+async function sound(k){ctx=ctx||new(window.AudioContext||window.webkitAudioContext)();if(ctx.state==='suspended')await ctx.resume();const b=Uint8Array.from(atob(SND[k]),c=>c.charCodeAt(0)),d=await ctx.decodeAudioData(b.buffer),s=ctx.createBufferSource();s.buffer=d;s.connect(ctx.destination);s.start();return d.duration}
+function show(){if(S.n>=S.q.length)return end();const x=item(),v=S.q[S.n].v;let plays=0,t0=0,done=false;
+ el(`<div class="bar"><i style="width:${100*S.n/S.q.length}%"></i></div><p class="soft">Câu ${S.n+1} trên ${S.q.length}</p><div class="card"><button class="main play" id="play">Nghe</button><small id="left">Được nghe 3 lần</small><div class="opts">${x.o.map((o,i)=>`<button data-i="${i}" disabled>${o}</button>`).join('')}</div><div class="msg" id="msg" aria-live="polite"></div></div>`);
+ const P=$('#play'),B=[...document.querySelectorAll('.opts button')];
+ P.onclick=async()=>{if(plays>=3||done)return;P.disabled=true;let d=.5;try{d=await sound(x.k+v)}catch(e){$('#msg').textContent='Không phát được âm thanh. Hãy mở trang này bằng Chrome, Edge hoặc Firefox.';P.disabled=false;return}plays++;if(!t0)t0=performance.now();setTimeout(()=>{if(done)return;B.forEach(b=>b.disabled=false);P.disabled=plays>=3;$('#left').textContent=plays<3?`Còn nghe lại được ${3-plays} lần`:'Đã hết lượt nghe, hãy chọn một đáp án'},d*1000)};
+ B.forEach(b=>b.onclick=()=>{if(done)return;done=true;const a=+b.dataset.i;S.ans.push({k:x.k,v,a,plays,ms:Math.round(performance.now()-t0)});S.n++;save();
+  if(x.use==='practice'){B[x.c].classList.add('good');if(a!==x.c)b.classList.add('bad');$('#msg').innerHTML=(a===x.c?'Đúng rồi. ':`Đáp án là <b>${x.o[x.c]}</b>. `)+'<button id="nx">Câu tiếp theo</button>';$('#nx').onclick=next}else next()});
+ function next(){if(S.n<S.q.length&&item().task!==x.task)block();else show()}}
+function end(){if(!S.finished){S.finished=new Date().toISOString();save()}const {q,n,...r}=S,b=new Blob([JSON.stringify(r)],{type:'application/json'});
+ el(`<h1>Xong rồi, cảm ơn bạn!</h1><div class="card"><p>Bấm nút dưới đây để tải file kết quả, rồi gửi file đó cho nhóm nghiên cứu.</p><p><a id="dl" download="nghe_${S.code}.json"><button class="main">Tải file kết quả</button></a></p></div>`);$('#dl').href=URL.createObjectURL(b)}
+start();
+</script></body></html>

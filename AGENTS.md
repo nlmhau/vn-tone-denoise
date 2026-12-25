@@ -11,7 +11,7 @@ Bài đã viết: *Clearer Tones, Worse Transcripts: What Neural Speech Enhancem
 1. `docs/STATUS.md`: việc gì đã xong, việc gì đang dở. **Đây là nguồn đúng nhất về trạng thái.**
 2. `docs/01_context.md`: đề tài hình thành ra sao, đã quyết định gì, bỏ gì và vì sao.
 3. `docs/02_findings.md`: mọi con số, kèm mức độ chắc chắn.
-4. `docs/protocol_500.md`, `docs/protocol_mechanism.md` (kèm mười bổ sung và các quy tắc đọc kết quả), `docs/protocol_replication.md` và `docs/protocol_intervention.md`: thiết kế đã chốt trước khi chạy thí nghiệm.
+4. `docs/protocol_500.md`, `docs/protocol_mechanism.md` (kèm mười bổ sung và các quy tắc đọc kết quả), `docs/protocol_replication.md` và `docs/protocol_intervention.md`: thiết kế đã chốt trước khi chạy thí nghiệm. `docs/protocol_listening.md` là thí nghiệm bằng người nghe, chưa chạy, cần nhóm mời người nghe.
 5. `docs/03_next_steps.md`: các giai đoạn tiếp theo và tiêu chí hoàn thành.
 6. `paper/README.md`: bài báo (bản tiếng Anh và tiếng Việt) và cách dựng lại.
 
@@ -90,6 +90,7 @@ Mọi script trong `code/` nhận thư mục dữ liệu làm tham số đầu, 
 | `kaggle/interv_body.py`, `unseen_body.py`, `extra_body.py` (ghép bằng `kbuild_interv.py`, `kbuild_unseen.py`, `kbuild_extra.py`); `ivlib.py`, `f0fid.py`, `minpairs.py` | Bản thiết kế can thiệp (`docs/protocol_intervention.md`), viết sau phản biện ngày 25/12/2026. `interv_body.py`: đổi âm đầu, vần, cao độ, nguồn giọng, đường bao phổ rồi chép lời lại; `unseen_body.py`: bộ phân loại huấn luyện với nhiễu chưa gặp, cao độ so với bản sạch, cặp tối thiểu; `extra_body.py`: nhiễu 10 đến 20 dB, ViCocktail, bản trộn 75% trên ViMD, cùng mức âm lượng |
 | `kaggle/iv_unpack.py`, `iv_counts.py`, `iv_pitch.py`, `iv_ana.py` | Giải nén kết quả tải về (coi là dữ liệu không tin cậy, chạy với `python -I`), đếm lỗi theo câu, thống kê cao độ, rồi áp dụng các quy tắc đọc kết quả đã chốt cho 26 phép kiểm tra (Holm) |
 | `review_extra.py` | Thăm dò, trả lời phản biện: từ bị mất rơi vào âm tiết nào, tương tác giữa loại nhiễu và thành phần âm tiết, độ đúng thanh trên ViMD |
+| `listening/` | Bộ kiểm tra bằng người nghe, **chưa chạy** (`docs/protocol_listening.md`): `make_kit.py` tạo trang nghe từ âm thanh đã trộn, `page.html` là khung trang, `items.csv` là danh sách âm tiết, `analyse.py` chấm theo các quy tắc đã chốt. Trang có âm thanh và file đáp án `key.json` không đưa vào kho mã |
 | `resample.py`, `unit_compare.py` | Trọng số bootstrap theo người nói, dùng chung cho mọi script thống kê (`VT_UNIT=sentence`: theo câu như trước); so hai cách |
 | `paper_asr.py`, `paper_tone.py` | Thống kê dùng trong bài: WER và lỗi theo phần âm tiết; độ đúng thanh, tỷ lệ nhận ra từng thanh |
 | `paper_speaker.py`, `paper_example.py` | Bootstrap theo 19 người nói VIVOS; dữ liệu của hình minh họa một từ |
