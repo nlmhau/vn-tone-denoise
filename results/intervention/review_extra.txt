@@ -77,3 +77,20 @@
 === 4. PhoWhisper-small, WER pooled over the four noise conditions, by precision of the weights
    PhoWhisper int8 {'noisy': [19.0, 0.0], 'gtcrn': [28.23, 9.24], 'dpdfnet2': [22.85, 3.85], 'mix50': [17.28, -1.71]}
    PhoWhisper fp16 {'noisy': [18.76, 0.0], 'gtcrn': [28.43, 9.67], 'dpdfnet2': [22.99, 4.23], 'mix50': [17.18, -1.58]}
+
+=== 5. The recovery ratio that the review proposes: (WER enhanced - WER repaired) / (WER enhanced - WER noisy), DPDFNet2, %. 100% = back to the level of noisy speech, more = better than noisy speech
+   Zipformer: clean pitch +17 [+8, +28]
+   Zipformer: clean onsets +214 [+179, +262]
+   Zipformer: clean rhymes +269 [+223, +330]
+   Zipformer: clean onsets, resynthesised +255 [+208, +323]
+   Zipformer: clean pitch and onsets +273 [+222, +345]
+   PhoWhisper: clean pitch +19 [-3, +39]
+   PhoWhisper: clean onsets +246 [+205, +306]
+   PhoWhisper: clean rhymes +323 [+267, +404]
+   PhoWhisper: clean onsets, resynthesised +321 [+257, +423]
+   PhoWhisper: clean pitch and onsets +342 [+274, +453]
+   Whisper-large-v3: clean pitch +13 [-10, +32]
+   Whisper-large-v3: clean onsets +226 [+177, +335]
+   Whisper-large-v3: clean rhymes +272 [+210, +416]
+   Whisper-large-v3: clean onsets, resynthesised +251 [+200, +354]
+   Whisper-large-v3: clean pitch and onsets +259 [+203, +365]

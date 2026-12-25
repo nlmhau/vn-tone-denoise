@@ -74,6 +74,114 @@
    A|large|gap closed by clean rhymes in %                    +80.6 [+77.0, +84.1]   (sentences: [+77.4, +83.6]) 
    A|large|gap closed by clean M in %                         +49.0 [+43.1, +54.1]   (sentences: [+43.0, +53.7]) 
 
+=== B. Pitch, voice source, envelope
+   tone accuracy A: C 83.0, wCC 83.7, wFC 31.3, pCC 82.6, pCF 33.3, N 63.4, E 77.4, wEE 76.4, wCE 80.2, wEC 78.8, wFE 30.4, pEE 77.3, pEC 79.7, pEF 32.4, pNN 62.3, pNC 72.6, pNF 30.0
+   B|tone A|pEC - pEE                                         +2.33 [+1.88, +2.80]   (sentences: [+1.90, +2.77]) 
+   B|tone A|pEF - pEE                                         -44.99 [-46.98, -42.96]   (sentences: [-46.59, -43.29]) 
+   B|tone A|pNC - pNN                                         +10.29 [+9.43, +11.16]   (sentences: [+9.53, +11.05]) 
+   B|tone A|wCE - wEE                                         +3.87 [+3.29, +4.47]   (sentences: [+3.33, +4.41]) 
+   B|tone A|wEC - wEE                                         +2.46 [+1.96, +2.96]   (sentences: [+2.00, +2.92]) 
+   tone accuracy B: C 80.5, wCC 76.2, wFC 38.0, pCC 79.7, pCF 42.0, N 64.3, E 72.9, wEE 69.9, wCE 72.9, wEC 72.6, wFE 35.8, pEE 72.9, pEC 74.4, pEF 40.0, pNN 63.7, pNC 65.2, pNF 36.5
+   B|tone B|pEC - pEE                                         +1.47 [+1.09, +1.85]   (sentences: [+1.08, +1.88]) 
+   B|tone B|pEF - pEE                                         -32.94 [-35.27, -30.29]   (sentences: [-34.28, -31.61]) 
+   B|tone B|pNC - pNN                                         +1.52 [+0.93, +2.09]   (sentences: [+0.94, +2.10]) 
+   B|tone B|wCE - wEE                                         +3.02 [+2.30, +3.74]   (sentences: [+2.40, +3.68]) 
+   B|tone B|wEC - wEE                                         +2.71 [+2.05, +3.34]   (sentences: [+2.13, +3.30]) 
+   tone accuracy C: C 83.5, wCC 81.4, wFC 34.1, pCC 83.4, pCF 38.1, N 64.0, E 75.9, wEE 73.7, wCE 77.1, wEC 77.0, wFE 32.7, pEE 75.9, pEC 77.6, pEF 36.7, pNN 63.4, pNC 70.5, pNF 34.3
+   B|tone C|pEC - pEE                                         +1.68 [+1.26, +2.11]   (sentences: [+1.26, +2.12]) 
+   B|tone C|pEF - pEE                                         -39.28 [-41.25, -37.32]   (sentences: [-40.76, -37.74]) 
+   B|tone C|pNC - pNN                                         +7.11 [+6.29, +8.01]   (sentences: [+6.45, +7.75]) 
+   B|tone C|wCE - wEE                                         +3.43 [+2.76, +4.13]   (sentences: [+2.81, +4.10]) 
+   B|tone C|wEC - wEE                                         +3.30 [+2.54, +4.02]   (sentences: [+2.69, +3.93]) 
+   check of the manipulation (classifier A: clean contour better, flat contour worse than its own contour): True
+  Zipformer
+   WER %: E 15.4, G 17.5, N 12.1, pEC 15.6, pECo 7.9, pEE 16.1, pEEo 8.4, pEF 37.1, pGC 17.9, pGF 43.1, pGG 18.8, pNC 13.0, pNF 31.1, pNN 13.1, wCE 14.1, wCG 15.9, wEC 5.6, wEE 17.4, wFE 40.1, wGC 6.4, wGG 26.4, C 4.9, pCC 4.9, pCF 14.6, wCC 5.0, wFC 16.3
+   B|zip|B1 flat - own pitch, enhanced                        +20.99 [+19.42, +22.64]   p 0.0001   (sentences: [+19.55, +22.45])
+   B|zip|B2 enhanced - noisy, both with the clean pitch       +2.59 [+2.00, +3.17]   p 0.0001   (sentences: [+2.04, +3.18])
+   B|zip|B3 clean source - clean envelope                     +8.48 [+7.13, +9.93]   p 0.0001   (sentences: [+7.17, +9.88])
+   B|zip|flat - own pitch, noisy                              +18.02 [+16.33, +19.76]   (sentences: [+16.51, +19.58]) 
+   B|zip|flat - own pitch, clean                              +9.74 [+8.26, +11.39]   (sentences: [+8.72, +10.77]) 
+   B|zip|enhanced - noisy, own pitch                          +3.03 [+2.40, +3.66]   (sentences: [+2.52, +3.59]) 
+   B|zip|rise that remains with the clean pitch in %          +85.5 [+74.6, +97.3]   (sentences: [+72.7, +98.7]) 
+   B|zip|clean - own pitch, enhanced                          -0.53 [-0.82, -0.23]   (sentences: [-0.81, -0.25]) 
+   B|zip|clean - own pitch, noisy                             -0.09 [-0.44, +0.26]   (sentences: [-0.42, +0.23]) 
+   B|zip|resynthesis alone, enhanced (overlap-add)            +0.68 [+0.48, +0.89]   (sentences: [+0.48, +0.89]) 
+   B|zip|resynthesis alone, noisy (overlap-add)               +1.02 [+0.75, +1.29]   (sentences: [+0.76, +1.29]) 
+   B|zip|resynthesis alone, clean (overlap-add)               +0.01 [-0.09, +0.12]   (sentences: [-0.09, +0.12]) 
+   B|zip|resynthesis alone, enhanced (vocoder)                +1.94 [+1.56, +2.33]   (sentences: [+1.58, +2.31]) 
+   B|zip|resynthesis alone, clean (vocoder)                   +0.13 [+0.00, +0.26]   (sentences: [-0.03, +0.28]) 
+   B|zip|gap closed by the clean pitch in %                   +4.7 [+2.1, +7.4]   (sentences: [+2.2, +7.3]) 
+   B|zip|gap closed by clean onsets in %                      +68.6 [+65.1, +71.9]   (sentences: [+64.9, +72.0]) 
+   B|zip|gap closed by clean pitch and onsets in %            +73.4 [+70.4, +76.5]   (sentences: [+70.1, +76.6]) 
+   B|zip|gap closed by the clean source in %                  +15.8 [+13.8, +17.9]   (sentences: [+13.9, +17.8]) 
+   B|zip|gap closed by the clean envelope in %                +84.2 [+82.1, +86.2]   (sentences: [+82.2, +86.1]) 
+   B|zip|clean source alone in %                              +26.5 [+23.1, +30.0]   (sentences: [+23.3, +29.9]) 
+   B|zip|clean envelope alone in %                            +94.9 [+93.5, +96.2]   (sentences: [+93.5, +96.2]) 
+   B|zip|GTCRN, enhanced - noisy, own pitch                   +5.68 [+4.90, +6.52]   (sentences: [+5.04, +6.37]) 
+   B|zip|GTCRN, enhanced - noisy, both with the clean pitch   +4.92 [+4.19, +5.71]   (sentences: [+4.34, +5.58]) 
+   B|zip|GTCRN, rise that remains with the clean pitch in %   +86.7 [+79.8, +93.7]   (sentences: [+79.8, +93.8]) 
+   B|zip|GTCRN, flat - own pitch                              +24.31 [+22.41, +26.28]   (sentences: [+22.80, +25.81]) 
+   B|zip|GTCRN, clean source - clean envelope                 +9.52 [+7.94, +11.19]   (sentences: [+8.15, +11.06]) 
+   B|zip|babble|enhanced - noisy, both with the clean pitch   +4.55 [+3.57, +5.55]   (sentences: [+3.68, +5.48]) 
+   B|zip|babble|enhanced - noisy, own pitch                   +5.17 [+4.12, +6.24]   (sentences: [+4.36, +6.05]) 
+   B|zip|env|enhanced - noisy, both with the clean pitch      +0.63 [+0.08, +1.17]   (sentences: [+0.07, +1.20]) 
+   B|zip|env|enhanced - noisy, own pitch                      +0.88 [+0.38, +1.38]   (sentences: [+0.32, +1.46]) 
+  PhoWhisper
+   WER %: E 23.0, G 28.4, N 18.8, pEC 23.0, pECo 12.2, pEE 23.7, pEEo 12.9, pEF 48.5, pGC 28.4, pGF 56.1, pGG 29.6, pNC 19.8, pNF 44.3, pNN 20.3, wCE 20.9, wCG 25.2, wEC 6.7, wEE 25.6, wFE 49.8, wGC 8.3, wGG 36.7, C 5.0, pCC 5.2, pCF 21.0, wCC 5.6, wFC 22.0
+   B|pho|B1 flat - own pitch, enhanced                        +24.87 [+23.31, +26.47]   p 0.0001   (sentences: [+23.63, +26.10])
+   B|pho|B2 enhanced - noisy, both with the clean pitch       +3.24 [+2.33, +4.17]   p 0.0001   (sentences: [+2.47, +4.12])
+   B|pho|B3 clean source - clean envelope                     +14.14 [+12.63, +15.71]   p 0.0001   (sentences: [+12.72, +15.67])
+   B|pho|flat - own pitch, noisy                              +24.00 [+22.43, +25.61]   (sentences: [+22.56, +25.39]) 
+   B|pho|flat - own pitch, clean                              +15.87 [+14.50, +17.24]   (sentences: [+14.69, +17.08]) 
+   B|pho|enhanced - noisy, own pitch                          +3.34 [+2.49, +4.20]   (sentences: [+2.65, +4.06]) 
+   B|pho|rise that remains with the clean pitch in %          +96.9 [+74.4, +127.7]   (sentences: [+77.0, +125.0]) 
+   B|pho|clean - own pitch, enhanced                          -0.65 [-1.26, +0.09]   (sentences: [-1.24, +0.08]) 
+   B|pho|clean - own pitch, noisy                             -0.55 [-1.14, +0.02]   (sentences: [-1.03, -0.07]) 
+   B|pho|resynthesis alone, enhanced (overlap-add)            +0.66 [+0.31, +1.00]   (sentences: [+0.29, +1.03]) 
+   B|pho|resynthesis alone, noisy (overlap-add)               +1.55 [+1.14, +1.98]   (sentences: [+1.17, +1.93]) 
+   B|pho|resynthesis alone, clean (overlap-add)               +0.14 [-0.05, +0.36]   (sentences: [-0.05, +0.35]) 
+   B|pho|resynthesis alone, enhanced (vocoder)                +2.59 [+2.14, +3.03]   (sentences: [+2.11, +3.09]) 
+   B|pho|resynthesis alone, clean (vocoder)                   +0.60 [+0.27, +0.98]   (sentences: [+0.28, +0.95]) 
+   B|pho|gap closed by the clean pitch in %                   +3.5 [-0.5, +6.7]   (sentences: [-0.5, +6.6]) 
+   B|pho|gap closed by clean onsets in %                      +58.0 [+55.0, +61.0]   (sentences: [+55.0, +61.0]) 
+   B|pho|gap closed by clean pitch and onsets in %            +61.9 [+59.0, +64.8]   (sentences: [+58.9, +64.9]) 
+   B|pho|gap closed by the clean source in %                  +14.5 [+12.9, +16.2]   (sentences: [+13.0, +16.2]) 
+   B|pho|gap closed by the clean envelope in %                +85.5 [+83.8, +87.1]   (sentences: [+83.8, +87.0]) 
+   B|pho|clean source alone in %                              +23.6 [+20.8, +26.6]   (sentences: [+20.9, +26.5]) 
+   B|pho|clean envelope alone in %                            +94.5 [+92.8, +96.4]   (sentences: [+92.8, +96.3]) 
+   B|pho|GTCRN, enhanced - noisy, own pitch                   +9.25 [+8.19, +10.35]   (sentences: [+8.44, +10.11]) 
+   B|pho|GTCRN, enhanced - noisy, both with the clean pitch   +8.62 [+7.68, +9.62]   (sentences: [+7.80, +9.48]) 
+   B|pho|GTCRN, rise that remains with the clean pitch in %   +93.2 [+86.5, +101.0]   (sentences: [+86.3, +100.3]) 
+   B|pho|GTCRN, flat - own pitch                              +26.49 [+24.97, +27.95]   (sentences: [+25.11, +27.82]) 
+   B|pho|GTCRN, clean source - clean envelope                 +16.82 [+14.91, +18.77]   (sentences: [+15.26, +18.54]) 
+   B|pho|babble|enhanced - noisy, both with the clean pitch   +6.53 [+4.81, +8.33]   (sentences: [+5.16, +8.12]) 
+   B|pho|babble|enhanced - noisy, own pitch                   +6.10 [+4.58, +7.66]   (sentences: [+4.85, +7.33]) 
+   B|pho|env|enhanced - noisy, both with the clean pitch      -0.04 [-0.65, +0.57]   (sentences: [-0.71, +0.62]) 
+   B|pho|env|enhanced - noisy, own pitch                      +0.59 [+0.01, +1.14]   (sentences: [+0.00, +1.21]) 
+  Whisper-large-v3
+   WER %: E 25.2, G 31.9, N 19.9, pEC 25.2, pECo 13.4, pEE 25.8, pEEo 13.8, pEF 53.6, pNC 22.1, pNF 44.4, pNN 21.0, wCE 24.0, wEC 8.4, wEE 28.6, wFE 53.8, C 7.3, pCC 7.4, pCF 21.1, wCC 7.4, wFC 23.0
+   B|large|B1 flat - own pitch, enhanced                      +27.76 [+25.64, +29.94]   (sentences: [+25.75, +29.92]) 
+   B|large|B2 enhanced - noisy, both with the clean pitch     +3.07 [+1.01, +4.90]   (sentences: [+1.19, +4.69]) 
+   B|large|B3 clean source - clean envelope                   +15.60 [+13.60, +17.67]   (sentences: [+13.66, +17.69]) 
+   B|large|flat - own pitch, noisy                            +23.33 [+20.99, +25.64]   (sentences: [+21.24, +25.59]) 
+   B|large|flat - own pitch, clean                            +13.74 [+12.38, +15.18]   (sentences: [+12.58, +14.92]) 
+   B|large|enhanced - noisy, own pitch                        +4.77 [+3.31, +6.19]   (sentences: [+3.44, +6.15]) 
+   B|large|rise that remains with the clean pitch in %        +64.4 [+23.3, +106.7]   (sentences: [+27.0, +100.2]) 
+   B|large|clean - own pitch, enhanced                        -0.64 [-1.64, +0.44]   (sentences: [-1.65, +0.32]) 
+   B|large|clean - own pitch, noisy                           +1.06 [-0.42, +2.69]   (sentences: [-0.37, +2.73]) 
+   B|large|resynthesis alone, enhanced (overlap-add)          +0.58 [-0.91, +1.88]   (sentences: [-0.88, +1.91]) 
+   B|large|resynthesis alone, noisy (overlap-add)             +1.14 [-0.19, +2.41]   (sentences: [-0.20, +2.38]) 
+   B|large|resynthesis alone, clean (overlap-add)             +0.15 [-0.04, +0.35]   (sentences: [-0.05, +0.36]) 
+   B|large|resynthesis alone, enhanced (vocoder)              +3.38 [+1.26, +5.81]   (sentences: [+1.47, +5.43]) 
+   B|large|resynthesis alone, clean (vocoder)                 +0.15 [-0.15, +0.44]   (sentences: [-0.26, +0.49]) 
+   B|large|gap closed by the clean pitch in %                 +3.5 [-2.5, +8.7]   (sentences: [-1.7, +8.6]) 
+   B|large|gap closed by clean onsets in %                    +65.1 [+61.3, +68.9]   (sentences: [+61.6, +68.7]) 
+   B|large|gap closed by clean pitch and onsets in %          +67.2 [+60.4, +72.4]   (sentences: [+60.3, +72.4]) 
+   B|large|gap closed by the clean source in %                +13.2 [+9.2, +17.3]   (sentences: [+9.7, +16.8]) 
+   B|large|gap closed by the clean envelope in %              +86.8 [+82.7, +90.8]   (sentences: [+83.2, +90.3]) 
+   B|large|clean source alone in %                            +21.8 [+13.7, +30.2]   (sentences: [+14.7, +28.9]) 
+   B|large|clean envelope alone in %                          +95.4 [+93.7, +96.8]   (sentences: [+93.9, +96.8]) 
+
 === A and B with HarmoChrono as the enhanced signal (exploratory)
   Zipformer
    WER %: E 14.0, N 12.1, pEC 13.8, pEE 14.5, pNC 13.0, pNN 13.1, rEM 13.2, rEO 13.8, wCE 12.9, wEC 5.8, wEE 16.9, C 4.9, pCC 4.9, wCC 5.0
@@ -351,27 +459,33 @@
    H|pho|equal level|spk25 - dpdfnet2                         -14.29 [-15.76, -12.87]   (sentences: [-15.69, -12.98]) original level -14.29 [-15.74, -12.89] (over sentences)
    H|pho|equal level|noi25 - dpdfnet2                         +6.08 [+5.45, +6.69]   (sentences: [+5.49, +6.69]) original level +5.94 [+5.33, +6.54] (over sentences)
 
-=== Registered tests of protocol_intervention.md: 20, Holm correction at 5%
-   A1 Zipformer           +2.38 [+1.93, +2.84]   p 0.0001   corrected 0.0020   met
-   A2 Zipformer           +1.18 [+0.83, +1.54]   p 0.0001   corrected 0.0020   met
-   A1 PhoWhisper          +4.42 [+3.74, +5.05]   p 0.0001   corrected 0.0020   met
-   A2 PhoWhisper          +2.08 [+1.54, +2.61]   p 0.0001   corrected 0.0020   met
-   C1 gtcrn               +2.09 [+1.72, +2.47]   p 0.0001   corrected 0.0020   met
-   C1 dpdfnet2            +8.83 [+7.90, +9.88]   p 0.0001   corrected 0.0020   met
-   C2 gtcrn               +12.76 [+11.25, +14.27]   p 0.0001   corrected 0.0020   met
-   C2 dpdfnet2            +21.73 [+19.17, +24.27]   p 0.0001   corrected 0.0020   met
-   D1 gtcrn               +4.99 [+4.09, +5.90]   p 0.0001   corrected 0.0020   met
-   D1 dpdfnet2            +12.79 [+11.29, +14.26]   p 0.0001   corrected 0.0020   met
-   D2                     +34.09 [+26.75, +41.09]   p 0.0001   corrected 0.0020   met
-   E1                     -1.53 [-1.83, -1.23]   p 0.0001   corrected 0.0020   met
-   E2                     +1.31 [+1.02, +1.59]   p 0.0001   corrected 0.0020   met
-   F1 Zipformer           +4.01 [+2.98, +5.02]   p 0.0001   corrected 0.0020   met
-   F1 PhoWhisper          +5.41 [+4.12, +6.71]   p 0.0001   corrected 0.0020   met
-   G1 Zipformer           +0.19 [-0.19, +0.56]   p 0.0001   corrected 0.0020   met
-   G1 PhoWhisper          -1.33 [-1.92, -0.78]   p 0.0001   corrected 0.0020   met
+=== Registered tests of protocol_intervention.md: 26, Holm correction at 5%
+   A1 Zipformer           +2.38 [+1.93, +2.84]   p 0.0001   corrected 0.0026   met
+   A2 Zipformer           +1.18 [+0.83, +1.54]   p 0.0001   corrected 0.0026   met
+   A1 PhoWhisper          +4.42 [+3.74, +5.05]   p 0.0001   corrected 0.0026   met
+   A2 PhoWhisper          +2.08 [+1.54, +2.61]   p 0.0001   corrected 0.0026   met
+   B1 Zipformer           +20.99 [+19.42, +22.64]   p 0.0001   corrected 0.0026   met
+   B2 Zipformer           +2.59 [+2.00, +3.17]   p 0.0001   corrected 0.0026   met
+   B3 Zipformer           +8.48 [+7.13, +9.93]   p 0.0001   corrected 0.0026   met
+   B1 PhoWhisper          +24.87 [+23.31, +26.47]   p 0.0001   corrected 0.0026   met
+   B2 PhoWhisper          +3.24 [+2.33, +4.17]   p 0.0001   corrected 0.0026   met
+   B3 PhoWhisper          +14.14 [+12.63, +15.71]   p 0.0001   corrected 0.0026   met
+   C1 gtcrn               +2.09 [+1.72, +2.47]   p 0.0001   corrected 0.0026   met
+   C1 dpdfnet2            +8.83 [+7.90, +9.88]   p 0.0001   corrected 0.0026   met
+   C2 gtcrn               +12.76 [+11.25, +14.27]   p 0.0001   corrected 0.0026   met
+   C2 dpdfnet2            +21.73 [+19.17, +24.27]   p 0.0001   corrected 0.0026   met
+   D1 gtcrn               +4.99 [+4.09, +5.90]   p 0.0001   corrected 0.0026   met
+   D1 dpdfnet2            +12.79 [+11.29, +14.26]   p 0.0001   corrected 0.0026   met
+   D2                     +34.09 [+26.75, +41.09]   p 0.0001   corrected 0.0026   met
+   E1                     -1.53 [-1.83, -1.23]   p 0.0001   corrected 0.0026   met
+   E2                     +1.31 [+1.02, +1.59]   p 0.0001   corrected 0.0026   met
+   F1 Zipformer           +4.01 [+2.98, +5.02]   p 0.0001   corrected 0.0026   met
+   F1 PhoWhisper          +5.41 [+4.12, +6.71]   p 0.0001   corrected 0.0026   met
+   G1 Zipformer           +0.19 [-0.19, +0.56]   p 0.0001   corrected 0.0026   met
+   G1 PhoWhisper          -1.33 [-1.92, -0.78]   p 0.0001   corrected 0.0026   met
    G1 Whisper-large-v3    -0.48 [-1.63, +0.68]   p 0.0107   corrected 0.0107   met
-   V1 Zipformer           +0.62 [+0.34, +1.07]   p 0.0001   corrected 0.0020   met
-   V1 PhoWhisper          +0.82 [+0.45, +1.44]   p 0.0001   corrected 0.0020   met
+   V1 Zipformer           +0.62 [+0.34, +1.07]   p 0.0001   corrected 0.0026   met
+   V1 PhoWhisper          +0.82 [+0.45, +1.44]   p 0.0001   corrected 0.0026   met
 
 === H1 to H3 of protocol_500.md with speakers as units (Holm over these eight)
    H|H1 tone C, gtcrn - noisy                                 +5.52 [+4.67, +6.41]   p 0.0001   (sentences: [+4.74, +6.26])
