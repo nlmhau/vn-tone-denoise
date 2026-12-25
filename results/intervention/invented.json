@@ -1,0 +1,106 @@
+{
+ "pattern": "subscribe|ghiền mì gõ|đăng ký kênh|cảm ơn các bạn đã (theo dõi|xem|lắng nghe)|hẹn gặp lại|like và share|video hấp dẫn",
+ "ViCocktail": {
+  "zip": {
+   "dpdfnet2": {
+    "clips": 1160,
+    "line": 0,
+    "speech replaced": 0
+   },
+   "gtcrn": {
+    "clips": 1160,
+    "line": 0,
+    "speech replaced": 0
+   },
+   "mix50": {
+    "clips": 1160,
+    "line": 0,
+    "speech replaced": 0
+   },
+   "noisy": {
+    "clips": 1160,
+    "line": 0,
+    "speech replaced": 0
+   }
+  },
+  "pho": {
+   "dpdfnet2": {
+    "clips": 1160,
+    "line": 1,
+    "speech replaced": 0
+   },
+   "gtcrn": {
+    "clips": 1160,
+    "line": 1,
+    "speech replaced": 0
+   },
+   "mix50": {
+    "clips": 1160,
+    "line": 1,
+    "speech replaced": 0
+   },
+   "noisy": {
+    "clips": 1160,
+    "line": 1,
+    "speech replaced": 0
+   }
+  },
+  "large": {
+   "dpdfnet2": {
+    "clips": 1160,
+    "line": 55,
+    "speech replaced": 53
+   },
+   "gtcrn": {
+    "clips": 1160,
+    "line": 22,
+    "speech replaced": 21
+   },
+   "mix50": {
+    "clips": 1160,
+    "line": 11,
+    "speech replaced": 10
+   },
+   "noisy": {
+    "clips": 1160,
+    "line": 13,
+    "speech replaced": 11
+   }
+  }
+ },
+ "main set, Whisper-large-v3": {
+  "clean": {
+   "clips": 500,
+   "line": 0
+  },
+  "noisy": {
+   "clips": 2000,
+   "line": 44
+  },
+  "gtcrn": {
+   "clips": 2000,
+   "line": 111
+  },
+  "dpdfnet2": {
+   "clips": 2000,
+   "line": 44
+  },
+  "mix50": {
+   "clips": 2000,
+   "line": 40
+  },
+  "hc": {
+   "clips": 2000,
+   "line": 63
+  },
+  "mix50hc": {
+   "clips": 2000,
+   "line": 44
+  }
+ },
+ "ViCocktail, Whisper-large-v3, DPDFNet2 against unprocessed": {
+  "clips that lose at least half of their words": 53,
+  "words lost in these clips, net": 1613,
+  "words lost in all clips, net": 1610
+ }
+}
