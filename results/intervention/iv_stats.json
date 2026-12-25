@@ -2316,6 +2316,146 @@
 "lo_item": 12.049788706876754,
 "hi_item": 13.946438745658991
 },
+"D|tone_C_nat, clean: old noise - unseen noise": {
+"est": -1.2516385470844398,
+"lo": -1.726454979572597,
+"hi": -0.7907265017834736,
+"lo_item": -1.7096498535563414,
+"hi_item": -0.7834260094178909
+},
+"D|tone_C_nat, noisy: old noise - unseen noise": {
+"est": 3.471605564717329,
+"lo": 2.648196168202901,
+"hi": 4.318584562917317,
+"lo_item": 2.879449541820196,
+"hi_item": 4.055450285994637
+},
+"D|tone_C_nat, gtcrn: old noise - unseen noise": {
+"est": 1.3901222038986845,
+"lo": 0.8797612457564796,
+"hi": 1.8940571418491199,
+"lo_item": 0.9689036717029833,
+"hi_item": 1.8123706625044451
+},
+"D|tone_C_nat, dpdfnet2: old noise - unseen noise": {
+"est": -0.05708486616769903,
+"lo": -0.4145619760851314,
+"hi": 0.28877028319586695,
+"lo_item": -0.35601284488018975,
+"hi_item": 0.22472317266877703
+},
+"D|tone_C_nat, hc: old noise - unseen noise": {
+"est": 0.1871115057719095,
+"lo": -0.1814276159674989,
+"hi": 0.5381694704085977,
+"lo_item": -0.15102366222774286,
+"hi_item": 0.514499663152306
+},
+"D|tone_C_multi, clean: old noise - unseen noise": {
+"est": -0.22411095606578613,
+"lo": -0.7601829978353554,
+"hi": 0.30624720095047975,
+"lo_item": -0.7438807458108286,
+"hi_item": 0.3347337071524478
+},
+"D|tone_C_multi, noisy: old noise - unseen noise": {
+"est": 3.1851241067275566,
+"lo": 2.448316649226495,
+"hi": 3.916287260483005,
+"lo_item": 2.6075410929394236,
+"hi_item": 3.7617622005589064
+},
+"D|tone_C_multi, gtcrn: old noise - unseen noise": {
+"est": 1.7569453253837395,
+"lo": 1.2194792400074825,
+"hi": 2.285763764916357,
+"lo_item": 1.2910897262768652,
+"hi_item": 2.2307525933964842
+},
+"D|tone_C_multi, dpdfnet2: old noise - unseen noise": {
+"est": 0.19662565013318556,
+"lo": -0.15791069978858585,
+"hi": 0.5579758410159427,
+"lo_item": -0.1752520428814627,
+"hi_item": 0.5719829315699249
+},
+"D|tone_C_multi, hc: old noise - unseen noise": {
+"est": 0.24419637193962274,
+"lo": -0.2196009916148,
+"hi": 0.7288460635675212,
+"lo_item": -0.1915195206326576,
+"hi_item": 0.6824673896521217
+},
+"D|tone_A_nat, clean: old noise - unseen noise": {
+"est": -1.1290117975390075,
+"lo": -1.556256566737511,
+"hi": -0.7247208018403144,
+"lo_item": -1.5488116838167425,
+"hi_item": -0.7237891334558297
+},
+"D|tone_A_nat, noisy: old noise - unseen noise": {
+"est": 1.9165715252230555,
+"lo": 1.1426050946762076,
+"hi": 2.6778839184440466,
+"lo_item": 1.368226477882129,
+"hi_item": 2.4613143081744076
+},
+"D|tone_A_nat, gtcrn: old noise - unseen noise": {
+"est": 0.20191128588946583,
+"lo": -0.3755253888102764,
+"hi": 0.7978380327079809,
+"lo_item": -0.20684295415338239,
+"hi_item": 0.6188636593496856
+},
+"D|tone_A_nat, dpdfnet2: old noise - unseen noise": {
+"est": -0.4408220220728083,
+"lo": -0.6559070458927536,
+"hi": -0.22028531603067134,
+"lo_item": -0.6613064216686148,
+"hi_item": -0.21641135408066461
+},
+"D|tone_A_nat, hc: old noise - unseen noise": {
+"est": -0.7273034800625737,
+"lo": -0.9840534561194296,
+"hi": -0.4705855388224377,
+"lo_item": -0.9702612314899476,
+"hi_item": -0.4760753900365849
+},
+"D|tone_B_nat, clean: old noise - unseen noise": {
+"est": -0.7569030402976864,
+"lo": -1.217781188594411,
+"hi": -0.30514135649399254,
+"lo_item": -1.2073577734068628,
+"hi_item": -0.3040406928169924
+},
+"D|tone_B_nat, noisy: old noise - unseen noise": {
+"est": 2.3901644889847304,
+"lo": 1.8416262506239223,
+"hi": 2.9646625749308875,
+"lo_item": 1.9698436154572154,
+"hi_item": 2.8219684479514755
+},
+"D|tone_B_nat, gtcrn: old noise - unseen noise": {
+"est": 1.5106346991416117,
+"lo": 1.1143654223831485,
+"hi": 1.9035555761630496,
+"lo_item": 1.145129810358187,
+"hi_item": 1.873540895486141
+},
+"D|tone_B_nat, dpdfnet2: old noise - unseen noise": {
+"est": 0.06765613768023115,
+"lo": -0.27803019304296867,
+"hi": 0.399720313831499,
+"lo_item": -0.2576073448476993,
+"hi_item": 0.4052627234694731
+},
+"D|tone_B_nat, hc: old noise - unseen noise": {
+"est": 0.15328343693180102,
+"lo": -0.20302289498646536,
+"hi": 0.5085056635451476,
+"lo_item": -0.18502805980328213,
+"hi_item": 0.5004467582237412
+},
 "E|choice correct|tone|clean": 99.18307804522246,
 "E|choice correct|onset|clean": 99.22253377517207,
 "E|choice correct|tone|noisy": 98.33698030634574,
@@ -4930,6 +5070,1099 @@
 "zip": true,
 "pho": true
 },
+"T|sentences": 500,
+"T|tone A|C": 83.03945198528478,
+"T|tone A|pCC": 82.63351515920336,
+"T|tone A|pCF": 33.3248763161233,
+"T|tone A|pCS": 37.47304325764303,
+"T|tone A|pCD": 77.95255613345174,
+"T|tone A|N": 63.38957249778003,
+"T|tone A|E": 77.44196371939617,
+"T|tone A|pEC": 79.6746162628441,
+"T|tone A|pEF": 32.3512622098186,
+"T|tone A|pES": 37.05759228720031,
+"T|tone A|pED": 74.87314474184954,
+"T|tone A|slow part only - clean contour": {
+"est": -42.61702397564379,
+"lo": -44.61433971411737,
+"hi": -40.65884128873635,
+"lo_item": -44.128371634136286,
+"hi_item": -41.01764678611553
+},
+"T|tone A|fast part only - slow part only": {
+"est": 37.815552454649236,
+"lo": 35.935763123955866,
+"hi": 39.84250831714356,
+"lo_item": 36.14592527613036,
+"hi_item": 39.396065683221465
+},
+"T|tone A|fast part only - clean contour": {
+"est": -4.8014715209945535,
+"lo": -5.4558960146268705,
+"hi": -4.167750211466146,
+"lo_item": -5.427750816539029,
+"hi_item": -4.199809809673161
+},
+"T|tone A|flat - clean contour": {
+"est": -47.3233540530255,
+"lo": -49.31550665981977,
+"hi": -45.31735221734956,
+"lo_item": -48.90601463397799,
+"hi_item": -45.62102204196109
+},
+"T|tone B|C": 80.46429024483065,
+"T|tone B|pCC": 79.6904731701129,
+"T|tone B|pCF": 42.00177597361411,
+"T|tone B|pCS": 43.79043511353546,
+"T|tone B|pCD": 75.70721806418877,
+"T|tone B|N": 64.25535963465686,
+"T|tone B|E": 72.92274514778637,
+"T|tone B|pEC": 74.36889509070151,
+"T|tone B|pEF": 39.95623493593809,
+"T|tone B|pES": 41.9288342001776,
+"T|tone B|pED": 70.5790942534568,
+"T|tone B|slow part only - clean contour": {
+"est": -32.44006089052392,
+"lo": -34.75014684065726,
+"hi": -29.86917288085609,
+"lo_item": -33.80267684477277,
+"hi_item": -31.032407200211754
+},
+"T|tone B|fast part only - slow part only": {
+"est": 28.650260053279204,
+"lo": 26.319002315290568,
+"hi": 30.769292708064935,
+"lo_item": 27.22031191100561,
+"hi_item": 30.053667270871692
+},
+"T|tone B|fast part only - clean contour": {
+"est": -3.7898008372447123,
+"lo": -4.635911317026627,
+"hi": -2.9107517630603175,
+"lo_item": -4.516660968340755,
+"hi_item": -3.0818742022159045
+},
+"T|tone B|flat - clean contour": {
+"est": -34.41266015476342,
+"lo": -36.76781142641284,
+"hi": -31.754778514907468,
+"lo_item": -35.69919326498699,
+"hi_item": -33.095095431494194
+},
+"T|tone C|C": 83.45807433718127,
+"T|tone C|pCC": 83.42001775973614,
+"T|tone C|pCF": 38.09463402258024,
+"T|tone C|pCS": 42.6487377901814,
+"T|tone C|pCD": 78.94202714702524,
+"T|tone C|N": 63.97627806672587,
+"T|tone C|E": 75.87212989978434,
+"T|tone C|pEC": 77.61004693644551,
+"T|tone C|pEF": 36.651655461118864,
+"T|tone C|pES": 40.95522009387289,
+"T|tone C|pED": 73.74096156285678,
+"T|tone C|slow part only - clean contour": {
+"est": -36.654826842572625,
+"lo": -38.55856757975043,
+"hi": -34.79894906636334,
+"lo_item": -38.00540103891684,
+"hi_item": -35.227928530835364
+},
+"T|tone C|fast part only - slow part only": {
+"est": 32.78574146898389,
+"lo": 30.940136775983856,
+"hi": 34.711841865146944,
+"lo_item": 31.287885801289317,
+"hi_item": 34.25950037163036
+},
+"T|tone C|fast part only - clean contour": {
+"est": -3.8690853735887316,
+"lo": -4.529554171818185,
+"hi": -3.206843006223758,
+"lo_item": -4.471558017281741,
+"hi_item": -3.278258525826172
+},
+"T|tone C|flat - clean contour": {
+"est": -40.95839147532665,
+"lo": -42.9545630407766,
+"hi": -38.96655514171022,
+"lo_item": -42.412741202246735,
+"hi_item": -39.43923305740707
+},
+"T|check of the manipulation": true,
+"T|zip|wer|E": 15.425598595963395,
+"T|zip|wer|N": 12.06593957628181,
+"T|zip|wer|pEC": 15.579165099661527,
+"T|zip|wer|pED": 18.20233170364799,
+"T|zip|wer|pEF": 37.10354769963646,
+"T|zip|wer|pES": 34.41770089005892,
+"T|zip|wer|rEL": 13.451172119844554,
+"T|zip|wer|rEM": 13.26313150307133,
+"T|zip|wer|rEO": 14.444653378463082,
+"T|zip|wer|rEOa": 14.253478751410304,
+"T|zip|wer|rEOb": 14.250344741130752,
+"T|zip|wer|rEOc": 14.573147799924783,
+"T|zip|wer|rEOd": 14.811332581170866,
+"T|zip|wer|rES": 13.209853328318918,
+"T|zip|wer|C": 4.851447912749154,
+"T|zip|wer|pCC": 4.863983953867368,
+"T|zip|wer|pCD": 5.540930174250971,
+"T|zip|wer|pCF": 14.60448790272032,
+"T|zip|wer|pCS": 13.125235050770966,
+"T|zip|T1 moved onset stretches - middle of the rhyme": {
+"est": 1.2089444653378472,
+"lo": 0.8791301480118567,
+"hi": 1.5332113992973182,
+"lo_item": 0.8910687076635209,
+"hi_item": 1.5391428255967612,
+"p": 9.99950002499875e-05,
+"test": "T1 Zipformer",
+"sign": 1,
+"shift": 0.0,
+"side": true,
+"p_holm": 0.00039998000099995,
+"met": true,
+"p_holm_all": 0.0032998350082495873,
+"met_all": true
+},
+"T|zip|onset stretch moved by -20 ms - middle of the rhyme": {
+"est": 0.9903472483389741,
+"lo": 0.6124503966423483,
+"hi": 1.3736003362687483,
+"lo_item": 0.6159312985108465,
+"hi_item": 1.3670690560225454
+},
+"T|zip|onset stretch moved by -20 ms - onset stretch": {
+"est": -0.19117462705277788,
+"lo": -0.4553508792395279,
+"hi": 0.06611847065579975,
+"lo_item": -0.4680388515762128,
+"hi_item": 0.07202492050575193
+},
+"T|zip|onset stretch moved by -20 ms - noisy": {
+"est": 2.187539175128494,
+"lo": 1.742847586947476,
+"hi": 2.647665803622834,
+"lo_item": 1.7912849904599584,
+"hi_item": 2.597448895495
+},
+"T|zip|onset stretch moved by -10 ms - middle of the rhyme": {
+"est": 0.9872132380594216,
+"lo": 0.6253044962398421,
+"hi": 1.3550819415223219,
+"lo_item": 0.6244290600858726,
+"hi_item": 1.3498161793563037
+},
+"T|zip|onset stretch moved by -10 ms - onset stretch": {
+"est": -0.1943086373323304,
+"lo": -0.4031295464247856,
+"hi": 0.009415398554002813,
+"lo_item": -0.39981510746128535,
+"hi_item": 0.009762149224239512
+},
+"T|zip|onset stretch moved by -10 ms - noisy": {
+"est": 2.1844051648489415,
+"lo": 1.7488291667681546,
+"hi": 2.628798487569336,
+"lo_item": 1.7854828932966949,
+"hi_item": 2.606090709674758
+},
+"T|zip|onset stretch moved by +10 ms - middle of the rhyme": {
+"est": 1.310016296853453,
+"lo": 0.9698393360700212,
+"hi": 1.6546164720780505,
+"lo_item": 0.9752166300403752,
+"hi_item": 1.6693862657158693
+},
+"T|zip|onset stretch moved by +10 ms - onset stretch": {
+"est": 0.12849442146170098,
+"lo": -0.07329348918100624,
+"hi": 0.3457357524172095,
+"lo_item": -0.08695357887533336,
+"hi_item": 0.3620005760129834
+},
+"T|zip|onset stretch moved by +10 ms - noisy": {
+"est": 2.507208223642973,
+"lo": 2.0532939807653907,
+"hi": 2.9790128870917565,
+"lo_item": 2.098033246635841,
+"hi_item": 2.942294983923727
+},
+"T|zip|onset stretch moved by +20 ms - middle of the rhyme": {
+"est": 1.5482010780995363,
+"lo": 1.1928740526160666,
+"hi": 1.910995413929519,
+"lo_item": 1.1927177020259592,
+"hi_item": 1.929763574106169
+},
+"T|zip|onset stretch moved by +20 ms - onset stretch": {
+"est": 0.3666792027077843,
+"lo": 0.1157920044943293,
+"hi": 0.6335336552749407,
+"lo_item": 0.12094861472833078,
+"hi_item": 0.6308712739812858
+},
+"T|zip|onset stretch moved by +20 ms - noisy": {
+"est": 2.7453930048890562,
+"lo": 2.2663238799340335,
+"hi": 3.2428460268511325,
+"lo_item": 2.3130612410787474,
+"hi_item": 3.2132736520577145
+},
+"T|zip|enhanced - noisy": {
+"est": 3.359659019681585,
+"lo": 2.759221033520041,
+"hi": 3.9639080557421353,
+"lo_item": 2.8673414573789384,
+"hi_item": 3.910250604205023
+},
+"T|zip|onset - noisy": {
+"est": 2.378713802181272,
+"lo": 1.9341117629022344,
+"hi": 2.8361745237730354,
+"lo_item": 1.9823892114094583,
+"hi_item": 2.8096290117272025
+},
+"T|zip|onset - first part of the rhyme": {
+"est": 1.2348000501441643,
+"lo": 0.898797338792221,
+"hi": 1.5870578053590871,
+"lo_item": 0.8909302139637807,
+"hi_item": 1.5926796707210558
+},
+"T|zip|first part of the rhyme - noisy": {
+"est": 1.1439137520371077,
+"lo": 0.7232580857192622,
+"hi": 1.5561495902414455,
+"lo_item": 0.7922730840494561,
+"hi_item": 1.531137208247845
+},
+"T|zip|onset - middle part of the rhyme": {
+"est": 1.181521875391752,
+"lo": 0.825050419818903,
+"hi": 1.5361384538472131,
+"lo_item": 0.8279756542812277,
+"hi_item": 1.545676207958339
+},
+"T|zip|middle part of the rhyme - noisy": {
+"est": 1.19719192678952,
+"lo": 0.8555641037648315,
+"hi": 1.5440985657862232,
+"lo_item": 0.8811132657508646,
+"hi_item": 1.5322125541061584
+},
+"T|zip|onset - last part of the rhyme": {
+"est": 0.9934812586185284,
+"lo": 0.6629967245645353,
+"hi": 1.3445958768802249,
+"lo_item": 0.6455422054765219,
+"hi_item": 1.3538064387496576
+},
+"T|zip|last part of the rhyme - noisy": {
+"est": 1.3852325435627435,
+"lo": 1.0427194803495645,
+"hi": 1.7373680595040506,
+"lo_item": 1.0509743775462699,
+"hi_item": 1.7168916461548238
+},
+"T|zip|babble|moved onset stretches - middle of the rhyme": {
+"est": 1.491788893067568,
+"lo": 0.9950436980702746,
+"hi": 1.978886413387457,
+"lo_item": 0.9939383340388441,
+"hi_item": 1.9966070083549399
+},
+"T|zip|babble|onset - first part of the rhyme": {
+"est": 1.2724081734988104,
+"lo": 0.7488691865560038,
+"hi": 1.8064136298989606,
+"lo_item": 0.7201114468145936,
+"hi_item": 1.8236205661500664
+},
+"T|zip|babble|onset - middle part of the rhyme": {
+"est": 1.4165726463582793,
+"lo": 0.8551413843146134,
+"hi": 1.982217880775232,
+"lo_item": 0.8606381529611431,
+"hi_item": 1.9703822662279595
+},
+"T|zip|babble|onset - last part of the rhyme": {
+"est": 1.2285320295850575,
+"lo": 0.6664095078737495,
+"hi": 1.788817822656641,
+"lo_item": 0.6870579514037739,
+"hi_item": 1.7662242118088551
+},
+"T|zip|env|moved onset stretches - middle of the rhyme": {
+"est": 0.9261000376081228,
+"lo": 0.5332460618386873,
+"hi": 1.3513577978181712,
+"lo_item": 0.5499507631349462,
+"hi_item": 1.3119129631347808
+},
+"T|zip|env|onset - first part of the rhyme": {
+"est": 1.19719192678952,
+"lo": 0.7423659971727405,
+"hi": 1.7028487828276693,
+"lo_item": 0.7628686415794823,
+"hi_item": 1.666254857239399
+},
+"T|zip|env|onset - middle part of the rhyme": {
+"est": 0.9464711044252212,
+"lo": 0.5070965697331568,
+"hi": 1.4186174039018613,
+"lo_item": 0.526423162292727,
+"hi_item": 1.3800634954141358
+},
+"T|zip|env|onset - last part of the rhyme": {
+"est": 0.7584304876519994,
+"lo": 0.37335321452612263,
+"hi": 1.165538879035817,
+"lo_item": 0.36361957578844967,
+"hi_item": 1.1622190461346404
+},
+"T|zip|T2 slow part only - clean contour": {
+"est": 18.83853579039739,
+"lo": 17.30881662018543,
+"hi": 20.41464149536241,
+"lo_item": 17.545038224105483,
+"hi_item": 20.20475320104855,
+"p": 9.99950002499875e-05,
+"test": "T2 Zipformer",
+"sign": 1,
+"shift": 0.0,
+"side": true,
+"p_holm": 0.00039998000099995,
+"met": true,
+"p_holm_all": 0.0032998350082495873,
+"met_all": true
+},
+"T|zip|flat - clean contour": {
+"est": 21.52438259997493,
+"lo": 19.82165418297701,
+"hi": 23.26432345639309,
+"lo_item": 20.058335012530982,
+"hi_item": 23.005320513842577
+},
+"T|zip|fast part only - clean contour": {
+"est": 2.623166603986462,
+"lo": 2.1946882961384744,
+"hi": 3.05956212601413,
+"lo_item": 2.2317392065905253,
+"hi_item": 3.042195745312452
+},
+"T|zip|share of the cost of a flat contour without the fast part in %": {
+"est": 87.52184041933603,
+"lo": 84.57722881885819,
+"hi": 90.69487888271013,
+"lo_item": 84.29676107862062,
+"hi_item": 90.8252294663473
+},
+"T|zip|share of the cost of a flat contour without the slow part in %": {
+"est": 12.186953989516601,
+"lo": 10.477124358809945,
+"hi": 13.971360555155542,
+"lo_item": 10.502584083626596,
+"hi_item": 13.969124885679056
+},
+"T|zip|clean recording: slow part only - own contour": {
+"est": 8.261251096903598,
+"lo": 7.085879256674859,
+"hi": 9.61147521753286,
+"lo_item": 7.364031450732029,
+"hi_item": 9.163893423944792
+},
+"T|zip|clean recording: flat - own contour": {
+"est": 9.740503948852952,
+"lo": 8.261830619948938,
+"hi": 11.390617368413135,
+"lo_item": 8.716143025561681,
+"hi_item": 10.76923076923077
+},
+"T|zip|clean recording: fast part only - own contour": {
+"est": 0.676946220383603,
+"lo": 0.40697099258830705,
+"hi": 0.9719637756380491,
+"lo_item": 0.43161589996114186,
+"hi_item": 0.9450426771774151
+},
+"T|zip|clean recording: share of the cost of a flat contour without the fast part in %": {
+"est": 84.81338481338481,
+"lo": 77.90830896619572,
+"hi": 92.71430936613055,
+"lo_item": 77.97028989231103,
+"hi_item": 91.98979541581711
+},
+"T|pho|wer|E": 22.99423342108562,
+"T|pho|wer|N": 18.76018553340855,
+"T|pho|wer|pEC": 23.025573523881157,
+"T|pho|wer|pED": 26.783251849066065,
+"T|pho|wer|pEF": 48.51134511721198,
+"T|pho|wer|pES": 46.46483640466341,
+"T|pho|wer|rEL": 21.17964146922402,
+"T|pho|wer|rEM": 21.098157201955622,
+"T|pho|wer|rEO": 23.182274037858843,
+"T|pho|wer|rEOa": 22.652626300614266,
+"T|pho|wer|rEOb": 23.176006017299738,
+"T|pho|wer|rEOc": 23.213614140654382,
+"T|pho|wer|rEOd": 23.639839538673687,
+"T|pho|wer|rES": 21.417826250470103,
+"T|pho|wer|C": 5.039488529522377,
+"T|pho|wer|pCC": 5.17738498182274,
+"T|pho|wer|pCD": 6.781998244954243,
+"T|pho|wer|pCF": 21.048013037482765,
+"T|pho|wer|pCS": 20.797292215118464,
+"T|pho|T1 moved onset stretches - middle of the rhyme": {
+"est": 2.072364297354895,
+"lo": 1.5996072453674774,
+"hi": 2.532482166912581,
+"lo_item": 1.5989096573208705,
+"hi_item": 2.5705937511711405,
+"p": 9.99950002499875e-05,
+"test": "T1 PhoWhisper",
+"sign": 1,
+"shift": 0.0,
+"side": true,
+"p_holm": 0.00039998000099995,
+"met": true,
+"p_holm_all": 0.0032998350082495873,
+"met_all": true
+},
+"T|pho|onset stretch moved by -20 ms - middle of the rhyme": {
+"est": 1.5544690986586431,
+"lo": 1.0105135210481744,
+"hi": 2.1095747087934744,
+"lo_item": 0.9812526408200483,
+"hi_item": 2.129173064950294
+},
+"T|pho|onset stretch moved by -20 ms - onset stretch": {
+"est": -0.5296477372445771,
+"lo": -1.0292176169095202,
+"hi": -0.03784248282303317,
+"lo_item": -1.005272955284758,
+"hi_item": -0.047506472365627654
+},
+"T|pho|onset stretch moved by -20 ms - noisy": {
+"est": 3.8924407672057164,
+"lo": 3.2742360602452125,
+"hi": 4.481777810241524,
+"lo_item": 3.3369949810537163,
+"hi_item": 4.477349488367875
+},
+"T|pho|onset stretch moved by -10 ms - middle of the rhyme": {
+"est": 2.0778488153441153,
+"lo": 1.508388352329311,
+"hi": 2.644276566469091,
+"lo_item": 1.5069367152779072,
+"hi_item": 2.6544471368876636
+},
+"T|pho|onset stretch moved by -10 ms - onset stretch": {
+"est": -0.006268020559105025,
+"lo": -0.4293783462356499,
+"hi": 0.419189424402092,
+"lo_item": -0.41490632859846205,
+"hi_item": 0.39816126682013964
+},
+"T|pho|onset stretch moved by -10 ms - noisy": {
+"est": 4.4158204838911885,
+"lo": 3.756759802802484,
+"hi": 5.040168066125687,
+"lo_item": 3.8782598014724234,
+"hi_item": 4.996872999063237
+},
+"T|pho|onset stretch moved by +10 ms - middle of the rhyme": {
+"est": 2.1154569386987596,
+"lo": 1.621494188479997,
+"hi": 2.604355829282842,
+"lo_item": 1.5932423000183584,
+"hi_item": 2.651193028598629
+},
+"T|pho|onset stretch moved by +10 ms - onset stretch": {
+"est": 0.03134010279553934,
+"lo": -0.33971514793944585,
+"hi": 0.41454367789633656,
+"lo_item": -0.3836601686168553,
+"hi_item": 0.45641617919018235
+},
+"T|pho|onset stretch moved by +10 ms - noisy": {
+"est": 4.453428607245833,
+"lo": 3.8190276383873814,
+"hi": 5.069669046318356,
+"lo_item": 3.9010233607652878,
+"hi_item": 5.015633306758009
+},
+"T|pho|onset stretch moved by +20 ms - middle of the rhyme": {
+"est": 2.5416823367180648,
+"lo": 1.9545025721225777,
+"hi": 3.103041823161213,
+"lo_item": 1.9663938050653564,
+"hi_item": 3.1344221105527623
+},
+"T|pho|onset stretch moved by +20 ms - onset stretch": {
+"est": 0.4575655008148445,
+"lo": -0.015692972165403947,
+"hi": 0.9342902026231694,
+"lo_item": -0.009417026313858212,
+"hi_item": 0.9381914270863023
+},
+"T|pho|onset stretch moved by +20 ms - noisy": {
+"est": 4.879654005265138,
+"lo": 4.17879563311258,
+"hi": 5.582144312192,
+"lo_item": 4.276179532639252,
+"hi_item": 5.526151978158828
+},
+"T|pho|enhanced - noisy": {
+"est": 4.234047887677072,
+"lo": 3.3902616699877806,
+"hi": 5.09348812521085,
+"lo_item": 3.498574044771723,
+"hi_item": 4.986931123318013
+},
+"T|pho|onset - noisy": {
+"est": 4.4220885044502936,
+"lo": 3.742513000833376,
+"hi": 5.049989911457981,
+"lo_item": 3.8534137659735954,
+"hi_item": 5.014033359638334
+},
+"T|pho|onset - first part of the rhyme": {
+"est": 1.7644477873887396,
+"lo": 1.2315988119215087,
+"hi": 2.2755664619310187,
+"lo_item": 1.213373656127046,
+"hi_item": 2.3467539958966155
+},
+"T|pho|first part of the rhyme - noisy": {
+"est": 2.657640717061554,
+"lo": 2.0894836604380034,
+"hi": 3.20450188789968,
+"lo_item": 2.1654394074958874,
+"hi_item": 3.1460509056403323
+},
+"T|pho|onset - middle part of the rhyme": {
+"est": 2.0841168359032203,
+"lo": 1.536267115416831,
+"hi": 2.605700583840606,
+"lo_item": 1.5342973713109291,
+"hi_item": 2.6546358154700656
+},
+"T|pho|middle part of the rhyme - noisy": {
+"est": 2.3379716685470733,
+"lo": 1.8321559986040254,
+"hi": 2.837450789732923,
+"lo_item": 1.8411585389107668,
+"hi_item": 2.8445408438155257
+},
+"T|pho|onset - last part of the rhyme": {
+"est": 2.002632568634823,
+"lo": 1.4332657056425158,
+"hi": 2.572495250346398,
+"lo_item": 1.4743067007683455,
+"hi_item": 2.5577847197334473
+},
+"T|pho|last part of the rhyme - noisy": {
+"est": 2.4194559358154706,
+"lo": 1.8806978157732133,
+"hi": 2.9423127892784278,
+"lo_item": 1.9476254557930561,
+"hi_item": 2.892921431326638
+},
+"T|pho|babble|moved onset stretches - middle of the rhyme": {
+"est": 3.196690485144792,
+"lo": 2.428364273243443,
+"hi": 3.958915873955354,
+"lo_item": 2.4395141497348525,
+"hi_item": 3.9860093740239204
+},
+"T|pho|babble|onset - first part of the rhyme": {
+"est": 3.1214742384355,
+"lo": 2.1772741293149487,
+"hi": 4.051249086967791,
+"lo_item": 2.2058326004715596,
+"hi_item": 4.089416147297836
+},
+"T|pho|babble|onset - middle part of the rhyme": {
+"est": 3.497555471981947,
+"lo": 2.56859852115379,
+"hi": 4.428086958388258,
+"lo_item": 2.594633042097078,
+"hi_item": 4.455339341528186
+},
+"T|pho|babble|onset - last part of the rhyme": {
+"est": 3.6730600476369553,
+"lo": 2.6335029920068975,
+"hi": 4.696917957880672,
+"lo_item": 2.749348940102819,
+"hi_item": 4.646659381360234
+},
+"T|pho|env|moved onset stretches - middle of the rhyme": {
+"est": 0.948038109565001,
+"lo": 0.44081532770477566,
+"hi": 1.4342044806879024,
+"lo_item": 0.4056270815296068,
+"hi_item": 1.488477125373718
+},
+"T|pho|env|onset - first part of the rhyme": {
+"est": 0.40742133634198296,
+"lo": -0.19007864070232283,
+"hi": 0.9821176334039818,
+"lo_item": -0.2180695894331927,
+"hi_item": 1.0381009787173228
+},
+"T|pho|env|onset - middle part of the rhyme": {
+"est": 0.6706781998244953,
+"lo": 0.051974343247320726,
+"hi": 1.2768590831949422,
+"lo_item": 0.049962767379115376,
+"hi_item": 1.3232588288500455
+},
+"T|pho|env|onset - last part of the rhyme": {
+"est": 0.33220508963269424,
+"lo": -0.22568606158869814,
+"hi": 0.8687394018425098,
+"lo_item": -0.2437866542976236,
+"hi_item": 0.9255246695059595
+},
+"T|pho|T2 slow part only - clean contour": {
+"est": 23.439262880782252,
+"lo": 21.849661883079122,
+"hi": 25.042714547024087,
+"lo_item": 22.04613949026822,
+"hi_item": 24.73378964388084,
+"p": 9.99950002499875e-05,
+"test": "T2 PhoWhisper",
+"sign": 1,
+"shift": 0.0,
+"side": true,
+"p_holm": 0.00039998000099995,
+"met": true,
+"p_holm_all": 0.0032998350082495873,
+"met_all": true
+},
+"T|pho|flat - clean contour": {
+"est": 25.485771593330824,
+"lo": 23.89805067278755,
+"hi": 27.11951095476827,
+"lo_item": 24.192337514634584,
+"hi_item": 26.77339212637761
+},
+"T|pho|fast part only - clean contour": {
+"est": 3.7576783251849086,
+"lo": 3.007568890596735,
+"hi": 4.443705408805645,
+"lo_item": 2.955147714444034,
+"hi_item": 4.434723875804345
+},
+"T|pho|share of the cost of a flat contour without the fast part in %": {
+"est": 91.96999508116087,
+"lo": 89.1851118445178,
+"hi": 94.72118400662919,
+"lo_item": 88.90862715678918,
+"hi_item": 95.00448824385748
+},
+"T|pho|share of the cost of a flat contour without the slow part in %": {
+"est": 14.744220363994106,
+"lo": 11.966474454716572,
+"hi": 17.22361883214035,
+"lo_item": 11.800195481022199,
+"hi_item": 17.229832544323074
+},
+"T|pho|clean recording: slow part only - own contour": {
+"est": 15.619907233295724,
+"lo": 14.282126418595007,
+"hi": 16.940058324729137,
+"lo_item": 14.477301709960685,
+"hi_item": 16.76567244130892
+},
+"T|pho|clean recording: flat - own contour": {
+"est": 15.870628055660024,
+"lo": 14.496225114267833,
+"hi": 17.24362116641528,
+"lo_item": 14.693220518116634,
+"hi_item": 17.075103291424846
+},
+"T|pho|clean recording: fast part only - own contour": {
+"est": 1.6046132631315029,
+"lo": 1.1024163767207742,
+"hi": 2.1079373240298684,
+"lo_item": 1.148464551633612,
+"hi_item": 2.077830493910219
+},
+"T|pho|clean recording: share of the cost of a flat contour without the fast part in %": {
+"est": 98.42022116903631,
+"lo": 93.34401938183355,
+"hi": 103.75531051130126,
+"lo_item": 93.22030595664293,
+"hi_item": 103.77511593398698
+},
+"T|earlier tests met in the correction over all": 29,
+"registered T": [
+{
+"test": "T1 Zipformer",
+"key": "T|zip|T1 moved onset stretches - middle of the rhyme",
+"met": true,
+"met_all": true
+},
+{
+"test": "T2 Zipformer",
+"key": "T|zip|T2 slow part only - clean contour",
+"met": true,
+"met_all": true
+},
+{
+"test": "T1 PhoWhisper",
+"key": "T|pho|T1 moved onset stretches - middle of the rhyme",
+"met": true,
+"met_all": true
+},
+{
+"test": "T2 PhoWhisper",
+"key": "T|pho|T2 slow part only - clean contour",
+"met": true,
+"met_all": true
+}
+],
+"T|reading: the onset result holds when the boundaries are moved by 20 ms": true,
+"T|reading: the onset is the most costly stretch": true,
+"T|reading: the first part of the rhyme costs as much as the onset": {
+"zip": false,
+"pho": false
+},
+"T|reading: the recognisers need the fast movement of the pitch": true,
+"T|reading: most of the cost of a flat contour comes from the fast movement": true,
+"T4|a, all words|two-way choice|tone|clean": 99.60029175784099,
+"T4|a, all words|two-way choice|onset|clean": 99.85060540474149,
+"T4|a, all words|two-way choice|tone|noisy": 99.09992706053977,
+"T4|a, all words|two-way choice|onset|noisy": 99.3060873347597,
+"T4|a, all words|two-way choice|tone|gtcrn": 98.7606370046195,
+"T4|a, all words|two-way choice|onset|gtcrn": 98.85779006265145,
+"T4|a, all words|two-way choice|tone|dpdfnet2": 98.99787259907609,
+"T4|a, all words|two-way choice|onset|dpdfnet2": 98.94878940317957,
+"T4|a, all words|two-way choice|tone|mix50": 99.23559445660108,
+"T4|a, all words|two-way choice|onset|mix50": 99.35837511193778,
+"T4|a, all words|two-way choice|tone|silence": 92.1993678580112,
+"T4|a, all words|two-way choice|onset|silence": 91.73798735330311,
+"T4|a, all words|tone|words": 6855,
+"T4|a, all words|tone|rivals per word": 2.461998541210795,
+"T4|a, all words|tone|tokens per rival": 2.2583491368830537,
+"T4|a, all words|tone|tokens of the correct syllable": 1.8551422319474835,
+"T4|a, all words|onset|words": 7846,
+"T4|a, all words|onset|rivals per word": 10.328702523578894,
+"T4|a, all words|onset|tokens per rival": 2.182609483388459,
+"T4|a, all words|onset|tokens of the correct syllable": 1.8791741014529697,
+"T4|a, all words|tone choice, gtcrn - noisy": {
+"est": -0.33929005592027295,
+"lo": -0.443516025741517,
+"hi": -0.2327864177637129,
+"lo_item": -0.45308802506577167,
+"hi_item": -0.227152996368297
+},
+"T4|a, all words|onset choice, gtcrn - noisy": {
+"est": -0.448297272108249,
+"lo": -0.5566440348366356,
+"hi": -0.34254556513242534,
+"lo_item": -0.534219992136088,
+"hi_item": -0.36656514675168034
+},
+"T4|a, all words|tone choice - onset choice, change by gtcrn": {
+"est": 0.10900721618797604,
+"lo": -0.012244648642502652,
+"hi": 0.2307489801720873,
+"lo_item": -0.009865396776141821,
+"hi_item": 0.22683820144671607
+},
+"T4|a, all words|tone choice, dpdfnet2 - noisy": {
+"est": -0.10205446146368047,
+"lo": -0.21491929515099242,
+"hi": 0.018991390746342013,
+"lo_item": -0.20777117341412749,
+"hi_item": 0.0007248042253425286
+},
+"T4|a, all words|onset choice, dpdfnet2 - noisy": {
+"est": -0.3572979315801206,
+"lo": -0.4494862288126882,
+"hi": -0.2683882179259979,
+"lo_item": -0.44044812222881796,
+"hi_item": -0.2768692841931991
+},
+"T4|a, all words|tone choice - onset choice, change by dpdfnet2": {
+"est": 0.2552434701164401,
+"lo": 0.14897703211935145,
+"hi": 0.367203666034232,
+"lo_item": 0.14005362907407778,
+"hi_item": 0.36939462649398713
+},
+"T4|a, all words|tone choice, mix50 - noisy": {
+"est": 0.13566739606130795,
+"lo": 0.07090248253444109,
+"hi": 0.20663446700258506,
+"lo_item": 0.07785808813416181,
+"hi_item": 0.19679308212751392
+},
+"T4|a, all words|onset choice, mix50 - noisy": {
+"est": 0.052287777178079864,
+"lo": 0.01212633089203372,
+"hi": 0.09429853736036264,
+"lo_item": 0.01251952819563691,
+"hi_item": 0.09267241621835466
+},
+"T4|a, all words|tone choice - onset choice, change by mix50": {
+"est": 0.08337961888322809,
+"lo": 0.015435585463195168,
+"hi": 0.15569928950403908,
+"lo_item": 0.0156787397544651,
+"hi_item": 0.15301479989382719
+},
+"T4|b, words with rivals of both kinds|two-way choice|tone|clean": 99.60370912640313,
+"T4|b, words with rivals of both kinds|two-way choice|onset|clean": 99.85925666493038,
+"T4|b, words with rivals of both kinds|two-way choice|tone|noisy": 99.10029282576869,
+"T4|b, words with rivals of both kinds|two-way choice|onset|noisy": 99.33887160939307,
+"T4|b, words with rivals of both kinds|two-way choice|tone|gtcrn": 98.76098096632502,
+"T4|b, words with rivals of both kinds|two-way choice|onset|gtcrn": 98.90133384304859,
+"T4|b, words with rivals of both kinds|two-way choice|tone|dpdfnet2": 98.99908491947289,
+"T4|b, words with rivals of both kinds|two-way choice|onset|dpdfnet2": 99.00819756325119,
+"T4|b, words with rivals of both kinds|two-way choice|tone|mix50": 99.23645680819918,
+"T4|b, words with rivals of both kinds|two-way choice|onset|mix50": 99.38325984230467,
+"T4|b, words with rivals of both kinds|two-way choice|tone|silence": 92.23670082967303,
+"T4|b, words with rivals of both kinds|two-way choice|onset|silence": 91.89642735891759,
+"T4|b, words with rivals of both kinds|tone|words": 6830,
+"T4|b, words with rivals of both kinds|tone|rivals per word": 2.465592972181552,
+"T4|b, words with rivals of both kinds|tone|tokens per rival": 2.256049292337726,
+"T4|b, words with rivals of both kinds|tone|tokens of the correct syllable": 1.8506588579795022,
+"T4|b, words with rivals of both kinds|onset|words": 6830,
+"T4|b, words with rivals of both kinds|onset|rivals per word": 10.542898975109809,
+"T4|b, words with rivals of both kinds|onset|tokens per rival": 2.164507208816167,
+"T4|b, words with rivals of both kinds|onset|tokens of the correct syllable": 1.8506588579795022,
+"T4|b, words with rivals of both kinds|tone choice, gtcrn - noisy": {
+"est": -0.3393118594436686,
+"lo": -0.44312603983397914,
+"hi": -0.2315354409353482,
+"lo_item": -0.4538170903067023,
+"hi_item": -0.22562168162613375
+},
+"T4|b, words with rivals of both kinds|onset choice, gtcrn - noisy": {
+"est": -0.4375377663444766,
+"lo": -0.5444089358847094,
+"hi": -0.33177462330878466,
+"lo_item": -0.5265030950997467,
+"hi_item": -0.352668467578766
+},
+"T4|b, words with rivals of both kinds|tone choice - onset choice, change by gtcrn": {
+"est": 0.09822590690080801,
+"lo": -0.02777326785729883,
+"hi": 0.2258867654917586,
+"lo_item": -0.01797619002171089,
+"hi_item": 0.21739194258529146
+},
+"T4|b, words with rivals of both kinds|tone choice, dpdfnet2 - noisy": {
+"est": -0.10120790629579801,
+"lo": -0.21412136077190452,
+"hi": 0.02029779138666434,
+"lo_item": -0.20759079988892742,
+"hi_item": 0.001881758059951978
+},
+"T4|b, words with rivals of both kinds|onset choice, dpdfnet2 - noisy": {
+"est": -0.3306740461418798,
+"lo": -0.4185305418986875,
+"hi": -0.24426986798786396,
+"lo_item": -0.4111671418064212,
+"hi_item": -0.2523164093036471
+},
+"T4|b, words with rivals of both kinds|tone choice - onset choice, change by dpdfnet2": {
+"est": 0.22946613984608177,
+"lo": 0.12406904053694988,
+"hi": 0.3394265233412868,
+"lo_item": 0.11776717043169142,
+"hi_item": 0.33970400070665885
+},
+"T4|b, words with rivals of both kinds|tone choice, mix50 - noisy": {
+"est": 0.13616398243048877,
+"lo": 0.07110222239610806,
+"hi": 0.20734497783983497,
+"lo_item": 0.07813500774351141,
+"hi_item": 0.1975444813203399
+},
+"T4|b, words with rivals of both kinds|onset choice, mix50 - noisy": {
+"est": 0.04438823291160077,
+"lo": 0.008821052204416091,
+"hi": 0.08146807668389434,
+"lo_item": 0.010805233938609504,
+"hi_item": 0.07702667449289748
+},
+"T4|b, words with rivals of both kinds|tone choice - onset choice, change by mix50": {
+"est": 0.091775749518888,
+"lo": 0.021905681023385883,
+"hi": 0.16443786625635962,
+"lo_item": 0.027634653849843004,
+"hi_item": 0.15660519324440503
+},
+"T4|c, as b, rivals with as many tokens|two-way choice|tone|clean": 99.51662589471778,
+"T4|c, as b, rivals with as many tokens|two-way choice|onset|clean": 99.88140608146047,
+"T4|c, as b, rivals with as many tokens|two-way choice|tone|noisy": 98.93007610763794,
+"T4|c, as b, rivals with as many tokens|two-way choice|onset|noisy": 99.19321355836033,
+"T4|c, as b, rivals with as many tokens|two-way choice|tone|gtcrn": 98.62983600616107,
+"T4|c, as b, rivals with as many tokens|two-way choice|onset|gtcrn": 98.74714998389905,
+"T4|c, as b, rivals with as many tokens|two-way choice|tone|dpdfnet2": 98.92078916372202,
+"T4|c, as b, rivals with as many tokens|two-way choice|onset|dpdfnet2": 98.82739757298059,
+"T4|c, as b, rivals with as many tokens|two-way choice|tone|mix50": 99.16089064057263,
+"T4|c, as b, rivals with as many tokens|two-way choice|onset|mix50": 99.22744984395565,
+"T4|c, as b, rivals with as many tokens|two-way choice|tone|silence": 90.5662770680438,
+"T4|c, as b, rivals with as many tokens|two-way choice|onset|silence": 90.26182750836186,
+"T4|c, as b, rivals with as many tokens|tone|words": 3679,
+"T4|c, as b, rivals with as many tokens|tone|rivals per word": 2.012231584669747,
+"T4|c, as b, rivals with as many tokens|tone|tokens per rival": 2.1070943191084535,
+"T4|c, as b, rivals with as many tokens|tone|tokens of the correct syllable": 2.1070943191084535,
+"T4|c, as b, rivals with as many tokens|onset|words": 3679,
+"T4|c, as b, rivals with as many tokens|onset|rivals per word": 5.869529763522697,
+"T4|c, as b, rivals with as many tokens|onset|tokens per rival": 2.1070943191084535,
+"T4|c, as b, rivals with as many tokens|onset|tokens of the correct syllable": 2.1070943191084535,
+"T4|c, as b, rivals with as many tokens|tone choice, gtcrn - noisy": {
+"est": -0.30024010147687363,
+"lo": -0.4589924596397886,
+"hi": -0.13098066305952386,
+"lo_item": -0.47270466926563837,
+"hi_item": -0.12358063658654585
+},
+"T4|c, as b, rivals with as many tokens|onset choice, gtcrn - noisy": {
+"est": -0.4460635744612773,
+"lo": -0.5891856944910898,
+"hi": -0.3066061101238355,
+"lo_item": -0.586040524291997,
+"hi_item": -0.30758693997498304
+},
+"T4|c, as b, rivals with as many tokens|tone choice - onset choice, change by gtcrn": {
+"est": 0.14582347298440368,
+"lo": -0.05933283844674512,
+"hi": 0.357956768068547,
+"lo_item": -0.0684731956073584,
+"hi_item": 0.3659157068445821
+},
+"T4|c, as b, rivals with as many tokens|tone choice, dpdfnet2 - noisy": {
+"est": -0.00928694391592444,
+"lo": -0.19970349473654778,
+"hi": 0.19749422003909858,
+"lo_item": -0.1805991346109515,
+"hi_item": 0.1595625456530177
+},
+"T4|c, as b, rivals with as many tokens|onset choice, dpdfnet2 - noisy": {
+"est": -0.36581598537974,
+"lo": -0.5145973539897823,
+"hi": -0.21979095582969677,
+"lo_item": -0.5217222364694877,
+"hi_item": -0.2101766238793847
+},
+"T4|c, as b, rivals with as many tokens|tone choice - onset choice, change by dpdfnet2": {
+"est": 0.3565290414638156,
+"lo": 0.14016685623632413,
+"hi": 0.58592715038573,
+"lo_item": 0.1487041991239753,
+"hi_item": 0.5678118870414213
+},
+"T4|c, as b, rivals with as many tokens|tone choice, mix50 - noisy": {
+"est": 0.23081453293468712,
+"lo": 0.1251972792870454,
+"hi": 0.35561288074726494,
+"lo_item": 0.13565419498371475,
+"hi_item": 0.33015523229042776
+},
+"T4|c, as b, rivals with as many tokens|onset choice, mix50 - noisy": {
+"est": 0.034236285595326876,
+"lo": -0.05282015676597531,
+"hi": 0.11748672519001055,
+"lo_item": -0.0496525786176047,
+"hi_item": 0.12069157133806095
+},
+"T4|c, as b, rivals with as many tokens|tone choice - onset choice, change by mix50": {
+"est": 0.19657824733936025,
+"lo": 0.07235466188452513,
+"hi": 0.33402204696907484,
+"lo_item": 0.07951868094591603,
+"hi_item": 0.32004028501274906
+},
+"T4|d, as b, rivals at least as frequent|two-way choice|tone|clean": 98.62509992006395,
+"T4|d, as b, rivals at least as frequent|two-way choice|onset|clean": 99.57557474943566,
+"T4|d, as b, rivals at least as frequent|two-way choice|tone|noisy": 96.92812416733278,
+"T4|d, as b, rivals at least as frequent|two-way choice|onset|noisy": 97.96051602669851,
+"T4|d, as b, rivals at least as frequent|two-way choice|tone|gtcrn": 96.19371169730883,
+"T4|d, as b, rivals at least as frequent|two-way choice|onset|gtcrn": 96.53907891507986,
+"T4|d, as b, rivals at least as frequent|two-way choice|tone|dpdfnet2": 97.08266719957366,
+"T4|d, as b, rivals at least as frequent|two-way choice|onset|dpdfnet2": 97.12040419094204,
+"T4|d, as b, rivals at least as frequent|two-way choice|tone|mix50": 97.64888089528378,
+"T4|d, as b, rivals at least as frequent|two-way choice|onset|mix50": 98.04509964436434,
+"T4|d, as b, rivals at least as frequent|two-way choice|tone|silence": 80.53290700772713,
+"T4|d, as b, rivals at least as frequent|two-way choice|onset|silence": 76.04677632192461,
+"T4|d, as b, rivals at least as frequent|tone|words": 1251,
+"T4|d, as b, rivals at least as frequent|tone|rivals per word": 1.5283772981614707,
+"T4|d, as b, rivals at least as frequent|tone|tokens per rival": 2.1504130029309887,
+"T4|d, as b, rivals at least as frequent|tone|tokens of the correct syllable": 2.272581934452438,
+"T4|d, as b, rivals at least as frequent|onset|words": 1251,
+"T4|d, as b, rivals at least as frequent|onset|rivals per word": 4.1670663469224625,
+"T4|d, as b, rivals at least as frequent|onset|tokens per rival": 2.075357394498243,
+"T4|d, as b, rivals at least as frequent|onset|tokens of the correct syllable": 2.272581934452438,
+"T4|d, as b, rivals at least as frequent|tone choice, gtcrn - noisy": {
+"est": -0.7344124700239547,
+"lo": -1.1329565480619717,
+"hi": -0.3382315020500799,
+"lo_item": -1.210840765125226,
+"hi_item": -0.2829601547113152
+},
+"T4|d, as b, rivals at least as frequent|onset choice, gtcrn - noisy": {
+"est": -1.4214371116186584,
+"lo": -1.8378481788504892,
+"hi": -1.0165927060062268,
+"lo_item": -1.8069769880063535,
+"hi_item": -1.0292350424166046
+},
+"T4|d, as b, rivals at least as frequent|tone choice - onset choice, change by gtcrn": {
+"est": 0.6870246415947037,
+"lo": 0.19781624173872034,
+"hi": 1.1702701700240137,
+"lo_item": 0.1714448091824213,
+"hi_item": 1.1842335317678188
+},
+"T4|d, as b, rivals at least as frequent|tone choice, dpdfnet2 - noisy": {
+"est": 0.1545430322408805,
+"lo": -0.3172544013247336,
+"hi": 0.6560471288228553,
+"lo_item": -0.3209831898870636,
+"hi_item": 0.6266638787351396
+},
+"T4|d, as b, rivals at least as frequent|onset choice, dpdfnet2 - noisy": {
+"est": -0.8401118357564741,
+"lo": -1.2009295406060931,
+"hi": -0.4849815298896304,
+"lo_item": -1.2030299764881118,
+"hi_item": -0.48150591706897955
+},
+"T4|d, as b, rivals at least as frequent|tone choice - onset choice, change by dpdfnet2": {
+"est": 0.9946548679973546,
+"lo": 0.5227890304803651,
+"hi": 1.4791909916799753,
+"lo_item": 0.43501702555041144,
+"hi_item": 1.5427691516747983
+},
+"T4|d, as b, rivals at least as frequent|tone choice, mix50 - noisy": {
+"est": 0.7207567279509988,
+"lo": 0.46291740362953104,
+"hi": 1.003059473418367,
+"lo_item": 0.43964407980406295,
+"hi_item": 1.0245048719892
+},
+"T4|d, as b, rivals at least as frequent|onset choice, mix50 - noisy": {
+"est": 0.08458361766582811,
+"lo": -0.14344449603144155,
+"hi": 0.3248862038684112,
+"lo_item": -0.11768434841655626,
+"hi_item": 0.28354368927491097
+},
+"T4|d, as b, rivals at least as frequent|tone choice - onset choice, change by mix50": {
+"est": 0.6361731102851707,
+"lo": 0.3129746169371515,
+"hi": 0.9768771784301125,
+"lo_item": 0.2976410898196353,
+"hi_item": 0.9991844615353689
+},
+"T4|reading: the onset choice suffers more than the tone choice in every fair comparison": true,
 "H|H1 tone C, gtcrn - noisy": {
 "est": 5.524546492452103,
 "lo": 4.667927175611538,

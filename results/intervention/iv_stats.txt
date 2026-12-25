@@ -319,6 +319,27 @@
    D|seed 1, tone C, unseen noise, dpdfnet2 - noisy           +12.06 [+10.46, +13.69]   (sentences: [+11.04, +13.08]) 
    D|seed 2, tone C, unseen noise, gtcrn - noisy              +5.20 [+4.22, +6.19]   (sentences: [+4.43, +5.97]) 
    D|seed 2, tone C, unseen noise, dpdfnet2 - noisy           +13.00 [+11.56, +14.47]   (sentences: [+12.05, +13.95]) 
+   exploratory (part T5a): the classifier trained with old noise minus its twin trained with unseen noise, signal by signal
+   D|tone_C_nat, clean: old noise - unseen noise              -1.25 [-1.73, -0.79]   (sentences: [-1.71, -0.78]) 
+   D|tone_C_nat, noisy: old noise - unseen noise              +3.47 [+2.65, +4.32]   (sentences: [+2.88, +4.06]) 
+   D|tone_C_nat, gtcrn: old noise - unseen noise              +1.39 [+0.88, +1.89]   (sentences: [+0.97, +1.81]) 
+   D|tone_C_nat, dpdfnet2: old noise - unseen noise           -0.06 [-0.41, +0.29]   (sentences: [-0.36, +0.22]) 
+   D|tone_C_nat, hc: old noise - unseen noise                 +0.19 [-0.18, +0.54]   (sentences: [-0.15, +0.51]) 
+   D|tone_C_multi, clean: old noise - unseen noise            -0.22 [-0.76, +0.31]   (sentences: [-0.74, +0.33]) 
+   D|tone_C_multi, noisy: old noise - unseen noise            +3.19 [+2.45, +3.92]   (sentences: [+2.61, +3.76]) 
+   D|tone_C_multi, gtcrn: old noise - unseen noise            +1.76 [+1.22, +2.29]   (sentences: [+1.29, +2.23]) 
+   D|tone_C_multi, dpdfnet2: old noise - unseen noise         +0.20 [-0.16, +0.56]   (sentences: [-0.18, +0.57]) 
+   D|tone_C_multi, hc: old noise - unseen noise               +0.24 [-0.22, +0.73]   (sentences: [-0.19, +0.68]) 
+   D|tone_A_nat, clean: old noise - unseen noise              -1.13 [-1.56, -0.72]   (sentences: [-1.55, -0.72]) 
+   D|tone_A_nat, noisy: old noise - unseen noise              +1.92 [+1.14, +2.68]   (sentences: [+1.37, +2.46]) 
+   D|tone_A_nat, gtcrn: old noise - unseen noise              +0.20 [-0.38, +0.80]   (sentences: [-0.21, +0.62]) 
+   D|tone_A_nat, dpdfnet2: old noise - unseen noise           -0.44 [-0.66, -0.22]   (sentences: [-0.66, -0.22]) 
+   D|tone_A_nat, hc: old noise - unseen noise                 -0.73 [-0.98, -0.47]   (sentences: [-0.97, -0.48]) 
+   D|tone_B_nat, clean: old noise - unseen noise              -0.76 [-1.22, -0.31]   (sentences: [-1.21, -0.30]) 
+   D|tone_B_nat, noisy: old noise - unseen noise              +2.39 [+1.84, +2.96]   (sentences: [+1.97, +2.82]) 
+   D|tone_B_nat, gtcrn: old noise - unseen noise              +1.51 [+1.11, +1.90]   (sentences: [+1.15, +1.87]) 
+   D|tone_B_nat, dpdfnet2: old noise - unseen noise           +0.07 [-0.28, +0.40]   (sentences: [-0.26, +0.41]) 
+   D|tone_B_nat, hc: old noise - unseen noise                 +0.15 [-0.20, +0.51]   (sentences: [-0.19, +0.50]) 
 
 === E. Minimal pairs, PhoWhisper-small
    items {'tone': 6855, 'onset': 7846} | rivals on average {'tone': 2.5, 'onset': 10.3}
@@ -691,6 +712,163 @@
    reading: this is most of the rise False
    reading: the tone gain comes from the fine part True
    reading: the fine part alone costs words {'zip': True, 'pho': True}
+
+=== T. Answers to a second review: where the exchanged stretch lies (T1), slow and fast part of the pitch contour (T2); planned at 11:40 UTC
+   tone accuracy A: C 83.0, pCC 82.6, pCF 33.3, pCS 37.5, pCD 78.0, N 63.4, E 77.4, pEC 79.7, pEF 32.4, pES 37.1, pED 74.9
+   T|tone A|slow part only - clean contour                    -42.62 [-44.61, -40.66]   (sentences: [-44.13, -41.02]) 
+   T|tone A|fast part only - slow part only                   +37.82 [+35.94, +39.84]   (sentences: [+36.15, +39.40]) 
+   T|tone A|fast part only - clean contour                    -4.80 [-5.46, -4.17]   (sentences: [-5.43, -4.20]) 
+   T|tone A|flat - clean contour                              -47.32 [-49.32, -45.32]   (sentences: [-48.91, -45.62]) 
+   tone accuracy B: C 80.5, pCC 79.7, pCF 42.0, pCS 43.8, pCD 75.7, N 64.3, E 72.9, pEC 74.4, pEF 40.0, pES 41.9, pED 70.6
+   T|tone B|slow part only - clean contour                    -32.44 [-34.75, -29.87]   (sentences: [-33.80, -31.03]) 
+   T|tone B|fast part only - slow part only                   +28.65 [+26.32, +30.77]   (sentences: [+27.22, +30.05]) 
+   T|tone B|fast part only - clean contour                    -3.79 [-4.64, -2.91]   (sentences: [-4.52, -3.08]) 
+   T|tone B|flat - clean contour                              -34.41 [-36.77, -31.75]   (sentences: [-35.70, -33.10]) 
+   tone accuracy C: C 83.5, pCC 83.4, pCF 38.1, pCS 42.6, pCD 78.9, N 64.0, E 75.9, pEC 77.6, pEF 36.7, pES 41.0, pED 73.7
+   T|tone C|slow part only - clean contour                    -36.65 [-38.56, -34.80]   (sentences: [-38.01, -35.23]) 
+   T|tone C|fast part only - slow part only                   +32.79 [+30.94, +34.71]   (sentences: [+31.29, +34.26]) 
+   T|tone C|fast part only - clean contour                    -3.87 [-4.53, -3.21]   (sentences: [-4.47, -3.28]) 
+   T|tone C|flat - clean contour                              -40.96 [-42.95, -38.97]   (sentences: [-42.41, -39.44]) 
+   check of the manipulation (classifier A: less accurate without the fast part, more accurate with it): passed
+  Zipformer
+   WER %: E 15.4, N 12.1, pEC 15.6, pED 18.2, pEF 37.1, pES 34.4, rEL 13.5, rEM 13.3, rEO 14.4, rEOa 14.3, rEOb 14.3, rEOc 14.6, rEOd 14.8, rES 13.2, C 4.9, pCC 4.9, pCD 5.5, pCF 14.6, pCS 13.1
+   T|zip|T1 moved onset stretches - middle of the rhyme       +1.21 [+0.88, +1.53]   p 0.0001   (sentences: [+0.89, +1.54])
+   T|zip|onset stretch moved by -20 ms - middle of the rhyme  +0.99 [+0.61, +1.37]   (sentences: [+0.62, +1.37]) 
+   T|zip|onset stretch moved by -20 ms - onset stretch        -0.19 [-0.46, +0.07]   (sentences: [-0.47, +0.07]) 
+   T|zip|onset stretch moved by -20 ms - noisy                +2.19 [+1.74, +2.65]   (sentences: [+1.79, +2.60]) 
+   T|zip|onset stretch moved by -10 ms - middle of the rhyme  +0.99 [+0.63, +1.36]   (sentences: [+0.62, +1.35]) 
+   T|zip|onset stretch moved by -10 ms - onset stretch        -0.19 [-0.40, +0.01]   (sentences: [-0.40, +0.01]) 
+   T|zip|onset stretch moved by -10 ms - noisy                +2.18 [+1.75, +2.63]   (sentences: [+1.79, +2.61]) 
+   T|zip|onset stretch moved by +10 ms - middle of the rhyme  +1.31 [+0.97, +1.65]   (sentences: [+0.98, +1.67]) 
+   T|zip|onset stretch moved by +10 ms - onset stretch        +0.13 [-0.07, +0.35]   (sentences: [-0.09, +0.36]) 
+   T|zip|onset stretch moved by +10 ms - noisy                +2.51 [+2.05, +2.98]   (sentences: [+2.10, +2.94]) 
+   T|zip|onset stretch moved by +20 ms - middle of the rhyme  +1.55 [+1.19, +1.91]   (sentences: [+1.19, +1.93]) 
+   T|zip|onset stretch moved by +20 ms - onset stretch        +0.37 [+0.12, +0.63]   (sentences: [+0.12, +0.63]) 
+   T|zip|onset stretch moved by +20 ms - noisy                +2.75 [+2.27, +3.24]   (sentences: [+2.31, +3.21]) 
+   T|zip|enhanced - noisy                                     +3.36 [+2.76, +3.96]   (sentences: [+2.87, +3.91]) 
+   T|zip|onset - noisy                                        +2.38 [+1.93, +2.84]   (sentences: [+1.98, +2.81]) 
+   T|zip|onset - first part of the rhyme                      +1.23 [+0.90, +1.59]   (sentences: [+0.89, +1.59]) 
+   T|zip|first part of the rhyme - noisy                      +1.14 [+0.72, +1.56]   (sentences: [+0.79, +1.53]) 
+   T|zip|onset - middle part of the rhyme                     +1.18 [+0.83, +1.54]   (sentences: [+0.83, +1.55]) 
+   T|zip|middle part of the rhyme - noisy                     +1.20 [+0.86, +1.54]   (sentences: [+0.88, +1.53]) 
+   T|zip|onset - last part of the rhyme                       +0.99 [+0.66, +1.34]   (sentences: [+0.65, +1.35]) 
+   T|zip|last part of the rhyme - noisy                       +1.39 [+1.04, +1.74]   (sentences: [+1.05, +1.72]) 
+   T|zip|babble|moved onset stretches - middle of the rhyme   +1.49 [+1.00, +1.98]   (sentences: [+0.99, +2.00]) 
+   T|zip|babble|onset - first part of the rhyme               +1.27 [+0.75, +1.81]   (sentences: [+0.72, +1.82]) 
+   T|zip|babble|onset - middle part of the rhyme              +1.42 [+0.86, +1.98]   (sentences: [+0.86, +1.97]) 
+   T|zip|babble|onset - last part of the rhyme                +1.23 [+0.67, +1.79]   (sentences: [+0.69, +1.77]) 
+   T|zip|env|moved onset stretches - middle of the rhyme      +0.93 [+0.53, +1.35]   (sentences: [+0.55, +1.31]) 
+   T|zip|env|onset - first part of the rhyme                  +1.20 [+0.74, +1.70]   (sentences: [+0.76, +1.67]) 
+   T|zip|env|onset - middle part of the rhyme                 +0.95 [+0.51, +1.42]   (sentences: [+0.53, +1.38]) 
+   T|zip|env|onset - last part of the rhyme                   +0.76 [+0.37, +1.17]   (sentences: [+0.36, +1.16]) 
+   T|zip|T2 slow part only - clean contour                    +18.84 [+17.31, +20.41]   p 0.0001   (sentences: [+17.55, +20.20])
+   T|zip|flat - clean contour                                 +21.52 [+19.82, +23.26]   (sentences: [+20.06, +23.01]) 
+   T|zip|fast part only - clean contour                       +2.62 [+2.19, +3.06]   (sentences: [+2.23, +3.04]) 
+   T|zip|share of the cost of a flat contour without the fast part in % +87.5 [+84.6, +90.7]   (sentences: [+84.3, +90.8]) 
+   T|zip|share of the cost of a flat contour without the slow part in % +12.2 [+10.5, +14.0]   (sentences: [+10.5, +14.0]) 
+   T|zip|clean recording: slow part only - own contour        +8.26 [+7.09, +9.61]   (sentences: [+7.36, +9.16]) 
+   T|zip|clean recording: flat - own contour                  +9.74 [+8.26, +11.39]   (sentences: [+8.72, +10.77]) 
+   T|zip|clean recording: fast part only - own contour        +0.68 [+0.41, +0.97]   (sentences: [+0.43, +0.95]) 
+   T|zip|clean recording: share of the cost of a flat contour without the fast part in % +84.8 [+77.9, +92.7]   (sentences: [+78.0, +92.0]) 
+  PhoWhisper
+   WER %: E 23.0, N 18.8, pEC 23.0, pED 26.8, pEF 48.5, pES 46.5, rEL 21.2, rEM 21.1, rEO 23.2, rEOa 22.7, rEOb 23.2, rEOc 23.2, rEOd 23.6, rES 21.4, C 5.0, pCC 5.2, pCD 6.8, pCF 21.0, pCS 20.8
+   T|pho|T1 moved onset stretches - middle of the rhyme       +2.07 [+1.60, +2.53]   p 0.0001   (sentences: [+1.60, +2.57])
+   T|pho|onset stretch moved by -20 ms - middle of the rhyme  +1.55 [+1.01, +2.11]   (sentences: [+0.98, +2.13]) 
+   T|pho|onset stretch moved by -20 ms - onset stretch        -0.53 [-1.03, -0.04]   (sentences: [-1.01, -0.05]) 
+   T|pho|onset stretch moved by -20 ms - noisy                +3.89 [+3.27, +4.48]   (sentences: [+3.34, +4.48]) 
+   T|pho|onset stretch moved by -10 ms - middle of the rhyme  +2.08 [+1.51, +2.64]   (sentences: [+1.51, +2.65]) 
+   T|pho|onset stretch moved by -10 ms - onset stretch        -0.01 [-0.43, +0.42]   (sentences: [-0.41, +0.40]) 
+   T|pho|onset stretch moved by -10 ms - noisy                +4.42 [+3.76, +5.04]   (sentences: [+3.88, +5.00]) 
+   T|pho|onset stretch moved by +10 ms - middle of the rhyme  +2.12 [+1.62, +2.60]   (sentences: [+1.59, +2.65]) 
+   T|pho|onset stretch moved by +10 ms - onset stretch        +0.03 [-0.34, +0.41]   (sentences: [-0.38, +0.46]) 
+   T|pho|onset stretch moved by +10 ms - noisy                +4.45 [+3.82, +5.07]   (sentences: [+3.90, +5.02]) 
+   T|pho|onset stretch moved by +20 ms - middle of the rhyme  +2.54 [+1.95, +3.10]   (sentences: [+1.97, +3.13]) 
+   T|pho|onset stretch moved by +20 ms - onset stretch        +0.46 [-0.02, +0.93]   (sentences: [-0.01, +0.94]) 
+   T|pho|onset stretch moved by +20 ms - noisy                +4.88 [+4.18, +5.58]   (sentences: [+4.28, +5.53]) 
+   T|pho|enhanced - noisy                                     +4.23 [+3.39, +5.09]   (sentences: [+3.50, +4.99]) 
+   T|pho|onset - noisy                                        +4.42 [+3.74, +5.05]   (sentences: [+3.85, +5.01]) 
+   T|pho|onset - first part of the rhyme                      +1.76 [+1.23, +2.28]   (sentences: [+1.21, +2.35]) 
+   T|pho|first part of the rhyme - noisy                      +2.66 [+2.09, +3.20]   (sentences: [+2.17, +3.15]) 
+   T|pho|onset - middle part of the rhyme                     +2.08 [+1.54, +2.61]   (sentences: [+1.53, +2.65]) 
+   T|pho|middle part of the rhyme - noisy                     +2.34 [+1.83, +2.84]   (sentences: [+1.84, +2.84]) 
+   T|pho|onset - last part of the rhyme                       +2.00 [+1.43, +2.57]   (sentences: [+1.47, +2.56]) 
+   T|pho|last part of the rhyme - noisy                       +2.42 [+1.88, +2.94]   (sentences: [+1.95, +2.89]) 
+   T|pho|babble|moved onset stretches - middle of the rhyme   +3.20 [+2.43, +3.96]   (sentences: [+2.44, +3.99]) 
+   T|pho|babble|onset - first part of the rhyme               +3.12 [+2.18, +4.05]   (sentences: [+2.21, +4.09]) 
+   T|pho|babble|onset - middle part of the rhyme              +3.50 [+2.57, +4.43]   (sentences: [+2.59, +4.46]) 
+   T|pho|babble|onset - last part of the rhyme                +3.67 [+2.63, +4.70]   (sentences: [+2.75, +4.65]) 
+   T|pho|env|moved onset stretches - middle of the rhyme      +0.95 [+0.44, +1.43]   (sentences: [+0.41, +1.49]) 
+   T|pho|env|onset - first part of the rhyme                  +0.41 [-0.19, +0.98]   (sentences: [-0.22, +1.04]) 
+   T|pho|env|onset - middle part of the rhyme                 +0.67 [+0.05, +1.28]   (sentences: [+0.05, +1.32]) 
+   T|pho|env|onset - last part of the rhyme                   +0.33 [-0.23, +0.87]   (sentences: [-0.24, +0.93]) 
+   T|pho|T2 slow part only - clean contour                    +23.44 [+21.85, +25.04]   p 0.0001   (sentences: [+22.05, +24.73])
+   T|pho|flat - clean contour                                 +25.49 [+23.90, +27.12]   (sentences: [+24.19, +26.77]) 
+   T|pho|fast part only - clean contour                       +3.76 [+3.01, +4.44]   (sentences: [+2.96, +4.43]) 
+   T|pho|share of the cost of a flat contour without the fast part in % +92.0 [+89.2, +94.7]   (sentences: [+88.9, +95.0]) 
+   T|pho|share of the cost of a flat contour without the slow part in % +14.7 [+12.0, +17.2]   (sentences: [+11.8, +17.2]) 
+   T|pho|clean recording: slow part only - own contour        +15.62 [+14.28, +16.94]   (sentences: [+14.48, +16.77]) 
+   T|pho|clean recording: flat - own contour                  +15.87 [+14.50, +17.24]   (sentences: [+14.69, +17.08]) 
+   T|pho|clean recording: fast part only - own contour        +1.60 [+1.10, +2.11]   (sentences: [+1.15, +2.08]) 
+   T|pho|clean recording: share of the cost of a flat contour without the fast part in % +98.4 [+93.3, +103.8]   (sentences: [+93.2, +103.8]) 
+
+   Registered tests of part T: 4, Holm correction at 5% (next to it the correction over all 33 tests of this file)
+   T1 Zipformer           +1.21 [+0.88, +1.53]   p 0.0001   corrected 0.0004   met   (over all 0.0033, met)
+   T2 Zipformer           +18.84 [+17.31, +20.41]   p 0.0001   corrected 0.0004   met   (over all 0.0033, met)
+   T1 PhoWhisper          +2.07 [+1.60, +2.53]   p 0.0001   corrected 0.0004   met   (over all 0.0033, met)
+   T2 PhoWhisper          +23.44 [+21.85, +25.04]   p 0.0001   corrected 0.0004   met   (over all 0.0033, met)
+   earlier tests met in the correction over all: 29 of 29
+   readings fixed in the plan: {'the onset result holds when the boundaries are moved by 20 ms': True, 'the onset is the most costly stretch': True, 'the first part of the rhyme costs as much as the onset': {'zip': False, 'pho': False}, 'the recognisers need the fast movement of the pitch': True, 'most of the cost of a flat contour comes from the fast movement': True}
+
+=== T4. Minimal pairs with equal chance (exploratory): the share of its rivals that the correct syllable beats; chance is 50% for both kinds
+   (a, all words) {'tone': '6855 words, 2.5 rivals each, 2.26 tokens per rival', 'onset': '7846 words, 10.3 rivals each, 2.18 tokens per rival'}
+      tone choice correct % {'clean': 99.6, 'noisy': 99.1, 'gtcrn': 98.76, 'dpdfnet2': 99.0, 'mix50': 99.24, 'silence': 92.2}
+      onset choice correct % {'clean': 99.85, 'noisy': 99.31, 'gtcrn': 98.86, 'dpdfnet2': 98.95, 'mix50': 99.36, 'silence': 91.74}
+   T4|a, all words|tone choice, gtcrn - noisy                 -0.34 [-0.44, -0.23]   (sentences: [-0.45, -0.23]) 
+   T4|a, all words|onset choice, gtcrn - noisy                -0.45 [-0.56, -0.34]   (sentences: [-0.53, -0.37]) 
+   T4|a, all words|tone choice - onset choice, change by gtcrn +0.11 [-0.01, +0.23]   (sentences: [-0.01, +0.23]) 
+   T4|a, all words|tone choice, dpdfnet2 - noisy              -0.10 [-0.21, +0.02]   (sentences: [-0.21, +0.00]) 
+   T4|a, all words|onset choice, dpdfnet2 - noisy             -0.36 [-0.45, -0.27]   (sentences: [-0.44, -0.28]) 
+   T4|a, all words|tone choice - onset choice, change by dpdfnet2 +0.26 [+0.15, +0.37]   (sentences: [+0.14, +0.37]) 
+   T4|a, all words|tone choice, mix50 - noisy                 +0.14 [+0.07, +0.21]   (sentences: [+0.08, +0.20]) 
+   T4|a, all words|onset choice, mix50 - noisy                +0.05 [+0.01, +0.09]   (sentences: [+0.01, +0.09]) 
+   T4|a, all words|tone choice - onset choice, change by mix50 +0.08 [+0.02, +0.16]   (sentences: [+0.02, +0.15]) 
+   (b, words with rivals of both kinds) {'tone': '6830 words, 2.5 rivals each, 2.26 tokens per rival', 'onset': '6830 words, 10.5 rivals each, 2.16 tokens per rival'}
+      tone choice correct % {'clean': 99.6, 'noisy': 99.1, 'gtcrn': 98.76, 'dpdfnet2': 99.0, 'mix50': 99.24, 'silence': 92.24}
+      onset choice correct % {'clean': 99.86, 'noisy': 99.34, 'gtcrn': 98.9, 'dpdfnet2': 99.01, 'mix50': 99.38, 'silence': 91.9}
+   T4|b, words with rivals of both kinds|tone choice, gtcrn - noisy -0.34 [-0.44, -0.23]   (sentences: [-0.45, -0.23]) 
+   T4|b, words with rivals of both kinds|onset choice, gtcrn - noisy -0.44 [-0.54, -0.33]   (sentences: [-0.53, -0.35]) 
+   T4|b, words with rivals of both kinds|tone choice - onset choice, change by gtcrn +0.10 [-0.03, +0.23]   (sentences: [-0.02, +0.22]) 
+   T4|b, words with rivals of both kinds|tone choice, dpdfnet2 - noisy -0.10 [-0.21, +0.02]   (sentences: [-0.21, +0.00]) 
+   T4|b, words with rivals of both kinds|onset choice, dpdfnet2 - noisy -0.33 [-0.42, -0.24]   (sentences: [-0.41, -0.25]) 
+   T4|b, words with rivals of both kinds|tone choice - onset choice, change by dpdfnet2 +0.23 [+0.12, +0.34]   (sentences: [+0.12, +0.34]) 
+   T4|b, words with rivals of both kinds|tone choice, mix50 - noisy +0.14 [+0.07, +0.21]   (sentences: [+0.08, +0.20]) 
+   T4|b, words with rivals of both kinds|onset choice, mix50 - noisy +0.04 [+0.01, +0.08]   (sentences: [+0.01, +0.08]) 
+   T4|b, words with rivals of both kinds|tone choice - onset choice, change by mix50 +0.09 [+0.02, +0.16]   (sentences: [+0.03, +0.16]) 
+   (c, as b, rivals with as many tokens) {'tone': '3679 words, 2.0 rivals each, 2.11 tokens per rival', 'onset': '3679 words, 5.9 rivals each, 2.11 tokens per rival'}
+      tone choice correct % {'clean': 99.52, 'noisy': 98.93, 'gtcrn': 98.63, 'dpdfnet2': 98.92, 'mix50': 99.16, 'silence': 90.57}
+      onset choice correct % {'clean': 99.88, 'noisy': 99.19, 'gtcrn': 98.75, 'dpdfnet2': 98.83, 'mix50': 99.23, 'silence': 90.26}
+   T4|c, as b, rivals with as many tokens|tone choice, gtcrn - noisy -0.30 [-0.46, -0.13]   (sentences: [-0.47, -0.12]) 
+   T4|c, as b, rivals with as many tokens|onset choice, gtcrn - noisy -0.45 [-0.59, -0.31]   (sentences: [-0.59, -0.31]) 
+   T4|c, as b, rivals with as many tokens|tone choice - onset choice, change by gtcrn +0.15 [-0.06, +0.36]   (sentences: [-0.07, +0.37]) 
+   T4|c, as b, rivals with as many tokens|tone choice, dpdfnet2 - noisy -0.01 [-0.20, +0.20]   (sentences: [-0.18, +0.16]) 
+   T4|c, as b, rivals with as many tokens|onset choice, dpdfnet2 - noisy -0.37 [-0.51, -0.22]   (sentences: [-0.52, -0.21]) 
+   T4|c, as b, rivals with as many tokens|tone choice - onset choice, change by dpdfnet2 +0.36 [+0.14, +0.59]   (sentences: [+0.15, +0.57]) 
+   T4|c, as b, rivals with as many tokens|tone choice, mix50 - noisy +0.23 [+0.13, +0.36]   (sentences: [+0.14, +0.33]) 
+   T4|c, as b, rivals with as many tokens|onset choice, mix50 - noisy +0.03 [-0.05, +0.12]   (sentences: [-0.05, +0.12]) 
+   T4|c, as b, rivals with as many tokens|tone choice - onset choice, change by mix50 +0.20 [+0.07, +0.33]   (sentences: [+0.08, +0.32]) 
+   (d, as b, rivals at least as frequent) {'tone': '1251 words, 1.5 rivals each, 2.15 tokens per rival', 'onset': '1251 words, 4.2 rivals each, 2.08 tokens per rival'}
+      tone choice correct % {'clean': 98.63, 'noisy': 96.93, 'gtcrn': 96.19, 'dpdfnet2': 97.08, 'mix50': 97.65, 'silence': 80.53}
+      onset choice correct % {'clean': 99.58, 'noisy': 97.96, 'gtcrn': 96.54, 'dpdfnet2': 97.12, 'mix50': 98.05, 'silence': 76.05}
+   T4|d, as b, rivals at least as frequent|tone choice, gtcrn - noisy -0.73 [-1.13, -0.34]   (sentences: [-1.21, -0.28]) 
+   T4|d, as b, rivals at least as frequent|onset choice, gtcrn - noisy -1.42 [-1.84, -1.02]   (sentences: [-1.81, -1.03]) 
+   T4|d, as b, rivals at least as frequent|tone choice - onset choice, change by gtcrn +0.69 [+0.20, +1.17]   (sentences: [+0.17, +1.18]) 
+   T4|d, as b, rivals at least as frequent|tone choice, dpdfnet2 - noisy +0.15 [-0.32, +0.66]   (sentences: [-0.32, +0.63]) 
+   T4|d, as b, rivals at least as frequent|onset choice, dpdfnet2 - noisy -0.84 [-1.20, -0.48]   (sentences: [-1.20, -0.48]) 
+   T4|d, as b, rivals at least as frequent|tone choice - onset choice, change by dpdfnet2 +0.99 [+0.52, +1.48]   (sentences: [+0.44, +1.54]) 
+   T4|d, as b, rivals at least as frequent|tone choice, mix50 - noisy +0.72 [+0.46, +1.00]   (sentences: [+0.44, +1.02]) 
+   T4|d, as b, rivals at least as frequent|onset choice, mix50 - noisy +0.08 [-0.14, +0.32]   (sentences: [-0.12, +0.28]) 
+   T4|d, as b, rivals at least as frequent|tone choice - onset choice, change by mix50 +0.64 [+0.31, +0.98]   (sentences: [+0.30, +1.00]) 
+   reading fixed in the plan: the difference of the changes is above zero in (b), (c) and (d): True
 
 === H1 to H3 of protocol_500.md with speakers as units (Holm over these eight)
    H|H1 tone C, gtcrn - noisy                                 +5.52 [+4.67, +6.41]   p 0.0001   (sentences: [+4.74, +6.26])
