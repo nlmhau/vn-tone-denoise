@@ -3,7 +3,7 @@
 Mức độ chắc chắn: **[A]** lặp lại trên nhiều hệ hoặc dữ liệu mới; **[B]** rõ trên một tập nhỏ; **[C]** gợi ý, cần kiểm chứng.
 Trừ khi ghi khác: 73 câu FLEURS, WER (%), khoảng tin cậy 95% bootstrap ghép cặp theo câu.
 
-> **Khoảng tin cậy từ ngày 25/12/2026:** bài báo và mọi file thống kê của tập 500 câu giờ lấy mẫu lại **theo người nói** (19 người nói VIVOS; FLEURS không ghi người nói nên lấy theo câu). Các mục 5 đến 19 dưới đây được viết trước đó, với khoảng lấy mẫu theo câu, nên chữ số cuối của khoảng tin cậy có thể khác trong bài. Ước lượng thì giống hệt; trong 6.495 khoảng, 85 khoảng đổi kết luận "có chứa số 0 hay không", không khoảng nào trong số đó được dùng để kết luận trong bài (`results/paper/unit_compare.txt`).
+> **Khoảng tin cậy từ ngày 25/12/2026:** bài báo và mọi file thống kê của tập 500 câu giờ lấy mẫu lại **theo người nói** (19 người nói VIVOS; FLEURS không ghi người nói nên lấy theo câu). Các mục 5 đến 19 dưới đây được viết trước đó, với khoảng lấy mẫu theo câu, nên chữ số cuối của khoảng tin cậy có thể khác trong bài. Ước lượng thì giống hệt; trong 6.489 khoảng, 90 khoảng đổi kết luận "có chứa số 0 hay không" (`results/paper/unit_compare.txt`). Một trong số đó là phép kiểm tra M2 (mục 10): tính theo người nói, thanh không còn hơn nguyên âm một cách rõ rệt với DPDFNet2.
 
 > **Đọc trước:** các câu "khử nhiễu giúp thanh điệu" ở mục 1, 5, 6, 7, 8 nói về **bộ phân loại làm việc trên đặc trưng âm học**. Bên trong các hệ nhận dạng thì không có lợi ích này (mục 11, kết quả ngày 24/12/2026). Bài báo dùng mục 6 trở đi; mục 1 đến 4 là thí nghiệm thử.
 
@@ -130,11 +130,13 @@ Nguồn: `results/paper/asr_stats.json`, `tone_stats.json`, `speaker_stats.json`
 - **Lấy mẫu lại theo người nói** (19 người của VIVOS): cả 9 khoảng tin cậy của WER và cả 3 của thanh điệu vẫn trên 0.
 - **Riêng điều kiện nhiều người nói** (không trùng dữ liệu huấn luyện của HarmoChrono và PhoWhisper): cả 12 khoảng tin cậy vẫn cùng chiều.
 
-## 10. Thí nghiệm cơ chế: M1 và M2 đạt, M3 KHÔNG đạt [A cho hướng; tiêu chí ghi trước]
+## 10. Thí nghiệm cơ chế: M1 đạt, M2 đạt theo câu nhưng chưa rõ theo người nói (so với nguyên âm), M3 KHÔNG đạt [A cho hướng; tiêu chí ghi trước]
+> **Sửa ngày 25/12/2026.** Bản thiết kế quy định lấy mẫu theo câu; theo cách đó M2 đạt. Lấy mẫu theo người nói, hiệu "thanh trừ nguyên âm" với DPDFNet2 là +7,7 [−1,3; +16,5], tức là chưa rõ; hai hiệu còn lại vẫn rõ (âm đầu +31 [21; 39], âm cuối +19 [10; 27]). M1 không đổi: +9,3 [7,8; 10,7]. Bài báo ghi cả hai khoảng của M2.
+
 Thiết kế: `protocol_mechanism.md`. Số: `results/mechanism/mech_stats.txt`, `mech_extra.txt`. Mã: `code/mech_ana.py`, `mech_extra.py`. Chạy trên Kaggle ngày 24/12/2026; dữ liệu đủ 260.139 dòng (33 điều kiện × 7.883 âm tiết).
 
 - **M1 (lệch điều kiện huấn luyện): đạt.** Bộ phân loại thanh C chưa từng thấy tiếng nói khử nhiễu vẫn tăng **+9,3 điểm [8,3; 10,2]** với DPDFNet2; HarmoChrono +9,6 [8,8; 10,4]; GTCRN chỉ +2,9 [2,1; 3,7] và **giảm** 3,5 điểm khi có tiếng nhiều người nói ở 0 dB. Biến thể B với GTCRN cũng giảm nhẹ (−0,8).
-- **M2 (thanh so với âm đoạn): đạt.** Biến thể B, huấn luyện tự nhiên, DPDFNet2 lấy lại 29% phần mất do nhiễu cho thanh, 21% cho nguyên âm, 10% cho âm cuối, −2% cho âm đầu. Hiệu "thanh trừ âm đoạn" đều có khoảng tin cậy trên 0 (âm đầu +31, nguyên âm +8, âm cuối +19 điểm phần trăm).
+- **M2 (thanh so với âm đoạn): đạt khi lấy mẫu theo câu.** Biến thể B, huấn luyện tự nhiên, DPDFNet2 lấy lại 29% phần mất do nhiễu cho thanh, 21% cho nguyên âm, 10% cho âm cuối, −2% cho âm đầu. Hiệu "thanh trừ âm đoạn" đều có khoảng tin cậy trên 0 (âm đầu +31, nguyên âm +8, âm cuối +19 điểm phần trăm).
   - Theo quy tắc đã ghi: nguyên âm (+3,7) và âm cuối (+1,4) **tăng nhẹ** ngay cả khi huấn luyện tự nhiên, nên **đặc tính âm học của âm đoạn không giải thích hết tác hại với ASR**. Bài phải nói rõ điều này.
   - Âm đầu: không tăng khi huấn luyện tự nhiên, tăng trở lại khi huấn luyện đa điều kiện (+5,7), tức là chủ yếu do lệch điều kiện; riêng GTCRN vẫn âm (−1,5), tức là có mất thông tin.
 - **M3 (hai góc nhìn): KHÔNG đạt.** Trung bình xác suất của bản nhiễu và bản DPDFNet2: 75,1% so với 75,4% khi chỉ dùng DPDFNet2, hiệu −0,3 [−0,7; +0,1]. Trên tập phát triển thì có lợi (84,0 so với 83,0), nên nếu không chốt trước rất dễ kết luận sai. **Không đề xuất làm phương pháp.**
@@ -363,7 +365,7 @@ WER so với tín hiệu có nhiễu, điểm; cột cuối là mức tăng khi 
 | Whisper-large-v3 | HarmoChrono | +2,2 [+0,2; +3,9] | +4,6 [+1,8; +8,1] | −2,3 [−6,3; +1,0] |
 
 **Cách hiểu:**
-- Kết quả gộp "thanh phục hồi nhiều hơn mọi loại âm đoạn" (M2) vẫn đúng như đã chốt, nhưng với DPDFNet2 nó đến từ tiếng nhiều người nói. Với tạp âm môi trường, nguyên âm lấy lại 45% phần mất còn thanh 21%. Với biến thể C (có cao độ), thanh vẫn dẫn đầu ở cả hai loại nhiễu (62% so với 49% của nguyên âm, tạp âm môi trường).
+- Kết quả gộp "thanh phục hồi nhiều hơn mọi loại âm đoạn" (M2) đạt theo cách tính đã chốt (theo câu; theo người nói thì chưa rõ so với nguyên âm, xem mục 10), nhưng với DPDFNet2 nó đến từ tiếng nhiều người nói. Với tạp âm môi trường, nguyên âm lấy lại 45% phần mất còn thanh 21%. Với biến thể C (có cao độ), thanh vẫn dẫn đầu ở cả hai loại nhiễu (62% so với 49% của nguyên âm, tạp âm môi trường).
 - Tác hại với âm đầu có hai phần. Khi có tiếng nhiều người nói, một phần đã nằm trong tín hiệu (bộ dò âm đầu −4,7 [−5,8; −3,7]). Với tạp âm môi trường, tín hiệu lại rõ âm đầu hơn (+3,8 [+2,8; +4,8]) mà âm đầu vẫn giảm trong hai bộ mã hóa Whisper: phần này nảy sinh trong hệ nhận dạng. Câu trước đây trong bài, "các bộ dò không thấy phần nào mất rõ ngay trong tín hiệu", chỉ đúng khi gộp, và đã được sửa.
 - Bên trong hệ nhận dạng, DPDFNet2 làm thanh giảm ở cả ba hệ khi có tiếng nhiều người nói và chỉ nhích lên (nhiều nhất 0,8 điểm) với tạp âm môi trường.
 - Phép kiểm tra đã ghi trong bổ sung 1 mà bản thảo quên báo cáo: bộ dò được học thêm trên tiếng nói đã khử nhiễu cũng không thấy thanh rõ hơn (−0,8 [−1,2; −0,4], −0,3 [−0,8; +0,2], −0,8 [−1,2; −0,3]) và vẫn thấy âm đầu mất nhiều (−2,9 [−3,3; −2,4], −3,8 [−4,3; −3,3], −3,5 [−4,0; −3,0]; Zipformer, PhoWhisper, Whisper-large-v3).

@@ -35,6 +35,8 @@ Syllable boundaries: from clean speech (same window for every version of a sente
 ## Amendment 1 (2026-12-24 03:45 UTC): reading tone and segments inside the recognisers
 Written after M1, M2 and M3 were computed (M1 met, M2 met, M3 not met) and before any encoder state was extracted.
 
+*Note of 2026-12-25:* this verdict on M2 draws sentences, as the rule above says. The paper draws speakers. Drawing speakers, tone minus vowel is +7.7 points [-1.3, 16.5] and no longer above zero; tone minus onset and tone minus coda stay above zero. The paper gives both intervals and does not claim that tone recovers more than every segment.
+
 Why: an enhancer cannot add information about the speech, it can only make the information easier to use for a given listener. The tone classifier (64% in noise) is a much weaker listener than the recognisers. The two opposite directions could therefore reflect a weak against a strong listener instead of tone against words. Test: read tone, onset, vowel and coda from the recognisers' own encoder states.
 
 - **Recognisers and layers:** PhoWhisper-small (encoder layers 0, 2, 4, 6, 8, 10, 12), Whisper-large-v3 (layers 0, 8, 16, 24, 32), Zipformer (final encoder output of the int8 model used in the study). Layer 0 is the output of the convolutional front end.

@@ -43,7 +43,7 @@ Bản tiếng Anh ẩn danh còn trống khoảng 9 dòng ở trang 6. Đã th�
 ```
 Lời cảm ơn đặt trong `\section*{Acknowledgment}`, ngay trước `\bibliographystyle`. IEEE yêu cầu ghi ở đây tên hệ thống AI đã dùng, những mục có dùng, và mức độ dùng. Nếu vẫn cần thêm chỗ, đoạn nên cắt trước là "Where the lost words are" ở mục IV-C (thăm dò, không phần nào khác dựa vào nó); cắt cả đoạn tương ứng trong bản tiếng Việt và câu kiểm tra của nó.
 
-**Đơn vị của khoảng tin cậy.** Từ ngày 25/12/2026, mọi khoảng tin cậy lấy mẫu lại theo người nói (19 người nói VIVOS; FLEURS không ghi người nói nên lấy theo câu), qua `code/resample.py`. Đặt biến môi trường `VT_UNIT=sentence` để có lại cách tính cũ, lấy mẫu theo câu. `code/unit_compare.py <kết quả tính theo câu> .` so hai cách trên 6.495 khoảng tin cậy và ghi `results/paper/unit_compare.txt`.
+**Đơn vị của khoảng tin cậy.** Từ ngày 25/12/2026, mọi khoảng tin cậy lấy mẫu lại theo người nói (19 người nói VIVOS; FLEURS không ghi người nói nên lấy theo câu), qua `code/resample.py`. Đặt biến môi trường `VT_UNIT=sentence` để có lại cách tính cũ, lấy mẫu theo câu. `code/unit_compare.py <kết quả tính theo câu> .` so hai cách trên 6.489 khoảng tin cậy và ghi `results/paper/unit_compare.txt`.
 
 Kiểm tra mọi con số trong lời văn của cả hai bản: `.venv/bin/python scripts/check_paper.py` (phải in "ALL OK"). Con số mới trong bài phải có một câu kiểm tra trong `scripts/paper_statements.py` hoặc `scripts/paper_statements_iv.py` (phần can thiệp), hoặc một dòng ghi nguồn trong `scripts/paper_setup.txt` nếu là thông số thiết lập.
 

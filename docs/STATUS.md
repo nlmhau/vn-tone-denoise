@@ -6,7 +6,9 @@ Cập nhật: 25/12/2026, 07:45 UTC (bài v6, sửa theo bản phản biện).
 Bài báo bản v6 (tiếng Anh theo mẫu IEEE, 6 trang, và bản tiếng Việt cùng nội dung) đã sửa theo bản phản biện ngày 25/12 và đã có mọi kết quả đã đăng ký, kể cả các thí nghiệm can thiệp; hai lệnh kiểm tra đều in "ALL OK". Việc còn lại là của tác giả: xem `03_next_steps.md` mục 1.
 
 ## Đã xong
-Khoảng tin cậy trong các dòng viết trước ngày 25/12 được tính theo câu. Bài báo và mọi dòng từ ngày 25/12 tính theo người nói; hai cách không đổi kết luận nào (`results/paper/unit_compare.txt`).
+Khoảng tin cậy trong các dòng viết trước ngày 25/12 được tính theo câu. Bài báo và mọi dòng từ ngày 25/12 tính theo người nói. Hai cách cho cùng ước lượng; trong 6.489 khoảng, 90 khoảng đổi kết luận "có chứa số 0 hay không" (`results/paper/unit_compare.txt`). Một trong số đó là phép kiểm tra M2: tính theo người nói, thanh không còn hơn nguyên âm một cách rõ rệt với DPDFNet2.
+
+**Sửa lỗi ngày 25/12, 08:44 UTC:** file `results/mechanism/mech_stats.json` đã bị bỏ sót khi tính lại theo người nói, nên bản v6 đầu tiên (07:41 UTC) vẫn viết "không kết luận nào của bài phải đổi" và "thanh phục hồi nhiều hơn mọi âm đoạn". Cả hai câu đều sai và đã được sửa.
 
 | Việc | Kết quả ngắn | Chi tiết |
 |---|---|---|
@@ -16,7 +18,7 @@ Khoảng tin cậy trong các dòng viết trước ngày 25/12 được tính t
 | HarmoChrono trên 500 câu | Bốn dự đoán ghi trước đều đạt | mục 8, `04_harmochrono.md` |
 | Thống kê thêm cho bài | Bộ ASR mất từ chứ không mất riêng thanh | mục 9 |
 | M1: có phải do huấn luyện khớp điều kiện? | Đạt: không phải (+9,3 điểm khi chưa từng thấy tiếng nói khử nhiễu) | mục 10 |
-| M2: thanh so với âm đầu, nguyên âm, âm cuối | Đạt: thanh phục hồi nhiều nhất | mục 10 |
+| M2: thanh so với âm đầu, nguyên âm, âm cuối | Đạt theo cách tính đã chốt (lấy mẫu theo câu). Lấy mẫu theo người nói thì thanh hơn âm đầu và âm cuối rõ rệt, còn hơn nguyên âm thì chưa rõ: +8 điểm phần trăm [−1; +17]. Kết quả còn phụ thuộc loại nhiễu | mục 10, 18 |
 | M3: hai góc nhìn | **Không đạt**, không đề xuất | mục 10 |
 | M4: bộ dò trong bộ mã hóa của ASR | Khử nhiễu không làm thanh rõ hơn bên trong ASR; âm đầu mất nhiều nhất | mục 11 |
 | M5: chèn nhiễu của câu khác | **Không đạt**: trộn có ích là nhờ tiếng nói được trả lại | mục 12 |
@@ -30,7 +32,7 @@ Khoảng tin cậy trong các dòng viết trước ngày 25/12 được tính t
 | Tách theo loại nhiễu (thăm dò) | Với DPDFNet2, tiếng nhiều người nói làm hỏng âm đầu ngay trong tín hiệu; với tạp âm môi trường thì không, nhưng âm đầu vẫn giảm trong bộ mã hóa của Whisper | mục 18 |
 | Hai lượt đọc độc lập bản thảo (tiếng Việt 17 điểm, tiếng Anh 12 điểm) | Đã kiểm chứng từng điểm và sửa cả hai bản: bỏ các câu nói quá, thêm hai kết quả đã chốt mà bản thảo chưa báo cáo, thêm các thông số còn thiếu | `paper/`, mục 18 |
 | Phản biện ngày 25/12: kiểm từng điểm, viết bản thiết kế can thiệp trước khi chạy | 26 trên 26 phép kiểm tra đạt sau hiệu chỉnh Holm | `06_review_response.md`, `protocol_intervention.md` |
-| Khoảng tin cậy lấy mẫu theo người nói | Mọi file thống kê đã tính lại; không kết luận nào của bài đổi | `results/paper/unit_compare.txt` |
+| Khoảng tin cậy lấy mẫu theo người nói | Mọi file thống kê đã tính lại (file cuối cùng lúc 08:44 UTC). Kết luận phải đổi: M2 so với nguyên âm | `results/paper/unit_compare.txt` |
 | A: âm đầu hay vần? | Đạt. Chỉ khử nhiễu âm đầu: WER Zipformer +2,4 [+1,9; +2,8], PhoWhisper +4,4 [+3,7; +5,0]. Âm đầu trừ phần vần dài bằng nó: Zipformer +1,2 [+0,8; +1,5], PhoWhisper +2,1 [+1,5; +2,6] | mục 20 |
 | B: cao độ, nguồn giọng, đường bao phổ | Đạt. Khi cả hai tín hiệu mang cao độ sạch, khử nhiễu vẫn làm WER tăng: Zipformer +2,6 [+2,0; +3,2], PhoWhisper +3,2 [+2,3; +4,2], tức còn 86% và 97% mức tăng (DPDFNet2). GTCRN cũng vậy; với HarmoChrono và Whisper-large-v3 thì vai trò của cao độ chưa rõ (thăm dò) | mục 20 |
 | C: cao độ so với bản ghi sạch | Đạt. Số khung lệch không quá 50 cent (CREPE): DPDFNet2 +8,8 [+7,9; +9,9], GTCRN +2,1 [+1,7; +2,5] điểm | mục 20 |

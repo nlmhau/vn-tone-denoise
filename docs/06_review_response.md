@@ -12,7 +12,7 @@ Bản phản biện chấm bài 7,1/10 và nêu bảy vấn đề lớn, tám đ
 - Với nhiễu chưa gặp khi huấn luyện, mức tăng về thanh không giảm mà còn lớn hơn.
 - Trả lại cao độ sạch cho cả hai tín hiệu, khử nhiễu bằng DPDFNet2 vẫn làm mất phần lớn số từ đó: còn 86 đến 97% mức tăng WER.
 - Phần lớn khoảng cách tới tiếng nói sạch nằm ở đường bao phổ; với cùng thời lượng, âm đầu thiệt hơn vần.
-- Mọi khoảng tin cậy đã tính lại theo người nói; không kết luận nào của bài phải đổi vì việc này.
+- Mọi khoảng tin cậy đã tính lại theo người nói. Một kết luận phải đổi: với DPDFNet2, thanh phục hồi nhiều hơn âm đầu và âm cuối, nhưng không còn chắc là nhiều hơn nguyên âm (xem vấn đề 6).
 
 ## 1. Bảy vấn đề lớn
 
@@ -55,7 +55,9 @@ Bản phản biện chấm bài 7,1/10 và nêu bảy vấn đề lớn, tám đ
 
 ### Vấn đề 6. Một số kết luận thống kê quá mạnh
 **Phần lớn đúng.**
-- **Lấy mẫu theo người nói.** Mọi khoảng tin cậy trong bài đã được tính lại, lấy mẫu theo 19 người nói của VIVOS (FLEURS không ghi người nói nên vẫn theo câu). Trong 6.495 khoảng, độ rộng gần như không đổi (trung vị 1,01 lần). 85 khoảng đổi kết luận về việc có chứa số 0 hay không; không khoảng nào trong số đó được dùng để kết luận trong bài (`results/paper/unit_compare.txt`).
+- **Lấy mẫu theo người nói.** Mọi khoảng tin cậy trong bài đã được tính lại, lấy mẫu theo 19 người nói của VIVOS (FLEURS không ghi người nói nên vẫn theo câu). Trong 6.489 khoảng, độ rộng gần như không đổi (trung vị 1,02 lần), nhưng 90 khoảng đổi kết luận về việc có chứa số 0 hay không (`results/paper/unit_compare.txt`).
+  - **Một trong 90 khoảng đó là phép kiểm tra đã chốt trước M2.** Câu hỏi là thanh có phục hồi nhiều hơn từng loại âm đoạn không. Với DPDFNet2, phần phục hồi của thanh lớn hơn của nguyên âm 7,7 điểm phần trăm: lấy mẫu theo câu, như bản thiết kế viết, khoảng tin cậy là 1,1 đến 14,3; lấy mẫu theo người nói là −1,3 đến 16,5. So với âm đầu (+31) và âm cuối (+19) thì vẫn rõ. Bài giờ ghi cả hai khoảng và không còn nói thanh hơn *mọi* âm đoạn.
+  - Bản trả lời gửi lần đầu viết "không kết luận nào phải đổi". Câu đó sai: một file thống kê đã bị bỏ sót khi tính lại. Lượt đọc kiểm tra sau đó phát hiện ra.
 - **Giữ mọi điều kiện của một câu trong cùng lần lấy mẫu:** đã làm như vậy từ đầu; bài giờ nói rõ.
 - **Nhiều phép kiểm tra.** Hiệu chỉnh Holm cho 26 phép kiểm tra mới, và cho riêng nhóm H1 đến H3 (tất cả vẫn đạt, p sau hiệu chỉnh là 0,0008).
 - **Nhiều hạt giống:** bộ phân loại mới (vấn đề 4) chạy ba lần mỗi bản; mọi mô hình tinh chỉnh cũng chạy ba lần từ trước.
@@ -118,6 +120,7 @@ Tỷ lệ 100% nghĩa là WER trở về mức của tín hiệu có nhiễu; l�
 - Phần kết luận viết lại theo hướng thận trọng mà phản biện đề nghị. Khác biệt: nay đã có phép can thiệp nên kết luận được nói thêm đúng những điều mà phép kiểm tra đã chốt trước cho phép.
 
 ## 5. Những điều tự phát hiện khi kiểm tra
+- **Một lỗi của chính bản v6 đầu tiên:** thống kê của phép kiểm tra M2 chưa được tính lại theo người nói, nên bài khi đó vẫn khẳng định thanh phục hồi nhiều hơn mọi âm đoạn. Hai lượt đọc độc lập sau khi sửa bài đã phát hiện ra. Đã tính lại, sửa cả hai bản bài, và thêm một câu kiểm tra tự động để lỗi này không lặp lại.
 - Một ý tưởng nảy ra khi thiết kế các phép can thiệp đã bị bỏ: chỉ giữ lại phần tác động của mô hình khử nhiễu lên cấu trúc hài. Trên 40 câu dễ, cách này có vẻ vừa giữ được thanh vừa không làm mất từ; trên 198 câu phát triển thì không (WER 22,0% so với 16,0% của tín hiệu có nhiễu). Ghi trong `protocol_intervention.md`.
 - Lời khuyên "đừng thêm mô hình chỉ để tăng quy mô" được làm theo: không thêm hệ nhận dạng hay mô hình khử nhiễu nào.
 - Câu cũ "nhiễu trùng nhau có lợi như nhau cho cả hai bản" không chỉ chưa được kiểm chứng mà còn sai: nhiễu trùng nhau có lợi cho tín hiệu *có nhiễu* nhiều hơn.

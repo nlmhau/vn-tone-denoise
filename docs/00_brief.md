@@ -21,7 +21,7 @@ Trên cùng một tín hiệu, khử nhiễu làm thanh **dễ phân loại hơn
 **Câu hỏi 1: mức tăng về thanh**
 - **Có thật, theo mọi đối chứng đã làm.** Bộ phân loại chưa từng thấy tiếng nói đã khử nhiễu vẫn tăng 9,3 điểm với DPDFNet2. Khi nhiễu huấn luyện không trùng gì với nhiễu kiểm tra, mức tăng còn lớn hơn (12,8 điểm).
 - Không cần bộ phân loại cũng thấy: số khung có cao độ lệch không quá 50 cent so với bản sạch tăng từ 85% lên 94% (DPDFNet2, đo bằng CREPE).
-- Trong bốn thành phần của âm tiết, thanh phục hồi nhiều nhất, âm đầu gần như không phục hồi.
+- Trong bốn thành phần của âm tiết, thanh phục hồi nhiều hơn hẳn âm đầu và âm cuối; âm đầu gần như không phục hồi. So với nguyên âm thì chưa rõ với DPDFNet2 (+8 điểm phần trăm, −1 đến +17), và còn tùy loại nhiễu: thanh hơn khi có tiếng nhiều người nói, nguyên âm hơn khi có nhiễu môi trường.
 - Đây là "dễ phân loại hơn", không phải "người nghe rõ hơn": chưa hỏi người nghe nào. Bên trong các hệ nhận dạng, thanh cũng không rõ hơn.
 
 **Câu hỏi 2: điều gì làm mất từ**
@@ -53,7 +53,7 @@ Chi tiết và khoảng tin cậy: `02_findings.md` (mục 20 cho các kết qu�
 - "Hệ nhận dạng không cần cao độ": có cần; điều được chứng tỏ là *hư hại* về cao độ chỉ giải thích một phần nhỏ số từ bị mất.
 - "Âm đầu là nguyên nhân chính": chỉ được nói là với cùng thời lượng thì âm đầu thiệt hơn vần.
 - "Huấn luyện hệ nhận dạng trên tiếng nói khử nhiễu là đủ": tác hại chỉ giảm; và mới thử một hệ nhận dạng với một mô hình khử nhiễu.
-- "Thanh luôn phục hồi nhiều nhất": phụ thuộc loại nhiễu (`02_findings.md` mục 18).
+- "Thanh phục hồi nhiều hơn mọi âm đoạn": so với nguyên âm thì chưa rõ khi lấy mẫu theo người nói, và phụ thuộc loại nhiễu (`02_findings.md` mục 10 và 18).
 - "Trộn 50% luôn tốt": mức giảm nhỏ và chưa rõ trên Whisper-large-v3. Kỹ thuật này là observation adding, không phải ý mới.
 - Kết quả cho nhiễu lớn thu thật, hay cho phương ngữ đã kiểm chứng (vùng của ViMD là nhãn nhóm tỉnh).
 - "Đầu tiên": chỉ viết "theo hiểu biết của chúng tôi", vì chưa có tổng quan tài liệu có hệ thống.
