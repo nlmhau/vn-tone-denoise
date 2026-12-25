@@ -66,7 +66,7 @@ variant B, training nat
   dpdfnet2  change, points: tone +4.8 [+3.3,+6.3] | onset -0.5 [-1.3,+0.4] | vowel +3.7 [+2.9,+4.5] | coda +1.4 [+0.7,+2.0]
             share recovered: tone 29% [20,36] | onset -2% [-5,1] | vowel 21% [17,25] | coda 10% [5,14]
             tone minus: onset +31 [+21,+39] | vowel +8 [-1,+17] | coda +19 [+10,+27] (M2, primary)
-   -> NOT MET
+   -> NOT MET with intervals over speakers; with intervals over sentences, as the plan of this test said: see results/paper/unit_compare.txt
   hc        change, points: tone +5.0 [+4.0,+5.9] | onset +0.1 [-0.9,+1.1] | vowel +2.1 [+1.3,+2.8] | coda +1.9 [+1.3,+2.4]
             share recovered: tone 30% [24,36] | onset 1% [-4,4] | vowel 12% [8,16] | coda 14% [10,18]
             tone minus: onset +29 [+23,+35] | vowel +18 [+12,+25] | coda +16 [+10,+22] 

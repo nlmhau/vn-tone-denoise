@@ -54,7 +54,7 @@ for v in 'BC':
             say(f'  {p:9s} change, points:',' | '.join(f'{t} {f(*pp[t])}' for t in N)); say(f'  {"":9s} share recovered:',' | '.join(f'{t} {sh[t]:.0f}% [{ci(bb[t])[0]:.0f},{ci(bb[t])[1]:.0f}]' for t in N)); q={}
             for t in('onset','vowel','coda'): w=bb['tone']-bb[t]; q[t]=dict(diff=sh['tone']-sh[t],ci=ci(w)); 
             say(f'  {"":9s} tone minus:',' | '.join(f'{t} {q[t]["diff"]:+.0f} [{q[t]["ci"][0]:+.0f},{q[t]["ci"][1]:+.0f}]' for t in q),'(M2, primary)' if mark else ''); J.setdefault('M2',{})[f'{v}|{r}|{p}']=dict(points={t:dict(diff=pp[t][0],ci=ci(pp[t][1])) for t in N},share={t:dict(v=sh[t],ci=ci(bb[t])) for t in N},tone_minus=q,noisy={t:acc(T[t]['noisy']) for t in N},clean={t:acc(T[t]['clean']) for t in N},enh={t:acc(T[t][p]) for t in N})
-            if mark: J['M2_met']=all(q[t]['ci'][0]>0 for t in q); say('   ->','MET' if J['M2_met'] else 'NOT MET')
+            if mark: J['M2_met']=all(q[t]['ci'][0]>0 for t in q); say('   ->','MET' if J['M2_met'] else 'NOT MET',f"with intervals over {os.environ.get('VT_UNIT','speaker')}s"+('' if os.environ.get('VT_UNIT') else '; with intervals over sentences, as the plan of this test said: see results/paper/unit_compare.txt'))
 say('\n######## M3: dual view. Mean of the class probabilities from the noisy and from the enhanced clip, frozen classifiers, boundaries from the clip itself')
 key=d.i.values.astype(int)*100+0; idx={p:d.index[(d.proc==p)&(d.noise!='none')].values for p in PR if (d.proc==p).any()}; K_=['i','noise','snr','j']; base=d.loc[idx['noisy'],K_].reset_index(drop=True)
 order={p:d.loc[ix].reset_index().merge(base.reset_index().rename(columns={'index':'o'}),on=K_).sort_values('o')['index'].values for p,ix in idx.items()}
