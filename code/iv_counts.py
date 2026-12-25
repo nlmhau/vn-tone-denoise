@@ -1,5 +1,5 @@
 # counts the errors of the transcripts of docs/protocol_intervention.md with the word alignment of the main results (ali() in ana.py).
-# usage: iv_counts.py <repo root> <set> [folder with the raw transcripts]      set: region | source | hc | sweep | level | vimd75 | vico
+# usage: iv_counts.py <repo root> <set> [folder with the raw transcripts]      set: region | source | hc | cross | sweep | level | vimd75 | vico
 # reads <folder>/<set>_<recogniser>.jsonl.gz ({"k": "<sentence>|<noise>_<snr>_<signal>", "hyp": ...}); default folder results/intervention/raw. For vico the raw transcripts and the labels (vico_ref.json) stay outside the repository, only the counts are kept.
 # writes results/intervention/counts_<set>.csv.gz: errors per clip, in total and by part of the syllable
 import sys,os,re,json,gzip,glob; ROOT,SET=sys.argv[1:3]; RAW=sys.argv[3] if len(sys.argv)>3 else ROOT+'/results/intervention/raw'; sys.argv=['x',ROOT]
@@ -8,7 +8,7 @@ from concurrent.futures import ProcessPoolExecutor
 clean_=lambda h: re.sub(r'\s+',' ',re.sub(r'[^\w\s]',' ',u.normalize('NFC',str(h).lower()))).strip(); ONS=re.compile(r'^(ngh|ng|nh|ch|gh|gi|kh|ph|qu|th|tr|[bcdđghklmnpqrstvx])?(.*)$')
 def parts(b):
     o,r=ONS.match(b).groups(); k=re.search(r'(ng|nh|ch|[cmnpt])$',r); k=k.group(1) if k else ''; return {'k':'c','q':'c','qu':'c','gh':'g','ngh':'ng'}.get(o or '',o or ''),r[:len(r)-len(k)] if k else r,k
-if SET in('region','source','hc','sweep','level'): REFS={str(i):clean_(t) for i,t in enumerate(pd.read_csv(ROOT+'/results/list_500.csv').txt)}
+if SET in('region','source','hc','cross','sweep','level'): REFS={str(i):clean_(t) for i,t in enumerate(pd.read_csv(ROOT+'/results/list_500.csv').txt)}
 elif SET=='vimd75': q_=pd.read_csv(ROOT+'/results/replication/rep_list.csv',keep_default_na=False); REFS={k:clean_(t) for k,t in zip(q_.key,q_.text)}
 else: REFS={k:clean_(t) for k,t in json.load(open(RAW+'/vico_ref.json',encoding='utf-8')).items()}
 MEAS=['n','err','cap','ins','dele','sub','onset','vowel','coda','tone']
