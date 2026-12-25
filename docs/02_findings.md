@@ -664,7 +664,7 @@ Phản biện hỏi: khử nhiễu làm tín hiệu nhỏ đi, vậy có phải 
 
 ## 21. Phần T và các phân tích trả lời bản phản biện thứ hai [A cho bốn phép kiểm tra đã đạt; phần còn lại là phép đo hoặc thăm dò]
 
-Viết sau bản phản biện thứ hai ngày 25/12/2026 (`06_review_response.md`, nửa sau). Phần T của `protocol_intervention.md` được commit lúc 11:40 UTC, trước khi tạo tín hiệu. Bốn phép kiểm tra (T1 và T2, mỗi phép cho hai hệ nhận dạng) dùng hiệu chỉnh Holm riêng; hiệu chỉnh chung cho cả 33 phép kiểm tra của bản thiết kế cũng được in ra, và cả 33 đều đạt. Lượt chạy T chép lời lại 30.500 đoạn cho mỗi hệ nhận dạng trên cùng một máy; mọi so sánh nằm trong lượt này. Số liệu: `results/intervention/iv_stats.json` (khóa bắt đầu bằng `T|` và `T4|`), `onset_extra.json`, `selectivity.json`, `invented.json`.
+Viết sau bản phản biện thứ hai ngày 25/12/2026 (`06_review_response.md`, nửa sau). Phần T của `protocol_intervention.md` được commit lúc 11:40 UTC, trước khi tạo tín hiệu. Bốn phép kiểm tra (T1 và T2, mỗi phép cho hai hệ nhận dạng) dùng hiệu chỉnh Holm riêng; hiệu chỉnh chung cho cả 33 phép kiểm tra của bản thiết kế cũng được in ra, và cả 33 đều đạt. Lượt chạy T gồm hai notebook, mỗi notebook 250 câu; mỗi hệ nhận dạng chép lời 30.500 đoạn, và mọi tín hiệu của một câu được chép lời trong cùng một notebook. Các tín hiệu cũ cần cho phép so (tín hiệu có nhiễu, tín hiệu đã khử nhiễu, âm đầu, phần giữa vần, đường cao độ sạch và phẳng) được tạo lại, nên mọi so sánh nằm trong lượt này. Số liệu: `results/intervention/iv_stats.json` (khóa bắt đầu bằng `T|` và `T4|`), `onset_extra.json`, `selectivity.json`, `invented.json`.
 
 ### T1. Ranh giới âm đầu bị dịch; ba phần của vần (WER, điểm)
 | So sánh | Zipformer | PhoWhisper |
@@ -696,9 +696,9 @@ Phần chậm là trung bình của đường cao độ sạch trong một giây
 Phép kiểm chứng thao tác đạt: độ đúng của bộ phân loại A là 79,7% với đường sạch, 74,9% khi chỉ có phần nhanh, 37,1% khi chỉ có phần chậm và 32,4% với đường phẳng. Đọc theo quy tắc đã chốt: hệ nhận dạng cần chuyển động nhanh của cao độ, và phần lớn thiệt hại của đường phẳng đến từ việc mất chuyển động đó (cận dưới của tỷ lệ trên 50% với cả hai hệ).
 
 ### T3. Các phép can thiệp chọn lọc đến đâu (100 câu, 400 đoạn; phép đo, không phải phép kiểm tra)
-Quy tắc chốt trước: một tính chất không được nhắm tới coi là đổi ít nếu mức đổi dưới một phần tư thước đo (thước đo là cặp tín hiệu mà thí nghiệm bàn tới). Kết quả nằm trong `selectivity.json`; bảng đầy đủ ở mục 6 của tài liệu bổ sung.
+Quy tắc chốt trước: một tính chất không được nhắm tới coi là đổi ít nếu mức đổi dưới một phần tư thước đo (thước đo là cặp tín hiệu mà thí nghiệm bàn tới). Kết quả nằm trong `selectivity.json`; bảng đầy đủ ở mục 6 của tài liệu bổ sung ("Các can thiệp chọn lọc đến mức nào?").
 - Áp đường cao độ sạch lên tín hiệu đã khử nhiễu hoặc tín hiệu có nhiễu, và thay nguồn giọng: chỉ đổi thứ cần đổi.
-- Áp đường cao độ phẳng: mức âm lượng cũng đổi.
+- Áp đường cao độ phẳng: mức âm lượng cũng đổi, vừa quá ngưỡng (0,77 dB so với ngưỡng 0,70 dB).
 - Thay đường bao phổ (ở phần B và ở phần S): tính hữu thanh, độ tuần hoàn và mức âm lượng đo được ở đầu ra cũng đổi; ở phần B cả cao độ đo được cũng đổi. Các tham số nguồn giọng đưa vào bộ mã hóa giọng thì giống hệt nhau ở hai tín hiệu; khác biệt nằm ở đầu ra.
 
 Vì vậy bài viết "thay một nhóm tham số", không viết "thay đúng một tính chất", và đọc phần S là thí nghiệm về đường bao phổ theo định nghĩa của bộ mã hóa giọng.
@@ -716,9 +716,9 @@ Thước đo: tỷ lệ ứng viên mà âm tiết đúng thắng, tức 50% n�
 Âm đầu vẫn mất nhiều hơn thanh khi hai phép chọn dễ như nhau.
 
 ### T5. Ba phân tích thăm dò trên kết quả đã có
-- **Nhiễu chưa gặp.** Trên tín hiệu có nhiễu, bộ phân loại huấn luyện với nhiễu chưa gặp kém bản đối chứng 3,5 điểm [2,6; 4,3]; sau DPDFNet2 hai bộ ngang nhau (71,5% và 71,4%). Mức tăng lớn hơn ở phần D là do điểm xuất phát thấp hơn, không phải do điểm đến cao hơn.
-- **Loại phụ âm và SNR cục bộ** (`onset_extra.json`). Tính theo số từ mất thêm trên 100 từ, âm đầu trừ phần giữa vần là +1,1 [+0,8; +1,5] với Zipformer và +1,4 [+0,9; +1,9] với PhoWhisper; rõ với phụ âm tắc, xát và mũi ở cả hai hệ. SNR cục bộ của âm đầu thấp hơn (1,6 so với 5,3 dB). Trong ba khoảng SNR cục bộ từ thấp đến cao, chênh lệch là +0,7 [−0,0; +1,5], +0,9 [+0,3; +1,4], +0,8 [+0,3; +1,2] với Zipformer và +1,5 [+0,5; +2,6], +0,8 [+0,0; +1,6], +0,4 [−0,3; +1,0] với PhoWhisper. **Cách đọc đã chốt "SNR thấp hơn không giải thích được kết quả" không đạt**, vì không phải khoảng nào cũng rõ: SNR thấp hơn có thể giải thích một phần.
-- **Câu kết video do Whisper-large-v3 bịa** (ViCocktail, 1.160 đoạn; `invented.json`). Không khử nhiễu: 13 đoạn có câu như vậy, trong đó 11 đoạn mất hẳn lời nói. Sau DPDFNet2: 55 và 53. Trong 55 đoạn, 49 đoạn là mới; chúng đến từ 15 trong 20 video.
+- **Nhiễu chưa gặp.** Trên tín hiệu có nhiễu, bộ phân loại huấn luyện với nhiễu chưa gặp kém bản đối chứng 3,5 điểm [2,6; 4,3]; sau DPDFNet2 hai bộ ngang nhau (71,4% với nhiễu cũ, 71,5% với nhiễu chưa gặp). Mức tăng lớn hơn ở phần D là do điểm xuất phát thấp hơn, không phải do điểm đến cao hơn.
+- **Loại phụ âm và SNR cục bộ** (`onset_extra.json`). Tính theo số từ mất thêm trên 100 từ, âm đầu trừ phần giữa vần là +1,1 [+0,8; +1,5] với Zipformer và +1,4 [+0,9; +1,9] với PhoWhisper; rõ với phụ âm tắc, xát và mũi ở cả hai hệ; với âm l và âm tiết không có âm đầu thì chưa rõ (435 và 240 từ). SNR cục bộ của âm đầu thấp hơn (1,6 so với 5,3 dB). Trong ba khoảng SNR cục bộ từ thấp đến cao, chênh lệch là +0,7 [−0,0; +1,5], +0,9 [+0,3; +1,4], +0,8 [+0,3; +1,2] với Zipformer và +1,5 [+0,5; +2,6], +0,8 [+0,0; +1,6], +0,4 [−0,3; +1,0] với PhoWhisper. **Kết quả nằm giữa hai cách đọc đã chốt:** ước lượng dương ở cả ba khoảng với cả hai hệ, nhưng khoảng tin cậy chạm 0 ở khoảng thấp nhất với Zipformer và ở khoảng cao nhất với PhoWhisper. Điều kiện để nói "SNR thấp hơn không giải thích được kết quả" vì vậy không đạt; bài nói SNR thấp hơn có thể giải thích một phần chênh lệch.
+- **Câu kết video do Whisper-large-v3 bịa** (ViCocktail, 1.160 đoạn; `invented.json`). Không khử nhiễu: 13 đoạn có câu như vậy, trong đó 11 đoạn mất hẳn lời nói. Sau DPDFNet2: 55 và 53. Trong 55 đoạn đó, 49 đoạn là mới (không có câu bịa khi để nguyên); 55 đoạn đến từ 15 trong 20 video (khi để nguyên: 8 video).
 
 ### Lỗi tự phát hiện
 Lần tính đầu, phép hiệu chỉnh Holm chung đếm 56 phép kiểm tra thay vì 33, vì một số dòng bị tính hai lần. Kết luận không đổi; con số đã sửa và mã nay kiểm tra số lượng.
