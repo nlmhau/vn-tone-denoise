@@ -1,5 +1,6 @@
 
 === C. Pitch of the enhanced signal against the clean recording
+  frames used (voiced in the clean recording, both trackers agree): % of its voiced frames 91.2
   crepe: frames within 50 cents of the clean pitch % {'noisy': 85.5, 'gtcrn': 87.5, 'dpdfnet2': 94.3, 'hc': 93.3, 'mix50': 91.7} | reference frames 164064
    C|crepe|C1 within 50 cents, gtcrn - noisy                  +2.09 [+1.72, +2.47]   p 0.0001   (sentences: [+1.81, +2.37])
    C|crepe|C1 within 50 cents, dpdfnet2 - noisy               +8.83 [+7.90, +9.88]   p 0.0001   (sentences: [+8.24, +9.44])

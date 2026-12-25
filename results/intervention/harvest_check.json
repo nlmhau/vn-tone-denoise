@@ -1,0 +1,16 @@
+{
+"sentences": 50,
+"tracker": "WORLD Harvest",
+"within_50_cents_pct": {
+"noisy": 54.9,
+"gtcrn": 62.4,
+"dpdfnet2": 80.2,
+"mix50": 69.1
+},
+"within_50_cents_of_the_frames_voiced_in_both_pct": {
+"noisy": 64.1,
+"gtcrn": 67.9,
+"dpdfnet2": 81.2,
+"mix50": 74.1
+}
+}

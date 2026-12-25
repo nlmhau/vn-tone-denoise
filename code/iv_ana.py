@@ -87,7 +87,7 @@ if have('counts_hc.csv.gz'):
         put(f'X|{a}|clean source alone in %',T,lambda v:100*(v['wEE']-v['wCE'])/(v['wEE']-v['wCC']),1); put(f'X|{a}|clean envelope alone in %',T,lambda v:100*(v['wEE']-v['wEC'])/(v['wEE']-v['wCC']),1)
 # ================= C
 if have('pitch_counts.csv.gz'):
-    say('\n=== C. Pitch of the enhanced signal against the clean recording'); d=pd.read_csv(I+'pitch_counts.csv.gz',dtype=dict(key=str)); d['arm']=d.proc; PR=[p for p in('noisy','gtcrn','dpdfnet2','hc','mix50') if p in set(d.proc)]
+    say('\n=== C. Pitch of the enhanced signal against the clean recording'); d=pd.read_csv(I+'pitch_counts.csv.gz',dtype=dict(key=str)); d['arm']=d.proc; PR=[p for p in('noisy','gtcrn','dpdfnet2','hc','mix50') if p in set(d.proc)]; one=d[(d.proc=='noisy')&(d.tracker=='praat')]; J['C|frames used, % of the voiced frames of the clean recording']=float(100*one.ref.sum()/one.voiced.sum()); say('  frames used (voiced in the clean recording, both trackers agree): % of its voiced frames',round(J['C|frames used, % of the voiced frames of the clean recording'],1))
     for tr,no in(('crepe','C1'),('praat','C2')):
         x=d[d.tracker==tr]; T=t500(x,'hit50','ref'); v=T.val(); J.update({f'C|{tr}|within 50 cents|{p}':float(v[p]) for p in PR}); say(f'  {tr}: frames within 50 cents of the clean pitch %',{p:round(float(v[p]),1) for p in PR},'| reference frames',int(x[x.proc=='noisy'].ref.sum()))
         for p in PR[1:]: (test if p in('gtcrn','dpdfnet2') else lambda n,k,T_,g,s:put(k,T_,g))(f'{no} {p}',f'C|{tr}|{no} within 50 cents, {p} - noisy',T,g_(p,'noisy'),1)
