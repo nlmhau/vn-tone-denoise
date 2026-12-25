@@ -6,7 +6,7 @@ Cập nhật 25/12/2026, sau khi sửa bài theo hai bản phản biện (`06_re
 - Điền tên, đơn vị, email, lời cảm ơn, nguồn tài trợ. Giữ ẩn danh nếu hội nghị phản biện ẩn danh. Bản tiếng Anh còn trống khoảng 11 dòng: đã thử với khối tên gọn (một dòng tên, một dòng đơn vị, một dòng email) và lời cảm ơn ba dòng, bài vẫn đúng 6 trang và còn thừa khoảng 3 dòng.
 - **Khai báo dùng AI.** Phần lớn mã, phân tích và câu chữ được viết với trợ giúp của AI. IEEE yêu cầu ghi điều này trong lời cảm ơn; xem quy định của hội nghị rồi tự viết câu khai báo.
 - Đọc bản gốc các tài liệu được trích mà mới xem qua tóm tắt hoặc trang mã nguồn: Brunelle 2009, Kirby 2011, Shams và cộng sự 2024, McAuliffe và cộng sự 2026 (MFA), Morise và cộng sự 2016 (WORLD) (`references.md`).
-- **Dấu thời gian kiểm chứng được cho các bản thiết kế:** đưa kho mã lên GitHub. Bài hiện viết rõ rằng các bản thiết kế chỉ nằm trong kho riêng.
+- **Dấu thời gian kiểm chứng được cho các bản thiết kế:** kho mã đã ở GitHub từ ngày 25/12/2026, chế độ riêng tư, kèm đủ lịch sử commit. GitHub chỉ ghi nhận thời điểm đẩy lên, tức sau khi đã có kết quả; các mốc trước đó vẫn dựa vào lịch sử commit. Bài vẫn đúng khi viết rằng các bản thiết kế nằm trong kho riêng. Thí nghiệm mới (ví dụ người nghe): đẩy bản thiết kế lên trước khi chạy. Muốn người ngoài kiểm tra được thì tác giả phải mở công khai kho hoặc gửi kho; kiểm tra giấy phép dữ liệu (`NOTICE.md`) và quy định ẩn danh của hội nghị trước khi mở.
 - Mở trang chính thức của hội nghị để xác nhận hạn nộp, số trang, mẫu bài. Các trang này chưa mở được từ môi trường làm việc. Danh sách hội nghị và hạn nộp: `05_paper_outline.md`. Gần nhất và hợp nhất là MAPR 2027 (dự kiến giữa tháng 5/2027).
 - Đọc lại toàn bài và chịu trách nhiệm về nội dung.
 

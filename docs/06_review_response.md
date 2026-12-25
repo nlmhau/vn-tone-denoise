@@ -216,4 +216,4 @@ Bản phản biện thứ hai chấm bài 8,1/10 (chấp nhận yếu) và nêu 
 ## 5. Còn mở
 - **Người nghe.** Bộ kiểm tra đã soạn sẵn (`code/listening/`, `protocol_listening.md`), cần nhóm mời người nghe.
 - **Nhiễu mạnh ngoài thực địa.** Cần thu âm mới.
-- **Mốc thời gian công khai của bản kế hoạch.** Kho mã đang là kho riêng. Đưa lên GitHub thì từ lúc đó trở đi mới có bên thứ ba ghi nhận thời gian; các mốc trước đó vẫn chỉ kiểm được qua lịch sử commit.
+- **Mốc thời gian công khai của bản kế hoạch.** Kho mã đã ở GitHub từ ngày 25/12/2026 nhưng để riêng tư. Từ lúc đó trở đi mới có bên thứ ba ghi nhận thời gian; các mốc trước đó vẫn chỉ kiểm được qua lịch sử commit.
