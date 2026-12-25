@@ -1,4 +1,115 @@
 
+=== C. Pitch of the enhanced signal against the clean recording
+  crepe: frames within 50 cents of the clean pitch % {'noisy': 85.5, 'gtcrn': 87.5, 'dpdfnet2': 94.3, 'hc': 93.3, 'mix50': 91.7} | reference frames 164064
+   C|crepe|C1 within 50 cents, gtcrn - noisy                  +2.09 [+1.72, +2.47]   p 0.0001   (sentences: [+1.81, +2.37])
+   C|crepe|C1 within 50 cents, dpdfnet2 - noisy               +8.83 [+7.90, +9.88]   p 0.0001   (sentences: [+8.24, +9.44])
+   C|crepe|C1 within 50 cents, hc - noisy                     +7.83 [+7.30, +8.42]   (sentences: [+7.44, +8.24]) 
+   C|crepe|C1 within 50 cents, mix50 - noisy                  +6.29 [+5.80, +6.82]   (sentences: [+5.98, +6.60]) 
+   crepe within 100 cents {'noisy': 87.23, 'gtcrn': 89.16, 'dpdfnet2': 95.69, 'hc': 94.58, 'mix50': 93.17}
+   C|crepe|within 100 cents, gtcrn - noisy                    +1.93 [+1.57, +2.31]   (sentences: [+1.64, +2.21]) 
+   C|crepe|within 100 cents, dpdfnet2 - noisy                 +8.46 [+7.57, +9.48]   (sentences: [+7.87, +9.06]) 
+   crepe more than 6 semitones off {'noisy': 6.59, 'gtcrn': 5.59, 'dpdfnet2': 1.85, 'hc': 2.33, 'mix50': 3.47}
+   C|crepe|more than 6 semitones off, gtcrn - noisy           -0.99 [-1.30, -0.70]   (sentences: [-1.23, -0.76]) 
+   C|crepe|more than 6 semitones off, dpdfnet2 - noisy        -4.74 [-5.37, -4.15]   (sentences: [-5.13, -4.35]) 
+   crepe contour correlation {'noisy': 0.71, 'gtcrn': 0.75, 'dpdfnet2': 0.91, 'hc': 0.89, 'mix50': 0.83}
+   C|crepe|contour correlation, gtcrn - noisy                 +0.05 [+0.04, +0.06]   (sentences: [+0.04, +0.05]) 
+   C|crepe|contour correlation, dpdfnet2 - noisy              +0.20 [+0.18, +0.22]   (sentences: [+0.19, +0.21]) 
+   C|crepe|babble|within 50 cents, dpdfnet2 - noisy           +11.47 [+10.11, +12.95]   (sentences: [+10.61, +12.31]) 
+   C|crepe|env|within 50 cents, dpdfnet2 - noisy              +6.19 [+5.50, +6.98]   (sentences: [+5.62, +6.79]) 
+  praat: frames within 50 cents of the clean pitch % {'noisy': 72.2, 'gtcrn': 85.0, 'dpdfnet2': 93.9, 'hc': 93.2, 'mix50': 83.6} | reference frames 164064
+   C|praat|C2 within 50 cents, gtcrn - noisy                  +12.76 [+11.25, +14.27]   p 0.0001   (sentences: [+11.92, +13.61])
+   C|praat|C2 within 50 cents, dpdfnet2 - noisy               +21.73 [+19.17, +24.27]   p 0.0001   (sentences: [+20.57, +22.94])
+   C|praat|C2 within 50 cents, hc - noisy                     +21.03 [+18.23, +23.82]   (sentences: [+19.78, +22.31]) 
+   C|praat|C2 within 50 cents, mix50 - noisy                  +11.36 [+10.55, +12.22]   (sentences: [+10.87, +11.87]) 
+   praat within 100 cents {'noisy': 75.2, 'gtcrn': 87.26, 'dpdfnet2': 95.53, 'hc': 95.07, 'mix50': 85.71}
+   C|praat|within 100 cents, gtcrn - noisy                    +12.06 [+10.55, +13.57]   (sentences: [+11.21, +12.91]) 
+   C|praat|within 100 cents, dpdfnet2 - noisy                 +20.33 [+17.78, +22.87]   (sentences: [+19.14, +21.55]) 
+   praat more than 6 semitones off {'noisy': 18.99, 'gtcrn': 8.27, 'dpdfnet2': 2.07, 'hc': 2.1, 'mix50': 10.97}
+   C|praat|more than 6 semitones off, gtcrn - noisy           -10.72 [-12.30, -9.18]   (sentences: [-11.60, -9.88]) 
+   C|praat|more than 6 semitones off, dpdfnet2 - noisy        -16.92 [-19.71, -14.16]   (sentences: [-18.19, -15.68]) 
+   praat voicing decision wrong {'noisy': 18.94, 'gtcrn': 11.68, 'dpdfnet2': 7.93, 'hc': 7.94, 'mix50': 11.42}
+   C|praat|voicing decision wrong, gtcrn - noisy              -7.26 [-7.71, -6.80]   (sentences: [-7.67, -6.86]) 
+   C|praat|voicing decision wrong, dpdfnet2 - noisy           -11.01 [-11.65, -10.41]   (sentences: [-11.57, -10.46]) 
+   praat gross pitch error {'noisy': 17.18, 'gtcrn': 8.33, 'dpdfnet2': 2.19, 'hc': 2.7, 'mix50': 9.59}
+   C|praat|gross pitch error, gtcrn - noisy                   -8.85 [-10.48, -7.23]   (sentences: [-9.76, -7.97]) 
+   C|praat|gross pitch error, dpdfnet2 - noisy                -14.99 [-17.68, -12.26]   (sentences: [-16.28, -13.73]) 
+   praat HNR error, dB {'noisy': 8.17, 'gtcrn': 6.61, 'dpdfnet2': 5.25, 'hc': 4.51, 'mix50': 6.28}
+   C|praat|HNR error, dB, gtcrn - noisy                       -1.57 [-1.91, -1.20]   (sentences: [-1.80, -1.33]) 
+   C|praat|HNR error, dB, dpdfnet2 - noisy                    -2.93 [-3.58, -2.09]   (sentences: [-3.28, -2.56]) 
+   praat contour correlation {'noisy': 0.66, 'gtcrn': 0.79, 'dpdfnet2': 0.91, 'hc': 0.9, 'mix50': 0.81}
+   C|praat|contour correlation, gtcrn - noisy                 +0.12 [+0.12, +0.13]   (sentences: [+0.11, +0.13]) 
+   C|praat|contour correlation, dpdfnet2 - noisy              +0.25 [+0.24, +0.26]   (sentences: [+0.24, +0.26]) 
+   C|praat|babble|within 50 cents, dpdfnet2 - noisy           +23.39 [+19.91, +26.80]   (sentences: [+21.84, +24.92]) 
+   C|praat|env|within 50 cents, dpdfnet2 - noisy              +20.08 [+18.05, +22.27]   (sentences: [+18.62, +21.63]) 
+
+=== D. Classifiers trained with noise that shares nothing with the test
+   coda_B_nat_seen            {'clean': 89.4, 'noisy': 76.3, 'gtcrn': 73.3, 'dpdfnet2': 76.8, 'hc': 77.7, 'mix50': 78.5}
+   coda_B_nat_unseen          {'clean': 89.4, 'noisy': 75.0, 'gtcrn': 72.9, 'dpdfnet2': 76.8, 'hc': 77.5, 'mix50': 77.8}
+   onset_B_nat_seen           {'clean': 86.3, 'noisy': 60.6, 'gtcrn': 54.0, 'dpdfnet2': 59.7, 'hc': 60.5, 'mix50': 63.8}
+   onset_B_nat_unseen         {'clean': 86.2, 'noisy': 58.5, 'gtcrn': 52.8, 'dpdfnet2': 59.2, 'hc': 59.9, 'mix50': 62.1}
+   tone_A_frozen              {'clean': 83.0, 'noisy': 63.4, 'gtcrn': 69.9, 'dpdfnet2': 77.4, 'hc': 76.8, 'mix50': 71.1}
+   tone_A_nat_seen            {'clean': 81.5, 'noisy': 62.1, 'gtcrn': 66.8, 'dpdfnet2': 75.2, 'hc': 75.2, 'mix50': 69.1}
+   tone_A_nat_unseen          {'clean': 82.6, 'noisy': 60.2, 'gtcrn': 66.6, 'dpdfnet2': 75.6, 'hc': 75.9, 'mix50': 68.4}
+   tone_B_frozen              {'clean': 80.5, 'noisy': 64.3, 'gtcrn': 65.7, 'dpdfnet2': 72.9, 'hc': 69.7, 'mix50': 69.2}
+   tone_B_nat_seen            {'clean': 78.7, 'noisy': 62.5, 'gtcrn': 61.6, 'dpdfnet2': 67.2, 'hc': 67.1, 'mix50': 67.6}
+   tone_B_nat_unseen          {'clean': 79.4, 'noisy': 60.1, 'gtcrn': 60.1, 'dpdfnet2': 67.2, 'hc': 67.0, 'mix50': 66.3}
+   tone_C_frozen              {'clean': 83.5, 'noisy': 64.0, 'gtcrn': 69.5, 'dpdfnet2': 75.9, 'hc': 74.2, 'mix50': 71.1}
+   tone_C_multi_seen          {'clean': 82.8, 'noisy': 63.6, 'gtcrn': 68.9, 'dpdfnet2': 75.7, 'hc': 73.8, 'mix50': 70.6}
+   tone_C_multi_unseen        {'clean': 83.0, 'noisy': 60.4, 'gtcrn': 67.1, 'dpdfnet2': 75.5, 'hc': 73.5, 'mix50': 68.9}
+   tone_C_nat_seen            {'clean': 80.9, 'noisy': 62.2, 'gtcrn': 65.1, 'dpdfnet2': 71.4, 'hc': 72.1, 'mix50': 69.2}
+   tone_C_nat_unseen          {'clean': 82.2, 'noisy': 58.7, 'gtcrn': 63.7, 'dpdfnet2': 71.5, 'hc': 72.0, 'mix50': 67.3}
+   vowel_B_nat_seen           {'clean': 78.1, 'noisy': 60.1, 'gtcrn': 58.1, 'dpdfnet2': 64.0, 'hc': 62.1, 'mix50': 63.4}
+   vowel_B_nat_unseen         {'clean': 78.0, 'noisy': 58.2, 'gtcrn': 57.3, 'dpdfnet2': 63.7, 'hc': 62.0, 'mix50': 62.2}
+   D|D1 tone C, unseen noise, gtcrn - noisy                   +4.99 [+4.09, +5.90]   p 0.0001   (sentences: [+4.28, +5.69])
+   D|D1 tone C, unseen noise, dpdfnet2 - noisy                +12.79 [+11.29, +14.26]   p 0.0001   (sentences: [+11.88, +13.70])
+   D|D2 share recovered, tone - onset, unseen noise           +34.09 [+26.75, +41.09]   p 0.0001   (sentences: [+28.91, +39.10])
+   D|share recovered in %, tone B, seen noise                 +29.4 [+22.0, +36.4]   (sentences: [+24.1, +34.4]) 
+   D|share recovered in %, vowel B, seen noise                +22.0 [+17.7, +26.2]   (sentences: [+18.7, +25.2]) 
+   D|share recovered in %, coda B, seen noise                 +3.3 [-1.5, +7.9]   (sentences: [-1.4, +7.7]) 
+   D|share recovered in %, onset B, seen noise                -3.5 [-6.9, -0.2]   (sentences: [-6.2, -0.9]) 
+   D|tone_C_nat, seen noise, gtcrn - noisy                    +2.91 [+1.98, +3.81]   (sentences: [+2.21, +3.59]) 
+   D|tone_C_nat, seen noise, dpdfnet2 - noisy                 +9.26 [+7.77, +10.76]   (sentences: [+8.34, +10.22]) 
+   D|tone_C_nat, seen noise, hc - noisy                       +9.96 [+8.87, +11.07]   (sentences: [+9.23, +10.70]) 
+   D|tone_A_nat, seen noise, gtcrn - noisy                    +4.69 [+3.93, +5.47]   (sentences: [+3.99, +5.39]) 
+   D|tone_A_nat, seen noise, dpdfnet2 - noisy                 +13.08 [+12.03, +14.19]   (sentences: [+12.18, +14.04]) 
+   D|tone_A_nat, seen noise, hc - noisy                       +13.11 [+12.09, +14.14]   (sentences: [+12.25, +13.97]) 
+   D|tone_B_nat, seen noise, gtcrn - noisy                    -0.83 [-1.57, -0.11]   (sentences: [-1.45, -0.23]) 
+   D|tone_B_nat, seen noise, dpdfnet2 - noisy                 +4.76 [+3.49, +6.06]   (sentences: [+3.85, +5.68]) 
+   D|tone_B_nat, seen noise, hc - noisy                       +4.66 [+3.79, +5.51]   (sentences: [+3.89, +5.42]) 
+   D|tone_C_multi, seen noise, gtcrn - noisy                  +5.24 [+4.52, +5.99]   (sentences: [+4.63, +5.86]) 
+   D|tone_C_multi, seen noise, dpdfnet2 - noisy               +12.12 [+11.00, +13.27]   (sentences: [+11.24, +12.99]) 
+   D|tone_C_multi, seen noise, hc - noisy                     +10.16 [+9.40, +10.96]   (sentences: [+9.49, +10.83]) 
+   D|share recovered in %, tone B, unseen noise               +36.6 [+29.6, +43.6]   (sentences: [+32.1, +41.0]) 
+   D|share recovered in %, vowel B, unseen noise              +27.8 [+24.3, +31.3]   (sentences: [+25.0, +30.6]) 
+   D|share recovered in %, coda B, unseen noise               +12.3 [+8.0, +16.5]   (sentences: [+7.9, +16.3]) 
+   D|share recovered in %, onset B, unseen noise              +2.5 [-0.3, +5.4]   (sentences: [+0.1, +5.0]) 
+   D|tone_C_nat, unseen noise, gtcrn - noisy                  +4.99 [+4.09, +5.90]   (sentences: [+4.28, +5.69]) 
+   D|tone_C_nat, unseen noise, dpdfnet2 - noisy               +12.79 [+11.29, +14.26]   (sentences: [+11.88, +13.70]) 
+   D|tone_C_nat, unseen noise, hc - noisy                     +13.25 [+12.01, +14.44]   (sentences: [+12.42, +14.08]) 
+   D|tone_A_nat, unseen noise, gtcrn - noisy                  +6.40 [+5.57, +7.22]   (sentences: [+5.64, +7.17]) 
+   D|tone_A_nat, unseen noise, dpdfnet2 - noisy               +15.44 [+14.38, +16.53]   (sentences: [+14.45, +16.43]) 
+   D|tone_A_nat, unseen noise, hc - noisy                     +15.75 [+14.47, +17.05]   (sentences: [+14.77, +16.74]) 
+   D|tone_B_nat, unseen noise, gtcrn - noisy                  +0.05 [-0.83, +0.91]   (sentences: [-0.60, +0.65]) 
+   D|tone_B_nat, unseen noise, dpdfnet2 - noisy               +7.09 [+5.55, +8.65]   (sentences: [+6.11, +8.02]) 
+   D|tone_B_nat, unseen noise, hc - noisy                     +6.90 [+5.80, +7.98]   (sentences: [+6.10, +7.66]) 
+   D|tone_C_multi, unseen noise, gtcrn - noisy                +6.67 [+5.93, +7.38]   (sentences: [+6.01, +7.30]) 
+   D|tone_C_multi, unseen noise, dpdfnet2 - noisy             +15.11 [+14.02, +16.27]   (sentences: [+14.25, +15.95]) 
+   D|tone_C_multi, unseen noise, hc - noisy                   +13.10 [+12.11, +14.08]   (sentences: [+12.34, +13.87]) 
+   D|tone_C_nat, gtcrn: gain with old noise - gain with unseen noise -2.08 [-2.68, -1.50]   (sentences: [-2.61, -1.58]) 
+   D|tone_C_nat, dpdfnet2: gain with old noise - gain with unseen noise -3.53 [-4.39, -2.70]   (sentences: [-4.16, -2.91]) 
+   D|tone_A_nat, gtcrn: gain with old noise - gain with unseen noise -1.71 [-2.16, -1.25]   (sentences: [-2.15, -1.28]) 
+   D|tone_A_nat, dpdfnet2: gain with old noise - gain with unseen noise -2.36 [-3.12, -1.59]   (sentences: [-2.92, -1.81]) 
+   D|tone_B_nat, gtcrn: gain with old noise - gain with unseen noise -0.88 [-1.43, -0.35]   (sentences: [-1.31, -0.43]) 
+   D|tone_B_nat, dpdfnet2: gain with old noise - gain with unseen noise -2.32 [-3.02, -1.69]   (sentences: [-2.82, -1.82]) 
+   D|tone_C_multi, gtcrn: gain with old noise - gain with unseen noise -1.43 [-2.06, -0.77]   (sentences: [-1.89, -0.97]) 
+   D|tone_C_multi, dpdfnet2: gain with old noise - gain with unseen noise -2.99 [-3.75, -2.23]   (sentences: [-3.58, -2.40]) 
+   D|seed 0, tone C, unseen noise, gtcrn - noisy              +5.28 [+4.31, +6.26]   (sentences: [+4.46, +6.08]) 
+   D|seed 0, tone C, unseen noise, dpdfnet2 - noisy           +13.31 [+11.77, +14.82]   (sentences: [+12.33, +14.32]) 
+   D|seed 1, tone C, unseen noise, gtcrn - noisy              +4.49 [+3.57, +5.41]   (sentences: [+3.71, +5.25]) 
+   D|seed 1, tone C, unseen noise, dpdfnet2 - noisy           +12.06 [+10.46, +13.69]   (sentences: [+11.04, +13.08]) 
+   D|seed 2, tone C, unseen noise, gtcrn - noisy              +5.20 [+4.22, +6.19]   (sentences: [+4.43, +5.97]) 
+   D|seed 2, tone C, unseen noise, dpdfnet2 - noisy           +13.00 [+11.56, +14.47]   (sentences: [+12.05, +13.95]) 
+
 === G. 75% mix on ViMD (300 recordings, one per speaker)
   Zipformer {'mix75': 19.0, 'noisy': 18.8} 
    G|zip|G1 75% mix - noisy, margin +1.0                      +0.19 [-0.19, +0.56]   p 0.0001   (sentences: [-0.19, +0.56])
@@ -47,11 +158,18 @@
    H|pho|equal level|spk25 - dpdfnet2                         -14.29 [-15.76, -12.87]   (sentences: [-15.69, -12.98]) original level -14.29 [-15.74, -12.89] (over sentences)
    H|pho|equal level|noi25 - dpdfnet2                         +6.08 [+5.45, +6.69]   (sentences: [+5.49, +6.69]) original level +5.94 [+5.33, +6.54] (over sentences)
 
-=== Registered tests of protocol_intervention.md: 4, Holm correction at 5%
-   G1 Zipformer           +0.19 [-0.19, +0.56]   p 0.0001   corrected 0.0004   met
-   G1 PhoWhisper          -1.33 [-1.92, -0.78]   p 0.0001   corrected 0.0004   met
+=== Registered tests of protocol_intervention.md: 11, Holm correction at 5%
+   C1 gtcrn               +2.09 [+1.72, +2.47]   p 0.0001   corrected 0.0011   met
+   C1 dpdfnet2            +8.83 [+7.90, +9.88]   p 0.0001   corrected 0.0011   met
+   C2 gtcrn               +12.76 [+11.25, +14.27]   p 0.0001   corrected 0.0011   met
+   C2 dpdfnet2            +21.73 [+19.17, +24.27]   p 0.0001   corrected 0.0011   met
+   D1 gtcrn               +4.99 [+4.09, +5.90]   p 0.0001   corrected 0.0011   met
+   D1 dpdfnet2            +12.79 [+11.29, +14.26]   p 0.0001   corrected 0.0011   met
+   D2                     +34.09 [+26.75, +41.09]   p 0.0001   corrected 0.0011   met
+   G1 Zipformer           +0.19 [-0.19, +0.56]   p 0.0001   corrected 0.0011   met
+   G1 PhoWhisper          -1.33 [-1.92, -0.78]   p 0.0001   corrected 0.0011   met
    G1 Whisper-large-v3    -0.48 [-1.63, +0.68]   p 0.0107   corrected 0.0107   met
-   V1 Zipformer           +0.62 [+0.34, +1.07]   p 0.0001   corrected 0.0004   met
+   V1 Zipformer           +0.62 [+0.34, +1.07]   p 0.0001   corrected 0.0011   met
 
 === H1 to H3 of protocol_500.md with speakers as units (Holm over these eight)
    H|H1 tone C, gtcrn - noisy                                 +5.52 [+4.67, +6.41]   p 0.0001   (sentences: [+4.74, +6.26])

@@ -1,4 +1,763 @@
 {
+"C|crepe|within 50 cents|noisy": 85.45506631558416,
+"C|crepe|within 50 cents|gtcrn": 87.54937097717963,
+"C|crepe|within 50 cents|dpdfnet2": 94.2808903842403,
+"C|crepe|within 50 cents|hc": 93.28981373122684,
+"C|crepe|within 50 cents|mix50": 91.7416374097913,
+"C|crepe|C1 within 50 cents, gtcrn - noisy": {
+"est": 2.094304661595473,
+"lo": 1.7229113626306372,
+"hi": 2.4654376195828953,
+"lo_item": 1.8055023676000126,
+"hi_item": 2.3669025147225016,
+"p": 9.99950002499875e-05,
+"test": "C1 gtcrn",
+"sign": 1,
+"shift": 0.0,
+"side": true,
+"p_holm": 0.0010999450027498626,
+"met": true
+},
+"C|crepe|C1 within 50 cents, dpdfnet2 - noisy": {
+"est": 8.825824068656132,
+"lo": 7.903332897090367,
+"hi": 9.880752216284698,
+"lo_item": 8.235297330683798,
+"hi_item": 9.436634875436416,
+"p": 9.99950002499875e-05,
+"test": "C1 dpdfnet2",
+"sign": 1,
+"shift": 0.0,
+"side": true,
+"p_holm": 0.0010999450027498626,
+"met": true
+},
+"C|crepe|C1 within 50 cents, hc - noisy": {
+"est": 7.834747415642681,
+"lo": 7.300008233126649,
+"hi": 8.419495729138339,
+"lo_item": 7.442736028559997,
+"hi_item": 8.23852884314889
+},
+"C|crepe|C1 within 50 cents, mix50 - noisy": {
+"est": 6.286571094207133,
+"lo": 5.797183784660794,
+"hi": 6.821645189292608,
+"lo_item": 5.978191622923065,
+"hi_item": 6.604735346425089
+},
+"C|crepe|within 100 cents|noisy": 87.22571679344647,
+"C|crepe|within 100 cents|gtcrn": 89.1597181587673,
+"C|crepe|within 100 cents|dpdfnet2": 95.68704895650478,
+"C|crepe|within 100 cents|hc": 94.57833528379169,
+"C|crepe|within 100 cents|mix50": 93.16791008386971,
+"C|crepe|within 100 cents, gtcrn - noisy": {
+"est": 1.9340013653208388,
+"lo": 1.5665711213958076,
+"hi": 2.3070708244687297,
+"lo_item": 1.6421520221449661,
+"hi_item": 2.2074149773494267
+},
+"C|crepe|within 100 cents, dpdfnet2 - noisy": {
+"est": 8.461332163058316,
+"lo": 7.567478552300521,
+"hi": 9.48234642730488,
+"lo_item": 7.866025782597953,
+"hi_item": 9.059081886037829
+},
+"C|crepe|more than 6 semitones off|noisy": 6.587063584942461,
+"C|crepe|more than 6 semitones off|gtcrn": 5.594158377218647,
+"C|crepe|more than 6 semitones off|dpdfnet2": 1.850497366881217,
+"C|crepe|more than 6 semitones off|hc": 2.332626292178662,
+"C|crepe|more than 6 semitones off|mix50": 3.4718158767310316,
+"C|crepe|more than 6 semitones off, gtcrn - noisy": {
+"est": -0.9929052077238145,
+"lo": -1.2967485650769217,
+"hi": -0.7005030778410987,
+"lo_item": -1.228584058511571,
+"hi_item": -0.7558760755326164
+},
+"C|crepe|more than 6 semitones off, dpdfnet2 - noisy": {
+"est": -4.7365662180612444,
+"lo": -5.365642205582808,
+"hi": -4.149184388102749,
+"lo_item": -5.126826458797195,
+"hi_item": -4.34978294355835
+},
+"C|crepe|contour correlation|noisy": 0.7071201713079815,
+"C|crepe|contour correlation|gtcrn": 0.7538631586132822,
+"C|crepe|contour correlation|dpdfnet2": 0.9080793927994881,
+"C|crepe|contour correlation|hc": 0.8893243691211197,
+"C|crepe|contour correlation|mix50": 0.8322686837727978,
+"C|crepe|contour correlation, gtcrn - noisy": {
+"est": 0.04674298730530069,
+"lo": 0.037547363163768284,
+"hi": 0.05547675495904561,
+"lo_item": 0.04028575050110135,
+"hi_item": 0.052993452246201764
+},
+"C|crepe|contour correlation, dpdfnet2 - noisy": {
+"est": 0.20095922149150658,
+"lo": 0.18199277396607538,
+"hi": 0.2214578347717317,
+"lo_item": 0.18966345563994952,
+"hi_item": 0.21257408869686098
+},
+"C|crepe|babble|within 50 cents, dpdfnet2 - noisy": {
+"est": 11.465038033937972,
+"lo": 10.11276478625815,
+"hi": 12.954961841573802,
+"lo_item": 10.614138992171982,
+"hi_item": 12.310915094043226
+},
+"C|crepe|env|within 50 cents, dpdfnet2 - noisy": {
+"est": 6.186610103374292,
+"lo": 5.49731351828847,
+"hi": 6.975091178665704,
+"lo_item": 5.623454093124994,
+"hi_item": 6.788680643794463
+},
+"C|praat|within 50 cents|noisy": 72.21693973083674,
+"C|praat|within 50 cents|gtcrn": 84.97476594499707,
+"C|praat|within 50 cents|dpdfnet2": 93.9499219816657,
+"C|praat|within 50 cents|hc": 93.24592841817827,
+"C|praat|within 50 cents|mix50": 83.58018821923152,
+"C|praat|C2 within 50 cents, gtcrn - noisy": {
+"est": 12.757826214160332,
+"lo": 11.250312154400948,
+"hi": 14.266147172855558,
+"lo_item": 11.922123148991517,
+"hi_item": 13.609548187132354,
+"p": 9.99950002499875e-05,
+"test": "C2 gtcrn",
+"sign": 1,
+"shift": 0.0,
+"side": true,
+"p_holm": 0.0010999450027498626,
+"met": true
+},
+"C|praat|C2 within 50 cents, dpdfnet2 - noisy": {
+"est": 21.732982250828954,
+"lo": 19.168264477817445,
+"hi": 24.266458620938824,
+"lo_item": 20.56745803635831,
+"hi_item": 22.941205522911414,
+"p": 9.99950002499875e-05,
+"test": "C2 dpdfnet2",
+"sign": 1,
+"shift": 0.0,
+"side": true,
+"p_holm": 0.0010999450027498626,
+"met": true
+},
+"C|praat|C2 within 50 cents, hc - noisy": {
+"est": 21.028988687341524,
+"lo": 18.229781181297863,
+"hi": 23.82030526053072,
+"lo_item": 19.782384168821874,
+"hi_item": 22.30787955535674
+},
+"C|praat|C2 within 50 cents, mix50 - noisy": {
+"est": 11.363248488394774,
+"lo": 10.552767075440373,
+"hi": 12.218935490892855,
+"lo_item": 10.867193576528448,
+"hi_item": 11.874300149198824
+},
+"C|praat|within 100 cents|noisy": 75.20236005461284,
+"C|praat|within 100 cents|gtcrn": 87.25984981470646,
+"C|praat|within 100 cents|dpdfnet2": 95.5285742149405,
+"C|praat|within 100 cents|hc": 95.06655939145699,
+"C|praat|within 100 cents|mix50": 85.71167349327092,
+"C|praat|within 100 cents, gtcrn - noisy": {
+"est": 12.057489760093617,
+"lo": 10.553869280894423,
+"hi": 13.572729426583134,
+"lo_item": 11.213660363197317,
+"hi_item": 12.905160604813956
+},
+"C|praat|within 100 cents, dpdfnet2 - noisy": {
+"est": 20.326214160327666,
+"lo": 17.784714681524452,
+"hi": 22.870517103842033,
+"lo_item": 19.138632936966406,
+"hi_item": 21.547623080878772
+},
+"C|praat|more than 6 semitones off|noisy": 18.991369221767116,
+"C|praat|more than 6 semitones off|gtcrn": 8.267505363760483,
+"C|praat|more than 6 semitones off|dpdfnet2": 2.074190559781549,
+"C|praat|more than 6 semitones off|hc": 2.1040569533840454,
+"C|praat|more than 6 semitones off|mix50": 10.965233079773746,
+"C|praat|more than 6 semitones off, gtcrn - noisy": {
+"est": -10.723863858006633,
+"lo": -12.297410386054391,
+"hi": -9.175286390892854,
+"lo_item": -11.600562346304063,
+"hi_item": -9.876507084840124
+},
+"C|praat|more than 6 semitones off, dpdfnet2 - noisy": {
+"est": -16.917178661985567,
+"lo": -19.712509751548986,
+"hi": -14.159402205082944,
+"lo_item": -18.185270510067014,
+"hi_item": -15.684458005397499
+},
+"C|praat|voicing decision wrong|noisy": 18.937849514653898,
+"C|praat|voicing decision wrong|gtcrn": 11.676828698075449,
+"C|praat|voicing decision wrong|dpdfnet2": 7.927787233246676,
+"C|praat|voicing decision wrong|hc": 7.940879420951241,
+"C|praat|voicing decision wrong|mix50": 11.424336506630258,
+"C|praat|voicing decision wrong, gtcrn - noisy": {
+"est": -7.2610208165784496,
+"lo": -7.712519929098968,
+"hi": -6.798699254157802,
+"lo_item": -7.668519002996871,
+"hi_item": -6.859375734232712
+},
+"C|praat|voicing decision wrong, dpdfnet2 - noisy": {
+"est": -11.010062281407222,
+"lo": -11.648932591327151,
+"hi": -10.413642214177823,
+"lo_item": -11.567206133085282,
+"hi_item": -10.459568467474153
+},
+"C|praat|gross pitch error|noisy": 17.18460437141653,
+"C|praat|gross pitch error|gtcrn": 8.331571922916654,
+"C|praat|gross pitch error|dpdfnet2": 2.189968082380076,
+"C|praat|gross pitch error|hc": 2.701235395020301,
+"C|praat|gross pitch error|mix50": 9.588296407257968,
+"C|praat|gross pitch error, gtcrn - noisy": {
+"est": -8.853032448499876,
+"lo": -10.482562226296675,
+"hi": -7.228769069113419,
+"lo_item": -9.755590124294008,
+"hi_item": -7.973764026396513
+},
+"C|praat|gross pitch error, dpdfnet2 - noisy": {
+"est": -14.994636289036453,
+"lo": -17.684026321419232,
+"hi": -12.26095890172162,
+"lo_item": -16.283898038390316,
+"hi_item": -13.726109354091554
+},
+"C|praat|HNR error, dB|noisy": 8.174389787651013,
+"C|praat|HNR error, dB|gtcrn": 6.6078517811867785,
+"C|praat|HNR error, dB|dpdfnet2": 5.246974944516992,
+"C|praat|HNR error, dB|hc": 4.5096432871737,
+"C|praat|HNR error, dB|mix50": 6.276438875846989,
+"C|praat|HNR error, dB, gtcrn - noisy": {
+"est": -1.566538006464234,
+"lo": -1.905747716811843,
+"hi": -1.2049668104648579,
+"lo_item": -1.7972965969893586,
+"hi_item": -1.3273947867912532
+},
+"C|praat|HNR error, dB, dpdfnet2 - noisy": {
+"est": -2.92741484313402,
+"lo": -3.580878398102965,
+"hi": -2.093519220309202,
+"lo_item": -3.279467966551726,
+"hi_item": -2.560147196465515
+},
+"C|praat|contour correlation|noisy": 0.6620429135173194,
+"C|praat|contour correlation|gtcrn": 0.7855247009141041,
+"C|praat|contour correlation|dpdfnet2": 0.9121192864255038,
+"C|praat|contour correlation|hc": 0.9033261663783552,
+"C|praat|contour correlation|mix50": 0.8053425024080437,
+"C|praat|contour correlation, gtcrn - noisy": {
+"est": 0.12348178739678473,
+"lo": 0.11565455580573908,
+"hi": 0.13175420535106036,
+"lo_item": 0.11478390693450843,
+"hi_item": 0.13251528302012106
+},
+"C|praat|contour correlation, dpdfnet2 - noisy": {
+"est": 0.2500763729081844,
+"lo": 0.23758383825171855,
+"hi": 0.26296481428192153,
+"lo_item": 0.23891663467706972,
+"hi_item": 0.2617635233933943
+},
+"C|praat|babble|within 50 cents, dpdfnet2 - noisy": {
+"est": 23.3908718548859,
+"lo": 19.906449180266993,
+"hi": 26.803110428545963,
+"lo_item": 21.841754771548132,
+"hi_item": 24.916000346943754
+},
+"C|praat|env|within 50 cents, dpdfnet2 - noisy": {
+"est": 20.075092646771992,
+"lo": 18.045275383245418,
+"hi": 22.26740347546947,
+"lo_item": 18.618151340702696,
+"hi_item": 21.625261363563165
+},
+"D|accuracy|coda_B_nat_seen|clean": 89.39067191001733,
+"D|accuracy|coda_B_nat_seen|dpdfnet2": 76.77491648695505,
+"D|accuracy|coda_B_nat_seen|gtcrn": 73.25679732758256,
+"D|accuracy|coda_B_nat_seen|hc": 77.72844517738594,
+"D|accuracy|coda_B_nat_seen|mix50": 78.54454733815383,
+"D|accuracy|coda_B_nat_seen|noisy": 76.34466573639477,
+"D|accuracy|coda_B_nat_unseen|clean": 89.39490041862236,
+"D|accuracy|coda_B_nat_unseen|dpdfnet2": 76.80663030149266,
+"D|accuracy|coda_B_nat_unseen|gtcrn": 72.88785995179501,
+"D|accuracy|coda_B_nat_unseen|hc": 77.50327709416888,
+"D|accuracy|coda_B_nat_unseen|mix50": 77.75698761046979,
+"D|accuracy|coda_B_nat_unseen|noisy": 75.0433422132014,
+"D|accuracy|onset_B_nat_seen|clean": 86.29963211975137,
+"D|accuracy|onset_B_nat_seen|dpdfnet2": 59.69808448560193,
+"D|accuracy|onset_B_nat_seen|gtcrn": 53.983255105924144,
+"D|accuracy|onset_B_nat_seen|hc": 60.53955769799992,
+"D|accuracy|onset_B_nat_seen|mix50": 63.812423358281535,
+"D|accuracy|onset_B_nat_seen|noisy": 60.59664256416762,
+"D|accuracy|onset_B_nat_unseen|clean": 86.24889001649119,
+"D|accuracy|onset_B_nat_unseen|dpdfnet2": 59.17163516427756,
+"D|accuracy|onset_B_nat_unseen|gtcrn": 52.764387500528564,
+"D|accuracy|onset_B_nat_unseen|hc": 59.89259588143262,
+"D|accuracy|onset_B_nat_unseen|mix50": 62.069220685864096,
+"D|accuracy|onset_B_nat_unseen|noisy": 58.470759862996324,
+"D|accuracy|tone_A_frozen|clean": 83.03945198528478,
+"D|accuracy|tone_A_frozen|dpdfnet2": 77.44196371939617,
+"D|accuracy|tone_A_frozen|gtcrn": 69.85284790054548,
+"D|accuracy|tone_A_frozen|hc": 76.7759736141063,
+"D|accuracy|tone_A_frozen|mix50": 71.14994291513383,
+"D|accuracy|tone_A_frozen|noisy": 63.38957249778003,
+"D|accuracy|tone_A_nat_seen|clean": 81.48336081863927,
+"D|accuracy|tone_A_nat_seen|dpdfnet2": 75.15962619983932,
+"D|accuracy|tone_A_nat_seen|gtcrn": 66.76392236458202,
+"D|accuracy|tone_A_nat_seen|hc": 75.18394012431816,
+"D|accuracy|tone_A_nat_seen|mix50": 69.08537358873525,
+"D|accuracy|tone_A_nat_seen|noisy": 62.076620575922874,
+"D|accuracy|tone_A_nat_unseen|clean": 82.61237261617828,
+"D|accuracy|tone_A_nat_unseen|dpdfnet2": 75.60044822191213,
+"D|accuracy|tone_A_nat_unseen|gtcrn": 66.56201107869255,
+"D|accuracy|tone_A_nat_unseen|hc": 75.91124360438073,
+"D|accuracy|tone_A_nat_unseen|mix50": 68.41726922914287,
+"D|accuracy|tone_A_nat_unseen|noisy": 60.16004905069982,
+"D|accuracy|tone_B_frozen|clean": 80.46429024483065,
+"D|accuracy|tone_B_frozen|dpdfnet2": 72.92274514778637,
+"D|accuracy|tone_B_frozen|gtcrn": 65.66345300012685,
+"D|accuracy|tone_B_frozen|hc": 69.69745020931117,
+"D|accuracy|tone_B_frozen|mix50": 69.20271470252442,
+"D|accuracy|tone_B_frozen|noisy": 64.25535963465686,
+"D|accuracy|tone_B_nat_seen|clean": 78.67140259630429,
+"D|accuracy|tone_B_nat_seen|dpdfnet2": 67.23011543828491,
+"D|accuracy|tone_B_nat_seen|gtcrn": 61.6326271723963,
+"D|accuracy|tone_B_nat_seen|hc": 67.12863123176456,
+"D|accuracy|tone_B_nat_seen|mix50": 67.60328132267749,
+"D|accuracy|tone_B_nat_seen|noisy": 62.466700494735505,
+"D|accuracy|tone_B_nat_unseen|clean": 79.42830563660198,
+"D|accuracy|tone_B_nat_unseen|dpdfnet2": 67.16245930060468,
+"D|accuracy|tone_B_nat_unseen|gtcrn": 60.121992473254686,
+"D|accuracy|tone_B_nat_unseen|hc": 66.97534779483276,
+"D|accuracy|tone_B_nat_unseen|mix50": 66.32627172396296,
+"D|accuracy|tone_B_nat_unseen|noisy": 60.076536005750775,
+"D|accuracy|tone_C_frozen|clean": 83.45807433718127,
+"D|accuracy|tone_C_frozen|dpdfnet2": 75.87212989978434,
+"D|accuracy|tone_C_frozen|gtcrn": 69.50399594063174,
+"D|accuracy|tone_C_frozen|hc": 74.20715463655968,
+"D|accuracy|tone_C_frozen|mix50": 71.08017252315109,
+"D|accuracy|tone_C_frozen|noisy": 63.97627806672587,
+"D|accuracy|tone_C_multi_seen|clean": 82.80265550340395,
+"D|accuracy|tone_C_multi_seen|dpdfnet2": 75.72836060721383,
+"D|accuracy|tone_C_multi_seen|gtcrn": 68.85174848830817,
+"D|accuracy|tone_C_multi_seen|hc": 73.76950399594064,
+"D|accuracy|tone_C_multi_seen|mix50": 70.55478032897797,
+"D|accuracy|tone_C_multi_seen|noisy": 63.60839781808956,
+"D|accuracy|tone_C_multi_unseen|clean": 83.02676645946974,
+"D|accuracy|tone_C_multi_unseen|dpdfnet2": 75.53173495708064,
+"D|accuracy|tone_C_multi_unseen|gtcrn": 67.09480316292444,
+"D|accuracy|tone_C_multi_unseen|hc": 73.52530762400102,
+"D|accuracy|tone_C_multi_unseen|mix50": 68.89086219290456,
+"D|accuracy|tone_C_multi_unseen|noisy": 60.423273711362,
+"D|accuracy|tone_C_nat_seen|clean": 80.91251215696224,
+"D|accuracy|tone_C_nat_seen|dpdfnet2": 71.44910989893864,
+"D|accuracy|tone_C_nat_seen|gtcrn": 65.09049008414732,
+"D|accuracy|tone_C_nat_seen|hc": 72.14787094591738,
+"D|accuracy|tone_C_nat_seen|mix50": 69.19531481246564,
+"D|accuracy|tone_C_nat_seen|noisy": 62.18444754535076,
+"D|accuracy|tone_C_nat_unseen|clean": 82.16415070404668,
+"D|accuracy|tone_C_nat_unseen|dpdfnet2": 71.50619476510634,
+"D|accuracy|tone_C_nat_unseen|gtcrn": 63.700367880248635,
+"D|accuracy|tone_C_nat_unseen|hc": 71.96075944014547,
+"D|accuracy|tone_C_nat_unseen|mix50": 67.30094295741891,
+"D|accuracy|tone_C_nat_unseen|noisy": 58.71284198063343,
+"D|accuracy|vowel_B_nat_seen|clean": 78.09209691741722,
+"D|accuracy|vowel_B_nat_seen|dpdfnet2": 64.03653431434734,
+"D|accuracy|vowel_B_nat_seen|gtcrn": 58.08702270709121,
+"D|accuracy|vowel_B_nat_seen|hc": 62.07344919446911,
+"D|accuracy|vowel_B_nat_seen|mix50": 63.42762907522517,
+"D|accuracy|vowel_B_nat_seen|noisy": 60.077593132902024,
+"D|accuracy|vowel_B_nat_unseen|clean": 78.04558332276206,
+"D|accuracy|vowel_B_nat_unseen|dpdfnet2": 63.69085373588735,
+"D|accuracy|vowel_B_nat_unseen|gtcrn": 57.3375195568523,
+"D|accuracy|vowel_B_nat_unseen|hc": 61.995221785276335,
+"D|accuracy|vowel_B_nat_unseen|mix50": 62.18656179965326,
+"D|accuracy|vowel_B_nat_unseen|noisy": 58.1557359719227,
+"D|D1 tone C, unseen noise, gtcrn - noisy": {
+"est": 4.987525899615207,
+"lo": 4.093420762957552,
+"hi": 5.899592336610337,
+"lo_item": 4.277990603395457,
+"hi_item": 5.690374516128065,
+"p": 9.99950002499875e-05,
+"test": "D1 gtcrn",
+"sign": 1,
+"shift": 0.0,
+"side": true,
+"p_holm": 0.0010999450027498626,
+"met": true
+},
+"D|D1 tone C, unseen noise, dpdfnet2 - noisy": {
+"est": 12.793352784472916,
+"lo": 11.294680095526493,
+"hi": 14.259215557782827,
+"lo_item": 11.884741932550925,
+"hi_item": 13.699706348903188,
+"p": 9.99950002499875e-05,
+"test": "D1 dpdfnet2",
+"sign": 1,
+"shift": 0.0,
+"side": true,
+"p_holm": 0.0010999450027498626,
+"met": true
+},
+"D|D2 share recovered, tone - onset, unseen noise": {
+"est": 34.09329084272447,
+"lo": 26.754549581172117,
+"hi": 41.089674066955276,
+"lo_item": 28.910963130707554,
+"hi_item": 39.095249436866474,
+"p": 9.99950002499875e-05,
+"test": "D2",
+"sign": 1,
+"shift": 0.0,
+"side": true,
+"p_holm": 0.0010999450027498626,
+"met": true
+},
+"D|share recovered in %, tone B, seen noise": {
+"est": 29.395263878922268,
+"lo": 21.97810202581625,
+"hi": 36.408646054800826,
+"lo_item": 24.083429855454487,
+"hi_item": 34.407522749458465
+},
+"D|share recovered in %, vowel B, seen noise": {
+"est": 21.976409835103617,
+"lo": 17.713123149508593,
+"hi": 26.209286580695913,
+"lo_item": 18.66701254921829,
+"hi_item": 25.169843998561994
+},
+"D|share recovered in %, coda B, seen noise": {
+"est": 3.2979499230208167,
+"lo": -1.5337317966151858,
+"hi": 7.929977550751003,
+"lo_item": -1.3672538970902113,
+"hi_item": 7.666007233193847
+},
+"D|share recovered in %, onset B, seen noise": {
+"est": -3.4959282717775575,
+"lo": -6.914142005502979,
+"hi": -0.20722777760620337,
+"lo_item": -6.209816213236912,
+"hi_item": -0.8850613000704385
+},
+"D|tone_C_nat, seen noise, gtcrn - noisy": {
+"est": 2.9060425387965623,
+"lo": 1.9826147860453929,
+"hi": 3.813741336136441,
+"lo_item": 2.208491052294327,
+"hi_item": 3.5913918638116593
+},
+"D|tone_C_nat, seen noise, dpdfnet2 - noisy": {
+"est": 9.264662353587887,
+"lo": 7.7677132002940255,
+"hi": 10.759245223021145,
+"lo_item": 8.338623654492281,
+"hi_item": 10.219280406291944
+},
+"D|tone_C_nat, seen noise, hc - noisy": {
+"est": 9.963423400566619,
+"lo": 8.867362046850724,
+"hi": 11.06587510035196,
+"lo_item": 9.231268329658851,
+"hi_item": 10.702278531829235
+},
+"D|tone_A_nat, seen noise, gtcrn - noisy": {
+"est": 4.687301788659141,
+"lo": 3.92853845780667,
+"hi": 5.472640067508297,
+"lo_item": 3.990162398306916,
+"hi_item": 5.393295614778201
+},
+"D|tone_A_nat, seen noise, dpdfnet2 - noisy": {
+"est": 13.08300562391645,
+"lo": 12.028528614936851,
+"hi": 14.19156799279975,
+"lo_item": 12.175000698858438,
+"hi_item": 14.044805677883616
+},
+"D|tone_A_nat, seen noise, hc - noisy": {
+"est": 13.107319548395282,
+"lo": 12.0893494921843,
+"hi": 14.140020150886693,
+"lo_item": 12.246141957346772,
+"hi_item": 13.970191001071312
+},
+"D|tone_B_nat, seen noise, gtcrn - noisy": {
+"est": -0.8340733223392078,
+"lo": -1.5692551708315645,
+"hi": -0.10578199958579357,
+"lo_item": -1.4463734169968325,
+"hi_item": -0.22570349161984418
+},
+"D|tone_B_nat, seen noise, dpdfnet2 - noisy": {
+"est": 4.763414943549407,
+"lo": 3.486892700920395,
+"hi": 6.056755010386664,
+"lo_item": 3.852630188978968,
+"hi_item": 5.681403937327471
+},
+"D|tone_B_nat, seen noise, hc - noisy": {
+"est": 4.661930737029053,
+"lo": 3.7895383041022552,
+"hi": 5.5098935972421845,
+"lo_item": 3.8921197422533127,
+"hi_item": 5.423168318521271
+},
+"D|tone_C_multi, seen noise, gtcrn - noisy": {
+"est": 5.243350670218618,
+"lo": 4.517694549856468,
+"hi": 5.986260409469742,
+"lo_item": 4.625467283342059,
+"hi_item": 5.861438288936069
+},
+"D|tone_C_multi, seen noise, dpdfnet2 - noisy": {
+"est": 12.119962789124273,
+"lo": 10.996571875798743,
+"hi": 13.271838301399756,
+"lo_item": 11.243436783803263,
+"hi_item": 12.991575000099926
+},
+"D|tone_C_multi, seen noise, hc - noisy": {
+"est": 10.161106177851082,
+"lo": 9.396091812718025,
+"hi": 10.96210551117077,
+"lo_item": 9.48743104290983,
+"hi_item": 10.834210795304624
+},
+"D|share recovered in %, tone B, unseen noise": {
+"est": 36.61640992024473,
+"lo": 29.586083600001583,
+"hi": 43.58824617218026,
+"lo_item": 32.07355095085298,
+"hi_item": 41.0478344971063
+},
+"D|share recovered in %, vowel B, unseen noise": {
+"est": 27.828859952165832,
+"lo": 24.324344017118513,
+"hi": 31.34297388119721,
+"lo_item": 24.980544690611897,
+"hi_item": 30.585212497390053
+},
+"D|share recovered in %, coda B, unseen noise": {
+"est": 12.286387743076022,
+"lo": 8.027062597582612,
+"hi": 16.489730387749937,
+"lo_item": 7.9483470016183855,
+"hi_item": 16.29320939210325
+},
+"D|share recovered in %, onset B, unseen noise": {
+"est": 2.523119077520258,
+"lo": -0.27437242632571623,
+"hi": 5.362036782341986,
+"lo_item": 0.11995682679901004,
+"hi_item": 4.955062008066315
+},
+"D|tone_C_nat, unseen noise, gtcrn - noisy": {
+"est": 4.987525899615207,
+"lo": 4.093420762957552,
+"hi": 5.899592336610337,
+"lo_item": 4.277990603395457,
+"hi_item": 5.690374516128065
+},
+"D|tone_C_nat, unseen noise, dpdfnet2 - noisy": {
+"est": 12.793352784472916,
+"lo": 11.294680095526493,
+"hi": 14.259215557782827,
+"lo_item": 11.884741932550925,
+"hi_item": 13.699706348903188
+},
+"D|tone_C_nat, unseen noise, hc - noisy": {
+"est": 13.247917459512038,
+"lo": 12.01443478225789,
+"hi": 14.436674718972572,
+"lo_item": 12.41758312426956,
+"hi_item": 14.078983341782669
+},
+"D|tone_A_nat, unseen noise, gtcrn - noisy": {
+"est": 6.401962027992731,
+"lo": 5.571608630765317,
+"hi": 7.215442510611691,
+"lo_item": 5.644383755086955,
+"hi_item": 7.166769319212154
+},
+"D|tone_A_nat, unseen noise, dpdfnet2 - noisy": {
+"est": 15.440399171212313,
+"lo": 14.381741385258987,
+"hi": 16.526475572430503,
+"lo_item": 14.450958114720846,
+"hi_item": 16.43334278423842
+},
+"D|tone_A_nat, unseen noise, hc - noisy": {
+"est": 15.75119455368091,
+"lo": 14.473951824204454,
+"hi": 17.046770796190984,
+"lo_item": 14.77310404117101,
+"hi_item": 16.738651147038812
+},
+"D|tone_B_nat, unseen noise, gtcrn - noisy": {
+"est": 0.04545646750391086,
+"lo": -0.8308553333496127,
+"hi": 0.9117638435196687,
+"lo_item": -0.599573269703181,
+"hi_item": 0.6503851474475435
+},
+"D|tone_B_nat, unseen noise, dpdfnet2 - noisy": {
+"est": 7.085923294853906,
+"lo": 5.553317481810573,
+"hi": 8.647568448171992,
+"lo_item": 6.113307964545604,
+"hi_item": 8.019973419692063
+},
+"D|tone_B_nat, unseen noise, hc - noisy": {
+"est": 6.898811789081982,
+"lo": 5.799220951839742,
+"hi": 7.981616856120051,
+"lo_item": 6.0956597287660825,
+"hi_item": 7.655604602033604
+},
+"D|tone_C_multi, unseen noise, gtcrn - noisy": {
+"est": 6.671529451562435,
+"lo": 5.934063769796111,
+"hi": 7.376911128367099,
+"lo_item": 6.014038444904346,
+"hi_item": 7.2983989980027575
+},
+"D|tone_C_multi, unseen noise, dpdfnet2 - noisy": {
+"est": 15.108461245718644,
+"lo": 14.020819129616338,
+"hi": 16.26603093304923,
+"lo_item": 14.250110803119831,
+"hi_item": 15.954299470886097
+},
+"D|tone_C_multi, unseen noise, hc - noisy": {
+"est": 13.102033912639016,
+"lo": 12.11060136916106,
+"hi": 14.075450959968506,
+"lo_item": 12.33512134672434,
+"hi_item": 13.873512311316121
+},
+"D|tone_C_nat, gtcrn: gain with old noise - gain with unseen noise": {
+"est": -2.0814833608186447,
+"lo": -2.683880331728405,
+"hi": -1.5016497009521708,
+"lo_item": -2.6064358582227993,
+"hi_item": -1.579542598111505
+},
+"D|tone_C_nat, dpdfnet2: gain with old noise - gain with unseen noise": {
+"est": -3.528690430885028,
+"lo": -4.389044842966338,
+"hi": -2.7017760446075587,
+"lo_item": -4.164031603455187,
+"hi_item": -2.9061913757094153
+},
+"D|tone_A_nat, gtcrn: gain with old noise - gain with unseen noise": {
+"est": -1.7146602393335897,
+"lo": -2.1610228176912245,
+"hi": -1.2492282759819338,
+"lo_item": -2.1533247729416214,
+"hi_item": -1.278469524771274
+},
+"D|tone_A_nat, dpdfnet2: gain with old noise - gain with unseen noise": {
+"est": -2.357393547295864,
+"lo": -3.115007710445702,
+"hi": -1.586535905028231,
+"lo_item": -2.9190629618850354,
+"hi_item": -1.8079459183279798
+},
+"D|tone_B_nat, gtcrn: gain with old noise - gain with unseen noise": {
+"est": -0.8795297898431187,
+"lo": -1.4265673801475394,
+"hi": -0.3469881789147433,
+"lo_item": -1.3130591542053103,
+"hi_item": -0.43331897732402497
+},
+"D|tone_B_nat, dpdfnet2: gain with old noise - gain with unseen noise": {
+"est": -2.3225083513044993,
+"lo": -3.0160406202137846,
+"hi": -1.6874259583036961,
+"lo_item": -2.8229824630471123,
+"hi_item": -1.8243235062023182
+},
+"D|tone_C_multi, gtcrn: gain with old noise - gain with unseen noise": {
+"est": -1.4281787813438171,
+"lo": -2.0609097945564705,
+"hi": -0.7737916977637631,
+"lo_item": -1.890303384120284,
+"hi_item": -0.969053152169822
+},
+"D|tone_C_multi, dpdfnet2: gain with old noise - gain with unseen noise": {
+"est": -2.988498456594371,
+"lo": -3.7529857733328877,
+"hi": -2.231532750069859,
+"lo_item": -3.583368266656071,
+"hi_item": -2.4013974828471585
+},
+"D|seed 0, tone C, unseen noise, gtcrn - noisy": {
+"est": 5.2771787390587335,
+"lo": 4.31184110860067,
+"hi": 6.2607722155526915,
+"lo_item": 4.458310433229775,
+"hi_item": 6.084703669296607
+},
+"D|seed 0, tone C, unseen noise, dpdfnet2 - noisy": {
+"est": 13.313459342889772,
+"lo": 11.77055562464847,
+"hi": 14.82260045289771,
+"lo_item": 12.332292268342231,
+"hi_item": 14.316258891760846
+},
+"D|seed 1, tone C, unseen noise, gtcrn - noisy": {
+"est": 4.48750475707218,
+"lo": 3.5732064768014813,
+"hi": 5.409129845059148,
+"lo_item": 3.712504933524912,
+"hi_item": 5.2531675255895705
+},
+"D|seed 1, tone C, unseen noise, dpdfnet2 - noisy": {
+"est": 12.06393505010783,
+"lo": 10.45505862898042,
+"hi": 13.693508696904104,
+"lo_item": 11.038628257285351,
+"hi_item": 13.081038085100628
+},
+"D|seed 2, tone C, unseen noise, gtcrn - noisy": {
+"est": 5.1978942027147,
+"lo": 4.221241372386498,
+"hi": 6.188939419211361,
+"lo_item": 4.434524978919257,
+"hi_item": 5.968417266352985
+},
+"D|seed 2, tone C, unseen noise, dpdfnet2 - noisy": {
+"est": 13.002663960421152,
+"lo": 11.559419980151409,
+"hi": 14.468511405255773,
+"lo_item": 12.049788706876754,
+"hi_item": 13.946438745658991
+},
 "G|zip|wer|mix75": 18.977108331205855,
 "G|zip|wer|noisy": 18.78776274359629,
 "G|zip|G1 75% mix - noisy, margin +1.0": {
@@ -12,7 +771,7 @@
 "sign": -1,
 "shift": 1.0,
 "side": true,
-"p_holm": 0.00039998000099995,
+"p_holm": 0.0010999450027498626,
 "met": true
 },
 "G|pho|wer|mix75": 34.626840268913284,
@@ -28,7 +787,7 @@
 "sign": -1,
 "shift": 1.0,
 "side": true,
-"p_holm": 0.00039998000099995,
+"p_holm": 0.0010999450027498626,
 "met": true
 },
 "G|large|wer|mix75": 35.42677218960088,
@@ -73,7 +832,7 @@
 "sign": 1,
 "shift": 0.0,
 "side": true,
-"p_holm": 0.00039998000099995,
+"p_holm": 0.0010999450027498626,
 "met": true
 },
 "V|zip|all|gtcrn - unprocessed": {
@@ -348,6 +1107,41 @@
 "hi_item": 6.688703847779264
 },
 "registered": [
+{
+"test": "C1 gtcrn",
+"key": "C|crepe|C1 within 50 cents, gtcrn - noisy",
+"met": true
+},
+{
+"test": "C1 dpdfnet2",
+"key": "C|crepe|C1 within 50 cents, dpdfnet2 - noisy",
+"met": true
+},
+{
+"test": "C2 gtcrn",
+"key": "C|praat|C2 within 50 cents, gtcrn - noisy",
+"met": true
+},
+{
+"test": "C2 dpdfnet2",
+"key": "C|praat|C2 within 50 cents, dpdfnet2 - noisy",
+"met": true
+},
+{
+"test": "D1 gtcrn",
+"key": "D|D1 tone C, unseen noise, gtcrn - noisy",
+"met": true
+},
+{
+"test": "D1 dpdfnet2",
+"key": "D|D1 tone C, unseen noise, dpdfnet2 - noisy",
+"met": true
+},
+{
+"test": "D2",
+"key": "D|D2 share recovered, tone - onset, unseen noise",
+"met": true
+},
 {
 "test": "G1 Zipformer",
 "key": "G|zip|G1 75% mix - noisy, margin +1.0",
