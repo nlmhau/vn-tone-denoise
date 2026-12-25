@@ -111,6 +111,38 @@
    D|seed 2, tone C, unseen noise, gtcrn - noisy              +5.20 [+4.22, +6.19]   (sentences: [+4.43, +5.97]) 
    D|seed 2, tone C, unseen noise, dpdfnet2 - noisy           +13.00 [+11.56, +14.47]   (sentences: [+12.05, +13.95]) 
 
+=== F. Weaker noise
+  Zipformer {0: {'noisy': 15.7, 'gtcrn': 24.1, 'dpdfnet2': 20.4, 'mix50': 14.9}, 5: {'noisy': 8.4, 'gtcrn': 11.0, 'dpdfnet2': 10.3, 'mix50': 8.1}, 10: {'noisy': 5.9, 'gtcrn': 7.1, 'dpdfnet2': 6.9, 'mix50': 5.8}, 15: {'noisy': 5.1, 'gtcrn': 5.6, 'dpdfnet2': 5.9, 'mix50': 5.0}, 20: {'noisy': 4.9, 'gtcrn': 5.1, 'dpdfnet2': 5.7, 'mix50': 4.9}}
+   F|zip|F1 rise at 0 dB - rise at 20 dB                      +4.01 [+2.98, +5.02]   p 0.0001   (sentences: [+3.15, +4.91])
+   F|zip|0 dB, gtcrn - noisy                                  +8.43 [+7.14, +9.78]   (sentences: [+7.37, +9.60]) 
+   F|zip|0 dB, dpdfnet2 - noisy                               +4.77 [+3.76, +5.78]   (sentences: [+3.98, +5.65]) 
+   F|zip|0 dB, mix50 - noisy                                  -0.79 [-1.23, -0.36]   (sentences: [-1.21, -0.37]) 
+   F|zip|5 dB, gtcrn - noisy                                  +2.66 [+2.11, +3.22]   (sentences: [+2.15, +3.20]) 
+   F|zip|5 dB, dpdfnet2 - noisy                               +1.96 [+1.55, +2.39]   (sentences: [+1.54, +2.42]) 
+   F|zip|5 dB, mix50 - noisy                                  -0.25 [-0.46, -0.04]   (sentences: [-0.47, -0.03]) 
+   F|zip|10 dB, gtcrn - noisy                                 +1.21 [+0.85, +1.61]   (sentences: [+0.87, +1.61]) 
+   F|zip|10 dB, dpdfnet2 - noisy                              +0.98 [+0.67, +1.30]   (sentences: [+0.68, +1.30]) 
+   F|zip|10 dB, mix50 - noisy                                 -0.09 [-0.24, +0.05]   (sentences: [-0.24, +0.06]) 
+   F|zip|15 dB, gtcrn - noisy                                 +0.47 [+0.28, +0.68]   (sentences: [+0.30, +0.65]) 
+   F|zip|15 dB, dpdfnet2 - noisy                              +0.78 [+0.53, +1.04]   (sentences: [+0.56, +1.02]) 
+   F|zip|15 dB, mix50 - noisy                                 -0.08 [-0.21, +0.03]   (sentences: [-0.17, +0.02]) 
+   F|zip|20 dB, gtcrn - noisy                                 +0.21 [+0.05, +0.39]   (sentences: [+0.06, +0.37]) 
+   F|zip|20 dB, dpdfnet2 - noisy                              +0.76 [+0.52, +1.03]   (sentences: [+0.51, +1.02]) 
+   F|zip|20 dB, mix50 - noisy                                 -0.06 [-0.14, +0.02]   (sentences: [-0.13, +0.02]) 
+   PhoWhisper not in yet
+  tone accuracy C {0: {'noisy': 58.5, 'gtcrn': 64.6, 'dpdfnet2': 73.1, 'mix50': 66.8}, 5: {'noisy': 69.4, 'gtcrn': 74.4, 'dpdfnet2': 78.6, 'mix50': 75.4}, 10: {'noisy': 76.4, 'gtcrn': 79.7, 'dpdfnet2': 81.4, 'mix50': 80.2}, 15: {'noisy': 80.5, 'gtcrn': 81.8, 'dpdfnet2': 82.3, 'mix50': 82.6}, 20: {'noisy': 82.2, 'gtcrn': 83.1, 'dpdfnet2': 83.0, 'mix50': 83.4}}
+   F|tone C|0 dB, gtcrn - noisy                               +6.04 [+4.93, +7.08]   (sentences: [+5.15, +6.90]) 
+   F|tone C|0 dB, dpdfnet2 - noisy                            +14.59 [+13.11, +16.09]   (sentences: [+13.45, +15.69]) 
+   F|tone C|5 dB, gtcrn - noisy                               +5.01 [+4.13, +5.94]   (sentences: [+4.17, +5.84]) 
+   F|tone C|5 dB, dpdfnet2 - noisy                            +9.20 [+8.09, +10.40]   (sentences: [+8.23, +10.23]) 
+   F|tone C|10 dB, gtcrn - noisy                              +3.36 [+2.62, +4.20]   (sentences: [+2.72, +4.01]) 
+   F|tone C|10 dB, dpdfnet2 - noisy                           +4.97 [+4.07, +5.95]   (sentences: [+4.13, +5.81]) 
+   F|tone C|15 dB, gtcrn - noisy                              +1.33 [+0.74, +1.94]   (sentences: [+0.70, +1.95]) 
+   F|tone C|15 dB, dpdfnet2 - noisy                           +1.81 [+1.11, +2.56]   (sentences: [+1.05, +2.57]) 
+   F|tone C|20 dB, gtcrn - noisy                              +0.93 [+0.38, +1.51]   (sentences: [+0.34, +1.52]) 
+   F|tone C|20 dB, dpdfnet2 - noisy                           +0.88 [+0.23, +1.59]   (sentences: [+0.22, +1.53]) 
+   median of the SNR estimate: {'clean': 40.8, 'env_0': 11.2, 'env_5': 15.1, 'env_10': 19.4, 'env_15': 23.9, 'env_20': 28.2, 'babble_0': 11.1, 'babble_5': 14.9, 'babble_10': 19.3, 'babble_15': 23.8, 'babble_20': 28.0}
+
 === G. 75% mix on ViMD (300 recordings, one per speaker)
   Zipformer {'mix75': 19.0, 'noisy': 18.8} 
    G|zip|G1 75% mix - noisy, margin +1.0                      +0.19 [-0.19, +0.56]   p 0.0001   (sentences: [-0.19, +0.56])
@@ -159,18 +191,19 @@
    H|pho|equal level|spk25 - dpdfnet2                         -14.29 [-15.76, -12.87]   (sentences: [-15.69, -12.98]) original level -14.29 [-15.74, -12.89] (over sentences)
    H|pho|equal level|noi25 - dpdfnet2                         +6.08 [+5.45, +6.69]   (sentences: [+5.49, +6.69]) original level +5.94 [+5.33, +6.54] (over sentences)
 
-=== Registered tests of protocol_intervention.md: 11, Holm correction at 5%
-   C1 gtcrn               +2.09 [+1.72, +2.47]   p 0.0001   corrected 0.0011   met
-   C1 dpdfnet2            +8.83 [+7.90, +9.88]   p 0.0001   corrected 0.0011   met
-   C2 gtcrn               +12.76 [+11.25, +14.27]   p 0.0001   corrected 0.0011   met
-   C2 dpdfnet2            +21.73 [+19.17, +24.27]   p 0.0001   corrected 0.0011   met
-   D1 gtcrn               +4.99 [+4.09, +5.90]   p 0.0001   corrected 0.0011   met
-   D1 dpdfnet2            +12.79 [+11.29, +14.26]   p 0.0001   corrected 0.0011   met
-   D2                     +34.09 [+26.75, +41.09]   p 0.0001   corrected 0.0011   met
-   G1 Zipformer           +0.19 [-0.19, +0.56]   p 0.0001   corrected 0.0011   met
-   G1 PhoWhisper          -1.33 [-1.92, -0.78]   p 0.0001   corrected 0.0011   met
+=== Registered tests of protocol_intervention.md: 12, Holm correction at 5%
+   C1 gtcrn               +2.09 [+1.72, +2.47]   p 0.0001   corrected 0.0012   met
+   C1 dpdfnet2            +8.83 [+7.90, +9.88]   p 0.0001   corrected 0.0012   met
+   C2 gtcrn               +12.76 [+11.25, +14.27]   p 0.0001   corrected 0.0012   met
+   C2 dpdfnet2            +21.73 [+19.17, +24.27]   p 0.0001   corrected 0.0012   met
+   D1 gtcrn               +4.99 [+4.09, +5.90]   p 0.0001   corrected 0.0012   met
+   D1 dpdfnet2            +12.79 [+11.29, +14.26]   p 0.0001   corrected 0.0012   met
+   D2                     +34.09 [+26.75, +41.09]   p 0.0001   corrected 0.0012   met
+   F1 Zipformer           +4.01 [+2.98, +5.02]   p 0.0001   corrected 0.0012   met
+   G1 Zipformer           +0.19 [-0.19, +0.56]   p 0.0001   corrected 0.0012   met
+   G1 PhoWhisper          -1.33 [-1.92, -0.78]   p 0.0001   corrected 0.0012   met
    G1 Whisper-large-v3    -0.48 [-1.63, +0.68]   p 0.0107   corrected 0.0107   met
-   V1 Zipformer           +0.62 [+0.34, +1.07]   p 0.0001   corrected 0.0011   met
+   V1 Zipformer           +0.62 [+0.34, +1.07]   p 0.0001   corrected 0.0012   met
 
 === H1 to H3 of protocol_500.md with speakers as units (Holm over these eight)
    H|H1 tone C, gtcrn - noisy                                 +5.52 [+4.67, +6.41]   p 0.0001   (sentences: [+4.74, +6.26])
