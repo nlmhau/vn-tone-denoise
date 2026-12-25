@@ -26,6 +26,8 @@ for l in en vi; do .venv/bin/python code/paper_figs.py . paper/figs $l; .venv/bi
 bash scripts/build_supplement.sh             # phần sinh tự động của tài liệu bổ sung, ghi vào paper/supp/ (hai ngôn ngữ)
 cd paper && latexmk -pdf main.tex main_vi.tex supplement.tex supplement_vi.tex
 ```
+Dựng lại thì các file `.tex` sinh ra giống hệt bản đang lưu; các hình PDF chỉ khác ngày tạo ghi trong file, nội dung không đổi (đã thử trên một bản sao mới của kho mã ngày 25/12/2026: bốn file PDF dựng lại có nội dung chữ trùng với bản đang lưu).
+
 Các phép thử sau cần kết quả thô tải từ Kaggle; thống kê đã lưu sẵn trong `results/mechanism/`, nên bình thường không phải chạy lại:
 
 | Phép thử | Script Kaggle | Phân tích |
