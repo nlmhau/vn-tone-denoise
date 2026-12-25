@@ -1,0 +1,32 @@
+
+=== G. 75% mix on ViMD (300 recordings, one per speaker)
+  Zipformer {'mix75': 19.0, 'noisy': 18.8} 
+   G|zip|G1 75% mix - noisy, margin +1.0                      +0.19 [-0.19, +0.56]   p 0.0001   (sentences: [-0.19, +0.56])
+  PhoWhisper {'mix75': 34.6, 'noisy': 36.0} 
+   G|pho|G1 75% mix - noisy, margin +1.0                      -1.33 [-1.92, -0.78]   p 0.0001   (sentences: [-1.92, -0.78])
+  Whisper-large-v3 {'mix75': 35.4, 'noisy': 35.9} (capped)
+   G|large|G1 75% mix - noisy, margin +1.0                    -0.48 [-1.63, +0.68]   p 0.0107   (sentences: [-1.63, +0.68])
+   G|large|75% mix - noisy, raw WER                           -1.02 [-2.79, +0.79]   (sentences: [-2.79, +0.79]) 
+
+=== Registered tests of protocol_intervention.md: 3, Holm correction at 5%
+   G1 Zipformer           +0.19 [-0.19, +0.56]   p 0.0001   corrected 0.0003   met
+   G1 PhoWhisper          -1.33 [-1.92, -0.78]   p 0.0001   corrected 0.0003   met
+   G1 Whisper-large-v3    -0.48 [-1.63, +0.68]   p 0.0107   corrected 0.0107   met
+
+=== H1 to H3 of protocol_500.md with speakers as units (Holm over these eight)
+   H|H1 tone C, gtcrn - noisy                                 +5.52 [+4.67, +6.41]   p 0.0001   (sentences: [+4.74, +6.26])
+   H|H1 tone C, dpdfnet2 - noisy                              +11.90 [+10.72, +13.17]   p 0.0001   (sentences: [+10.93, +12.86])
+   H|H2 Zipformer, gtcrn - noisy                              +5.54 [+4.75, +6.40]   p 0.0001   (sentences: [+4.88, +6.28])
+   H|H2 Zipformer, dpdfnet2 - noisy                           +3.37 [+2.76, +3.97]   p 0.0001   (sentences: [+2.86, +3.92])
+   H|H3 Zipformer, 50% mix - noisy                            -0.52 [-0.76, -0.29]   p 0.0001   (sentences: [-0.76, -0.27])
+   H|H2 PhoWhisper, gtcrn - noisy                             +9.24 [+8.22, +10.27]   p 0.0001   (sentences: [+8.39, +10.13])
+   H|H2 PhoWhisper, dpdfnet2 - noisy                          +3.85 [+2.98, +4.70]   p 0.0001   (sentences: [+3.11, +4.58])
+   H|H3 PhoWhisper, 50% mix - noisy                           -1.71 [-2.14, -1.31]   p 0.0001   (sentences: [-2.12, -1.30])
+   H1 gtcrn               +5.52 [+4.67, +6.41]   corrected 0.0008   met
+   H1 dpdfnet2            +11.90 [+10.72, +13.17]   corrected 0.0008   met
+   H2 Zipformer gtcrn     +5.54 [+4.75, +6.40]   corrected 0.0008   met
+   H2 Zipformer dpdfnet2  +3.37 [+2.76, +3.97]   corrected 0.0008   met
+   H3 Zipformer           -0.52 [-0.76, -0.29]   corrected 0.0008   met
+   H2 PhoWhisper gtcrn    +9.24 [+8.22, +10.27]   corrected 0.0008   met
+   H2 PhoWhisper dpdfnet2 +3.85 [+2.98, +4.70]   corrected 0.0008   met
+   H3 PhoWhisper          -1.71 [-2.14, -1.31]   corrected 0.0008   met
