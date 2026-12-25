@@ -1,0 +1,79 @@
+=== 1. All scored syllables (four noise conditions): where do the additional word errors after enhancement fall?
+  dpdfnet2, Zipformer: net loss 3.3 per 100 scored syllables
+       tone worse: 10% of the syllables, 21% [19, 24] of the net loss, net loss per 100 +6.8 [+5.3, +8.4]
+       tone same: 75% of the syllables, 68% [64, 72] of the net loss, net loss per 100 +3.0 [+2.4, +3.5]
+       tone better: 15% of the syllables, 11% [7, 14] of the net loss, net loss per 100 +2.3 [+1.4, +3.2]
+       onset worse: 14% of the syllables, 26% [22, 30] of the net loss, net loss per 100 +6.2 [+5.0, +7.2]
+       onset same: 73% of the syllables, 68% [64, 73] of the net loss, net loss per 100 +3.1 [+2.4, +3.7]
+       onset better: 13% of the syllables, 6% [2, 9] of the net loss, net loss per 100 +1.4 [+0.5, +2.3]
+  dpdfnet2, PhoWhisper: net loss 4.6 per 100 scored syllables
+       tone worse: 10% of the syllables, 18% [16, 21] of the net loss, net loss per 100 +8.3 [+6.4, +10.3]
+       tone same: 75% of the syllables, 70% [66, 73] of the net loss, net loss per 100 +4.3 [+3.6, +5.1]
+       tone better: 15% of the syllables, 12% [8, 15] of the net loss, net loss per 100 +3.6 [+2.5, +4.7]
+       onset worse: 14% of the syllables, 29% [25, 33] of the net loss, net loss per 100 +9.7 [+8.3, +11.1]
+       onset same: 73% of the syllables, 65% [61, 69] of the net loss, net loss per 100 +4.1 [+3.4, +4.9]
+       onset better: 13% of the syllables, 6% [3, 9] of the net loss, net loss per 100 +2.2 [+1.0, +3.3]
+  dpdfnet2, Whisper-large-v3: net loss 4.9 per 100 scored syllables
+       tone worse: 10% of the syllables, 17% [14, 21] of the net loss, net loss per 100 +8.2 [+6.2, +10.2]
+       tone same: 75% of the syllables, 71% [67, 75] of the net loss, net loss per 100 +4.6 [+3.6, +5.6]
+       tone better: 15% of the syllables, 12% [9, 14] of the net loss, net loss per 100 +3.8 [+2.4, +5.1]
+       onset worse: 14% of the syllables, 28% [24, 32] of the net loss, net loss per 100 +10.0 [+8.2, +11.7]
+       onset same: 73% of the syllables, 68% [64, 72] of the net loss, net loss per 100 +4.6 [+3.6, +5.5]
+       onset better: 13% of the syllables, 4% [-0, 7] of the net loss, net loss per 100 +1.4 [-0.0, +2.8]
+  gtcrn, Zipformer: net loss 5.6 per 100 scored syllables
+       tone worse: 10% of the syllables, 14% [13, 16] of the net loss, net loss per 100 +8.4 [+7.0, +9.9]
+       tone same: 82% of the syllables, 77% [74, 79] of the net loss, net loss per 100 +5.2 [+4.4, +6.1]
+       tone better: 9% of the syllables, 9% [7, 10] of the net loss, net loss per 100 +5.6 [+4.4, +6.7]
+       onset worse: 15% of the syllables, 24% [22, 27] of the net loss, net loss per 100 +8.8 [+7.4, +10.3]
+       onset same: 76% of the syllables, 68% [66, 71] of the net loss, net loss per 100 +5.0 [+4.2, +5.8]
+       onset better: 9% of the syllables, 8% [6, 9] of the net loss, net loss per 100 +4.9 [+3.8, +6.1]
+  gtcrn, PhoWhisper: net loss 8.6 per 100 scored syllables
+       tone worse: 10% of the syllables, 15% [13, 17] of the net loss, net loss per 100 +13.7 [+11.7, +15.6]
+       tone same: 82% of the syllables, 76% [74, 79] of the net loss, net loss per 100 +8.0 [+7.1, +9.0]
+       tone better: 9% of the syllables, 9% [7, 10] of the net loss, net loss per 100 +8.5 [+7.1, +10.0]
+       onset worse: 15% of the syllables, 24% [23, 26] of the net loss, net loss per 100 +14.0 [+12.3, +15.6]
+       onset same: 76% of the syllables, 69% [67, 71] of the net loss, net loss per 100 +7.8 [+6.9, +8.7]
+       onset better: 9% of the syllables, 6% [5, 8] of the net loss, net loss per 100 +6.4 [+5.1, +7.7]
+  gtcrn, Whisper-large-v3: net loss 10.4 per 100 scored syllables
+       tone worse: 10% of the syllables, 13% [12, 15] of the net loss, net loss per 100 +14.4 [+12.2, +16.7]
+       tone same: 82% of the syllables, 78% [76, 80] of the net loss, net loss per 100 +9.9 [+8.5, +11.2]
+       tone better: 9% of the syllables, 9% [8, 11] of the net loss, net loss per 100 +10.8 [+8.9, +12.7]
+       onset worse: 15% of the syllables, 23% [21, 25] of the net loss, net loss per 100 +15.8 [+13.5, +18.0]
+       onset same: 76% of the syllables, 70% [69, 72] of the net loss, net loss per 100 +9.6 [+8.3, +10.9]
+       onset better: 9% of the syllables, 7% [6, 8] of the net loss, net loss per 100 +7.9 [+6.3, +9.7]
+  hc, Zipformer: net loss 2.1 per 100 scored syllables
+       tone worse: 8% of the syllables, 12% [8, 15] of the net loss, net loss per 100 +3.0 [+1.8, +4.1]
+       tone same: 79% of the syllables, 72% [66, 77] of the net loss, net loss per 100 +1.9 [+1.5, +2.3]
+       tone better: 13% of the syllables, 17% [13, 21] of the net loss, net loss per 100 +2.6 [+1.8, +3.4]
+       onset worse: 12% of the syllables, 26% [22, 31] of the net loss, net loss per 100 +4.4 [+3.5, +5.3]
+       onset same: 75% of the syllables, 63% [57, 68] of the net loss, net loss per 100 +1.7 [+1.3, +2.2]
+       onset better: 12% of the syllables, 11% [7, 15] of the net loss, net loss per 100 +1.8 [+1.1, +2.6]
+  hc, PhoWhisper: net loss 3.0 per 100 scored syllables
+       tone worse: 8% of the syllables, 10% [6, 14] of the net loss, net loss per 100 +3.7 [+2.1, +5.3]
+       tone same: 79% of the syllables, 74% [68, 79] of the net loss, net loss per 100 +2.8 [+2.3, +3.4]
+       tone better: 13% of the syllables, 16% [12, 20] of the net loss, net loss per 100 +3.7 [+2.6, +4.7]
+       onset worse: 12% of the syllables, 25% [21, 29] of the net loss, net loss per 100 +6.1 [+4.8, +7.3]
+       onset same: 75% of the syllables, 66% [60, 72] of the net loss, net loss per 100 +2.6 [+2.1, +3.2]
+       onset better: 12% of the syllables, 9% [5, 14] of the net loss, net loss per 100 +2.3 [+1.1, +3.4]
+  hc, Whisper-large-v3: net loss 3.5 per 100 scored syllables
+       tone worse: 8% of the syllables, 9% [7, 12] of the net loss, net loss per 100 +3.9 [+2.4, +5.4]
+       tone same: 79% of the syllables, 78% [74, 83] of the net loss, net loss per 100 +3.4 [+2.7, +4.2]
+       tone better: 13% of the syllables, 13% [9, 16] of the net loss, net loss per 100 +3.3 [+2.0, +4.6]
+       onset worse: 12% of the syllables, 21% [18, 25] of the net loss, net loss per 100 +5.9 [+4.5, +7.3]
+       onset same: 75% of the syllables, 74% [70, 79] of the net loss, net loss per 100 +3.4 [+2.6, +4.2]
+       onset better: 12% of the syllables, 5% [1, 8] of the net loss, net loss per 100 +1.4 [+0.3, +2.4]
+
+=== 2. Share of the loss through noise that DPDFNet2 gives back, tone minus vowel, babble minus environmental noise (variant B, natural training)
+  dpdfnet2: tone, vowel in babble 33%, -0% | in environmental noise 21%, 45% | interaction +56 [+42, +72] points
+  gtcrn: tone, vowel in babble -12%, -31% | in environmental noise 8%, 11% | interaction +22 [+11, +34] points
+  hc: tone, vowel in babble 31%, 7% | in environmental noise 28%, 17% | interaction +13 [+3, +24] points
+
+=== 3. Tone accuracy (classifier C) without added noise: ViMD against the main test set
+  main set by corpus {'fleurs': 81.6, 'vivos': 85.7} | ViMD 61.3
+  ViMD by region {'Central': 56.6, 'North': 58.8, 'South': 68.5}
+  ViMD by rate third {'highest': 59.4, 'lowest': 61.2, 'middle': 63.4}
+  ViMD by alignment third {'highest': 65.7, 'lowest': 59.1, 'middle': 59.5}
+
+=== 4. PhoWhisper-small, WER pooled over the four noise conditions, by precision of the weights
+   PhoWhisper int8 {'noisy': [19.0, 0.0], 'gtcrn': [28.23, 9.24], 'dpdfnet2': [22.85, 3.85], 'mix50': [17.28, -1.71]}
+   PhoWhisper fp16 {'noisy': [18.76, 0.0], 'gtcrn': [28.43, 9.67], 'dpdfnet2': [22.99, 4.23], 'mix50': [17.18, -1.58]}
