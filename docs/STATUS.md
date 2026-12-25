@@ -53,8 +53,9 @@ Không còn việc nào đang chạy. Mọi thí nghiệm đã đăng ký đều
 ```bash
 .venv/bin/python scripts/verify_results.py   # tính lại các con số chính từ file thô
 .venv/bin/python scripts/check_paper.py      # mọi con số trong lời văn của hai bản bài báo
+.venv/bin/python scripts/recompute_stats.py  # tính lại mọi file thống kê (khoảng 52.000 con số) rồi so với file đang lưu
 ```
-Cả hai phải in "ALL OK".
+Cả ba phải in "ALL OK".
 
 ## File kết quả
 | File | Nội dung |

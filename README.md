@@ -10,6 +10,7 @@ Khử nhiễu bằng học sâu làm **thanh điệu** tiếng Việt dễ phân
 bash scripts/setup.sh core
 .venv/bin/python scripts/verify_results.py   # tính lại các con số chính, phải in "ALL OK"
 .venv/bin/python scripts/check_paper.py      # mọi con số trong bài khớp kết quả, phải in "ALL OK"
+.venv/bin/python scripts/recompute_stats.py  # tính lại mọi file thống kê từ kết quả thô rồi so (khoảng 2 phút), phải in "ALL OK"
 ```
 Cần Linux, macOS hoặc WSL2, Python 3.13 (hoặc `uv`).
 

@@ -20,6 +20,7 @@ Bài đã viết: *Tones Easier to Classify, Words Harder to Recognise: What Neu
 bash scripts/setup.sh core                         # môi trường + khôi phục work/, đủ để phân tích
 .venv/bin/python scripts/verify_results.py         # phải in "ALL OK"
 .venv/bin/python scripts/check_paper.py            # số trong bài khớp kết quả, cũng phải "ALL OK"
+.venv/bin/python scripts/recompute_stats.py        # tính lại mọi file thống kê trong một bản sao rồi so từng số (khoảng 2 phút), phải "ALL OK"
 bash scripts/setup.sh audio                        # chỉ khi cần chạy lại thí nghiệm (tải ~5 GB)
 bash scripts/setup.sh phowhisper                   # mô hình có kiểm soát truy cập, người dùng phải tự chấp nhận điều khoản
 bash scripts/run_500.sh                            # chạy hoặc chạy tiếp thí nghiệm 500 câu
@@ -98,6 +99,7 @@ Mọi script trong `code/` nhận thư mục dữ liệu làm tham số đầu, 
 | `paper_asr.py`, `paper_tone.py` | Thống kê dùng trong bài: WER và lỗi theo phần âm tiết; độ đúng thanh, tỷ lệ nhận ra từng thanh |
 | `paper_speaker.py`, `paper_example.py` | Bootstrap theo 19 người nói VIVOS; dữ liệu của hình minh họa một từ |
 | `paper_figs.py`, `paper_tables.py` | Hình và bảng của bài, sinh từ `results/` (`en` hoặc `vi`; thêm chữ `extra` để có cả các hình, bảng không còn in trong bài) |
+| `scripts/recompute_stats.py` | Tính lại mọi file thống kê từ kết quả thô có trong kho mã, trong một thư mục tạm, rồi so từng con số với file đang lưu |
 | `scripts/check_paper.py`, `scripts/paper_statements.py`, `scripts/paper_statements_iv.py`, `scripts/paper_setup.txt` | So mọi con số trong lời văn hai bản với `results/`; con số thiết lập ghi nguồn trong `paper_setup.txt`; phải in "ALL OK" |
 
 Mã viết theo kiểu script nghiên cứu: một số file nạp lại phần đầu của file khác bằng `exec`. Có thể dọn thành module, nhưng `verify_results.py` phải vẫn ra "ALL OK" sau khi dọn.
@@ -109,5 +111,6 @@ Mã viết theo kiểu script nghiên cứu: một số file nạp lại phần 
 - `tokenizers` 1.0 bỏ `encode()`. Giữ bản 0.x.
 - Lỗi thanh đo qua ASR gần như không đổi. Có thể mô hình ngôn ngữ đã đoán lại thanh, nên phải dùng bộ phân loại âm học.
 - Zipformer int8 cho kết quả hơi khác giữa các loại CPU (22 trên 200 đoạn). So sánh nhỏ (dưới 0,3 điểm WER) thì phải chép lời trên cùng một máy.
+- Chạy lại nhiều script thống kê cùng lúc: `mech_ana.py` đọc file mà `paper_asr.py` đang ghi, nên từng hỏng giữa chừng mà không ai biết, và một file cũ ở lại (ngày 25/12/2026). Sau khi đổi cách tính khoảng tin cậy, luôn chạy `scripts/recompute_stats.py`.
 - Các script nạp `ana.py` bằng `exec` ghi đè biến một chữ cái (`T`, `W`, `L`, `K`...). Đặt tên biến dài hơn trước khi dùng.
 - WER của Whisper có thể vượt 100% do bịa chữ. Báo cả WER thô và WER giới hạn 100% mỗi câu.
