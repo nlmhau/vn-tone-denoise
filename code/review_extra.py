@@ -1,7 +1,7 @@
 # Exploratory analyses for the reply to the independent review (docs/06_review_response.md); stored results only, nothing fixed in advance. usage: review_extra.py <repo root>   -> results/intervention/review_extra.{txt,json}
 # 1. Where do the additional word errors fall: on syllables whose tone became harder to classify, or elsewhere? All scored syllables, none selected by what the recogniser did.   2. Tone against vowel by kind of noise (interaction).
-# 3. Why is tone accuracy on ViMD low already without noise?   4. PhoWhisper with 8-bit and with half-precision weights.   Intervals: 95%, 5,000 resamples of the 19 VIVOS speakers and the 150 FLEURS sentences, seed 0.
-import sys,json,re,unicodedata as uc,numpy as np,pandas as pd; from collections import defaultdict
+# 3. Why is tone accuracy on ViMD low already without noise?   4. PhoWhisper with 8-bit and with half-precision weights.   5. The recovery ratio proposed by the review.   Intervals: 95%, 5,000 resamples of the 19 VIVOS speakers and the 150 FLEURS sentences, seed 0.
+import sys,os,json,re,unicodedata as uc,numpy as np,pandas as pd; from collections import defaultdict
 RT=sys.argv[1]; sys.path.insert(0,RT+'/code'); import tcommon as tc; J={}; OUT=[]
 def say(*a): t=' '.join(str(x) for x in a); print(t); OUT.append(t)
 LST=pd.read_csv(RT+'/results/list_500.csv'); viv=(LST.corpus=='vivos').values; SPK=np.where(viv,LST.spk.astype(str),['F%03d'%i for i in range(500)]); names_u=sorted(set(SPK[viv]))+sorted(set(SPK[~viv])); UN=pd.Series(np.arange(len(names_u)),index=names_u)[SPK].values; nv=len(set(SPK[viv])); g=np.random.default_rng(0); DR=np.zeros((5000,len(names_u)),'float32'); DR[:,:nv]=g.multinomial(nv,np.full(nv,1/nv),size=5000); m=len(names_u)-nv; DR[:,nv:]=g.multinomial(m,np.full(m,1/m),size=5000)
@@ -37,4 +37,13 @@ o=pd.read_csv(RT+'/results/tone_v2/tone_v2_own_syllables.csv.gz'); o=o[o.cond=='
 for c in('region','rate third','alignment third'): J['3|ViMD by '+c]={k:100*float(x) for k,x in d.groupby(c).ok.mean().items()}; say('  ViMD by',c,r1(J['3|ViMD by '+c]))
 say('\n=== 4. PhoWhisper-small, WER pooled over the four noise conditions, by precision of the weights'); A=pd.DataFrame(json.load(open(RT+'/results/paper/asr_stats.json')))
 for a in('PhoWhisper int8','PhoWhisper fp16'): q=A[(A.asr==a)&(A.scope=='pooled')&(A.measure=='err')].set_index('proc'); J['4|'+a]={p:[float(q.value[p]),float(q['diff'][p]) if p!='noisy' else 0.] for p in('noisy','gtcrn','dpdfnet2','mix50')}; say('  ',a,{p:[round(x,2) for x in v] for p,v in J['4|'+a].items()})
+F5=[RT+f'/results/intervention/counts_{q}.csv.gz' for q in('region','source')]
+if all(map(os.path.exists,F5)):
+    say('\n=== 5. The recovery ratio that the review proposes: (WER enhanced - WER repaired) / (WER enhanced - WER noisy), DPDFNet2, %. 100% = back to the level of noisy speech, more = better than noisy speech')
+    dA,dB=(pd.read_csv(q,dtype=dict(key=str)) for q in F5)
+    for a,an in(('zip','Zipformer'),('pho','PhoWhisper'),('large','Whisper-large-v3')):
+        P={}
+        for tag,d in(('A',dA),('B',dB)): x=d[(d.asr==a)&(d.noise!='none')]; P.update({tag+str(k):(pool(y.key.astype(int).values,y.err.values),pool(y.key.astype(int).values,y.n.values)) for k,y in x.groupby('arm')})
+        for lab,e,n,k in(('clean pitch','BpEE','BpNN','BpEC'),('clean onsets','AE','AN','AcEO'),('clean rhymes','AE','AN','AcER'),('clean onsets, resynthesised','BpEE','BpNN','BpEEo'),('clean pitch and onsets','BpEE','BpNN','BpECo')):
+            J[f'5|{an}|{lab}']=r=est(lambda e1,e0,k1,k0,n1,n0:100*(e1/e0-k1/k0)/(e1/e0-n1/n0),*P[e],*P[k],*P[n]); say(f'   {an}: {lab} {show(r,0)}')
 json.dump(J,open(RT+'/results/intervention/review_extra.json','w'),indent=0,ensure_ascii=False); open(RT+'/results/intervention/review_extra.txt','w',encoding='utf-8').write('\n'.join(OUT)+'\n')

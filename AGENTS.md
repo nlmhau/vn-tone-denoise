@@ -11,7 +11,7 @@ Bài đã viết: *Clearer Tones, Worse Transcripts: What Neural Speech Enhancem
 1. `docs/STATUS.md`: việc gì đã xong, việc gì đang dở. **Đây là nguồn đúng nhất về trạng thái.**
 2. `docs/01_context.md`: đề tài hình thành ra sao, đã quyết định gì, bỏ gì và vì sao.
 3. `docs/02_findings.md`: mọi con số, kèm mức độ chắc chắn.
-4. `docs/protocol_500.md`, `docs/protocol_mechanism.md` (kèm mười bổ sung và các quy tắc đọc kết quả) và `docs/protocol_replication.md`: thiết kế đã chốt trước khi chạy thí nghiệm.
+4. `docs/protocol_500.md`, `docs/protocol_mechanism.md` (kèm mười bổ sung và các quy tắc đọc kết quả), `docs/protocol_replication.md` và `docs/protocol_intervention.md`: thiết kế đã chốt trước khi chạy thí nghiệm.
 5. `docs/03_next_steps.md`: các giai đoạn tiếp theo và tiêu chí hoàn thành.
 6. `paper/README.md`: bài báo (bản tiếng Anh và tiếng Việt) và cách dựng lại.
 
@@ -30,10 +30,11 @@ Mọi script trong `code/` nhận thư mục dữ liệu làm tham số đầu, 
 ## Quy tắc khoa học (bắt buộc)
 - **Không sửa giả thuyết, tiêu chí hay bộ dữ liệu sau khi đã xem kết quả.** Phân tích thêm phải ghi rõ là "thăm dò".
 - Giả thuyết nào không đạt thì báo là không đạt. Dự án này đã bác bỏ hai giả thuyết của chính nó; giữ tinh thần đó.
-- Không chọn tham số trên tập dùng để báo cáo. Khi so sánh, kèm khoảng tin cậy 95% (bootstrap ghép cặp theo câu).
+- Không chọn tham số trên tập dùng để báo cáo. Khi so sánh, kèm khoảng tin cậy 95% (bootstrap ghép cặp, lấy mẫu theo người nói).
 - Không bịa trích dẫn. Tài liệu trong `docs/references.md` phần lớn **mới xem qua đoạn trích tìm kiếm**: phải đọc bản gốc trước khi trích trong bài.
 - Không viết "đầu tiên" hay "chưa ai làm" khi chưa rà soát tài liệu có hệ thống.
 - Con số nào đưa vào bài cũng phải truy được về một file trong `results/`.
+- Khoảng tin cậy lấy mẫu lại theo người nói (`code/resample.py`), không theo câu.
 
 ## Quy tắc vận hành
 - Không commit token, mật khẩu, âm thanh hay trọng số mô hình. Không yêu cầu người dùng dán token vào chat.
@@ -86,6 +87,10 @@ Mọi script trong `code/` nhận thư mục dữ liệu làm tham số đầu, 
 | `kaggle/large75_body.py`, `kaggle/kbuild_large75.py`, `large75_ana.py` | Bổ sung 4: bản trộn 25% và 75% với Whisper-large-v3; chép lại bằng Zipformer trên CPU khác |
 | `kaggle/split_body.py`, `kaggle/kbuild_split.py`, `split_ana.py` | Bổ sung 5 (phép thử M6): tách bản trộn 75% thành phần tiếng nói trả lại và phần nhiễu trả lại |
 | `by_noise.py` | Thăm dò: các tác động chính tách theo loại nhiễu (tiếng nhiều người nói, tạp âm môi trường), từ kết quả đã lưu; chạy khoảng 15 giây |
+| `kaggle/interv_body.py`, `unseen_body.py`, `extra_body.py` (ghép bằng `kbuild_interv.py`, `kbuild_unseen.py`, `kbuild_extra.py`); `ivlib.py`, `f0fid.py`, `minpairs.py` | Bản thiết kế can thiệp (`docs/protocol_intervention.md`), viết sau phản biện ngày 25/12/2026. `interv_body.py`: đổi âm đầu, vần, cao độ, nguồn giọng, đường bao phổ rồi chép lời lại; `unseen_body.py`: bộ phân loại huấn luyện với nhiễu chưa gặp, cao độ so với bản sạch, cặp tối thiểu; `extra_body.py`: nhiễu 10 đến 20 dB, ViCocktail, bản trộn 75% trên ViMD, cùng mức âm lượng |
+| `kaggle/iv_unpack.py`, `iv_counts.py`, `iv_pitch.py`, `iv_ana.py` | Giải nén kết quả tải về (coi là dữ liệu không tin cậy, chạy với `python -I`), đếm lỗi theo câu, thống kê cao độ, rồi áp dụng các quy tắc đọc kết quả đã chốt cho 26 phép kiểm tra (Holm) |
+| `review_extra.py` | Thăm dò, trả lời phản biện: từ bị mất rơi vào âm tiết nào, tương tác giữa loại nhiễu và thành phần âm tiết, độ đúng thanh trên ViMD |
+| `resample.py`, `unit_compare.py` | Trọng số bootstrap theo người nói, dùng chung cho mọi script thống kê (`VT_UNIT=sentence`: theo câu như trước); so hai cách |
 | `paper_asr.py`, `paper_tone.py` | Thống kê dùng trong bài: WER và lỗi theo phần âm tiết; độ đúng thanh, tỷ lệ nhận ra từng thanh |
 | `paper_speaker.py`, `paper_example.py` | Bootstrap theo 19 người nói VIVOS; dữ liệu của hình minh họa một từ |
 | `paper_figs.py`, `paper_tables.py` | Hình và bảng của bài, sinh từ `results/` (`en` hoặc `vi`) |

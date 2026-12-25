@@ -1,6 +1,6 @@
 # Tài liệu tham khảo: đã kiểm tra tới đâu
 
-Cập nhật 24/12/2026. Danh mục dùng trong bài nằm ở `paper/refs.bib`. Tác giả nên tự đọc lại các bài được trích trước khi nộp, nhất là nhóm 2.
+Cập nhật 25/12/2026. Danh mục dùng trong bài nằm ở `paper/refs.bib`. Tác giả nên tự đọc lại các bài được trích trước khi nộp, nhất là nhóm 2.
 
 ## Nhóm 1: đã mở bản gốc và đọc phần được trích
 | Tài liệu | Dùng để nói điều gì |
@@ -10,7 +10,7 @@ Cập nhật 24/12/2026. Danh mục dùng trong bài nằm ở `paper/refs.bib`.
 | [Iwamoto và cộng sự, ICASSP 2024](https://arxiv.org/abs/2311.11599) | Trộn lại tín hiệu gốc vẫn có lợi với ASR mạnh hơn. Huấn luyện bộ khử nhiễu qua ASR làm giảm méo và tăng nhiễu còn sót, giống như trộn |
 | [Li và cộng sự, Interspeech 2026](https://arxiv.org/abs/2602.20967) | Tỷ lệ trộn lấy từ ước lượng độ dễ hiểu của chính ASR |
 | [Chondhekar và cộng sự, 2025](https://arxiv.org/abs/2512.17562) | Khử nhiễu làm tăng lỗi ở cả 40 cấu hình ASR y khoa |
-| [Islam và cộng sự, 2026](https://arxiv.org/abs/2603.04710) | WER tăng ở mọi cấu hình, tiếng Bengal và tiếng Anh |
+| [Islam và cộng sự, 2026](https://arxiv.org/abs/2603.04710) | WER tăng ở mọi cấu hình, tiếng Bengal và tiếng Anh. **Không còn trích trong bài** (bỏ ngày 25/12/2026 để đủ chỗ; hai bài khác đã nói cùng ý) |
 | [Huo và cộng sự, 2026](https://arxiv.org/abs/2607.11157) | Mức khử nhiễu tốt nhất tùy hệ nhận dạng; có hệ được lợi |
 | [Ho và cộng sự, NAaLoss, 2023](https://arxiv.org/abs/2308.12615) | Ca minh họa: méo rơi đúng dải tần của phụ âm và nguyên âm bị nhận sai |
 | [Fan và cộng sự, 2020](https://arxiv.org/abs/2011.04249) | Đưa cả đặc trưng nhiễu và đặc trưng đã khử nhiễu vào một ASR huấn luyện chung; mức lợi công bố (10% tương đối) là so với hệ chỉ nghe đặc trưng đã khử nhiễu. **Tiền lệ của "hai góc nhìn" và của hai kiến trúc hai luồng.** Số tập và số trang lấy từ [DBLP](https://dblp.org/rec/journals/taslp/FanYTTLW21) |
@@ -24,6 +24,10 @@ Cập nhật 24/12/2026. Danh mục dùng trong bài nằm ở `paper/refs.bib`.
 | [PESEM-VS, 2026](https://github.com/hkha0801-sketch/PESEM-VS) | Gần nhất về tiếng Việt: 10 mô hình khử nhiễu, 20 câu, 10 dB, đo F0 và chất lượng; không nhận dạng thanh, không ASR. Mới là bản thảo kèm mã, chưa có thông tin xuất bản |
 | [GTCRN](https://github.com/Xiaobin-Rong/gtcrn), [DPDFNet](https://arxiv.org/abs/2512.16420), [HarmoChrono](https://github.com/vovanphuc/HarmoChrono) | Ba mô hình khử nhiễu đang dùng |
 | [VietASR](https://arxiv.org/abs/2505.21527), [Zipformer](https://arxiv.org/abs/2310.11230), [PhoWhisper](https://arxiv.org/abs/2406.02555), [Whisper](https://arxiv.org/abs/2212.04356) | Các hệ nhận dạng và dữ liệu huấn luyện của chúng. VietASR trích theo bản chính thức: [Interspeech 2025, tr. 1163–1167](https://www.isca-archive.org/interspeech_2025/zhuo25_interspeech.html) (số trang thấy qua kết quả tìm kiếm, trang gốc không mở được từ môi trường này) |
+| [CREPE](https://arxiv.org/abs/1802.06182) | Bộ trích cao độ thứ hai, dùng cho phần C (cao độ so với bản ghi sạch) |
+| [ViCocktail, Interspeech 2025](https://arxiv.org/abs/2506.04635) | Bản ghi YouTube có nhiễu tự nhiên, phần V |
+| [Montreal Forced Aligner](https://github.com/MontrealCorpusTools/Montreal-Forced-Aligner) | Tách âm đầu và vần. Trích theo yêu cầu ở trang mã nguồn của MFA cho bản 3.x: McAuliffe, Gunter, Wagner, Sonderegger, Interspeech 2026. Mới đọc trang mã nguồn, chưa đọc toàn văn bài báo |
+| [WORLD](https://github.com/mmorise/World) | Tách nguồn giọng và đường bao phổ (phần B). Trích Morise, Yokomori, Ozawa, *IEICE Trans. Inf. Syst.* E99-D(7), 2016, theo hướng dẫn trích dẫn ở trang mã nguồn; chưa đọc toàn văn bài báo |
 | [FLEURS](https://arxiv.org/abs/2205.12446), [wav2vec 2.0](https://arxiv.org/abs/2006.11477), [CTC-segmentation](https://arxiv.org/abs/2007.09127) | Dữ liệu và căn chỉnh |
 
 ## Nhóm 2: chỉ đọc được tóm tắt, qua kết quả tìm kiếm
