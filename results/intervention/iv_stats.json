@@ -845,6 +845,69 @@
 "lo_item": 0.0703138236300905,
 "hi_item": 0.3851605255394143
 },
+"E|context alone fails|tone|clean": 96.8201754385965,
+"E|context alone fails|onset|clean": 98.09770860354519,
+"E|context alone fails|tone|noisy": 93.17434210526316,
+"E|context alone fails|onset|noisy": 92.17466493731085,
+"E|context alone fails|tone|gtcrn": 90.43311403508773,
+"E|context alone fails|onset|gtcrn": 88.16472114137484,
+"E|context alone fails|tone|dpdfnet2": 92.68092105263158,
+"E|context alone fails|onset|dpdfnet2": 89.2023346303502,
+"E|context alone fails|tone|mix50": 93.96929824561404,
+"E|context alone fails|onset|mix50": 92.93125810635539,
+"E|context alone fails|items": {
+"tone": 912,
+"onset": 2313
+},
+"E|context alone fails|tone choice, gtcrn - noisy": {
+"est": -2.7412280701754383,
+"lo": -3.651739412273126,
+"hi": -1.8285408467662252,
+"lo_item": -3.5796968221453644,
+"hi_item": -1.903111931762831
+},
+"E|context alone fails|onset choice, gtcrn - noisy": {
+"est": -4.00994379593601,
+"lo": -5.073410375726307,
+"hi": -2.9472568791554266,
+"lo_item": -4.772054607397136,
+"hi_item": -3.2797031420186977
+},
+"E|context alone fails|tone choice, dpdfnet2 - noisy": {
+"est": -0.4934210526315894,
+"lo": -1.2980707930140842,
+"hi": 0.40047296222421713,
+"lo_item": -1.3086865580921436,
+"hi_item": 0.31254090314136085
+},
+"E|context alone fails|onset choice, dpdfnet2 - noisy": {
+"est": -2.9723303069606573,
+"lo": -3.698756540739453,
+"hi": -2.2293580046864387,
+"lo_item": -3.6278126991401423,
+"hi_item": -2.3230363583374505
+},
+"E|context alone fails|tone choice, mix50 - noisy": {
+"est": 0.7949561403508767,
+"lo": 0.30831541773461274,
+"hi": 1.3426642494388912,
+"lo_item": 0.29725733798313847,
+"hi_item": 1.2979867198264519
+},
+"E|context alone fails|onset choice, mix50 - noisy": {
+"est": 0.7565931690445353,
+"lo": 0.358671863563162,
+"hi": 1.1924994330079834,
+"lo_item": 0.35985691024412425,
+"hi_item": 1.142305591865022
+},
+"E|context alone fails|tone choice - onset choice, change by dpdfnet2": {
+"est": 2.478909254329068,
+"lo": 1.5212953817561945,
+"hi": 3.468155575705157,
+"lo_item": 1.4850844878790883,
+"hi_item": 3.4508987504864423
+},
 "E|margin|tone|clean": 17.04813944443373,
 "E|margin|onset|clean": 17.248844263105763,
 "E|margin|tone|noisy": 15.711352705367164,
