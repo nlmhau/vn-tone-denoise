@@ -211,7 +211,7 @@ Bản phản biện thứ hai chấm bài 8,1/10 (chấp nhận yếu) và nêu 
 - **Đếm sai số phép kiểm tra.** Lần đầu, phép hiệu chỉnh Holm chung cho mọi phép kiểm tra đếm 56 phép thay vì 33, vì danh sách 26 phép đầu bị đưa vào hai lần và ba phép của phần S bị bỏ sót. Kết luận không đổi (cả 33 đều đạt), nhưng con số in ra sai. Đã sửa và thêm lệnh kiểm tra số lượng vào mã.
 - **Một cách đọc không đạt** (SNR cục bộ, xem vấn đề 4) được báo đúng như bản kế hoạch quy định.
 - **Thuật ngữ.** Bản tiếng Việt của bài và của tài liệu bổ sung từng gọi vocoder bằng hai tên khác nhau; nay thống nhất là "bộ mã hóa giọng".
-- `scripts/verify_results.py` nay đếm lại cả các kết quả của phần T từ bản chép lời thô, bằng mã không dùng chung với mã phân tích.
+- `scripts/verify_results.py` nay đếm lại cả các kết quả của phần T từ bản chép lời thô và từ quyết định của bộ phân loại, không qua mã thống kê của phần này (`iv_counts.py`, `iv_ana.py`).
 
 ## 5. Còn mở
 - **Người nghe.** Bộ kiểm tra đã soạn sẵn (`code/listening/`, `protocol_listening.md`), cần nhóm mời người nghe.
