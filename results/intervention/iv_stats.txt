@@ -1,4 +1,79 @@
 
+=== A. Regions of the syllable
+   median onset, rhyme (ms) 80.0 150.0 | onset share of the syllable time % 34.2 | words without boundaries 96
+  Zipformer
+   WER %: E 15.4, G 17.5, N 12.1, cEM 9.3, cEO 8.2, cER 6.4, rEM 13.3, rEO 14.4, rEOP 14.0, rEOR 15.5, rEP 12.0, rER 13.7, rERP 14.1, rGO 15.2, rGOP 14.8, rGOR 18.3, rGP 11.8, rGR 15.9, rGRP 15.9, rNM 15.0, C 4.9
+   A|zip|A1 enhanced onsets - noisy                           +2.38 [+1.93, +2.84]   p 0.0001   (sentences: [+1.98, +2.81])
+   A|zip|A2 enhanced onsets - enhanced M                      +1.18 [+0.83, +1.54]   p 0.0001   (sentences: [+0.83, +1.55])
+   A|zip|rise: enhanced - noisy                               +3.36 [+2.76, +3.96]   (sentences: [+2.87, +3.91]) 
+   A|zip|enhanced M - noisy                                   +1.20 [+0.86, +1.54]   (sentences: [+0.88, +1.53]) 
+   A|zip|enhanced rhymes - noisy                              +1.67 [+1.17, +2.18]   (sentences: [+1.27, +2.09]) 
+   A|zip|enhanced rest - noisy                                -0.03 [-0.28, +0.22]   (sentences: [-0.27, +0.21]) 
+   A|zip|noisy M in enhanced - enhanced                       -0.42 [-0.75, -0.07]   (sentences: [-0.77, -0.08]) 
+   A|zip|share of the rise, onset                             +1.87 [+1.60, +2.14]   (sentences: [+1.62, +2.14]) 
+   A|zip|share of the rise in %, onset                        +55.7 [+49.2, +63.9]   (sentences: [+49.3, +63.1]) 
+   A|zip|share of the rise, rhyme                             +1.53 [+1.14, +1.93]   (sentences: [+1.19, +1.89]) 
+   A|zip|share of the rise in %, rhyme                        +45.6 [+38.6, +51.8]   (sentences: [+38.9, +51.8]) 
+   A|zip|share of the rise, rest                              -0.04 [-0.22, +0.14]   (sentences: [-0.23, +0.14]) 
+   A|zip|share of the rise in %, rest                         -1.3 [-7.2, +3.9]   (sentences: [-7.1, +3.9]) 
+   A|zip|gap closed by clean onsets in %                      +68.1 [+64.4, +71.5]   (sentences: [+64.1, +71.8]) 
+   A|zip|gap closed by clean rhymes in %                      +85.4 [+82.2, +88.5]   (sentences: [+82.4, +88.2]) 
+   A|zip|gap closed by clean M in %                           +58.3 [+54.1, +62.3]   (sentences: [+54.4, +61.9]) 
+   A|zip|GTCRN, share of the rise, onset                      +2.46 [+2.09, +2.82]   (sentences: [+2.14, +2.80]) 
+   A|zip|GTCRN, share of the rise, rhyme                      +3.43 [+2.91, +4.01]   (sentences: [+2.98, +3.93]) 
+   A|zip|GTCRN, share of the rise, rest                       -0.41 [-0.58, -0.24]   (sentences: [-0.57, -0.25]) 
+   A|zip|GTCRN rise                                           +5.48 [+4.69, +6.35]   (sentences: [+4.82, +6.22]) 
+   A|zip|GTCRN enhanced onsets - noisy                        +3.11 [+2.51, +3.75]   (sentences: [+2.61, +3.65]) 
+   A|zip|babble|A1                                            +3.33 [+2.63, +4.03]   (sentences: [+2.72, +3.98]) 
+   A|zip|babble|A2                                            +1.42 [+0.86, +1.98]   (sentences: [+0.86, +1.97]) 
+   A|zip|env|A1                                               +1.43 [+1.04, +1.84]   (sentences: [+1.04, +1.85]) 
+   A|zip|env|A2                                               +0.95 [+0.51, +1.42]   (sentences: [+0.53, +1.38]) 
+  PhoWhisper
+   WER %: E 23.0, G 28.4, N 18.8, cEM 14.8, cEO 12.6, cER 9.3, rEM 21.1, rEO 23.2, rEOP 22.5, rEOR 24.7, rEP 18.9, rER 22.4, rERP 21.7, rGO 24.5, rGOP 23.8, rGOR 30.5, rGP 18.1, rGR 27.2, rGRP 26.4, rNM 23.2, C 5.0
+   A|pho|A1 enhanced onsets - noisy                           +4.42 [+3.74, +5.05]   p 0.0001   (sentences: [+3.85, +5.01])
+   A|pho|A2 enhanced onsets - enhanced M                      +2.08 [+1.54, +2.61]   p 0.0001   (sentences: [+1.53, +2.65])
+   A|pho|rise: enhanced - noisy                               +4.23 [+3.39, +5.09]   (sentences: [+3.50, +4.99]) 
+   A|pho|enhanced M - noisy                                   +2.34 [+1.83, +2.84]   (sentences: [+1.84, +2.84]) 
+   A|pho|enhanced rhymes - noisy                              +3.61 [+2.79, +4.37]   (sentences: [+3.01, +4.22]) 
+   A|pho|enhanced rest - noisy                                +0.09 [-0.42, +0.60]   (sentences: [-0.38, +0.56]) 
+   A|pho|noisy M in enhanced - enhanced                       +0.18 [-0.31, +0.67]   (sentences: [-0.32, +0.70]) 
+   A|pho|share of the rise, onset                             +2.88 [+2.50, +3.28]   (sentences: [+2.49, +3.29]) 
+   A|pho|share of the rise in %, onset                        +68.1 [+59.5, +80.0]   (sentences: [+60.2, +78.3]) 
+   A|pho|share of the rise, rhyme                             +2.12 [+1.53, +2.70]   (sentences: [+1.67, +2.57]) 
+   A|pho|share of the rise in %, rhyme                        +50.1 [+41.5, +57.6]   (sentences: [+42.6, +58.3]) 
+   A|pho|share of the rise, rest                              -0.77 [-1.09, -0.44]   (sentences: [-1.11, -0.44]) 
+   A|pho|share of the rise in %, rest                         -18.2 [-29.4, -9.7]   (sentences: [-29.4, -9.4]) 
+   A|pho|gap closed by clean onsets in %                      +58.1 [+54.9, +61.2]   (sentences: [+55.0, +61.2]) 
+   A|pho|gap closed by clean rhymes in %                      +76.1 [+73.4, +78.7]   (sentences: [+73.5, +78.6]) 
+   A|pho|gap closed by clean M in %                           +45.6 [+42.7, +48.5]   (sentences: [+42.8, +48.6]) 
+   A|pho|GTCRN, share of the rise, onset                      +4.11 [+3.65, +4.57]   (sentences: [+3.69, +4.55]) 
+   A|pho|GTCRN, share of the rise, rhyme                      +6.76 [+6.11, +7.43]   (sentences: [+6.18, +7.36]) 
+   A|pho|GTCRN, share of the rise, rest                       -1.19 [-1.55, -0.84]   (sentences: [-1.52, -0.87]) 
+   A|pho|GTCRN rise                                           +9.67 [+8.61, +10.73]   (sentences: [+8.88, +10.52]) 
+   A|pho|GTCRN enhanced onsets - noisy                        +5.78 [+5.13, +6.40]   (sentences: [+5.20, +6.40]) 
+   A|pho|babble|A1                                            +6.98 [+5.84, +8.05]   (sentences: [+6.04, +7.95]) 
+   A|pho|babble|A2                                            +3.50 [+2.57, +4.43]   (sentences: [+2.59, +4.46]) 
+   A|pho|env|A1                                               +1.86 [+1.25, +2.48]   (sentences: [+1.27, +2.48]) 
+   A|pho|env|A2                                               +0.67 [+0.05, +1.28]   (sentences: [+0.05, +1.32]) 
+  Whisper-large-v3
+   WER %: E 25.2, G 31.9, N 19.9, cEM 16.4, cEO 13.2, cER 10.7, rEM 23.1, rEO 26.2, rEOP 24.7, rEOR 27.9, rEP 20.1, rER 24.3, rERP 23.2, rNM 26.2, C 7.3
+   A|large|A1 enhanced onsets - noisy                         +6.27 [+4.26, +8.30]   (sentences: [+4.38, +8.27]) 
+   A|large|A2 enhanced onsets - enhanced M                    +3.08 [+1.26, +4.79]   (sentences: [+1.28, +4.81]) 
+   A|large|rise: enhanced - noisy                             +5.33 [+3.43, +7.20]   (sentences: [+3.55, +7.13]) 
+   A|large|enhanced M - noisy                                 +3.19 [+1.33, +5.15]   (sentences: [+1.33, +5.21]) 
+   A|large|enhanced rhymes - noisy                            +4.43 [+2.70, +6.04]   (sentences: [+2.72, +6.06]) 
+   A|large|enhanced rest - noisy                              +0.23 [-1.09, +1.44]   (sentences: [-1.07, +1.39]) 
+   A|large|noisy M in enhanced - enhanced                     +0.92 [-0.85, +2.75]   (sentences: [-0.84, +2.80]) 
+   A|large|share of the rise, onset                           +4.12 [+3.16, +5.03]   (sentences: [+3.22, +5.02]) 
+   A|large|share of the rise in %, onset                      +77.4 [+63.6, +101.9]   (sentences: [+64.0, +101.9]) 
+   A|large|share of the rise, rhyme                           +2.46 [+1.62, +3.27]   (sentences: [+1.63, +3.28]) 
+   A|large|share of the rise in %, rhyme                      +46.2 [+37.1, +58.6]   (sentences: [+37.2, +57.7]) 
+   A|large|share of the rise, rest                            -1.26 [-2.08, -0.43]   (sentences: [-2.09, -0.47]) 
+   A|large|share of the rise in %, rest                       -23.6 [-54.2, -6.7]   (sentences: [-52.6, -7.4]) 
+   A|large|gap closed by clean onsets in %                    +66.9 [+62.8, +70.9]   (sentences: [+63.1, +70.5]) 
+   A|large|gap closed by clean rhymes in %                    +80.6 [+77.0, +84.1]   (sentences: [+77.4, +83.6]) 
+   A|large|gap closed by clean M in %                         +49.0 [+43.1, +54.1]   (sentences: [+43.0, +53.7]) 
+
 === C. Pitch of the enhanced signal against the clean recording
   frames used (voiced in the clean recording, both trackers agree): % of its voiced frames 91.2
   crepe: frames within 50 cents of the clean pitch % {'noisy': 85.5, 'gtcrn': 87.5, 'dpdfnet2': 94.3, 'hc': 93.3, 'mix50': 91.7} | reference frames 164064
@@ -234,22 +309,26 @@
    H|pho|equal level|spk25 - dpdfnet2                         -14.29 [-15.76, -12.87]   (sentences: [-15.69, -12.98]) original level -14.29 [-15.74, -12.89] (over sentences)
    H|pho|equal level|noi25 - dpdfnet2                         +6.08 [+5.45, +6.69]   (sentences: [+5.49, +6.69]) original level +5.94 [+5.33, +6.54] (over sentences)
 
-=== Registered tests of protocol_intervention.md: 15, Holm correction at 5%
-   C1 gtcrn               +2.09 [+1.72, +2.47]   p 0.0001   corrected 0.0015   met
-   C1 dpdfnet2            +8.83 [+7.90, +9.88]   p 0.0001   corrected 0.0015   met
-   C2 gtcrn               +12.76 [+11.25, +14.27]   p 0.0001   corrected 0.0015   met
-   C2 dpdfnet2            +21.73 [+19.17, +24.27]   p 0.0001   corrected 0.0015   met
-   D1 gtcrn               +4.99 [+4.09, +5.90]   p 0.0001   corrected 0.0015   met
-   D1 dpdfnet2            +12.79 [+11.29, +14.26]   p 0.0001   corrected 0.0015   met
-   D2                     +34.09 [+26.75, +41.09]   p 0.0001   corrected 0.0015   met
-   E1                     -1.53 [-1.83, -1.23]   p 0.0001   corrected 0.0015   met
-   E2                     +1.31 [+1.02, +1.59]   p 0.0001   corrected 0.0015   met
-   F1 Zipformer           +4.01 [+2.98, +5.02]   p 0.0001   corrected 0.0015   met
-   G1 Zipformer           +0.19 [-0.19, +0.56]   p 0.0001   corrected 0.0015   met
-   G1 PhoWhisper          -1.33 [-1.92, -0.78]   p 0.0001   corrected 0.0015   met
+=== Registered tests of protocol_intervention.md: 19, Holm correction at 5%
+   A1 Zipformer           +2.38 [+1.93, +2.84]   p 0.0001   corrected 0.0019   met
+   A2 Zipformer           +1.18 [+0.83, +1.54]   p 0.0001   corrected 0.0019   met
+   A1 PhoWhisper          +4.42 [+3.74, +5.05]   p 0.0001   corrected 0.0019   met
+   A2 PhoWhisper          +2.08 [+1.54, +2.61]   p 0.0001   corrected 0.0019   met
+   C1 gtcrn               +2.09 [+1.72, +2.47]   p 0.0001   corrected 0.0019   met
+   C1 dpdfnet2            +8.83 [+7.90, +9.88]   p 0.0001   corrected 0.0019   met
+   C2 gtcrn               +12.76 [+11.25, +14.27]   p 0.0001   corrected 0.0019   met
+   C2 dpdfnet2            +21.73 [+19.17, +24.27]   p 0.0001   corrected 0.0019   met
+   D1 gtcrn               +4.99 [+4.09, +5.90]   p 0.0001   corrected 0.0019   met
+   D1 dpdfnet2            +12.79 [+11.29, +14.26]   p 0.0001   corrected 0.0019   met
+   D2                     +34.09 [+26.75, +41.09]   p 0.0001   corrected 0.0019   met
+   E1                     -1.53 [-1.83, -1.23]   p 0.0001   corrected 0.0019   met
+   E2                     +1.31 [+1.02, +1.59]   p 0.0001   corrected 0.0019   met
+   F1 Zipformer           +4.01 [+2.98, +5.02]   p 0.0001   corrected 0.0019   met
+   G1 Zipformer           +0.19 [-0.19, +0.56]   p 0.0001   corrected 0.0019   met
+   G1 PhoWhisper          -1.33 [-1.92, -0.78]   p 0.0001   corrected 0.0019   met
    G1 Whisper-large-v3    -0.48 [-1.63, +0.68]   p 0.0107   corrected 0.0107   met
-   V1 Zipformer           +0.62 [+0.34, +1.07]   p 0.0001   corrected 0.0015   met
-   V1 PhoWhisper          +0.82 [+0.45, +1.44]   p 0.0001   corrected 0.0015   met
+   V1 Zipformer           +0.62 [+0.34, +1.07]   p 0.0001   corrected 0.0019   met
+   V1 PhoWhisper          +0.82 [+0.45, +1.44]   p 0.0001   corrected 0.0019   met
 
 === H1 to H3 of protocol_500.md with speakers as units (Holm over these eight)
    H|H1 tone C, gtcrn - noisy                                 +5.52 [+4.67, +6.41]   p 0.0001   (sentences: [+4.74, +6.26])
