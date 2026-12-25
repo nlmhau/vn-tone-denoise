@@ -22,7 +22,8 @@ for j in JOBS:
     elif j=='sweep': put(I+'raw/sweep_zip.jsonl.gz',lines(z,r'sweep_zip_\d+\.jsonl')); open(I+'sweep_tone_syllables.csv.gz','wb').write(z.read('sweep_tone_syllables.csv.gz')); q=json.loads(z.read('sweep_info.json')); json.dump({k:{a:round(float(b),2) for a,b in v['info'].items()} for k,v in q.items()},open(I+'sweep_snr.json','w'))
     elif j=='vico':
         put(V+'vico_zip.jsonl.gz',lines(z,r'vico_zip_\d+\.jsonl')); q=json.loads(z.read('vico_info.json')); json.dump({k:v['ref'] for k,v in q.items()},open(V+'vico_ref.json','w',encoding='utf-8'),ensure_ascii=False)
-        pd.DataFrame([dict(key=k,video=v['info']['sid'][:11],snr=round(v['info']['snr'],2),sec=round(v['info']['sec'],2),f0=round(v['info']['f0'],1),pitch_range=v['info']['g'],aligned=v['info']['aligned']) for k,v in sorted(q.items())]).to_csv(I+'vico_clips.csv.gz',index=False,compression=dict(method='gzip',mtime=0))
+        vid={x:f'v{n:02d}' for n,x in enumerate(sorted({v['info']['sid'][:11] for v in q.values()}))}      # numbers in place of the names of the videos
+        pd.DataFrame([dict(key=k,video=vid[v['info']['sid'][:11]],snr=round(v['info']['snr'],2),sec=round(v['info']['sec'],2),f0=round(v['info']['f0'],1),pitch_range=v['info']['g'],aligned=v['info']['aligned']) for k,v in sorted(q.items())]).to_csv(I+'vico_clips.csv.gz',index=False,compression=dict(method='gzip',mtime=0))
         m=pd.read_csv(io.BytesIO(gzip.decompress(z.read('vico_tone_syllables.csv.gz'))),dtype=dict(key=str)); m['key']=m.key.str.zfill(10); m['arm']=m.cond.str.split('_').str[2]; m['n']=1
         for c in 'ABC': m[c]=(m[c]==m.ref).astype(int)
         m.groupby(['key','arm'],as_index=False)[['n','A','B','C']].sum().to_csv(I+'vico_tone.csv.gz',index=False,compression=dict(method='gzip',mtime=0))

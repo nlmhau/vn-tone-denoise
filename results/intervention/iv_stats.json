@@ -12,7 +12,7 @@
 "sign": -1,
 "shift": 1.0,
 "side": true,
-"p_holm": 0.0002999850007499625,
+"p_holm": 0.00039998000099995,
 "met": true
 },
 "G|pho|wer|mix75": 34.626840268913284,
@@ -28,7 +28,7 @@
 "sign": -1,
 "shift": 1.0,
 "side": true,
-"p_holm": 0.0002999850007499625,
+"p_holm": 0.00039998000099995,
 "met": true
 },
 "G|large|wer|mix75": 35.42677218960088,
@@ -54,6 +54,117 @@
 "lo_item": -2.791414400652653,
 "hi_item": 0.792240932353979
 },
+"V|clips": 1160,
+"V|videos": 20,
+"V|SNR estimate, median": 24.395,
+"V|SNR estimate, lowest third below": 21.66,
+"V|zip|all|wer|dpdfnet2": 10.12902367650971,
+"V|zip|all|wer|gtcrn": 10.0292631018888,
+"V|zip|all|wer|mix50": 9.52048417132216,
+"V|zip|all|wer|noisy": 9.51050811386007,
+"V|zip|all|V1 dpdfnet2 - unprocessed": {
+"est": 0.618515562649641,
+"lo": 0.3447981807584958,
+"hi": 1.0749773556817048,
+"lo_item": 0.4332112019239037,
+"hi_item": 0.8126926029933014,
+"p": 9.99950002499875e-05,
+"test": "V1 Zipformer",
+"sign": 1,
+"shift": 0.0,
+"side": true,
+"p_holm": 0.00039998000099995,
+"met": true
+},
+"V|zip|all|gtcrn - unprocessed": {
+"est": 0.5187549880287303,
+"lo": 0.3098758687804428,
+"hi": 0.775620249931322,
+"lo_item": 0.3458042418653662,
+"hi_item": 0.698896216874031
+},
+"V|zip|all|mix50 - unprocessed": {
+"est": 0.009976057462090182,
+"lo": -0.12483623093822514,
+"hi": 0.11626140963344288,
+"lo_item": -0.08495816026161504,
+"hi_item": 0.10265246502322815
+},
+"V|zip|lowest third|wer|dpdfnet2": 13.101661990071229,
+"V|zip|lowest third|wer|gtcrn": 12.993740556874595,
+"V|zip|lowest third|wer|mix50": 12.033239801424562,
+"V|zip|lowest third|wer|noisy": 12.184329807899848,
+"V|zip|lowest third|V1 dpdfnet2 - unprocessed": {
+"est": 0.9173321821713802,
+"lo": 0.4448255739295315,
+"hi": 1.8286238556359071,
+"lo_item": 0.4953038380031495,
+"hi_item": 1.3469391482173176
+},
+"V|zip|lowest third|gtcrn - unprocessed": {
+"est": 0.8094107489747469,
+"lo": 0.2775824182335144,
+"hi": 1.1465191092746256,
+"lo_item": 0.4203853928601326,
+"hi_item": 1.216351245852005
+},
+"V|zip|lowest third|mix50 - unprocessed": {
+"est": -0.15109000647528603,
+"lo": -0.41648398608695136,
+"hi": 0.13092489721211864,
+"lo_item": -0.3909872039392804,
+"hi_item": 0.0739680099961473
+},
+"V|tone C|all|dpdfnet2": 63.164379912082055,
+"V|tone C|all|gtcrn": 63.25762621553217,
+"V|tone C|all|mix50": 63.04782203276942,
+"V|tone C|all|noisy": 62.06873584654323,
+"V|tone C|all|gtcrn - unprocessed": {
+"est": 1.1888903689889432,
+"lo": 0.31985534268320387,
+"hi": 2.563220052805115,
+"lo_item": 0.8097682368939623,
+"hi_item": 1.5745423043841018
+},
+"V|tone C|all|dpdfnet2 - unprocessed": {
+"est": 1.0956440655388278,
+"lo": -0.28121936864537017,
+"hi": 2.896000253966119,
+"lo_item": 0.6578127568705819,
+"hi_item": 1.5601313535399406
+},
+"V|tone C|all|mix50 - unprocessed": {
+"est": 0.9790861862261906,
+"lo": 0.20203551095433828,
+"hi": 1.835972046407436,
+"lo_item": 0.6929340477802027,
+"hi_item": 1.2678732682389364
+},
+"V|tone C|lowest third|dpdfnet2": 62.25272943465571,
+"V|tone C|lowest third|gtcrn": 61.7987244622203,
+"V|tone C|lowest third|mix50": 62.29596800345909,
+"V|tone C|lowest third|noisy": 60.09080099448708,
+"V|tone C|lowest third|gtcrn - unprocessed": {
+"est": 1.7079234677332167,
+"lo": 1.183309775447143,
+"hi": 2.7299731270702887,
+"lo_item": 0.8952652050757298,
+"hi_item": 2.5418618989290676
+},
+"V|tone C|lowest third|dpdfnet2 - unprocessed": {
+"est": 2.16192844016863,
+"lo": 0.4541141905608925,
+"hi": 3.463998886000957,
+"lo_item": 1.161509883048069,
+"hi_item": 3.1488530181506724
+},
+"V|tone C|lowest third|mix50 - unprocessed": {
+"est": 2.205167008972005,
+"lo": 1.052405108950244,
+"hi": 2.959300563986842,
+"lo_item": 1.5526127628350428,
+"hi_item": 2.8912202952415567
+},
 "registered": [
 {
 "test": "G1 Zipformer",
@@ -68,6 +179,11 @@
 {
 "test": "G1 Whisper-large-v3",
 "key": "G|large|G1 75% mix - noisy, margin +1.0",
+"met": true
+},
+{
+"test": "V1 Zipformer",
+"key": "V|zip|all|V1 dpdfnet2 - unprocessed",
 "met": true
 }
 ],

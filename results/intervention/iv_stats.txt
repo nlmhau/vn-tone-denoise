@@ -8,10 +8,30 @@
    G|large|G1 75% mix - noisy, margin +1.0                    -0.48 [-1.63, +0.68]   p 0.0107   (sentences: [-1.63, +0.68])
    G|large|75% mix - noisy, raw WER                           -1.02 [-2.79, +0.79]   (sentences: [-2.79, +0.79]) 
 
-=== Registered tests of protocol_intervention.md: 3, Holm correction at 5%
-   G1 Zipformer           +0.19 [-0.19, +0.56]   p 0.0001   corrected 0.0003   met
-   G1 PhoWhisper          -1.33 [-1.92, -0.78]   p 0.0001   corrected 0.0003   met
+=== V. Natural recordings (ViCocktail test split)
+   clips 1160 videos 20 | SNR estimate: median 24.4 lowest third below 21.7
+  Zipformer all {'dpdfnet2': 10.1, 'gtcrn': 10.0, 'mix50': 9.5, 'noisy': 9.5} words 30072 
+   V|zip|all|V1 dpdfnet2 - unprocessed                        +0.62 [+0.34, +1.07]   p 0.0001   (sentences: [+0.43, +0.81])
+   V|zip|all|gtcrn - unprocessed                              +0.52 [+0.31, +0.78]   (sentences: [+0.35, +0.70]) 
+   V|zip|all|mix50 - unprocessed                              +0.01 [-0.12, +0.12]   (sentences: [-0.08, +0.10]) 
+  Zipformer lowest third {'dpdfnet2': 13.1, 'gtcrn': 13.0, 'mix50': 12.0, 'noisy': 12.2} words 9266 
+   V|zip|lowest third|V1 dpdfnet2 - unprocessed               +0.92 [+0.44, +1.83]   (sentences: [+0.50, +1.35]) 
+   V|zip|lowest third|gtcrn - unprocessed                     +0.81 [+0.28, +1.15]   (sentences: [+0.42, +1.22]) 
+   V|zip|lowest third|mix50 - unprocessed                     -0.15 [-0.42, +0.13]   (sentences: [-0.39, +0.07]) 
+   tone accuracy C all {'dpdfnet2': 63.2, 'gtcrn': 63.3, 'mix50': 63.0, 'noisy': 62.1}
+   V|tone C|all|gtcrn - unprocessed                           +1.19 [+0.32, +2.56]   (sentences: [+0.81, +1.57]) 
+   V|tone C|all|dpdfnet2 - unprocessed                        +1.10 [-0.28, +2.90]   (sentences: [+0.66, +1.56]) 
+   V|tone C|all|mix50 - unprocessed                           +0.98 [+0.20, +1.84]   (sentences: [+0.69, +1.27]) 
+   tone accuracy C lowest third {'dpdfnet2': 62.3, 'gtcrn': 61.8, 'mix50': 62.3, 'noisy': 60.1}
+   V|tone C|lowest third|gtcrn - unprocessed                  +1.71 [+1.18, +2.73]   (sentences: [+0.90, +2.54]) 
+   V|tone C|lowest third|dpdfnet2 - unprocessed               +2.16 [+0.45, +3.46]   (sentences: [+1.16, +3.15]) 
+   V|tone C|lowest third|mix50 - unprocessed                  +2.21 [+1.05, +2.96]   (sentences: [+1.55, +2.89]) 
+
+=== Registered tests of protocol_intervention.md: 4, Holm correction at 5%
+   G1 Zipformer           +0.19 [-0.19, +0.56]   p 0.0001   corrected 0.0004   met
+   G1 PhoWhisper          -1.33 [-1.92, -0.78]   p 0.0001   corrected 0.0004   met
    G1 Whisper-large-v3    -0.48 [-1.63, +0.68]   p 0.0107   corrected 0.0107   met
+   V1 Zipformer           +0.62 [+0.34, +1.07]   p 0.0001   corrected 0.0004   met
 
 === H1 to H3 of protocol_500.md with speakers as units (Holm over these eight)
    H|H1 tone C, gtcrn - noisy                                 +5.52 [+4.67, +6.41]   p 0.0001   (sentences: [+4.74, +6.26])
