@@ -99,6 +99,10 @@ Signals, each scaled to the same root-mean-square level (-26 dB relative to full
 Estimates, no registered test: every difference of the main run and of amendment 5, at equal level next to the original level.
 Reading: a difference whose interval stays on the same side of zero at equal level is not explained by loudness. If one does not, the text says so.
 
+## Addition for HarmoChrono (exploratory, written 05:00 UTC)
+Written after parts G and H and the Zipformer half of part V had been read, and before any output of parts A, B, C, D, E or F was looked at. Parts A and B use DPDFNet2 (registered) and GTCRN (exploratory). To see whether their answer also holds for the third enhancer of the paper, the key contrasts are repeated with the output of HarmoChrono as the enhanced signal, for Zipformer and PhoWhisper-small on the same 500 sentences and four conditions: onsets against an equally long part of the rhymes (as A1 and A2), the rise in WER when both signals carry the clean pitch contour and the share of the rise that remains (as B2), and clean source against clean envelope (as B3). The signals are made by the same code.
+No registered test is added. The text may say that a finding also holds for HarmoChrono only if the interval lies on the predicted side for both recognisers (for B2 also: lower end of the remaining share above one half); otherwise it says that it does not hold, or that it is not clear.
+
 ## What is not done
 No listening test: it needs native listeners. No new field recordings. No further recogniser or enhancer is added. Nothing is tuned on the 500 sentences, on ViMD or on ViCocktail.
 

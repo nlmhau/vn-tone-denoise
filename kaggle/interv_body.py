@@ -1,5 +1,6 @@
 # Kaggle GPU script for parts A and B of docs/protocol_intervention.md (built by kbuild_interv.py: FILES + META + REG + SHA + this file).
 # VT_SET=region: signals in which only the onsets, only the rhymes or only the rest of a sentence are enhanced (part A). VT_SET=source: voice source and spectral envelope taken from different versions of a sentence, and pitch replaced alone (part B).
+# VT_SET=hc (addition of 05:00 UTC, exploratory): the key contrasts of both parts with HarmoChrono as the enhanced signal, Zipformer and PhoWhisper-small only; needs its clips (hc_part*.npz, notebook vn-tone-hc500, folder VT_HC).
 # Inputs: dataset vn-tone-audio500 (test clips), vn-tone-phowhisper-small, frozen tone classifiers (model_?_cw0_w128.pt). Four CPU workers make the signals, run Zipformer and the tone features; the GPU workers run PhoWhisper-small and Whisper-large-v3.
 import subprocess,sys,os,glob,json,time,zipfile,hashlib,zlib,base64
 IN=os.environ.get('VT_IN','/kaggle/input'); OUT=os.environ.get('VT_OUT','/kaggle/working'); TMP=os.environ.get('VT_TMP','/tmp'); LOCAL=os.environ.get('VT_LOCAL')=='1'; LIM=int(os.environ.get('VT_LIMIT','0')); SET=os.environ['VT_SET']; T0=time.time()
@@ -15,15 +16,16 @@ if LOCAL: ZF=os.environ['VT_ZF']
 else:
     for pk in('praat-parselmouth==0.4.7','sherpa-onnx==2.0.4','pyworld==0.3.5'):
         if sh(f'{sys.executable} -m pip install -q {pk}'): sh(f'{sys.executable} -m pip install -q {pk.split("==")[0]}')
-    import urllib.request,tarfile; urllib.request.urlretrieve(ZURL,TMP+'/z.tar.bz2'); tarfile.open(TMP+'/z.tar.bz2').extractall(TMP+'/zf'); ZF=os.path.dirname(glob.glob(TMP+'/zf/**/tokens.txt',recursive=True)[0]); sh(sys.executable+' -c "from huggingface_hub import snapshot_download as s; s(\'openai/whisper-large-v3\',allow_patterns=[\'*.json\',\'*.txt\',\'model.safetensors\'])"')
+    import urllib.request,tarfile; urllib.request.urlretrieve(ZURL,TMP+'/z.tar.bz2'); tarfile.open(TMP+'/z.tar.bz2').extractall(TMP+'/zf'); ZF=os.path.dirname(glob.glob(TMP+'/zf/**/tokens.txt',recursive=True)[0]); SET=='hc' or sh(sys.executable+' -c "from huggingface_hub import snapshot_download as s; s(\'openai/whisper-large-v3\',allow_patterns=[\'*.json\',\'*.txt\',\'model.safetensors\'])"')
 MD=os.path.dirname(find('model_C_cw0_w128.pt')[0]); chk={n:h16((MD if n.startswith('model_') else ZF)+'/'+n)==x for n,x in SHA.items()}; say('files identical to the ones used for the main results:',chk); assert all(chk.values())
 AUD=[f for _,f in sorted({os.path.basename(f):f for f in find('part*.npz')}.items())]; say('audio parts',len(AUD)); assert LIM or len(AUD)==10
 PHO=[os.path.dirname(f) for f in find('preprocessor_config.json') if os.path.exists(os.path.dirname(f)+'/model.safetensors')][0]
 WI={}                                                                # sentence -> audio part
 for f in AUD:
     for q in zipfile.ZipFile(f).namelist(): WI.setdefault(int(q.split('|')[0]),f)
-I=sorted(WI); I=I[:LIM] if LIM else I; BL=[I[a:a+(1 if LIM else 10)] for a in range(0,len(I),1 if LIM else 10)]; say('set',SET,'| sentences',len(I),'| blocks',len(BL)); assert LIM or len(I)==500
-json.dump(dict(OUT=OUT,TMP=TMP,SC=SC,FT=FT,ZF=ZF,MD=MD,SET=SET,ASR=[('pho',PHO),('large',PHO if LOCAL else 'openai/whisper-large-v3')],WI=WI,BL=BL,LIM=LIM,LOCAL=LOCAL),open(TMP+'/cfg.json','w'))
+HC={} if SET!='hc' else {int(q.split('|')[0]):f for f in sorted(glob.glob(os.environ.get('VT_HC',IN)+'/**/hc_part*.npz',recursive=True)) for q in zipfile.ZipFile(f).namelist()}; assert SET!='hc' or LIM or set(HC)==set(WI)
+I=sorted(set(WI)&set(HC)) if HC else sorted(WI); I=I[:LIM] if LIM else I; BL=[I[a:a+(1 if LIM else 10)] for a in range(0,len(I),1 if LIM else 10)]; say('set',SET,'| sentences',len(I),'| blocks',len(BL)); assert LIM or len(I)==500
+json.dump(dict(OUT=OUT,TMP=TMP,SC=SC,FT=FT,ZF=ZF,MD=MD,SET=SET,ASR=[('pho',PHO)]+([] if SET=='hc' else [('large',PHO if LOCAL else 'openai/whisper-large-v3')]),WI=WI,HC=HC,BL=BL,LIM=LIM,LOCAL=LOCAL),open(TMP+'/cfg.json','w'))
 COMMON='''
 import sys,os,json,glob,time,warnings,numpy as np; warnings.filterwarnings("ignore"); C=json.load(open(sys.argv[1])); g=int(sys.argv[2]); T0=time.time(); sys.path.insert(0,C["SC"]); LIM,FT,BL=C["LIM"],C["FT"],C["BL"]
 def say(*a): print(f"[{time.strftime('%T')} {TAG}{g}]",*a,flush=True)
@@ -79,21 +81,28 @@ def source(x,V,lo,hi,K,cc,S):
     m=L.region_masks(S,n)["O"]
     for a in("pEE","pEC"): O[a+"o"]=L.swap(O[a],V["x"],m)                             # the same with clean onsets: pitch and onset restored together
     return O
+def harmo(x,V,lo,hi,K,cc,S):                                                         # key contrasts of parts A and B, enhanced signal: HarmoChrono
+    y,e=V["noisy"],V["hc"]; n=len(x); W=L.world_syn; m=L.region_masks(S,n); f,sp,ap=L.world_parts(e,lo,hi)
+    O=dict(N=y,E=e,rEO=L.swap(y,e,m["O"]),rEM=L.swap(y,e,m["M"]),wEE=W(f,sp,ap,n),wCE=W(cc["f"],L.world_env(e,cc["f"]),cc["ap"],n),wEC=W(f,L.world_env(x,f),ap,n))
+    for a,z in(("E",e),("N",y)): O[f"p{a}{a}"]=L.psola(z,lo,hi); O[f"p{a}C"]=L.psola(z,lo,hi,K["clean"])
+    return O
 def level(x,A):                                                                       # y0=a0(x+n), y5=a5(x+kn): the scale of the speech in both mixtures, exact because n is the same noise
     k=10**(-5/20); (p,q),*_=np.linalg.lstsq(np.c_[A[5],A[0]].astype("float64"),x.astype("float64"),rcond=None); return {5:1/(p*(1-k)),0:-k/(q*(1-k))}
 FEAT=("pEE","pEC","pEF","pNN","pNC","pNF","pCC","pCF","wCC","wFC","wEE","wCE","wEC","wFE")
 def make(b):
-    D={}; z=None; pf=None
+    D={}; z=None; pf=None; hz=None; ph=None
     for i in BL[b]:
         f=C["WI"][str(i)]
         if f!=pf: z=np.load(f); pf=f
-        F=lambda q:z[q].astype("float32")/32767; x=F(f"{i}|none_99_clean"); D[f"{i}|none_99_C"]=x; lo,hi=(65,350) if G[i]=="MALE" else (100,500); S=[(w,)+((None,)*3 if a is None else (a/1000,r/1000,e/1000)) for w,a,r,e in RG[str(i)]]
-        if C["SET"]=="source":
+        if C["HC"] and C["HC"][str(i)]!=ph: ph=C["HC"][str(i)]; hz=np.load(ph)
+        F=lambda q:(hz if q.endswith("_hc") else z)[q].astype("float32")/32767; x=F(f"{i}|none_99_clean"); D[f"{i}|none_99_C"]=x; lo,hi=(65,350) if G[i]=="MALE" else (100,500); S=[(w,)+((None,)*3 if a is None else (a/1000,r/1000,e/1000)) for w,a,r,e in RG[str(i)]]
+        if C["SET"] in("source","hc"):
             t,q=L.praat_pitch(x,lo,hi); v=q>0; md=float(np.median(q[v])) if v.any() else 150.; K=dict(clean=(t[v],q[v]),flat=(t[v],np.full(int(v.sum()),md))); f0,sp,ap=L.world_parts(x,lo,hi); mw=float(np.median(f0[f0>0])) if (f0>0).any() else 150.; cc=dict(f=f0,ap=ap,flat=np.where(f0>0,mw,0.)); n=len(x)
             for a,q in(("wCC",L.world_syn(f0,sp,ap,n)),("wFC",L.world_syn(cc["flat"],sp,ap,n)),("pCC",L.psola(x,lo,hi)),("pCF",L.psola(x,lo,hi,K["flat"]))): D[f"{i}|none_99_{a}"]=q
+            if C["SET"]=="hc": [D.pop(f"{i}|none_99_{a}") for a in("wFC","pCF")]
         LV={a:level(x,{b:F(f"{i}|{a}_{b}_noisy") for b in(0,5)}) for a in("env","babble")}; assert all(.05<q<1.01 for d in LV.values() for q in d.values()),(i,LV)
         for cd in CO:
-            V={p:F(f"{i}|{cd}_{p}") for p in("noisy","dpdfnet2","gtcrn")}; V["x"]=(x*LV[cd.split("_")[0]][int(cd.split("_")[1])]).astype("float32"); O=region(x,V,S) if C["SET"]=="region" else source(x,V,lo,hi,K,cc,S)
+            V={p:F(f"{i}|{cd}_{p}") for p in(("noisy","hc") if C["SET"]=="hc" else ("noisy","dpdfnet2","gtcrn"))}; assert len({len(q) for q in V.values()}|{len(x)})==1; V["x"]=(x*LV[cd.split("_")[0]][int(cd.split("_")[1])]).astype("float32"); O=region(x,V,S) if C["SET"]=="region" else (harmo if C["SET"]=="hc" else source)(x,V,lo,hi,K,cc,S)
             for a,q in O.items(): D[f"{i}|{cd}_{a}"]=q
     put(f"{FT}/sig_{b}.npz",**{k:i16(q) for k,q in D.items()}); return len(D)
 def main():
@@ -109,7 +118,7 @@ def main():
                 z=np.load(f"{FT}/sig_{b}.npz"); o=[];A={}
                 for k in z.files:
                     x=z[k].astype("float32")/32767; o.append(json.dumps({"k":k,"hyp":asr(x)},ensure_ascii=False))
-                    if k.split("|")[1].split("_",2)[2] in FEAT or (C["SET"]=="source" and k.split("_")[-1] in("C","N","E")): A[k+"|P"],A[k+"|M"]=c.frames(x,G[int(k.split("|")[0])])
+                    if (C["SET"]!="hc" and k.split("|")[1].split("_",2)[2] in FEAT) or (C["SET"]=="source" and k.split("_")[-1] in("C","N","E")): A[k+"|P"],A[k+"|M"]=c.frames(x,G[int(k.split("|")[0])])
                 if A: put(f"{FT}/feat_{b}.npz",**A)
                 text(f"{FT}/zip_{b}.jsonl",o); say("Zipformer block",b,len(o),"clips",round(time.time()-t1),"s"); break
         else:
