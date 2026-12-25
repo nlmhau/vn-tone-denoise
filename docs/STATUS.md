@@ -1,9 +1,9 @@
 # Trạng thái
 
-Cập nhật: 25/12/2026, 07:45 UTC (bài v6, sửa theo bản phản biện).
+Cập nhật: 25/12/2026, 10:40 UTC (bài v6 bản cuối: sửa theo bản phản biện, theo hai lượt đọc độc lập, và có thêm phần S).
 
 ## Tóm tắt một dòng
-Bài báo bản v6 (tiếng Anh theo mẫu IEEE, 6 trang, và bản tiếng Việt cùng nội dung) đã sửa theo bản phản biện ngày 25/12 và đã có mọi kết quả đã đăng ký, kể cả các thí nghiệm can thiệp; hai lệnh kiểm tra đều in "ALL OK". Việc còn lại là của tác giả: xem `03_next_steps.md` mục 1.
+Bài báo bản v6 (tiếng Anh theo mẫu IEEE, 6 trang, và bản tiếng Việt cùng nội dung) đã sửa theo bản phản biện ngày 25/12 và đã có mọi kết quả đã đăng ký, kể cả các thí nghiệm can thiệp và phần S (thiệt hại của chính mô hình khử nhiễu ở đường bao phổ); cả bốn lệnh kiểm tra đều in "ALL OK". Việc còn lại là của tác giả: xem `03_next_steps.md` mục 1.
 
 ## Đã xong
 Khoảng tin cậy trong các dòng viết trước ngày 25/12 được tính theo câu. Bài báo và mọi dòng từ ngày 25/12 tính theo người nói. Hai cách cho cùng ước lượng; trong 6.489 khoảng, 90 khoảng đổi kết luận "có chứa số 0 hay không" (`results/paper/unit_compare.txt`). Một trong số đó là phép kiểm tra M2: tính theo người nói, thanh không còn hơn nguyên âm một cách rõ rệt với DPDFNet2.
@@ -31,10 +31,13 @@ Khoảng tin cậy trong các dòng viết trước ngày 25/12 được tính t
 | Bản ghi có nhiễu tự nhiên yếu, không trộn thêm nhiễu | Thay đổi nhỏ hơn nhiều: DPDFNet2 làm thanh tăng khoảng 2 điểm và WER của Zipformer tăng 0,4 đến 0,5 điểm; với PhoWhisper không thấy WER tăng | mục 17 |
 | Tách theo loại nhiễu (thăm dò) | Với DPDFNet2, tiếng nhiều người nói làm hỏng âm đầu ngay trong tín hiệu; với tạp âm môi trường thì không, nhưng âm đầu vẫn giảm trong bộ mã hóa của Whisper | mục 18 |
 | Hai lượt đọc độc lập bản thảo (tiếng Việt 17 điểm, tiếng Anh 12 điểm) | Đã kiểm chứng từng điểm và sửa cả hai bản: bỏ các câu nói quá, thêm hai kết quả đã chốt mà bản thảo chưa báo cáo, thêm các thông số còn thiếu | `paper/`, mục 18 |
+| Lượt đọc độc lập trưa 25/12 (30 điểm, cả hai bản) | Đối chiếu từng điểm với số liệu, sửa cả 30: hai lỗi thật (hai giá trị gán nhầm hệ nhận dạng; một câu chỉ đúng với bộ phân loại C cố định), còn lại là câu nói quá hoặc dễ hiểu sai. Bản tiếng Anh bỏ hình bộ dò theo độ sâu để đủ 6 trang | `06_review_response.md` mục 5 |
+| Đếm lại các con số chính bằng mã viết riêng | 74 giá trị và khoảng tin cậy khớp, gồm cả phần S | `scripts/independent_check.py` |
 | Phản biện ngày 25/12: kiểm từng điểm, viết bản thiết kế can thiệp trước khi chạy | 26 trên 26 phép kiểm tra đạt sau hiệu chỉnh Holm | `06_review_response.md`, `protocol_intervention.md` |
 | Khoảng tin cậy lấy mẫu theo người nói | Mọi file thống kê đã tính lại (file cuối cùng lúc 08:44 UTC). Kết luận phải đổi: M2 so với nguyên âm | `results/paper/unit_compare.txt` |
 | A: âm đầu hay vần? | Đạt. Chỉ khử nhiễu âm đầu: WER Zipformer +2,4 [+1,9; +2,8], PhoWhisper +4,4 [+3,7; +5,0]. Âm đầu trừ phần vần dài bằng nó: Zipformer +1,2 [+0,8; +1,5], PhoWhisper +2,1 [+1,5; +2,6] | mục 20 |
 | B: cao độ, nguồn giọng, đường bao phổ | Đạt. Khi cả hai tín hiệu mang cao độ sạch, khử nhiễu vẫn làm WER tăng: Zipformer +2,6 [+2,0; +3,2], PhoWhisper +3,2 [+2,3; +4,2], tức còn 86% và 97% mức tăng (DPDFNet2). GTCRN cũng vậy; với HarmoChrono và Whisper-large-v3 thì vai trò của cao độ chưa rõ (thăm dò) | mục 20 |
+| S: thiệt hại của chính mô hình khử nhiễu, và hai phần của mức khuếch đại (bản thiết kế viết sau, 3 phép kiểm tra) | Đạt cả ba. Cùng nguồn giọng sạch, đường bao phổ đã khử nhiễu làm WER tăng 2,0 [1,4; 2,6] (Zipformer) và 1,6 [0,8; 2,3] (PhoWhisper), chỉ khi có tiếng nhiều người nói. Phần mịn làm độ đúng thanh tăng 11,5 điểm, phần thô 3,2; riêng phần mịn cũng làm WER tăng 2,2 [1,6; 2,8] và 4,1 [3,2; 4,9] | mục 20 |
 | C: cao độ so với bản ghi sạch | Đạt. Số khung lệch không quá 50 cent (CREPE): DPDFNet2 +8,8 [+7,9; +9,9], GTCRN +2,1 [+1,7; +2,5] điểm | mục 20 |
 | D: nhiễu huấn luyện không trùng nhiễu kiểm tra | Đạt. Độ đúng thanh: DPDFNet2 +12,8 [+11,3; +14,3], GTCRN +5,0 [+4,1; +5,9] điểm, lớn hơn khi nhiễu trùng nhau | mục 20 |
 | E: cặp tối thiểu với PhoWhisper | E1: đạt, −1,5 [−1,8; −1,2] điểm. E2: đạt, +1,3 [+1,0; +1,6] điểm | mục 20 |
@@ -44,7 +47,7 @@ Khoảng tin cậy trong các dòng viết trước ngày 25/12 được tính t
 | H: mọi tín hiệu cùng mức âm lượng (thăm dò) | Các chênh lệch gần như không đổi: âm lượng không phải nguyên nhân | mục 20 |
 | Bộ kiểm tra bằng người nghe | Đã thiết kế và làm sẵn trang nghe; chưa có người nghe | `protocol_listening.md`, `listening/` |
 
-Thiết kế ghi trước: `protocol_500.md`, `protocol_tone_v2.md`, `protocol_mechanism.md` (M1 đến M3, bổ sung 1 đến 10 và các quy tắc đọc kết quả), `protocol_replication.md`, `protocol_intervention.md` (phần A đến H và V, 26 phép kiểm tra, hiệu chỉnh Holm).
+Thiết kế ghi trước: `protocol_500.md`, `protocol_tone_v2.md`, `protocol_mechanism.md` (M1 đến M3, bổ sung 1 đến 10 và các quy tắc đọc kết quả), `protocol_replication.md`, `protocol_intervention.md` (phần A đến H và V: 26 phép kiểm tra; phần S: 3 phép kiểm tra; hiệu chỉnh Holm riêng cho mỗi nhóm).
 
 ## Đang chạy
 Không còn việc nào đang chạy. Mọi thí nghiệm đã đăng ký đều xong và đã vào bài.
@@ -54,8 +57,9 @@ Không còn việc nào đang chạy. Mọi thí nghiệm đã đăng ký đều
 .venv/bin/python scripts/verify_results.py   # tính lại các con số chính từ file thô
 .venv/bin/python scripts/check_paper.py      # mọi con số trong lời văn của hai bản bài báo
 .venv/bin/python scripts/recompute_stats.py  # tính lại mọi file thống kê (khoảng 52.000 con số) rồi so với file đang lưu
+.venv/bin/python scripts/independent_check.py # tính lại các con số chính từ bản chép lời thô bằng mã viết riêng
 ```
-Cả ba phải in "ALL OK".
+Cả bốn phải in "ALL OK".
 
 ## File kết quả
 | File | Nội dung |

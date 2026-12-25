@@ -1,0 +1,27 @@
+{
+ "clips": 200,
+ "all": {
+  "share of bins where the gain is held at -50 dB": 0.14012589454584665,
+  "share of the energy of the enhanced signal in these bins": 0.004206661923042883,
+  "mean change of phase in degrees, weighted by energy": 3.203662973222655,
+  "share of the energy with a change of phase above 45 degrees": 0.006516445409326519,
+  "relative error of the magnitudes after overlap-add": 0.13272955034004352,
+  "level against DPDFNet2 in dB": 0.08831830322742462
+ },
+ "env": {
+  "share of bins where the gain is held at -50 dB": 0.2488178305652115,
+  "share of the energy of the enhanced signal in these bins": 0.008412905698625094,
+  "mean change of phase in degrees, weighted by energy": 3.003980497568888,
+  "share of the energy with a change of phase above 45 degrees": 0.008213319036540746,
+  "relative error of the magnitudes after overlap-add": 0.21202394091989024,
+  "level against DPDFNet2 in dB": 0.21626180410385132
+ },
+ "babble": {
+  "share of bins where the gain is held at -50 dB": 0.031433958526481794,
+  "share of the energy of the enhanced signal in these bins": 4.18147460675726e-07,
+  "mean change of phase in degrees, weighted by energy": 3.4033454488764217,
+  "share of the energy with a change of phase above 45 degrees": 0.00481957178211229,
+  "relative error of the magnitudes after overlap-add": 0.05343515976019678,
+  "level against DPDFNet2 in dB": -0.03962521627545357
+ }
+}

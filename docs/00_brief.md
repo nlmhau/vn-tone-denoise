@@ -26,15 +26,17 @@ Trên cùng một tín hiệu, khử nhiễu làm thanh **dễ phân loại hơn
 
 **Câu hỏi 2: điều gì làm mất từ**
 - **Cao độ bị hỏng chỉ giải thích một phần nhỏ** (với DPDFNet2 và GTCRN). Hệ nhận dạng cần cao độ: san phẳng nó làm WER tăng 21,0 điểm với Zipformer và 24,9 điểm với PhoWhisper. Nhưng khi tín hiệu có nhiễu và tín hiệu đã khử nhiễu mang cùng một đường cao độ sạch, mức tăng WER vẫn còn 86 đến 97% (DPDFNet2), chủ yếu ở nhiễu là tiếng nhiều người nói. Với HarmoChrono và với Whisper-large-v3 thì chưa rõ còn lại bao nhiêu phần.
-- **Phần lớn nằm ở đường bao phổ** (thứ phân biệt phụ âm và nguyên âm). Riêng đường bao phổ sạch lấp được 95% khoảng cách tới tiếng nói sạch, riêng nguồn giọng sạch chỉ 22 đến 26%.
+- **Khi có tiếng nhiều người nói, riêng đường bao phổ bị hỏng đã làm mất từ** (đường bao phổ là thứ phân biệt phụ âm và nguyên âm). Cho hai tín hiệu dùng chung nguồn giọng sạch, khử nhiễu vẫn làm WER tăng 4,5 và 5,4 điểm. Trong nhiễu môi trường thì không thấy tăng. Tính chung, phần này bằng 59% và 37% mức tăng WER, nên chưa thể nói đó là phần lớn.
+- So với tiếng nói sạch: riêng đường bao phổ sạch lấp được 95% khoảng cách, riêng nguồn giọng sạch chỉ 22 đến 26%. Khoảng cách này gồm cả phần do chính nhiễu gây ra.
+- **Thanh được lợi nhờ các họa âm được khôi phục.** Riêng phần này trong tác động của DPDFNet2 mang lại 97% mức tăng về thanh, nhưng đứng một mình nó cũng làm mất từ (WER tăng 2,2 và 4,1 điểm).
 - **Với cùng thời lượng, âm đầu thiệt hơn vần:** chỉ khử nhiễu âm đầu làm WER tăng 2,4 và 4,4 điểm (Zipformer và PhoWhisper), một đoạn vần dài bằng nó chỉ làm tăng 1,2 và 2,3 điểm. Tính cả vần thì vần vẫn nặng, vì vần dài hơn.
 - Bên trong các hệ nhận dạng, thanh đã đọc được từ tín hiệu có nhiễu với độ đúng 87 đến 88%; khử nhiễu không nâng thêm, còn âm đầu mất 3 đến 5 điểm.
 
 **Câu hỏi 3: nên dùng tín hiệu nào**
-- **Bản trộn 50%** (một nửa tín hiệu đã khử nhiễu, một nửa tín hiệu có nhiễu). Nó làm WER của cả hai hệ nhận dạng tiếng Việt giảm và vẫn giữ 7,1 điểm lợi về thanh.
+- **Khi nhiễu mạnh: bản trộn 50%** (một nửa tín hiệu đã khử nhiễu, một nửa tín hiệu có nhiễu). Nó làm WER của cả hai hệ nhận dạng tiếng Việt giảm và vẫn giữ 7,1 điểm lợi về thanh. Khi nhiễu yếu (15 đến 20 dB) thì bản trộn hầu như không làm WER thay đổi.
 - Bản trộn 75% là mức cao nhất mà WER trung bình không tăng; trên lời phỏng vấn, phép kiểm tra "không thua quá 1 điểm" đạt với cả ba hệ nhận dạng. Khi có tiếng nhiều người nói, Zipformer vẫn thiệt 0,8 điểm.
 - Trộn có ích nhờ **phần tiếng nói** được trả lại, không phải nhờ nhiễu che méo hay nhờ âm lượng.
-- **Huấn luyện không thay được việc trộn:** tinh chỉnh trên tiếng nói đã khử nhiễu, học tỷ lệ trộn, hay cho hệ nhận dạng đọc cả hai tín hiệu đều không hơn bản trộn 50% cố định.
+- **Huấn luyện không thay được việc trộn:** học tỷ lệ trộn hay cho hệ nhận dạng đọc cả hai tín hiệu đều không hơn bản trộn 50% cố định. Tinh chỉnh trên tiếng nói đã khử nhiễu thì có ích, nhưng hệ đã tinh chỉnh vẫn nhận dạng tốt nhất khi được cho nghe bản trộn (tốt hơn 2,1 điểm so với khi nghe tín hiệu có nhiễu).
 
 **Ngoài tập chính**
 - **Lời phỏng vấn ở cả 63 tỉnh thành (ViMD), trộn thêm nhiễu:** cả ba giả thuyết lặp lại được; thanh tăng và WER tăng ở cả ba vùng.
@@ -63,3 +65,4 @@ Chi tiết và khoảng tin cậy: `02_findings.md` (mục 20 cho các kết qu�
 2. Nhiễu lớn đều là trộn nhân tạo; các bản ghi có nhiễu tự nhiên đã thử đều không ồn lắm.
 3. Luận điểm "khử nhiễu hại ASR" không mới. Điểm mới là đo thanh và ASR trên cùng tín hiệu, các đối chứng, và các phép can thiệp.
 4. Phép can thiệp đầy đủ chỉ làm với DPDFNet2; GTCRN và HarmoChrono được kiểm tra ở mức thăm dò, và vai trò của cao độ còn chưa rõ với HarmoChrono, với Whisper-large-v3 và trong nhiễu môi trường. Cặp tối thiểu chỉ làm với PhoWhisper.
+5. Không phải mọi phép kiểm tra đều nằm trong bài: vì giới hạn 6 trang, vài phép (M3, M5, J2, J4, J6, J7) chỉ có trong kho mã. Bài nói rõ điều này và nói rằng trong đó có phép không đạt.

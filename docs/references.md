@@ -41,7 +41,7 @@ Trang của nhà xuất bản không mở được từ môi trường làm vi�
 | [Shams và cộng sự, BlackboxNLP 2024](https://aclanthology.org/2024.blackboxnlp-1.16) | Dò thành phần âm tiết bên trong Whisper; tiền lệ của phép thử M4. Đã đọc tóm tắt và thông tin xuất bản trong kho dữ liệu chính thức của ACL Anthology trên GitHub, chưa đọc toàn văn |
 
 ## Nhóm 3: chỉ kiểm tra thông tin xuất bản
-Đây là công cụ, dữ liệu hoặc công thức quen dùng, bài không dựa vào nhận định nào của chúng: ESC-50 (Piczak 2015), VIVOS (Luong và Vu 2016), Parselmouth (Jadoul và cộng sự 2018), STOI (Taal và cộng sự 2011), bootstrap cho ASR (Bisani và Ney 2004).
+Đây là công cụ, dữ liệu hoặc công thức quen dùng, bài không dựa vào nhận định nào của chúng: ESC-50 (Piczak 2015), VIVOS (Luong và Vu 2016), Parselmouth (Jadoul và cộng sự 2018), STOI (Taal và cộng sự 2011), PESQ (Rix và cộng sự 2001; thông tin xuất bản đối chiếu qua danh mục tham khảo của hai bài trên arXiv, chưa đọc bản gốc), bootstrap cho ASR (Bisani và Ney 2004). Ngày 25/12/2026, tên bài và tác giả của 22 tài liệu có bản arXiv đã được đối chiếu với trang arXiv: đều khớp.
 
 ## Đã xem nhưng không trích
 - [Hu và cộng sự, IFF-Net, ICASSP 2022](https://arxiv.org/abs/2110.05267): đọc cả hai đặc trưng, cùng ý với Fan và Yang. Từng trích, đã bỏ để bài vừa 6 trang.

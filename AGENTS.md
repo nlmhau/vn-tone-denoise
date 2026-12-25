@@ -4,7 +4,7 @@ Bạn tiếp quản một nghiên cứu đã có bài báo hoàn chỉnh. Luôn 
 
 ## Mục tiêu
 Viết một bài báo phân tích thực nghiệm cho hội nghị trong nước (FAIR, RIVF, KSE, NICS, ATC, VLSP), dùng dữ liệu tiếng Việt.
-Bài đã viết: *Tones Easier to Classify, Words Harder to Recognise: What Neural Speech Enhancement Does to Vietnamese Speech* (tiếng Anh, mẫu IEEE, tối đa 6 trang kể cả tài liệu tham khảo, ẩn danh) và bản tiếng Việt cùng nội dung. Sửa bản này thì sửa cả bản kia.
+Bài đã viết: *Tones Easier to Classify, Words Harder to Recognise: What Speech Enhancement Does to Vietnamese* (tiếng Anh, mẫu IEEE, tối đa 6 trang kể cả tài liệu tham khảo, ẩn danh) và bản tiếng Việt cùng nội dung. Sửa bản này thì sửa cả bản kia.
 
 ## Đọc theo thứ tự này trước khi làm gì
 0. `docs/00_brief.md`: chủ đề, hướng đi, mục tiêu và trạng thái trong một trang.
@@ -21,6 +21,7 @@ bash scripts/setup.sh core                         # môi trường + khôi ph�
 .venv/bin/python scripts/verify_results.py         # phải in "ALL OK"
 .venv/bin/python scripts/check_paper.py            # số trong bài khớp kết quả, cũng phải "ALL OK"
 .venv/bin/python scripts/recompute_stats.py        # tính lại mọi file thống kê trong một bản sao rồi so từng số (khoảng 2 phút), phải "ALL OK"
+.venv/bin/python scripts/independent_check.py      # tính lại các con số chính từ bản chép lời thô bằng mã viết riêng (khoảng 15 giây), phải "ALL OK"
 bash scripts/setup.sh audio                        # chỉ khi cần chạy lại thí nghiệm (tải ~5 GB)
 bash scripts/setup.sh phowhisper                   # mô hình có kiểm soát truy cập, người dùng phải tự chấp nhận điều khoản
 bash scripts/run_500.sh                            # chạy hoặc chạy tiếp thí nghiệm 500 câu
@@ -94,12 +95,14 @@ Mọi script trong `code/` nhận thư mục dữ liệu làm tham số đầu, 
 | `kaggle/iv_unpack.py`, `iv_counts.py`, `iv_pitch.py`, `iv_ana.py` | Giải nén kết quả tải về (coi là dữ liệu không tin cậy, chạy với `python -I`), đếm lỗi theo câu, thống kê cao độ, rồi áp dụng các quy tắc đọc kết quả đã chốt cho 26 phép kiểm tra (Holm) và 3 phép kiểm tra của phần S (Holm riêng) |
 | `review_extra.py` | Thăm dò, trả lời phản biện: từ bị mất rơi vào âm tiết nào, tương tác giữa loại nhiễu và thành phần âm tiết, độ đúng thanh trên ViMD, tỷ lệ phục hồi R của sáu điều kiện mà phản biện đề nghị |
 | `align_check.py` | Tín hiệu đã khử nhiễu có lệch thời gian so với tín hiệu vào không, và nhỏ đi bao nhiêu dB (cần âm thanh đã trộn; khoảng 90 giây) |
+| `gain_check.py` | Phần S: mức khuếch đại của DPDFNet2 áp lại lên tín hiệu có nhiễu khác đầu ra thật của mô hình ở đâu (pha, mức sàn −50 dB); cần âm thanh đã trộn; khoảng 10 giây |
 | `listening/` | Bộ kiểm tra bằng người nghe, **chưa chạy** (`docs/protocol_listening.md`): `make_kit.py` tạo trang nghe từ âm thanh đã trộn, `page.html` là khung trang, `items.csv` là danh sách âm tiết, `analyse.py` chấm theo các quy tắc đã chốt. Trang có âm thanh và file đáp án `key.json` không đưa vào kho mã |
 | `resample.py`, `unit_compare.py` | Trọng số bootstrap theo người nói, dùng chung cho mọi script thống kê (`VT_UNIT=sentence`: theo câu như trước); so hai cách |
 | `paper_asr.py`, `paper_tone.py` | Thống kê dùng trong bài: WER và lỗi theo phần âm tiết; độ đúng thanh, tỷ lệ nhận ra từng thanh |
 | `paper_speaker.py`, `paper_example.py` | Bootstrap theo 19 người nói VIVOS; dữ liệu của hình minh họa một từ |
-| `paper_figs.py`, `paper_tables.py` | Hình và bảng của bài, sinh từ `results/` (`en` hoặc `vi`; thêm chữ `extra` để có cả các hình, bảng không còn in trong bài) |
+| `paper_figs.py`, `paper_tables.py` | Hình và bảng của bài, sinh từ `results/` (`en` hoặc `vi`; thêm chữ `extra` để có cả các hình, bảng không còn in trong bài, ví dụ bộ dò theo độ sâu) |
 | `scripts/recompute_stats.py` | Tính lại mọi file thống kê từ kết quả thô có trong kho mã, trong một thư mục tạm, rồi so từng con số với file đang lưu |
+| `scripts/independent_check.py` | Đếm lại lỗi từ, độ đúng thanh và khoảng tin cậy của các kết quả chính bằng mã viết riêng (chỉ dùng thư viện chuẩn, không dùng `ana.py` hay `resample.py`), để một lỗi trong mã phân tích không thể tự xác nhận chính nó |
 | `scripts/check_paper.py`, `scripts/paper_statements.py`, `scripts/paper_statements_iv.py`, `scripts/paper_setup.txt` | So mọi con số trong lời văn hai bản với `results/`; con số thiết lập ghi nguồn trong `paper_setup.txt`; phải in "ALL OK" |
 
 Mã viết theo kiểu script nghiên cứu: một số file nạp lại phần đầu của file khác bằng `exec`. Có thể dọn thành module, nhưng `verify_results.py` phải vẫn ra "ALL OK" sau khi dọn.

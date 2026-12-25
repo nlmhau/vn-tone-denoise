@@ -1,6 +1,6 @@
 # Đề cương bài báo
 
-Cập nhật 25/12/2026. Loại bài: **phân tích thực nghiệm**. Đề cương dưới đây viết cho bản đầu; bản v6 đổi tên và cấu trúc theo bản phản biện ngày 25/12 (`06_review_response.md`): thêm mục "điều gì làm mất từ" (đổi riêng từng tính chất của tín hiệu), các phép đối chứng cho mức tăng về thanh, và mục "nên dùng tín hiệu nào".
+Cập nhật 25/12/2026. Loại bài: **phân tích thực nghiệm**. Đề cương dưới đây viết cho bản đầu; bản v6 đổi tên và cấu trúc theo bản phản biện ngày 25/12 (`06_review_response.md`): thêm mục "điều gì làm mất từ" (đổi riêng từng tính chất của tín hiệu), các phép đối chứng cho mức tăng về thanh, và mục "nên dùng tín hiệu nào". Trưa ngày 25/12, sau một lượt đọc độc lập, bài bỏ hình bộ dò theo độ sâu của bộ mã hóa để còn chỗ cho phần S (đường bao phổ tách riêng khỏi nguồn giọng).
 
 ## Nơi gửi và định dạng
 | Hội nghị | Hạn (tham khảo, phải kiểm tra lại trên trang chính thức) | Định dạng |
@@ -15,8 +15,10 @@ Nguồn: trang theo dõi hạn nộp của bên thứ ba và kết quả tìm ki
 **Quyết định:** bản chính tiếng Anh, mẫu IEEE hai cột, tối đa 6 trang gồm tài liệu tham khảo, ẩn danh (hợp với đa số nơi gửi, gần nhất là MAPR). Kèm bản tiếng Việt đầy đủ để tác giả đọc và dùng cho nơi nhận tiếng Việt. Tên tác giả, đơn vị, lời cảm ơn: người dùng tự điền.
 
 ## Tên
-*Tones Easier to Classify, Words Harder to Recognise: What Neural Speech Enhancement Does to Vietnamese Speech*
-Thanh dễ phân loại hơn, từ khó nhận dạng hơn: tác động của khử nhiễu bằng mạng nơ-ron lên tiếng nói tiếng Việt
+*Tones Easier to Classify, Words Harder to Recognise: What Speech Enhancement Does to Vietnamese*
+Thanh dễ phân loại hơn, từ khó nhận dạng hơn: tác động của khử nhiễu lên tiếng nói tiếng Việt
+
+Rút gọn trưa ngày 25/12/2026 để tên còn hai dòng thay vì ba; tóm tắt vẫn nói rõ đây là khử nhiễu bằng mạng nơ-ron.
 
 Tên cũ (đến bản v5): *Clearer Tones, Worse Transcripts: What Neural Speech Enhancement Does to Vietnamese Speech*. Đổi vì "rõ hơn" dễ bị hiểu là rõ hơn với người nghe, điều chưa được đo.
 
