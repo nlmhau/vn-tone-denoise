@@ -53,7 +53,7 @@ def fill():
                 if not ready:
                     if hhmm()<S['hold_until'] and any(S['done'].get(d) is None for d in deps(j)): break          # keep the slot for the job that comes first, for a limited time
                     continue
-                if acc=='1' and n.startswith(('long','ftm')):
+                if acc=='1' and j['gpu'] and n!='repg':
                     q=quota(); need=j['h']+sum(max(0.,JOB[m]['h']-(NOW()-(t or NOW()))/3600) for m,t in S['run'][acc].items() if JOB[m]['gpu'])+(JOB['repg']['h'] if 'repg' in S['queue'] else 0)
                     if q is None or q+need>29.3: say('account 1: not enough GPU hours left for',n,'| used',q and round(q,1),'needed',round(need,1)); continue
                 pick=n; break

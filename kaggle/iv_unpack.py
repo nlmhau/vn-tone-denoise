@@ -1,6 +1,6 @@
-# unpacks the results of the notebooks of docs/protocol_intervention.md into results/intervention/. usage: python -I iv_unpack.py <work dir> <repo root> [job ...]     jobs: ivregion ivsource unseen sweep vico asr vimd75
+# unpacks the results of the notebooks of docs/protocol_intervention.md into results/intervention/. usage: python -I iv_unpack.py <work dir> <repo root> [job ...]     jobs: ivregion ivsource unseen sweep vico asr vimd75 level
 # Downloaded archives are data only: JSON and arrays are read, nothing in them is run. ViCocktail transcripts go to <work dir>/iv/vico_raw, not into the repository.
-import sys,os,io,json,gzip,zipfile,re,subprocess,numpy as np,pandas as pd; W,R=sys.argv[1:3]; JOBS=sys.argv[3:] or ['ivregion','ivsource','unseen','sweep','vico','asr','vimd75']; I=R+'/results/intervention/'; V=W+'/iv/vico_raw/'; [os.makedirs(d,exist_ok=True) for d in(I+'raw',V)]
+import sys,os,io,json,gzip,zipfile,re,subprocess,numpy as np,pandas as pd; W,R=sys.argv[1:3]; JOBS=sys.argv[3:] or ['ivregion','ivsource','unseen','sweep','vico','asr','vimd75','level']; I=R+'/results/intervention/'; V=W+'/iv/vico_raw/'; [os.makedirs(d,exist_ok=True) for d in(I+'raw',V)]
 G=lambda:json.load(open(W+'/kg/score/meta.json'))
 def lines(z,pat): return [l for n in sorted(z.namelist()) if re.fullmatch(pat,n) for l in z.read(n).decode('utf-8').splitlines() if l.strip()]
 def put(f,L):                                                      # one sorted, reproducible file per recogniser
@@ -31,4 +31,5 @@ for j in JOBS:
         g=pd.DataFrame(row,columns=['i','w','kind','cand','form']); g['r']=np.arange(len(g)); c=g.groupby(['i','w','kind','cand']).r.agg(list); X=np.stack([np.logaddexp.reduce(S[q],0) for q in c]); ix=c.index.to_frame(index=False); it=[];ref=[];riv=[]
         for k,q in ix.groupby(['i','w','kind']).groups.items(): q=np.asarray(q); o=ix.cand.values[q]==-1; assert o.sum()==1 and (~o).any(); it.append((*k,int((~o).sum()))); ref.append(X[q[o][0]]); riv.append(X[q[~o]].max(0))
         np.savez_compressed(I+'pairs_items.npz',items=np.array(it,'int16'),ref=np.array(ref,'float32'),rival=np.array(riv,'float32'),signals=sg); print('minimal pairs',len(it),'items',len(sg),'signals')
+    elif j=='level': [put(f'{I}raw/level_{a}.jsonl.gz',lines(z,rf'level_{a}_.*\.jsonl')) for a in('zip','pho')]
     else: [put(f'{I}raw/vimd75_{a}.jsonl.gz',lines(z,rf'vimd75_{a}_.*\.jsonl')) for a in('zip','pho','large')]

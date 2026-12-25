@@ -1,4 +1,4 @@
-# Statistics of docs/protocol_intervention.md, parts A to G and V, and H1 to H3 of protocol_500.md with the same bootstrap.
+# Statistics of docs/protocol_intervention.md, parts A to H and V, and H1 to H3 of protocol_500.md with the same bootstrap.
 # usage: iv_ana.py <repo root> [--incomplete]     reads results/intervention/ (counts_*.csv.gz from iv_counts.py, pitch_counts.csv.gz from iv_pitch.py, tone_source.npz, unseen_pred.npz, pairs_items.npz, sweep_tone_syllables.csv.gz, vico_*.csv.gz) and the stored main results
 # writes iv_stats.json, iv_stats.txt there. Interval: 95% percentile bootstrap, 5,000 resamples, seed 0; unit: VIVOS speaker (19) or FLEURS sentence (150), drawn within each corpus. p: 20,000 resamples, two-sided. Holm over all registered tests.
 import sys,os,json,numpy as np,pandas as pd; R=sys.argv[1]; INC='--incomplete' in sys.argv; I=R+'/results/intervention/'; have=lambda f:os.path.exists(I+f) or (not INC and sys.exit('missing: '+f))
@@ -137,6 +137,15 @@ if have('counts_vico.csv.gz') and have('vico_clips.csv.gz'):
     if os.path.exists(I+'vico_tone.csv.gz'):
         m=pd.read_csv(I+'vico_tone.csv.gz',dtype=dict(key=str))
         for sc,y in(('all',m),('lowest third',m[m.key.isin(low)])): T=Table(y,'C','n',units=un,strata=st); v=T.val(); J.update({f'V|tone C|{sc}|{k}':float(w) for k,w in v.items()}); say('   tone accuracy C',sc,{k:round(float(w),1) for k,w in v.items()}); [put(f'V|tone C|{sc}|{p} - unprocessed',T,g_(p,'noisy')) for p in('gtcrn','dpdfnet2','mix50')]
+# ================= H
+if have('counts_level.csv.gz'):
+    say('\n=== H. The same comparisons with every signal at the same level (RMS -26 dB)'); d=counts('level'); o=pd.read_csv(R+'/results/paper/asr_clips.csv.gz'); o['key']=o.i.astype(str); S5=json.load(open(R+'/results/mechanism/split_stats.json'))
+    for a,nm in(('zip','zipformer'),('pho','PhoWhisper fp16')):
+        T=t500(d[d.asr==a]); say(' ',NICE[a]); wers(T,f'H|{a}'); To=t500(o[(o.asr==nm)&(o.noise!='none')&o.proc.isin(['noisy','gtcrn','dpdfnet2','mix50','mix75'])].rename(columns=dict(proc='arm'))[['key','arm','n','err']])
+        for p,q in(('gtcrn','noisy'),('dpdfnet2','noisy'),('mix50','noisy'),('mix75','noisy'),('mix75','dpdfnet2'),('spk25','dpdfnet2'),('noi25','dpdfnet2')):
+            if p in To.arms: r=To.stat(g_(p,q)); J[f'H|{a}|original level|{p} - {q}']=r; nt='original level '+f2(r)
+            else: r=S5[nm][f'{p} - {q}']; nt=f"original level {r['diff']:+.2f} [{r['ci'][0]:+.2f}, {r['ci'][1]:+.2f}] (over sentences)"
+            r=put(f'H|{a}|equal level|{p} - {q}',T,g_(p,q),note=nt)
 def holm(keys):
     o=sorted(keys,key=lambda k:J[k]['p']); m=len(o); a=0.
     for n,k in enumerate(o): a=max(a,min(1.,(m-n)*J[k]['p'])); J[k]['p_holm']=a; J[k]['met']=bool(J[k]['side'] and a<.05)
