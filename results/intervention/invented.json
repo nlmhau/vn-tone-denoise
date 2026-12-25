@@ -101,6 +101,7 @@
  "ViCocktail, Whisper-large-v3, DPDFNet2 against unprocessed": {
   "clips that lose at least half of their words": 53,
   "words lost in these clips, net": 1613,
+  "words lost in the clips in which the speech is replaced, net": 1586,
   "words lost in all clips, net": 1610
  }
 }
