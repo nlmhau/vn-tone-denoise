@@ -78,6 +78,13 @@ if have('counts_source.csv.gz') and have('tone_source.npz'):
         if a in MAIN:
             put(f'B|{a}|GTCRN, enhanced - noisy, own pitch',T,g_('pGG','pNN')); put(f'B|{a}|GTCRN, enhanced - noisy, both with the clean pitch',T,g_('pGC','pNC')); put(f'B|{a}|GTCRN, flat - own pitch',T,g_('pGF','pGG')); put(f'B|{a}|GTCRN, clean source - clean envelope',T,g_('wCG','wGC'))
             for nz,y in x[x.noise!='none'].groupby('noise'): Ty=t500(y); put(f'B|{a}|{nz}|enhanced - noisy, both with the clean pitch',Ty,g_('pEC','pNC')); put(f'B|{a}|{nz}|enhanced - noisy, own pitch',Ty,g_('pEE','pNN'))
+# ================= A and B again with HarmoChrono (exploratory addition of 05:00 UTC)
+if have('counts_hc.csv.gz'):
+    d=counts('hc'); say('\n=== A and B with HarmoChrono as the enhanced signal (exploratory)')
+    for a in MAIN:
+        T=t500(d[d.asr==a]); say(' ',NICE[a]); wers(T,f'X|{a}'); put(f'X|{a}|enhanced - noisy',T,g_('E','N')); put(f'X|{a}|enhanced onsets - noisy',T,g_('rEO','N')); put(f'X|{a}|enhanced M - noisy',T,g_('rEM','N')); put(f'X|{a}|enhanced onsets - enhanced M',T,g_('rEO','rEM'))
+        put(f'X|{a}|enhanced - noisy, own pitch',T,g_('pEE','pNN')); put(f'X|{a}|enhanced - noisy, both with the clean pitch',T,g_('pEC','pNC')); put(f'X|{a}|rise that remains with the clean pitch in %',T,lambda v:100*(v['pEC']-v['pNC'])/(v['pEE']-v['pNN']),1); put(f'X|{a}|clean source - clean envelope',T,g_('wCE','wEC'))
+        put(f'X|{a}|clean source alone in %',T,lambda v:100*(v['wEE']-v['wCE'])/(v['wEE']-v['wCC']),1); put(f'X|{a}|clean envelope alone in %',T,lambda v:100*(v['wEE']-v['wEC'])/(v['wEE']-v['wCC']),1)
 # ================= C
 if have('pitch_counts.csv.gz'):
     say('\n=== C. Pitch of the enhanced signal against the clean recording'); d=pd.read_csv(I+'pitch_counts.csv.gz',dtype=dict(key=str)); d['arm']=d.proc; PR=[p for p in('noisy','gtcrn','dpdfnet2','hc','mix50') if p in set(d.proc)]

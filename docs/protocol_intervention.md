@@ -39,7 +39,7 @@ Check of the manipulation, before reading B2 and B3: the frozen classifier that 
 - **B1** (registered, sensitivity): `pEF` minus `pEE`, WER > 0, each recogniser. If a flat pitch did not matter to a recogniser, nothing could be learned from restoring the pitch.
 - **B2** (registered): `pEC` minus `pNC`, WER > 0, each recogniser: enhancement still costs words when the noisy and the enhanced signal carry the same clean pitch contour. Estimate: the share of the rise that remains, (`pEC` - `pNC`) / (`pEE` - `pNN`).
 - **B3** (registered): `wCE` minus `wEC`, WER > 0, each recogniser: the clean envelope brings back more words than the clean source.
-- Estimates: share of the gap between enhanced and clean speech recovered by the clean pitch, the clean source and the clean envelope (Shapley values for the last two), and by clean onsets with and without the clean pitch.
+- Estimates: share of the gap between enhanced and clean speech recovered by the clean pitch, the clean source and the clean envelope (Shapley values for the last two), and by clean onsets with and without the clean pitch. Note of 05:05 UTC, before any output of part B was looked at: the paper gives the share that the clean source or the clean envelope closes when it alone is replaced, because this follows from the WERs in the text and is the same measure as for pitch, onsets and rhymes; the Shapley values stay in `iv_stats.txt`.
 
 Expected from the pilots (0 dB): `pEE` 35.8, `pEC` 34.2, `pEF` 59.9 (32 sentences); `pNN` 21.7, `pNC` 20.1, `pNF` 45.7 (40 other sentences); `wEE` 36.0, `wCE` 29.9, `wEC` 8.4, `wCC` 6.5. So all three are expected to be met, with a few percent of the gap recovered by the pitch, about a fifth by the source and nearly all by the envelope.
 

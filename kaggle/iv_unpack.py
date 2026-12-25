@@ -1,6 +1,6 @@
-# unpacks the results of the notebooks of docs/protocol_intervention.md into results/intervention/. usage: python -I iv_unpack.py <work dir> <repo root> [job ...]     jobs: ivregion ivsource unseen sweep vico asr vimd75 level
+# unpacks the results of the notebooks of docs/protocol_intervention.md into results/intervention/. usage: python -I iv_unpack.py <work dir> <repo root> [job ...]     jobs: ivregion ivsource ivhc unseen sweep vico asr vimd75 level
 # Downloaded archives are data only: JSON and arrays are read, nothing in them is run. ViCocktail transcripts go to <work dir>/iv/vico_raw, not into the repository.
-import sys,os,io,json,gzip,zipfile,re,subprocess,numpy as np,pandas as pd; W,R=sys.argv[1:3]; JOBS=sys.argv[3:] or ['ivregion','ivsource','unseen','sweep','vico','asr','vimd75','level']; I=R+'/results/intervention/'; V=W+'/iv/vico_raw/'; [os.makedirs(d,exist_ok=True) for d in(I+'raw',V)]
+import sys,os,io,json,gzip,zipfile,re,subprocess,numpy as np,pandas as pd; W,R=sys.argv[1:3]; JOBS=sys.argv[3:] or ['ivregion','ivsource','ivhc','unseen','sweep','vico','asr','vimd75','level']; I=R+'/results/intervention/'; V=W+'/iv/vico_raw/'; [os.makedirs(d,exist_ok=True) for d in(I+'raw',V)]
 G=lambda:json.load(open(W+'/kg/score/meta.json'))
 def lines(z,pat): return [l for n in sorted(z.namelist()) if re.fullmatch(pat,n) for l in z.read(n).decode('utf-8').splitlines() if l.strip()]
 def put(f,L):                                                      # one sorted, reproducible file per recogniser
@@ -10,11 +10,11 @@ def put(f,L):                                                      # one sorted,
     print(os.path.basename(f),len(D),'clips'); return D
 arr=lambda z,n:np.load(io.BytesIO(z.read(n)),allow_pickle=False)
 for j in JOBS:
-    f={'ivregion':'interv_region.zip','ivsource':'interv_source.zip','unseen':'unseen_results.zip'}.get(j,j+'_small.zip'); p=f'{W}/kg/out_{j}/{f}'
+    f={'ivregion':'interv_region.zip','ivsource':'interv_source.zip','ivhc':'interv_hc.zip','unseen':'unseen_results.zip'}.get(j,j+'_small.zip'); p=f'{W}/kg/out_{j}/{f}'
     if not os.path.exists(p): print(j,'not here yet'); continue
     z=zipfile.ZipFile(p); print('==',j,len(z.namelist()),'files')
-    if j in('ivregion','ivsource'):
-        for a in('zip','pho','large'): put(f'{I}raw/{j[2:]}_{a}.jsonl.gz',lines(z,a+r'_\d+\.jsonl'))
+    if j in('ivregion','ivsource','ivhc'):
+        for a in('zip','pho') if j=='ivhc' else ('zip','pho','large'): put(f'{I}raw/{j[2:]}_{a}.jsonl.gz',lines(z,a+r'_\d+\.jsonl'))
         if j=='ivsource': a=arr(z,'tone_source.npz'); np.savez_compressed(I+'tone_source.npz',**{k:a[k] for k in a.files})
     elif j=='unseen':
         a=arr(z,'unseen_pred.npz'); np.savez_compressed(I+'unseen_pred.npz',row=a['row'],conds=a['conds'],names=a['names'],pred=a['pred'].astype('int16')); [open(I+n,'w',encoding='utf-8').write(json.dumps(json.loads(z.read(n)),ensure_ascii=False)) for n in('unseen_devlog.json',)]; json.dump(json.loads(z.read('classes.json')),open(I+'unseen_classes.json','w',encoding='utf-8'),ensure_ascii=False)
