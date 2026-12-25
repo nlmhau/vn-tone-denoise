@@ -167,6 +167,13 @@
     "noise": 12.5,
     "babble": 16.9
    }
+  },
+  "tone accuracy C": {
+   "clean": 92.9,
+   "N": 71.2,
+   "E": 84.9,
+   "F": 86.0,
+   "LV": 74.7
   }
  },
  "p2gtcrn": {
@@ -221,6 +228,13 @@
     "noise": 13.6,
     "babble": 17.7
    }
+  },
+  "tone accuracy C": {
+   "clean": 92.9,
+   "N": 71.2,
+   "E": 77.0,
+   "F": 75.9,
+   "LV": 73.3
   }
  },
  "p3dpdfnet2": {
@@ -275,6 +289,12 @@
     "noise": 20.3,
     "babble": 30.6
    }
+  },
+  "tone accuracy C": {
+   "clean": 89.4,
+   "N": 69.7,
+   "E": 78.9,
+   "F": 76.5
   }
  },
  "p4dpdfnet2": {
@@ -358,6 +378,176 @@
     "env": 37.6,
     "noise": 45.7,
     "babble": 53.8
+   }
+  }
+ },
+ "p5dpdfnet2": {
+  "what": "pitch and voicing of the clean recording in both signals; aperiodicity (first letter) and envelope (second letter) exchanged between noisy (N), enhanced (E) and clean (C); 0 dB",
+  "sentences": 40,
+  "wer": {
+   "C": {
+    "clean": 6.4
+   },
+   "c:CC": {
+    "clean": 7.0
+   },
+   "N": {
+    "env": 11.6,
+    "noise": 23.2,
+    "babble": 34.9
+   },
+   "E": {
+    "env": 13.9,
+    "noise": 29.1,
+    "babble": 44.4
+   },
+   "pN": {
+    "env": 13.8,
+    "noise": 23.8,
+    "babble": 33.9
+   },
+   "pE": {
+    "env": 14.3,
+    "noise": 28.2,
+    "babble": 42.0
+   },
+   "c:NN": {
+    "env": 15.5,
+    "noise": 22.8,
+    "babble": 30.0
+   },
+   "c:NE": {
+    "env": 13.2,
+    "noise": 27.6,
+    "babble": 41.9
+   },
+   "c:NC": {
+    "env": 7.0,
+    "noise": 7.0,
+    "babble": 7.0
+   },
+   "c:EN": {
+    "env": 15.6,
+    "noise": 22.6,
+    "babble": 29.6
+   },
+   "c:EE": {
+    "env": 13.2,
+    "noise": 27.4,
+    "babble": 41.6
+   },
+   "c:EC": {
+    "env": 7.0,
+    "noise": 7.0,
+    "babble": 6.9
+   },
+   "c:CN": {
+    "env": 15.5,
+    "noise": 22.8,
+    "babble": 30.0
+   },
+   "c:CE": {
+    "env": 13.4,
+    "noise": 27.2,
+    "babble": 41.1
+   }
+  }
+ },
+ "p6dpdfnet2": {
+  "what": "the 198 sentences of p3: broad part (level and envelope) of the gain alone (B), both parts with the phase of the noisy signal (BF); 0 dB",
+  "sentences": 198,
+  "wer": {
+   "B": {
+    "env": 12.4,
+    "noise": 22.1,
+    "babble": 31.9
+   },
+   "BF": {
+    "env": 10.5,
+    "noise": 21.9,
+    "babble": 33.3
+   }
+  }
+ },
+ "p7dpdfnet2": {
+  "what": "the 40 sentences of p5: gain split into broad (B) and fine (F) part (g:), and the voice source of the clean recording with the spectral envelope of each signal (x:C); E DPDFNet2, G GTCRN; 0 dB",
+  "sentences": 40,
+  "wer": {
+   "C": {
+    "clean": 6.4
+   },
+   "c:CC": {
+    "clean": 7.0
+   },
+   "N": {
+    "env": 11.6,
+    "noise": 23.2,
+    "babble": 34.9
+   },
+   "x:CN": {
+    "env": 15.5,
+    "noise": 22.8,
+    "babble": 30.0
+   },
+   "E": {
+    "env": 13.9,
+    "noise": 29.1,
+    "babble": 44.4
+   },
+   "g:EB": {
+    "env": 15.1,
+    "noise": 29.3,
+    "babble": 43.6
+   },
+   "g:EF": {
+    "env": 15.2,
+    "noise": 27.7,
+    "babble": 40.3
+   },
+   "x:CE": {
+    "env": 13.4,
+    "noise": 27.2,
+    "babble": 41.1
+   },
+   "x:CEB": {
+    "env": 14.5,
+    "noise": 29.0,
+    "babble": 43.4
+   },
+   "x:CEF": {
+    "env": 17.9,
+    "noise": 25.5,
+    "babble": 33.0
+   },
+   "G": {
+    "env": 17.0,
+    "noise": 30.7,
+    "babble": 44.4
+   },
+   "g:GB": {
+    "env": 18.0,
+    "noise": 30.9,
+    "babble": 43.9
+   },
+   "g:GF": {
+    "env": 13.0,
+    "noise": 24.1,
+    "babble": 35.2
+   },
+   "x:CG": {
+    "env": 18.1,
+    "noise": 30.6,
+    "babble": 43.0
+   },
+   "x:CGB": {
+    "env": 18.7,
+    "noise": 29.4,
+    "babble": 40.0
+   },
+   "x:CGF": {
+    "env": 14.6,
+    "noise": 22.3,
+    "babble": 29.9
    }
   }
  }

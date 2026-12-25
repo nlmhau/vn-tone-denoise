@@ -5,13 +5,13 @@ Cập nhật 25/12/2026. Loại bài: **phân tích thực nghiệm**. Đề cư
 ## Nơi gửi và định dạng
 | Hội nghị | Hạn (tham khảo, phải kiểm tra lại trên trang chính thức) | Định dạng |
 |---|---|---|
-| FJCAI 2027 | 15/12/2026, **đã qua** | IEEE, tiếng Việt hoặc tiếng Anh |
-| **MAPR 2027** | khoảng 10–15/5/2027 | IEEE, tối đa 6 trang gồm tài liệu tham khảo, ẩn danh, tiếng Anh |
+| FJCAI 2027, VKU, Đà Nẵng, 8 và 9/4/2027 ([trang chính thức](https://fjcai.org.vn/)) | 15/12/2026 (đã gia hạn một lần), **đã qua**; chỉ còn cách hỏi ban tổ chức | IEEE, 6 đến 8 trang, bài phải viết bằng tiếng Anh: bản tiếng Anh dùng được ngay |
+| **MAPR 2027** ([trang chính thức](https://mapr.uit.edu.vn/)) | chưa công bố; năm 2026 là 15/5, hội nghị 13 và 14/8 | IEEE, tối đa 6 trang gồm tài liệu tham khảo, ẩn danh, tiếng Anh |
 | VNICT 2027 | khoảng 15/8/2027 | |
-| FAIR 2027 | khoảng 31/8/2027 | tiếng Việt hoặc tiếng Anh |
+| FAIR 2027 | chưa công bố; năm 2026 là 15/8 ([EasyChair](https://easychair.org/cfp/FAIR2026)), hội nghị 8 và 9/10 | tiếng Việt hoặc tiếng Anh |
 | RIVF, SoICT, REV-ECIT 2027 | khoảng 15/9, 20/9, 15/10/2027 | IEEE hoặc Springer, tiếng Anh |
 
-Nguồn: trang theo dõi hạn nộp của bên thứ ba và kết quả tìm kiếm; hạn năm 2027 phần lớn suy ra từ năm trước. Chưa mở trang chính thức của từng hội nghị.
+Nguồn: trang theo dõi hạn nộp của bên thứ ba và kết quả tìm kiếm; hạn năm 2027 phần lớn suy ra từ năm trước. Xem lại ngày 25/12/2026 qua trích đoạn của công cụ tìm kiếm; chưa mở được trang chính thức của từng hội nghị. Cẩn thận với các hội nghị "quốc tế" chỉ có trên trang danh sách sự kiện, nhận bài sát ngày và không rõ đơn vị tổ chức.
 **Quyết định:** bản chính tiếng Anh, mẫu IEEE hai cột, tối đa 6 trang gồm tài liệu tham khảo, ẩn danh (hợp với đa số nơi gửi, gần nhất là MAPR). Kèm bản tiếng Việt đầy đủ để tác giả đọc và dùng cho nơi nhận tiếng Việt. Tên tác giả, đơn vị, lời cảm ơn: người dùng tự điền.
 
 ## Tên

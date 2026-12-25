@@ -1,4 +1,4 @@
-# build the single-file Kaggle scripts of parts A and B in docs/protocol_intervention.md. usage: kbuild_interv.py <work dir> <repo root> region|source|hc   (needs kg/score/meta.json; onset and rhyme boundaries: results/intervention/regions_500.json)
+# build the single-file Kaggle scripts of parts A, B and S in docs/protocol_intervention.md. usage: kbuild_interv.py <work dir> <repo root> region|source|hc|cross   (needs kg/score/meta.json; onset and rhyme boundaries: results/intervention/regions_500.json)
 import sys,os,hashlib,zlib,base64; W,R,S=sys.argv[1:4]; C=R+'/code/'; h16=lambda f:hashlib.sha256(open(f,'rb').read()).hexdigest()[:16]; Z=W+'/models/sherpa-onnx-zipformer-vi-int8-2025-04-20/'; rd=lambda p:open(p,encoding='utf-8').read()
 SHA={**{f'model_{v}_cw0_w128.pt':h16(f'{R}/models/tone_v2/model_{v}_cw0_w128.pt') for v in 'ABC'},**{n:h16(Z+n) for n in('encoder-epoch-12-avg-8.int8.onnx','decoder-epoch-12-avg-8.onnx','joiner-epoch-12-avg-8.int8.onnx','tokens.txt')}}
 os.makedirs(f'{W}/kg/iv{S}',exist_ok=True); f=f'{W}/kg/iv{S}/iv{S}.py'

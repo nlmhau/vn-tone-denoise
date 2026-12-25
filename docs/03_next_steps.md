@@ -7,7 +7,7 @@ Cập nhật 25/12/2026, sau khi sửa bài theo bản phản biện (`06_review
 - **Khai báo dùng AI.** Phần lớn mã, phân tích và câu chữ được viết với trợ giúp của AI. IEEE yêu cầu ghi điều này trong lời cảm ơn; xem quy định của hội nghị rồi tự viết câu khai báo.
 - Đọc bản gốc các tài liệu được trích mà mới xem qua tóm tắt hoặc trang mã nguồn: Brunelle 2009, Kirby 2011, Shams và cộng sự 2024, McAuliffe và cộng sự 2026 (MFA), Morise và cộng sự 2016 (WORLD) (`references.md`).
 - **Dấu thời gian kiểm chứng được cho các bản thiết kế:** đưa kho mã lên GitHub. Bài hiện viết rõ rằng các bản thiết kế chỉ nằm trong kho riêng.
-- Mở trang chính thức của hội nghị để xác nhận hạn nộp, số trang, mẫu bài. Các trang này chưa mở được từ môi trường làm việc.
+- Mở trang chính thức của hội nghị để xác nhận hạn nộp, số trang, mẫu bài. Các trang này chưa mở được từ môi trường làm việc. Danh sách hội nghị và hạn nộp: `05_paper_outline.md`. Gần nhất và hợp nhất là MAPR 2027 (dự kiến giữa tháng 5/2027).
 - Đọc lại toàn bài và chịu trách nhiệm về nội dung.
 
 ## 2. Làm bài mạnh hơn (nếu còn thời gian trước hạn)

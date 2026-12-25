@@ -53,3 +53,20 @@ def world_env(x,f0):
     """spectral envelope of x (CheapTrick), analysed with a given pitch track"""
     import pyworld as pw
     return pw.cheaptrick(x.astype('float64'),np.ascontiguousarray(f0),np.arange(len(f0))*.005,SR,f0_floor=60.,fft_size=1024)
+def world_ap(x,f0):
+    """band aperiodicity of x (D4C), analysed with a given pitch track; threshold 0: D4C does not overrule the voicing of that track"""
+    import pyworld as pw
+    return pw.d4c(x.astype('float64'),np.ascontiguousarray(f0),np.arange(len(f0))*.005,SR,threshold=0.,fft_size=1024)
+# ---- what an enhancer does to the magnitude spectrum, split into a broad part (level of the frame and smooth shape over frequency) and a fine part (harmonics and other narrow detail); the phase stays that of the noisy signal
+NF,HOP=1024,128; WIN=np.sqrt(np.hanning(NF+1)[:-1]).astype('float32')
+def stft(x):
+    p=np.r_[np.zeros(NF),x,np.zeros(NF+HOP)]; k=(len(p)-NF)//HOP+1; return np.fft.rfft(p[np.arange(k)[:,None]*HOP+np.arange(NF)[None]]*WIN,axis=1)
+def istft(S,n):
+    f=np.fft.irfft(S,NF,axis=1)*WIN; o=np.zeros((len(f)-1)*HOP+NF); w=np.zeros_like(o)
+    for i in range(len(f)): o[i*HOP:i*HOP+NF]+=f[i]; w[i*HOP:i*HOP+NF]+=WIN**2
+    return (o/np.maximum(w,1e-6))[NF:NF+n].astype('float32')
+def gain_split(N,E,cut=.0019,floor=-50.):
+    """N, E: spectra of the noisy and of the enhanced signal. Log gain per frame and bin (dB, not below `floor`) -> (broad, fine), broad = cepstral lags below `cut` seconds; their sum is the gain"""
+    A,B=np.abs(N),np.abs(E); eps=1e-4*np.sqrt((A**2).mean())+1e-9; G=np.maximum(20*np.log10((B+eps*10**(floor/20))/(A+eps)),floor); c=np.fft.irfft(G,NF,axis=1); q=np.minimum(np.arange(NF),NF-np.arange(NF))/SR
+    b=np.fft.rfft(c*(q<cut),axis=1).real; return b,G-b
+def gain_apply(N,n,g): return istft(N*10**(g/20),n)
