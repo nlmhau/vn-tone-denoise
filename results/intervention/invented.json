@@ -98,6 +98,27 @@
    "line": 44
   }
  },
+ "ViCocktail, Whisper-large-v3, where the line appears": {
+  "only without enhancement": 7,
+  "only with DPDFNet2": 49,
+  "with both": 6,
+  "clips whose hand-made transcript contains such a line": 1,
+  "videos in the set": 20,
+  "videos with a line, without enhancement": 8,
+  "videos with a line, with DPDFNet2": 15,
+  "most clips with a line from one video, without enhancement": 3,
+  "most clips with a line from one video, with DPDFNet2": 9,
+  "with GTCRN": {
+   "only without enhancement": 7,
+   "only with GTCRN": 16,
+   "with both": 6
+  },
+  "with the 50% mix": {
+   "only without enhancement": 6,
+   "only with the mix": 4,
+   "with both": 7
+  }
+ },
  "ViCocktail, Whisper-large-v3, DPDFNet2 against unprocessed": {
   "clips that lose at least half of their words": 53,
   "words lost in these clips, net": 1613,
