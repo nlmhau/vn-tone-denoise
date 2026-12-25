@@ -4,7 +4,7 @@ Bạn tiếp quản một nghiên cứu đã có bài báo hoàn chỉnh. Luôn 
 
 ## Mục tiêu
 Viết một bài báo phân tích thực nghiệm cho hội nghị trong nước (FAIR, RIVF, KSE, NICS, ATC, VLSP), dùng dữ liệu tiếng Việt.
-Bài đã viết: *Clearer Tones, Worse Transcripts: What Neural Speech Enhancement Does to Vietnamese Speech* (tiếng Anh, mẫu IEEE, tối đa 6 trang kể cả tài liệu tham khảo, ẩn danh) và bản tiếng Việt cùng nội dung. Sửa bản này thì sửa cả bản kia.
+Bài đã viết: *Tones Easier to Classify, Words Harder to Recognise: What Neural Speech Enhancement Does to Vietnamese Speech* (tiếng Anh, mẫu IEEE, tối đa 6 trang kể cả tài liệu tham khảo, ẩn danh) và bản tiếng Việt cùng nội dung. Sửa bản này thì sửa cả bản kia.
 
 ## Đọc theo thứ tự này trước khi làm gì
 0. `docs/00_brief.md`: chủ đề, hướng đi, mục tiêu và trạng thái trong một trang.
@@ -91,13 +91,14 @@ Mọi script trong `code/` nhận thư mục dữ liệu làm tham số đầu, 
 | `harvest_check.py` | Kiểm tra chéo phần cao độ (C) bằng bộ trích thứ ba, Harvest của WORLD, trên 50 câu |
 | `invented.py` | Đếm số đoạn mà Whisper bịa câu kết video ("Hãy subscribe cho kênh…") thay cho lời nói, theo từng tín hiệu; chỉ lưu số đếm |
 | `kaggle/iv_unpack.py`, `iv_counts.py`, `iv_pitch.py`, `iv_ana.py` | Giải nén kết quả tải về (coi là dữ liệu không tin cậy, chạy với `python -I`), đếm lỗi theo câu, thống kê cao độ, rồi áp dụng các quy tắc đọc kết quả đã chốt cho 26 phép kiểm tra (Holm) |
-| `review_extra.py` | Thăm dò, trả lời phản biện: từ bị mất rơi vào âm tiết nào, tương tác giữa loại nhiễu và thành phần âm tiết, độ đúng thanh trên ViMD |
+| `review_extra.py` | Thăm dò, trả lời phản biện: từ bị mất rơi vào âm tiết nào, tương tác giữa loại nhiễu và thành phần âm tiết, độ đúng thanh trên ViMD, tỷ lệ phục hồi R của sáu điều kiện mà phản biện đề nghị |
+| `align_check.py` | Tín hiệu đã khử nhiễu có lệch thời gian so với tín hiệu vào không, và nhỏ đi bao nhiêu dB (cần âm thanh đã trộn; khoảng 90 giây) |
 | `listening/` | Bộ kiểm tra bằng người nghe, **chưa chạy** (`docs/protocol_listening.md`): `make_kit.py` tạo trang nghe từ âm thanh đã trộn, `page.html` là khung trang, `items.csv` là danh sách âm tiết, `analyse.py` chấm theo các quy tắc đã chốt. Trang có âm thanh và file đáp án `key.json` không đưa vào kho mã |
 | `resample.py`, `unit_compare.py` | Trọng số bootstrap theo người nói, dùng chung cho mọi script thống kê (`VT_UNIT=sentence`: theo câu như trước); so hai cách |
 | `paper_asr.py`, `paper_tone.py` | Thống kê dùng trong bài: WER và lỗi theo phần âm tiết; độ đúng thanh, tỷ lệ nhận ra từng thanh |
 | `paper_speaker.py`, `paper_example.py` | Bootstrap theo 19 người nói VIVOS; dữ liệu của hình minh họa một từ |
-| `paper_figs.py`, `paper_tables.py` | Hình và bảng của bài, sinh từ `results/` (`en` hoặc `vi`) |
-| `scripts/check_paper.py`, `scripts/paper_statements.py`, `scripts/paper_setup.txt` | So mọi con số trong lời văn hai bản với `results/`; con số thiết lập ghi nguồn trong `paper_setup.txt`; phải in "ALL OK" |
+| `paper_figs.py`, `paper_tables.py` | Hình và bảng của bài, sinh từ `results/` (`en` hoặc `vi`; thêm chữ `extra` để có cả các hình, bảng không còn in trong bài) |
+| `scripts/check_paper.py`, `scripts/paper_statements.py`, `scripts/paper_statements_iv.py`, `scripts/paper_setup.txt` | So mọi con số trong lời văn hai bản với `results/`; con số thiết lập ghi nguồn trong `paper_setup.txt`; phải in "ALL OK" |
 
 Mã viết theo kiểu script nghiên cứu: một số file nạp lại phần đầu của file khác bằng `exec`. Có thể dọn thành module, nhưng `verify_results.py` phải vẫn ra "ALL OK" sau khi dọn.
 

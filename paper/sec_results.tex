@@ -1,5 +1,5 @@
 \section{Results}
-\subsection{Tones get clearer, transcripts get worse}
+\subsection{Tones easier to classify, words harder to recognise}
 \begin{figure}[t]
 \centering
 \includegraphics[width=\columnwidth]{figs/fig_paradox_en.pdf}
@@ -9,33 +9,49 @@
 
 \begin{table}[t]
 \centering
-\caption{Tone accuracy (\%, variant C) and word error rate (\%) by noise condition. Best value per block in bold.}
+\caption{Tone accuracy (\%, variant C) and word error rate (\%) by noise condition. Best value per block in bold. 50\% mix: equal parts of DPDFNet2 output and noisy signal.}
 \label{tab:main}
 \footnotesize
 \input{tables/tab_main_en}
-\\[2pt]\parbox{\columnwidth}{\scriptsize 50\% mix: equal parts of DPDFNet2 output and noisy signal. $^{*}$Half-precision decoder; its noisy WER is within 0.7 points of the listed one.}
 \end{table}
 
-Fig.~\ref{fig:paradox} shows the effect of enhancement over all four noise conditions, Table~\ref{tab:main} the values per condition. Noise lowers tone accuracy from 83.5\% to 64.0\%. Every enhancer wins back part of this loss: $+5.5$ points with GTCRN (95\% interval 4.7 to 6.4), $+11.9$ with DPDFNet2 (10.7 to 13.2) and $+10.2$ with HarmoChrono (9.2 to 11.2). The same signals raise WER for every recogniser, from $+2.0$ points (HarmoChrono, Zipformer) to $+12.0$ points (GTCRN, Whisper-large-v3), and all nine intervals lie above zero. The rise is larger in babble with GTCRN and DPDFNet2, but not with HarmoChrono (exploratory). The registered tests confirm H1 and H2; they used GTCRN, DPDFNet2, Zipformer, PhoWhisper and an earlier, weaker tone classifier, which gained 9.2 and 19.8 points. Resampling the 19 VIVOS speakers instead of the sentences also leaves every interval above zero. In no condition does any of the three lower WER beyond the margin of error. With DPDFNet2 and HarmoChrono, the intelligibility measure STOI \cite{taal2011stoi} and the quality measure PESQ rise in all four conditions and give no warning of the loss.
+Noise lowers tone accuracy from 83.5\% to 64.0\% (Table~\ref{tab:main}). Every enhancer wins back part of this loss (Fig.~\ref{fig:paradox}): $+5.5$ points with GTCRN (95\% interval 4.7 to 6.4), $+11.9$ with DPDFNet2 (10.7 to 13.2) and $+10.2$ with HarmoChrono (9.2 to 11.2). The same signals raise WER for every recogniser, from $+2.0$ points (HarmoChrono, Zipformer) to $+12.0$ points (GTCRN, Whisper-large-v3), and all nine intervals lie above zero. No enhancer lowers WER beyond the margin of error in any condition. The registered tests confirm H1 and H2; they used an earlier, weaker tone classifier ($+9.2$ with GTCRN, $+19.8$ with DPDFNet2) and PhoWhisper in 8-bit weights ($+9.2$ and $+3.9$). With DPDFNet2 and HarmoChrono, the scores for intelligibility (STOI \cite{taal2011stoi}) and quality (PESQ) rise in all four conditions and give no warning.
 
-How we measure tone changes the size of the gain, not its direction. Variant B, which has no pitch tracker, gains 1.4 points with GTCRN, 8.7 with DPDFNet2 and 5.4 with HarmoChrono. With syllable boundaries from the scored signal itself, variant C gains 5.3, 11.9 and 10.4 points. Only GTCRN is an exception: in babble at 0\,dB variant C does not change ($+0.3$, $-0.9$ to $+1.6$) and variant B loses 3.0 points (1.9 to 4.1). All six tones gain from all three enhancers (exploratory).
-
-\textbf{Tone-only errors do not increase.} Enhanced speech leads to more deletions and substitutions, and among substituted syllables wrong onsets, vowels, codas and tones all become more frequent, for all nine pairs of enhancer and recogniser. The transcripts thus contain more wrong tones, although the tones are easier to classify. A count suggests why (exploratory). Syllables in which \emph{only} the tone is wrong are rare, 0.3 to 1.0 per 100 words, and enhancement changes their number by at most 0.13. Syllables with a wrong consonant or vowel increase by 1.1 to 7.3 per 100 words, and one to two thirds of these additional errors also carry a wrong tone. This fits a loss of whole words that takes the tone along, although a language model could also hide damage to tone.
-
-\subsection{Matched training explains only a part}
+\subsection{The gain for tone survives the controls}
 \begin{table}[t]
 \centering
-\caption{Controls. Accuracy (\%) on noisy speech and change in points after GTCRN (GT), DPDFNet2 (DP) and HarmoChrono (HC), four noise conditions pooled. In parentheses: the 95\% interval includes zero.}
+\caption{Controls: accuracy (\%) on noisy speech and change in points after GTCRN (GT), DPDFNet2 (DP) and HarmoChrono (HC), pooled. In parentheses: the 95\% interval includes zero.}
 \label{tab:controls}
 \footnotesize
 \input{tables/tab_controls_en}
 \end{table}
 
-The first control (Table~\ref{tab:controls}) asks if the tone gain only reflects matched training. A classifier that never saw enhanced speech still gains 9.3 points with DPDFNet2 (8.3 to 10.2) and 9.6 with HarmoChrono (8.8 to 10.4). With GTCRN the gain shrinks to 2.9 points, becomes a loss of 3.5 points in babble at 0\,dB, and a small loss for variant B ($-0.8$, $-1.6$ to $-0.1$).
+\textbf{Matched training} explains only part of the gain (Table~\ref{tab:controls}). A classifier that never saw enhanced speech still gains 9.3 points with DPDFNet2 (8.3 to 10.2) and 9.6 with HarmoChrono (8.8 to 10.4). With GTCRN the gain shrinks to 2.9 points, with losses of 3.5 in babble at 0\,dB and of 0.8 for variant B.
 
-The second control swaps only the tone label for a segment label. The tasks differ in difficulty, so we divide each change by the accuracy that noise had taken away. With DPDFNet2, natural training and log-mel input, enhancement gives back 29\% of the loss for tone, 21\% for the vowel, 10\% for the coda and nothing for the onset ($-2$\%). Tone is ahead of each segment with each of the three enhancers, and all nine intervals lie above zero. The lead over the vowel is small, however (8 points of the loss, 1 to 14), absent on the development set (9\% each), and comes from babble: in environmental noise the vowel gets back 45\%, tone 21\% (exploratory). With enhanced speech in training the onset recovers ($+5.7$ points with DPDFNet2). Its cues are thus not erased, but changed into a form from which a listener used to natural speech gains nothing.
+\textbf{Unseen noise} (registered). With noise unlike any in training, the natural classifier gains 12.8 points with DPDFNet2 (11.3 to 14.3) and 5.0 with GTCRN (4.1 to 5.9), more than its twin trained with the old noise (9.3 and 2.9; means of three runs). The share recovered is again higher for tone (37\% of the loss given back by DPDFNet2) than for the onset (3\%).
 
-\textbf{The same words} (exploratory). On the 2,549 syllables that PhoWhisper gets right from the noisy signal and wrong after DPDFNet2, the tone probe (B, natural) stays level ($+0.2$ points, $-2.3$ to $+2.6$) while the onset probe falls by 11.7 (9.3 to 14.0); some fall is expected, since the words were selected for a loss. Whisper-large-v3 shows the same split ($+0.8$ and $-12.2$); with Zipformer tone falls too, but less ($-3.4$ and $-11.9$).
+\textbf{Pitch} (registered). Enhancement moves the pitch closer to that of the clean recording. Of these voiced frames, 85\% lie within 50\,cents of the clean pitch in the noisy signal, 88\% after GTCRN and 94\% after DPDFNet2 (CREPE; with Praat 72, 85 and 94\%). We did not test listeners.
+
+\textbf{Tone and segments.} The four tasks differ in difficulty, so we divide each change by the accuracy that noise had taken away. With DPDFNet2, natural training and log-mel input, enhancement gives back 29\% of the loss for tone, 21\% for the vowel, 10\% for the coda and nothing for the onset ($-2$\%). Tone is ahead of each segment with each of the three enhancers, and all nine intervals lie above zero. Its lead over the vowel depends on the noise, however: in babble tone gets back 33\% and the vowel nothing, in environmental noise tone 21\% and the vowel 45\% (exploratory). With enhanced speech in training the onset recovers ($+5.7$ points with DPDFNet2): its cues are changed into an unfamiliar form, not erased.
+
+\subsection{What costs the words?}
+\label{sec:cause}
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{figs/fig_causes_en.pdf}
+\caption{Left: share of the gap in WER to clean speech that closes when one property of the enhanced signal (DPDFNet2) is replaced by that of the clean recording (pitch, source, envelope: all signals resynthesised). Right: change against the noisy signal when that signal and the DPDFNet2 output are mixed. Bars and bands: 95\% intervals.}
+\label{fig:causes}
+\end{figure}
+
+\textbf{Little of it is pitch} (registered). The recognisers need pitch: a flat contour on the enhanced signal raises WER by 21.0 points for Zipformer and 24.9 for PhoWhisper. Yet when the noisy and the enhanced signal carry the same clean contour, enhancement still costs 2.6 (2.0 to 3.2) and 3.2 points (2.3 to 4.2), 86\% and 97\% of the rise with their own contours. Most of this comes from babble (4.6 and 6.5 points); in environmental noise it is 0.6 (0.1 to 1.2) and 0.0 ($-0.6$ to $+0.6$; exploratory). Nor do clearer tones bring back words: on the noisy signal, the clean contour raises tone accuracy by 7.1 points (6.3 to 8.0) without a clear change in WER ($-0.1$ and $-0.5$; exploratory).
+
+\textbf{The envelope more than the voice source} (registered). With the clean envelope and the enhanced source, WER falls from 17.4 to 5.6\% for Zipformer and from 25.6 to 6.7\% for PhoWhisper; with the clean source and the enhanced envelope only to 14.1 and 20.9\%. Alone, the clean envelope closes 95\% of the gap to clean speech, the clean source 22 to 26\% and the clean pitch contour 3 to 5\% (Fig.~\ref{fig:causes}).
+
+\textbf{Onsets cost more than their time} (registered). Enhancing only the onsets of the noisy signal raises WER by 2.4 points for Zipformer (1.9 to 2.8) and 4.4 for PhoWhisper (3.7 to 5.0); an equally long part of every rhyme costs 1.2 and 2.3, less by 1.2 (0.8 to 1.5) and 2.1 points (1.5 to 2.6). Of the whole syllable, the onsets, 34\% of the syllable time, carry 56 to 77\% of the rise (42 to 45\% with GTCRN, exploratory) and the rhymes 46 to 50\%; enhancing the pauses costs nothing. Rhymes matter too, since they are longer: clean rhymes close more of the gap (76 to 85\%) than clean onsets (58 to 68\%).
+
+\textbf{Other systems} (exploratory). GTCRN gives the same picture: with the clean contour, 87 and 93\% of its rise remain, and the clean envelope helps more than the clean source. Pitch is unclear for HarmoChrono, whose rise is small (60 and 90\% remain; both intervals start below half), and for Whisper-large-v3 (64\%, 23 to 107); envelope and onsets act as above.
+
+\textbf{Where the lost words are} (exploratory). With DPDFNet2 the tone decision (variant B, natural) gets worse on 10\% of all syllables. They carry only 17 to 21\% of the net additional errors of the three recognisers; the rest falls on syllables whose tone is classified no worse than before.
 
 \subsection{Inside the recognisers}
 \label{sec:inside}
@@ -46,48 +62,30 @@ The second control swaps only the tone label for a segment label. The tasks diff
 \label{fig:layers}
 \end{figure}
 
-Do the recognisers also hear clearer tones? The linear probes say no. In the final encoder layer of all three, tone accuracy on noisy speech is already 87 to 88\%, far above the 64\% of our classifier, and DPDFNet2 does not raise it. It falls slightly in Zipformer ($-1.1$ points, $-1.6$ to $-0.6$) and in Whisper-large-v3 ($-1.2$, $-1.7$ to $-0.6$), and does not change in PhoWhisper ($-0.3$, $-1.0$ to $+0.5$). The onset falls by 3.2, 4.3 and 4.7 points (same order). Probes also trained on enhanced speech agree (tone $-0.3$ to $-0.8$, onset $-2.9$ to $-3.8$). By our rule fixed in advance, this limits our first finding: enhancement makes tone clearer in acoustic features, not for the recognisers. In all nine pairs of enhancer and recogniser the onset loses most, and vowel and coda lose as much as tone or more. But GTCRN lowers tone in all three recognisers ($-2.0$ to $-3.9$), and so does DPDFNet2 in babble ($-1.3$ to $-2.9$); in environmental noise tone rises by at most 0.8 (exploratory).
+The linear probes show no clearer tones inside the recognisers. In the final encoder layer of all three, tone accuracy on noisy speech is already 87 to 88\%, far above the 64\% of our classifier, and DPDFNet2 does not raise it. It falls slightly in Zipformer ($-1.1$, $-1.6$ to $-0.6$) and in Whisper-large-v3 ($-1.2$, $-1.7$ to $-0.6$) and does not change in PhoWhisper ($-0.3$, $-1.0$ to $+0.5$). The onset falls by 3.2, 4.3 and 4.7 points (same order), and in all nine pairs of enhancer and recogniser the onset loses most. By our rule fixed in advance, this limits our first finding to acoustic features. Tone is not immune: GTCRN lowers it in all three ($-2.0$ to $-3.9$), and so does DPDFNet2 in babble ($-1.3$ to $-2.9$; exploratory).
 
-Fig.~\ref{fig:layers} shows where the gain goes. At the input of the encoder and in its first layers, DPDFNet2 still helps tone, by up to 3.8 points. Further in, the recogniser learns to hear tone through the noise: in PhoWhisper, tone accuracy on noisy speech climbs from 59\% at the input to 87\% at the output. The help of the enhancer is then gone, but the damage to the onset remains. At the output, noise still costs the two Whisper models 7 to 8 points of tone accuracy, and enhancement does not win them back. Encoder states also carry context, so the probes show what the recogniser knows about a syllable, not what is audible.
+In the first encoder layers, DPDFNet2 still helps tone, by up to 3.8 points (Fig.~\ref{fig:layers}). Further in, the recogniser hears tone through the noise by itself: in PhoWhisper, tone accuracy on noisy speech climbs from 59\% (input) to 87\% (output).
+
+\textbf{Minimal pairs} (registered). With the correct words to the left, PhoWhisper picks the correct onset for 96.7\% of the syllables in noisy speech and 95.1\% after DPDFNet2 ($-1.5$, $-1.8$ to $-1.2$), and the correct tone for 98.3 and 98.1\% ($-0.2$, $-0.4$ to $0.0$). The onset thus loses 1.3 points more than the tone (1.0 to 1.6). Among the syllables that context alone gets wrong, this gap is 2.5 points (1.5 to 3.5), and the 50\% mix raises both choices by 0.8 (exploratory).
 
 \subsection{Which signal should a system use?}
-\begin{figure}[t]
-\centering
-\includegraphics[width=.9\columnwidth]{figs/fig_mix_en.pdf}
-\caption{Change relative to the noisy signal when the DPDFNet2 output is mixed with the noisy signal in different shares. Bands: 95\% intervals.}
-\label{fig:mix}
-\end{figure}
+\label{sec:use}
+The 50\% mix lowers WER against the noisy signal by 0.5 points for Zipformer (0.3 to 0.8) and by 1.6 for PhoWhisper (1.2 to 2.0; 1.7 in the registered run), which confirms H3. For Whisper-large-v3 the change is not clear ($-0.7$, $-2.1$ to $+0.6$), because this model sometimes invents text; with the WER of each sentence capped at 100\% it is ($-0.8$, $-1.3$ to $-0.4$). The mix also keeps a tone gain of 7.1 points. As the share of the enhanced signal grows (Fig.~\ref{fig:causes}, right; exploratory), tone accuracy rises steadily, by 10.4 points at a share of 75\%, while WER stays at or below the level of the noisy signal and jumps only when the last quarter of that signal is removed. On the interviews of ViMD, a registered test with a margin of one point confirms that the 75\% mix does no harm for Zipformer ($+0.2$, $-0.2$ to $+0.6$), PhoWhisper ($-1.3$, $-1.9$ to $-0.8$) and Whisper-large-v3 ($-0.5$, $-1.6$ to $+0.7$, capped). In babble, however, Zipformer already loses 0.8 points with it (0.3 to 1.4). The 50\% mix is safer: it raises the WER of neither Vietnamese recogniser in any of the four conditions.
 
-The 50\% mix lowers WER against the noisy signal by 0.5 points for Zipformer (0.3 to 0.8) and by 1.7 for PhoWhisper (1.3 to 2.1), which confirms H3. For Whisper-large-v3 the change is not clear ($-0.7$, $-2.1$ to $+0.6$), because this model sometimes invents text; with the WER of each sentence capped at 100\% it is ($-0.8$, $-1.3$ to $-0.4$). The mix also keeps a tone gain of 7.1 points. Fig.~\ref{fig:mix} varies the share of the enhanced signal (exploratory). Tone accuracy rises steadily with it; with natural training it peaks at 75\%. On average over the four conditions, WER stays at or below the level of the noisy signal up to a share of 75\% and jumps only when the last quarter of the noisy signal is removed. The 75\% mix is 10.4 points better in tone than the noisy signal, and its WER does not differ for Zipformer ($0.0$, $-0.4$ to $+0.4$) and Whisper-large-v3 ($-0.1$, $-1.7$ to $+1.6$) and is lower for PhoWhisper ($-0.8$, $-1.4$ to $-0.3$). In babble, however, Zipformer already loses 0.8 points with it (0.3 to 1.4). The 50\% mix raises the WER of the two Vietnamese recognisers in none of the four conditions.
+\textbf{What the mix gives back.} Noise could help by covering artifacts and gaps. It does not: if the noisy quarter keeps only its noise, WER rises over that of the DPDFNet2 output by 4.0 points for Zipformer, 5.9 for PhoWhisper and 5.7 for Whisper-large-v3, and equally loud noise from another sentence does not lower WER either ($+1.3$, $+2.0$ and $+1.1$, the last not clear). If it keeps only its speech, WER falls by 9.0, 14.3 and 15.1 points. Mixing thus helps through the speech that it gives back, in spite of the noise. Loudness does not explain this (exploratory): at equal levels, DPDFNet2 still raises WER by 3.4 and 4.3 points, and both halves of the mix act as before.
 
-\textbf{What the mix gives back.} Noise could help by covering artifacts and gaps. It does not. If the added quarter keeps only its noise, WER rises over that of the DPDFNet2 output by 4.0 points for Zipformer, 5.9 for PhoWhisper and 5.7 for Whisper-large-v3 (all intervals above 3). Equally loud noise from another sentence does not lower WER either ($+1.3$ and $+2.0$ points; not clear for Whisper-large-v3, $+1.1$, $-0.4$ to $+2.4$). If the quarter keeps only its speech, WER falls by 9.0, 14.3 and 15.1 points. Mixing thus helps through the speech that it gives back, in spite of the noise.
+\textbf{Training does not replace the mix} (registered). After tuning on clean, noisy and enhanced speech, the DPDFNet2 output still raises the WER of PhoWhisper by 1.7 points (0.9 to 2.6) over that on noisy speech, against 4.2 before; four times the training leaves 1.1 points (0.3 to 2.0). On the 50\% mix this model does better than on the noisy signal, by 2.1 points (1.6 to 2.7). A learned gate is no better than the fixed mix ($+0.2$, $0.0$ to $+0.6$). Nor is reading both signals: against the recogniser tuned on enhanced speech, given the 50\% mix, early fusion is worse by 1.2 points (0.8 to 1.7, a 97.5\% interval because two models are compared; $+0.5$ and no longer clear after 4,000 updates) and late fusion does not differ ($+0.2$ and $-0.3$).
 
-%JT
-\begin{table}[t]
-\centering
-\caption{WER (\%) of PhoWhisper-small before and after tuning, four noise conditions pooled, means of three runs. DP: DPDFNet2. Both: the 50\% mix; for (v) the gate output; for (vi) and (vii) two streams (under Noisy, both carry the noisy signal).}
-\label{tab:joint}
-\footnotesize
-\input{tables/tab_joint_en}
-\end{table}
-
-\textbf{Learning the mix} (registered). A gate does not beat the fixed 50\% mix. Trained with the recognition loss alone, it does not lower the WER of PhoWhisper, with which it was trained ($+0.2$, $0.0$ to $+0.6$), and tone loses 1.1 points. With the tone loss added, tone gains 1.6 points, but WER rises by 0.5. Zipformer does not gain either ($0.0$ and $+0.2$ points), nor clearly Whisper-large-v3 (one run, $-0.5$ and $-0.8$).
-
-\textbf{Tuning the recogniser} (registered; Table~\ref{tab:joint}). Training on enhanced speech reduces the harm but does not remove it. After tuning on clean, noisy and enhanced speech (iv), DPDFNet2 still raises WER over that on noisy speech by 1.7 points (0.9 to 2.6), against 4.2 before. The rise remains in babble; in environmental noise it is gone, at 0\,dB even reversed ($-0.8$, $-1.5$ to $-0.2$). Four times the training does not remove the rise either (1.1 points, 0.3 to 2.0). The 50\% mix lowers the WER of (iv) by 2.1 points (1.6 to 2.7); after 4,000 updates, it still beats the enhanced signal by 2.9 (2.2 to 3.7). Gate and recogniser tuned together (v) reach a WER 1.5 points lower (1.1 to 1.9) than (iii) on noisy speech, but the fixed 50\% mix alone gives (iii) nearly the same (1.3, 0.9 to 1.7, exploratory).
-
-\textbf{Reading both signals} (registered). The two-stream variants do use the enhanced signal: with it, their WER is 1.7 (vi) and 1.5 points (vii) lower than with the noisy signal in both streams. Against (iii) on noisy speech, (vii) gains 1.4 points (1.0 to 1.9), (vi) not clearly ($-0.4$, $-1.1$ to $+0.2$). Both beat (iv) on the enhanced signal alone, the usual comparison \cite{fan2020gated}, by 2.6 and 3.6 points (exploratory). But neither beats the fixed 50\% mix, even after four times the training. Against (iv) on this mix, early fusion is worse by 1.2 points (97.5\% interval 0.8 to 1.7). After 4,000 updates the gap shrinks by 0.7 (0.1 to 1.5) and is no longer clear ($+0.5$, $-0.2$ to $+1.1$), partly because (iv) loses 0.4 points (0.0 to 1.0), a sign of over-fitting. Late fusion does not differ ($+0.2$, $-0.1$ to $+0.7$; after 4,000 updates $-0.3$, $-0.8$ to $+0.2$). Against (viii), tuned on the mix itself, early fusion is worse at both amounts ($+1.1$ and $+0.8$) and late fusion does not differ ($+0.1$ and $0.0$). On clean speech they lose up to 0.3 points to (iii). Averaging the tone classifier outputs for both signals does not help either ($-0.3$ points, $-0.7$ to $+0.1$).
-%JT
-
-\subsection{Interviews, regions and weak natural noise}
+\subsection{Interviews, natural noise and weaker noise}
 \label{sec:rep}
 \begin{table}[t]
 \centering
-\caption{Replication: change in points on interviews with added noise (ViMD) and on recordings with a low SNR and no added noise ($^{\dagger}$). Signals, pooling and parentheses as in Table~\ref{tab:controls}.}
+\caption{Other test sets: change in points on interviews with added noise (ViMD) and on recordings with natural noise only ($^{\dagger}$). 50\%: the 50\% mix; otherwise as in Table~\ref{tab:controls}.}
 \label{tab:rep}
 \footnotesize
 \input{tables/tab_rep_en}
 \end{table}
 
-On the interviews, H1, H2 and H3 are replicated (Table~\ref{tab:rep}). Tone accuracy, lower for this speech (61.3\% clean, 47.6\% noisy), rises by 4.4 points with GTCRN and 8.9 with DPDFNet2, the WER of the two Vietnamese recognisers by 4.3 to 9.4; the 50\% mix lowers it by 0.8 and 1.9. Both rises hold in all three regions; the gain from the mix is not clear for Zipformer in the North ($-0.6$, $-1.2$ to $0.0$). Whisper-large-v3 (secondary) agrees ($+9.6$ and $+5.3$; $-3.0$ with the mix).
+On the interviews, H1, H2 and H3 are replicated (Table~\ref{tab:rep}). Tone accuracy, lower for this speech (61.3\% clean, 47.6\% noisy), and the WER of the two Vietnamese recognisers rise in all three regions; the 50\% mix lowers WER, though not clearly for Zipformer in the North ($-0.6$, $-1.2$ to $0.0$). Whisper-large-v3 (secondary) agrees ($+9.6$ and $+5.3$; $-3.0$ with the mix). Regional tones can depart from the spelling that serves as our label: accuracy on the clean recordings ranges from 56.6\% (Central) to 68.5\% (South). Against the decision of the classifier on the clean recording, DPDFNet2 still gains 13.3 points.
 
-Without added noise the changes are smaller. DPDFNet2 still raises tone accuracy, by 2.1 points on ViMD (1.0 to 3.3) and 2.0 on FLEURS (0.8 to 3.1), though not for variant B (exploratory), and the WER of Zipformer, by 0.4 and 0.5. We find no such rise for PhoWhisper, and a gain from the 50\% mix only for PhoWhisper on ViMD ($-0.5$, $-1.0$ to $-0.1$).
+\textbf{Natural and weaker noise.} Without added noise, DPDFNet2 raises tone accuracy by 2.1 points on ViMD and 2.0 on FLEURS; on ViCocktail this is not clear ($+1.1$, $-0.3$ to $+2.9$). There it raises WER by 0.6 points for Zipformer (0.3 to 1.1) and 0.8 for PhoWhisper (0.4 to 1.4) (registered). In the noisiest third of its clips both effects are clear (exploratory): tone accuracy rises by 2.2 points (0.5 to 3.5), WER by 0.9, 1.8 and 4.5 (three recognisers). Over all clips, the WER of Whisper-large-v3 rises by 5.3 points (3.4 to 7.5, capped), because in 53 of 1,160 clips it writes a closing line such as ``please subscribe'' instead of the speech, against 11 without enhancement. On low-SNR ViMD and FLEURS recordings, the rise in WER is small or absent (Table~\ref{tab:rep}). Weaker noise costs less (registered): from 0 to 20\,dB, the rise shrinks from 4.8 to 0.8 points for Zipformer and from 5.8 to 0.4 for PhoWhisper. By our SNR estimate (exploratory), natural noise matches added noise at about 8 to 16\,dB; at 10 and 15\,dB the rise is 0.8 to 1.2 points, which explains most of the gap to the main tests.

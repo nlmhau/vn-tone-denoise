@@ -12,9 +12,10 @@ def say(what,en,vi=None):
         exp=sq(exp); ok=exp in src; bad[0]+=not ok; seen[lang].append(exp); print('OK  ' if ok else 'FAIL',lang,what,'' if ok else '| expected: '+exp)
 def v(t): return re.sub(r'(?<=\d)\.(?=\d)','{,}',t) if '$' in t else re.sub(r'(?<=\d)\.(?=\d)',',',t)   # decimal comma, braces inside math
 def tone(var,p,b='clean',sc='pooled'): return T[f'{var}|{b}|{sc}|{p}']
-E3=('gtcrn','dpdfnet2','hc'); RG=(('zipformer','zipformer','zipformer'),('PhoWhisper int8','PhoWhisper int8','PhoWhisper fp16'),('Whisper-large-v3',)*3); pairs=[(a,p) for g in RG for a,p in zip(g,E3)]
+E3=('gtcrn','dpdfnet2','hc'); RG=(('zipformer',)*3,('PhoWhisper fp16',)*3,('Whisper-large-v3',)*3); pairs=[(a,p) for g in RG for a,p in zip(g,E3)]
 D=lambda a,p,m='err',sc='pooled':A[a,sc,p,m]
 exec(open(os.path.join(os.path.dirname(os.path.abspath(__file__)),'paper_statements.py'),encoding='utf-8').read())
+exec(open(os.path.join(os.path.dirname(os.path.abspath(__file__)),'paper_statements_iv.py'),encoding='utf-8').read())
 # every number in the English prose needs a checked statement or a line in paper_setup.txt (phrase, tab, source); the Vietnamese text must contain the same numbers
 import collections as _c; SU=[l.rstrip('\n').split('\t') for l in open(os.path.join(os.path.dirname(os.path.abspath(__file__)),'paper_setup.txt'),encoding='utf-8') if l.strip() and l[0]!='#']
 HIDE=r'\\newcommand\{.*?\\begin\{document\}|\\\\\[2pt\]|\\(?:cite|ref|label|input|includegraphics|bibliography|bibliographystyle|usepackage|documentclass|begin|end)(?:\[[^\]]*\])*\{[^}]*\}(?:\{[^}]*\})?|DPDFNet2|ESC-50|wav2vec\\,2\.0|-v3\b|\b[HQ][1-4]\b'

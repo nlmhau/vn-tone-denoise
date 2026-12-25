@@ -1,0 +1,18 @@
+{
+ "gtcrn": {
+  "clips": 2000,
+  "lag_zero": 2000,
+  "other_lags": {},
+  "median_gain_db": -3.55,
+  "clips_of_other_length": 0
+ },
+ "dpdfnet2": {
+  "clips": 2000,
+  "lag_zero": 1999,
+  "other_lags": {
+   "471|env_0": -168
+  },
+  "median_gain_db": -1.05,
+  "clips_of_other_length": 0
+ }
+}

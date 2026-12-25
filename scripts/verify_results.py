@@ -176,4 +176,32 @@ chk('J3, 4,000 updates: model tuned on enhanced speech, DPDFNet2 output minus no
 for a_ in('dual','late'):
     chk(f'J5 {a_}, 4,000 updates: both signals minus the model tuned on enhanced speech on the 50% mix',_lw(a_,'pair',_lr)-_lw('fte','mix50',_lr),XL['j5',a_],.06)
     if ('j7',1000,a_) in XL: chk(f'J7 {a_}, 1,000 updates: both signals minus the model tuned on the mix, on the mix',_lw(a_,'pair',_tr)-_lw('ftm','mix50',_tr),XL['j7',1000,a_],.06); chk(f'J7 {a_}, 4,000 updates',_lw(a_,'pair',_lr)-_lw('ftm','mix50',_lr),XL['j7',4000,a_],.06)
+# recount of the plan of 25 December (docs/protocol_intervention.md) from the stored transcripts, decisions and counts: plain Levenshtein distance and plain shares, without code/iv_*.py
+XI={('zip', 'A1'): 2.38, ('zip', 'A2'): 1.18, ('zip', 'cO'): 68.1, ('zip', 'cR'): 85.4, ('zip', 'B1'): 20.99, ('zip', 'B2'): 2.59, ('zip', 'rest'): 85.5, ('zip', 'B3'): 8.48, ('zip', 'F20'): 0.76, ('zip', 'H'): 3.4, ('zip', 'V'): 0.62, ('pho', 'A1'): 4.42, ('pho', 'A2'): 2.08, ('pho', 'cO'): 58.1, ('pho', 'cR'): 76.1, ('pho', 'B1'): 24.87, ('pho', 'B2'): 3.24, ('pho', 'rest'): 96.9, ('pho', 'B3'): 14.14, ('pho', 'F20'): 0.44, ('pho', 'H'): 4.31, ('pho', 'V'): 0.82, ('zip', 'XE'): 1.94, ('zip', 'XA'): 0.7, ('zip', 'XB'): 0.84, ('zip', 'XS'): 7.07, ('pho', 'XE'): 2.52, ('pho', 'XA'): 1.56, ('pho', 'XB'): 1.18, ('pho', 'XS'): 12.67, ('zip', 'G'): 0.19, ('pho', 'G'): -1.33, ('large', 'G'): -0.48, ('crepe', 'noisy'): 85.46, ('crepe', 'gtcrn'): 87.55, ('crepe', 'dpdfnet2'): 94.28, ('praat', 'noisy'): 72.22, ('praat', 'gtcrn'): 84.97, ('praat', 'dpdfnet2'): 93.95, ('D1', 'gtcrn'): 4.99, ('D1', 'dpdfnet2'): 12.79, 'D2': 34.1, 'E1': -1.53, 'E2': 1.31}
+_ir=R+'/results/intervention/'; _ih=lambda f:{(q_:=json.loads(l))['k']:q_['hyp'] for l in gzip.open(_ir+'raw/'+f,'rt',encoding='utf-8')}
+for a_,nm_ in(('zip','Zipformer'),('pho','PhoWhisper')):
+    h_=_ih(f'region_{a_}.jsonl.gz'); q_={p:_w(_in(h_,p)) for p in('N','E','rEO','rEM')}; q_['C']=_w([(k,v_) for k,v_ in h_.items() if k.endswith('none_99_C')]); chk(f'A1 {nm_}: noisy speech with enhanced onsets minus noisy speech',q_['rEO']-q_['N'],XI[a_,'A1'],.06); chk(f'A2 {nm_}: enhanced onsets minus an equally long part of the rhymes',q_['rEO']-q_['rEM'],XI[a_,'A2'],.06)
+    for s_ in 'OR': chk(f'A {nm_}: share of the gap that clean {dict(O="onsets",R="rhymes")[s_]} close',100*(q_['E']-_w(_in(h_,'cE'+s_)))/(q_['E']-q_['C']),XI[a_,'c'+s_],.6)
+    h_=_ih(f'source_{a_}.jsonl.gz'); q_={p:_w(_in(h_,p)) for p in('pEE','pNN','pEC','pNC','pEF','wEE','wCE','wEC')}; chk(f'B1 {nm_}: flat minus own pitch',q_['pEF']-q_['pEE'],XI[a_,'B1'],.06); chk(f'B2 {nm_}: enhanced minus noisy, both with the clean pitch',q_['pEC']-q_['pNC'],XI[a_,'B2'],.06); chk(f'B {nm_}: share of the rise that remains',100*(q_['pEC']-q_['pNC'])/(q_['pEE']-q_['pNN']),XI[a_,'rest'],.6); chk(f'B3 {nm_}: clean source minus clean envelope',q_['wCE']-q_['wEC'],XI[a_,'B3'],.06)
+    h_=_ih(f'sweep_{a_}.jsonl.gz'); chk(f'F {nm_}: DPDFNet2 minus noisy at 20 dB',_w(_in(h_,'20_dpdfnet2'))-_w(_in(h_,'20_noisy')),XI[a_,'F20'],.06)
+    h_=_ih(f'level_{a_}.jsonl.gz'); chk(f'H {nm_}: DPDFNet2 minus noisy at equal level',_w(_in(h_,'dpdfnet2'))-_w(_in(h_,'noisy')),XI[a_,'H'],.06)
+for a_,nm_ in(('zip','Zipformer'),('pho','PhoWhisper')):
+    h_=_ih(f'hc_{a_}.jsonl.gz'); q_={p:_w(_in(h_,p)) for p in('N','E','rEO','rEM','pEC','pNC','wCE','wEC')}; chk(f'HarmoChrono {nm_}: enhanced minus noisy',q_['E']-q_['N'],XI[a_,'XE'],.06); chk(f'HarmoChrono {nm_}: enhanced onsets minus an equally long part of the rhymes',q_['rEO']-q_['rEM'],XI[a_,'XA'],.06); chk(f'HarmoChrono {nm_}: enhanced minus noisy, both with the clean pitch',q_['pEC']-q_['pNC'],XI[a_,'XB'],.06); chk(f'HarmoChrono {nm_}: clean source minus clean envelope',q_['wCE']-q_['wEC'],XI[a_,'XS'],.06)
+for a_ in('zip','pho','large'):
+    h_=_ih(f'vimd75_{a_}.jsonl.gz'); q_={}
+    for p in('mix75','noisy'): x_=[(_ed(_rt[k.split('|')[0]],_cl(v_)),len(_rt[k.split('|')[0]])) for k,v_ in h_.items() if k.endswith('_'+p)]; q_[p]=100*sum(min(e_,n_) if a_=='large' else e_ for e_,n_ in x_)/sum(n_ for _,n_ in x_)
+    chk(f'G1 {a_}: 75% mix minus noisy on ViMD',q_['mix75']-q_['noisy'],XI[a_,'G'],.06)
+_c=collections.Counter()
+for r in csv.DictReader(gzip.open(_ir+'counts_vico.csv.gz','rt',encoding='utf-8')): _c[r['asr'],r['arm'],'e']+=int(r['err']); _c[r['asr'],r['arm'],'n']+=int(r['n'])
+for a_ in('zip','pho'): chk(f'V1 {a_}: DPDFNet2 minus unprocessed on ViCocktail',100*(_c[a_,'dpdfnet2','e']/_c[a_,'dpdfnet2','n']-_c[a_,'noisy','e']/_c[a_,'noisy','n']),XI[a_,'V'],.06)
+_c=collections.Counter()
+for r in csv.DictReader(gzip.open(_ir+'pitch_counts.csv.gz','rt',encoding='utf-8')): _c[r['tracker'],r['proc'],'h']+=float(r['hit50']); _c[r['tracker'],r['proc'],'r']+=float(r['ref'])
+for t_ in('crepe','praat'):
+    for p in('noisy','gtcrn','dpdfnet2'): chk(f'C {t_}: frames within 50 cents of the clean pitch, {p}',100*_c[t_,p,'h']/_c[t_,p,'r'],XI[t_,p],.06)
+_z=np.load(_ir+'unseen_pred.npz'); _zn=[str(n_) for n_ in _z['names']]; _zp=np.array([str(c_).split('_')[2] for c_ in _z['conds']])[_z['row'][:,1].astype(int)]
+_za=lambda m_,p,col:np.mean([100*float((_z['pred'][_zp==p,_zn.index(n_)]==_z['row'][_zp==p,col]).mean()) for n_ in _zn if n_.rsplit('_',1)[0]==m_])
+for p in('gtcrn','dpdfnet2'): chk(f'D1 {p}: tone classifier trained with unseen noise, minus noisy',_za('tone_C_nat_unseen',p,3)-_za('tone_C_nat_unseen','noisy',3),XI['D1',p],.06)
+_zs=lambda m_,col:100*(_za(m_,'dpdfnet2',col)-_za(m_,'noisy',col))/(_za(m_,'clean',col)-_za(m_,'noisy',col)); chk('D2: share recovered, tone minus onset',_zs('tone_B_nat_unseen',3)-_zs('onset_B_nat_unseen',4),XI['D2'],.6)
+_z=np.load(_ir+'pairs_items.npz'); _zc=np.array([str(s_).split('_')[-1] for s_ in _z['signals']]); _zk=lambda kd,p:100*float((_z['ref'][_z['items'][:,2]==kd][:,_zc==p]>_z['rival'][_z['items'][:,2]==kd][:,_zc==p]).mean())
+chk('E1: correct onset chosen by PhoWhisper, DPDFNet2 minus noisy',_zk(1,'dpdfnet2')-_zk(1,'noisy'),XI['E1'],.06); chk('E2: the same for the tone minus that for the onset',_zk(0,'dpdfnet2')-_zk(0,'noisy')-(_zk(1,'dpdfnet2')-_zk(1,'noisy')),XI['E2'],.06)
 print('ALL OK' if not bad else f'{bad} MISMATCH'); sys.exit(bool(bad))

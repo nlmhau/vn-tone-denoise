@@ -22,7 +22,9 @@ Cần Linux, macOS hoặc WSL2, Python 3.13 (hoặc `uv`).
 | [AGENTS.md](AGENTS.md) | Quy tắc, lệnh, bản đồ mã, bẫy đã gặp (`CLAUDE.md` trỏ tới file này) |
 | [docs/01_context.md](docs/01_context.md) | Quá trình và các quyết định |
 | [docs/02_findings.md](docs/02_findings.md) | Kết quả và mức độ chắc chắn |
-| [docs/protocol_500.md](docs/protocol_500.md), [docs/protocol_mechanism.md](docs/protocol_mechanism.md), [docs/protocol_replication.md](docs/protocol_replication.md) | Thiết kế chốt trước khi có kết quả: 500 câu, cơ chế và huấn luyện, lặp lại trên ViMD |
+| [docs/protocol_500.md](docs/protocol_500.md), [docs/protocol_mechanism.md](docs/protocol_mechanism.md), [docs/protocol_replication.md](docs/protocol_replication.md), [docs/protocol_intervention.md](docs/protocol_intervention.md) | Thiết kế chốt trước khi có kết quả: 500 câu, cơ chế và huấn luyện, lặp lại trên ViMD, can thiệp vào từng tính chất của tín hiệu |
+| [docs/protocol_listening.md](docs/protocol_listening.md), [listening/](listening/) | Thí nghiệm bằng người nghe: đã thiết kế và làm sẵn công cụ, chưa chạy |
+| [docs/06_review_response.md](docs/06_review_response.md) | Trả lời từng điểm của bản phản biện ngày 25/12/2026 |
 | [docs/references.md](docs/references.md) | Tài liệu tham khảo: cái nào đã đọc bản gốc, cái nào mới đọc tóm tắt |
 | [docs/03_next_steps.md](docs/03_next_steps.md) | Việc tiếp theo |
 | `results/`, `features/` | Bản nhận dạng thô, thống kê, đặc trưng thanh điệu |

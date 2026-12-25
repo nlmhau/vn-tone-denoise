@@ -1,6 +1,6 @@
 # Đề cương bài báo
 
-Cập nhật 24/12/2026. Loại bài: **phân tích và phương pháp**, người dùng đã đồng ý.
+Cập nhật 25/12/2026. Loại bài: **phân tích thực nghiệm**. Đề cương dưới đây viết cho bản đầu; bản v6 đổi tên và cấu trúc theo bản phản biện ngày 25/12 (`06_review_response.md`): thêm mục "điều gì làm mất từ" (đổi riêng từng tính chất của tín hiệu), các phép đối chứng cho mức tăng về thanh, và mục "nên dùng tín hiệu nào".
 
 ## Nơi gửi và định dạng
 | Hội nghị | Hạn (tham khảo, phải kiểm tra lại trên trang chính thức) | Định dạng |
@@ -14,9 +14,11 @@ Cập nhật 24/12/2026. Loại bài: **phân tích và phương pháp**, ngư�
 Nguồn: trang theo dõi hạn nộp của bên thứ ba và kết quả tìm kiếm; hạn năm 2027 phần lớn suy ra từ năm trước. Chưa mở trang chính thức của từng hội nghị.
 **Quyết định:** bản chính tiếng Anh, mẫu IEEE hai cột, tối đa 6 trang gồm tài liệu tham khảo, ẩn danh (hợp với đa số nơi gửi, gần nhất là MAPR). Kèm bản tiếng Việt đầy đủ để tác giả đọc và dùng cho nơi nhận tiếng Việt. Tên tác giả, đơn vị, lời cảm ơn: người dùng tự điền.
 
-## Tên tạm
-*Clearer Tones, Worse Transcripts: What Neural Speech Enhancement Does to Vietnamese Speech*
-Thanh điệu rõ hơn, nhận dạng kém hơn: tác động của khử nhiễu bằng mạng nơ-ron lên tiếng nói tiếng Việt
+## Tên
+*Tones Easier to Classify, Words Harder to Recognise: What Neural Speech Enhancement Does to Vietnamese Speech*
+Thanh dễ phân loại hơn, từ khó nhận dạng hơn: tác động của khử nhiễu bằng mạng nơ-ron lên tiếng nói tiếng Việt
+
+Tên cũ (đến bản v5): *Clearer Tones, Worse Transcripts: What Neural Speech Enhancement Does to Vietnamese Speech*. Đổi vì "rõ hơn" dễ bị hiểu là rõ hơn với người nghe, điều chưa được đo.
 
 ## Khẳng định và bằng chứng
 | # | Khẳng định | Bằng chứng | Loại |

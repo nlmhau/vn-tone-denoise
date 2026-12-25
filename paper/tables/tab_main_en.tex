@@ -2,29 +2,29 @@
 \begin{tabular}{@{}l@{\hspace{4pt}}l@{\hspace{5pt}}c@{\hspace{5pt}}c@{\hspace{6pt}}c@{\hspace{7pt}}c@{\hspace{5pt}}c@{\hspace{5pt}}c@{}}\toprule
  & & & & Tone & \multicolumn{3}{c}{WER $\downarrow$}\\ \cmidrule(l){6-8}
 Noise & Signal & STOI & PESQ & acc.\,$\uparrow$ & Zipf. & PhoW. & Whis.\\ \midrule
-None & Clean & -- & -- & 83.5 & 4.9 & 5.2 & 7.3\\
+None & Clean & -- & -- & 83.5 & 4.9 & 5.0 & 7.3\\
 \midrule
-Babble & Noisy & 0.70 & 1.15 & 54.3 & 19.9 & 34.3 & 30.7\\
-0\,dB & GTCRN & 0.67 & 1.22 & 54.6 & 32.0 & 54.2 & 61.1\\
- & DPDFNet2 & 0.76 & 1.40 & \textbf{66.7} & 27.9 & 42.9 & 46.8\\
- & HarmoChrono & 0.77 & 1.38 & 66.2 & 21.9 & 35.0$^{*}$ & 34.1\\
- & 50\% mix & 0.75 & 1.25 & 61.8 & \textbf{19.7} & \textbf{30.8} & \textbf{28.3}\\
+Babble & Noisy & 0.70 & 1.15 & 54.3 & 19.9 & 33.6 & 30.7\\
+0\,dB & GTCRN & 0.67 & 1.22 & 54.6 & 32.0 & 54.3 & 61.1\\
+ & DPDFNet2 & 0.76 & 1.40 & \textbf{66.7} & 27.9 & 43.4 & 46.8\\
+ & HarmoChrono & 0.77 & 1.38 & 66.2 & 21.9 & 35.0 & 34.1\\
+ & 50\% mix & 0.75 & 1.25 & 61.8 & \textbf{19.7} & \textbf{31.3} & \textbf{28.3}\\
 \midrule
-Babble & Noisy & 0.81 & 1.32 & 67.2 & 9.7 & 15.9 & \textbf{16.8}\\
-5\,dB & GTCRN & 0.79 & 1.43 & 70.0 & 12.9 & 21.9 & 22.1\\
- & DPDFNet2 & 0.86 & 1.75 & \textbf{75.9} & 12.5 & 19.4 & 20.5\\
- & HarmoChrono & 0.87 & 1.78 & 74.7 & 10.5 & 16.4$^{*}$ & 17.8\\
- & 50\% mix & 0.85 & 1.55 & 72.7 & \textbf{9.5} & \textbf{14.4} & 18.5\\
+Babble & Noisy & 0.81 & 1.32 & 67.2 & 9.7 & 15.6 & \textbf{16.8}\\
+5\,dB & GTCRN & 0.79 & 1.43 & 70.0 & 12.9 & 22.5 & 22.1\\
+ & DPDFNet2 & 0.86 & 1.75 & \textbf{75.9} & 12.5 & 19.5 & 20.5\\
+ & HarmoChrono & 0.87 & 1.78 & 74.7 & 10.5 & 16.4 & 17.8\\
+ & 50\% mix & 0.85 & 1.55 & 72.7 & \textbf{9.5} & \textbf{14.3} & 18.5\\
 \midrule
-Environm. & Noisy & 0.77 & 1.19 & 62.8 & 11.5 & 16.2 & 18.7\\
-0\,dB & GTCRN & 0.82 & 1.69 & 74.5 & 16.2 & 23.2 & 27.9\\
- & DPDFNet2 & 0.88 & 2.06 & \textbf{79.6} & 13.0 & 18.2 & 20.7\\
- & HarmoChrono & 0.87 & 1.94 & 76.1 & 15.0 & 21.9$^{*}$ & 26.7\\
- & 50\% mix & 0.83 & 1.35 & 71.8 & \textbf{10.1} & \textbf{14.9} & \textbf{17.5}\\
+Environm. & Noisy & 0.77 & 1.19 & 62.8 & 11.5 & 16.5 & 18.7\\
+0\,dB & GTCRN & 0.82 & 1.69 & 74.5 & 16.2 & 23.7 & 27.9\\
+ & DPDFNet2 & 0.88 & 2.06 & \textbf{79.6} & 13.0 & 18.3 & 20.7\\
+ & HarmoChrono & 0.87 & 1.94 & 76.1 & 15.0 & 21.9 & 26.7\\
+ & 50\% mix & 0.83 & 1.35 & 71.8 & \textbf{10.1} & \textbf{14.4} & \textbf{17.5}\\
 \midrule
-Environm. & Noisy & 0.85 & 1.35 & 71.6 & 7.1 & 9.6 & 13.4\\
-5\,dB & GTCRN & 0.89 & 2.01 & 78.9 & 9.2 & 13.6 & 16.6\\
- & DPDFNet2 & 0.92 & 2.34 & \textbf{81.3} & 8.1 & 10.9 & 12.9\\
- & HarmoChrono & 0.92 & 2.30 & 79.9 & 8.7 & 11.8$^{*}$ & 14.5\\
- & 50\% mix & 0.89 & 1.64 & 78.0 & \textbf{6.7} & \textbf{9.0} & \textbf{12.6}\\
+Environm. & Noisy & 0.85 & 1.35 & 71.6 & 7.1 & 9.4 & 13.4\\
+5\,dB & GTCRN & 0.89 & 2.01 & 78.9 & 9.2 & 13.3 & 16.6\\
+ & DPDFNet2 & 0.92 & 2.34 & \textbf{81.3} & 8.1 & 10.7 & 12.9\\
+ & HarmoChrono & 0.92 & 2.30 & 79.9 & 8.7 & 11.8 & 14.5\\
+ & 50\% mix & 0.89 & 1.64 & 78.0 & \textbf{6.7} & \textbf{8.7} & \textbf{12.6}\\
 \bottomrule\end{tabular}

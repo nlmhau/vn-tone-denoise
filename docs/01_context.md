@@ -8,6 +8,8 @@
 5. Kết quả chính được xác nhận trên 500 câu mới, rồi với bộ phân loại thanh tốt hơn và mô hình khử nhiễu thứ ba.
 6. Ngày 24/12/2026 người dùng chốt **bài phân tích có phần phương pháp** và giao làm từ đầu tới cuối. Từ đó có thêm các đối chứng M1 đến M6 và phép thử huấn luyện chung (do người dùng đề nghị).
 
+7. Ngày 25/12/2026 người dùng gửi một bản phản biện độc lập (7,1/10). Hai điểm nặng nhất là đúng: "thanh rõ hơn" chỉ là độ đúng của bộ phân loại, và câu nhân quả ở kết luận đi xa hơn bằng chứng. Vì vậy có thêm bản thiết kế can thiệp (`protocol_intervention.md`), khoảng tin cậy theo người nói, và bài đổi tên thành "Tones Easier to Classify, Words Harder to Recognise". Trả lời từng điểm ở `06_review_response.md`.
+
 ## Đã bác bỏ hoặc bỏ, đừng làm lại nếu không có lý do mới
 | Ý tưởng | Kết cục |
 |---|---|
@@ -21,6 +23,8 @@
 | Trộn có ích vì nhiễu che méo (M5, M6) | Không: thêm nhiễu, của câu khác hay của chính câu đó, làm WER tăng |
 | Huấn luyện chung bộ trộn với ASR | Đã thử (3 lượt mỗi cách): cổng trộn học được không hơn mức cố định 50%; quy tắc đề xuất phương pháp không đạt. Tinh chỉnh ASR trên tiếng nói khử nhiễu chỉ giảm tác hại, không xóa được |
 | Hệ nhận dạng đọc cả hai tín hiệu, hợp nhất sớm hoặc muộn (J5) | Không hơn bản trộn 50% cố định, 3 lượt mỗi mức: với 1.000 bước, hợp nhất sớm kém 1,2 điểm WER, hợp nhất muộn ngang bằng; với 4.000 bước, không kiểu nào khác biệt rõ (sớm +0,5 [−0,2; +1,1], muộn −0,3 [−0,8; +0,2]), một phần vì chính mốc so sánh `fte` kém đi 0,4 điểm trên bản trộn (quá khớp) |
+| Chỉ giữ phần tác động của mô hình khử nhiễu lên cấu trúc hài (ý tưởng ngày 25/12) | Không: trên 40 câu dễ thì có vẻ tốt, trên 198 câu phát triển thì WER 22,0% so với 16,0% của tín hiệu có nhiễu. Không chạy trên tập kiểm tra |
+| "Nhiễu huấn luyện trùng nhiễu kiểm tra có lợi như nhau cho cả hai bản" (câu trong bài v5) | Sai: nhiễu trùng nhau có lợi cho tín hiệu có nhiễu nhiều hơn, nên bài cũ đánh giá thấp lợi ích về thanh |
 | Chạy song song nhiều tài khoản Kaggle | Ban đầu không làm. Ngày 24/12/2026 người dùng quyết định dùng thêm tài khoản của một thành viên trong nhóm cho bổ sung 9 (huấn luyện dài gấp 4), và tối cùng ngày thêm tài khoản của thành viên thứ ba cho hai lượt cuối (`long2a`, `ftmx`) |
 
 ## Thiết lập chung
@@ -32,7 +36,8 @@
 ## Hạn chế đã biết
 - Mọi phép đo thanh đều do máy. Chưa có người nghe kiểm chứng.
 - Thanh **ngã** khó nhất: tỷ lệ nhận ra 52% trên giọng sạch, 27% trong nhiễu. Gộp hỏi và ngã thì kết luận không đổi.
-- Nhiễu lớn (0 và 5 dB) đều là trộn nhân tạo; nhiễu tự nhiên trong các bản ghi đã thử thì yếu.
+- Nhiễu lớn (0 và 5 dB) đều là trộn nhân tạo; nhiễu tự nhiên trong các bản ghi đã thử (kể cả video YouTube của ViCocktail) thì không mạnh.
+- Các phép đổi từng tính chất của tín hiệu dùng bản ghi sạch, nên chỉ là công cụ phân tích, không phải cách xử lý dùng được ngoài thực tế. Tái tổng hợp tự nó cũng làm mất từ; mọi so sánh dùng mốc cũng đã tái tổng hợp.
 - Vùng miền: đã lặp lại theo ba vùng trên ViMD, nhưng vùng là nhãn nhóm tỉnh của bộ dữ liệu. Giọng miền Nam thường nhập hỏi và ngã; gộp hai thanh thì kết luận không đổi ở cả ba vùng.
 - PhoWhisper đã huấn luyện trên phần train của VIVOS và với nhiễu từ cùng bộ ESC; HarmoChrono cũng đã dùng ESC-50. Bài có nêu, kèm kết quả riêng với tiếng nhiều người nói (không trùng).
 - Zipformer (dự án VietASR) huấn luyện trên khoảng 70.000 giờ; chưa xác định được dữ liệu đó có trùng VIVOS hay FLEURS không.

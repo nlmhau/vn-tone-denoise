@@ -1,11 +1,13 @@
 # Trạng thái
 
-Cập nhật: 24/12/2026, 18:30 UTC (1:30 sáng 25/12 giờ Việt Nam).
+Cập nhật: 25/12/2026, 07:45 UTC (bài v6, sửa theo bản phản biện).
 
 ## Tóm tắt một dòng
-Bài báo (tiếng Anh theo mẫu IEEE, 6 trang, và bản tiếng Việt cùng nội dung) đã có mọi kết quả đã đăng ký; hai lệnh kiểm tra đều in "ALL OK". Việc còn lại là của tác giả: xem `03_next_steps.md` mục 1.
+Bài báo bản v6 (tiếng Anh theo mẫu IEEE, 6 trang, và bản tiếng Việt cùng nội dung) đã sửa theo bản phản biện ngày 25/12 và đã có mọi kết quả đã đăng ký, kể cả các thí nghiệm can thiệp; hai lệnh kiểm tra đều in "ALL OK". Việc còn lại là của tác giả: xem `03_next_steps.md` mục 1.
 
 ## Đã xong
+Khoảng tin cậy trong các dòng viết trước ngày 25/12 được tính theo câu. Bài báo và mọi dòng từ ngày 25/12 tính theo người nói; hai cách không đổi kết luận nào (`results/paper/unit_compare.txt`).
+
 | Việc | Kết quả ngắn | Chi tiết |
 |---|---|---|
 | Thí nghiệm thử 73 câu, trộn tín hiệu, hai vòng trộn thích nghi | Trộn 50% giúp nhẹ; trộn thích nghi không thắng mức cố định | `02_findings.md` mục 1 đến 4 |
@@ -27,8 +29,20 @@ Bài báo (tiếng Anh theo mẫu IEEE, 6 trang, và bản tiếng Việt cùng 
 | Bản ghi có nhiễu tự nhiên yếu, không trộn thêm nhiễu | Thay đổi nhỏ hơn nhiều: DPDFNet2 làm thanh tăng khoảng 2 điểm và WER của Zipformer tăng 0,4 đến 0,5 điểm; với PhoWhisper không thấy WER tăng | mục 17 |
 | Tách theo loại nhiễu (thăm dò) | Với DPDFNet2, tiếng nhiều người nói làm hỏng âm đầu ngay trong tín hiệu; với tạp âm môi trường thì không, nhưng âm đầu vẫn giảm trong bộ mã hóa của Whisper | mục 18 |
 | Hai lượt đọc độc lập bản thảo (tiếng Việt 17 điểm, tiếng Anh 12 điểm) | Đã kiểm chứng từng điểm và sửa cả hai bản: bỏ các câu nói quá, thêm hai kết quả đã chốt mà bản thảo chưa báo cáo, thêm các thông số còn thiếu | `paper/`, mục 18 |
+| Phản biện ngày 25/12: kiểm từng điểm, viết bản thiết kế can thiệp trước khi chạy | 26 trên 26 phép kiểm tra đạt sau hiệu chỉnh Holm | `06_review_response.md`, `protocol_intervention.md` |
+| Khoảng tin cậy lấy mẫu theo người nói | Mọi file thống kê đã tính lại; không kết luận nào của bài đổi | `results/paper/unit_compare.txt` |
+| A: âm đầu hay vần? | Đạt. Chỉ khử nhiễu âm đầu: WER Zipformer +2,4 [+1,9; +2,8], PhoWhisper +4,4 [+3,7; +5,0]. Âm đầu trừ phần vần dài bằng nó: Zipformer +1,2 [+0,8; +1,5], PhoWhisper +2,1 [+1,5; +2,6] | mục 20 |
+| B: cao độ, nguồn giọng, đường bao phổ | Đạt. Khi cả hai tín hiệu mang cao độ sạch, khử nhiễu vẫn làm WER tăng: Zipformer +2,6 [+2,0; +3,2], PhoWhisper +3,2 [+2,3; +4,2], tức còn 86% và 97% mức tăng (DPDFNet2). GTCRN cũng vậy; với HarmoChrono và Whisper-large-v3 thì vai trò của cao độ chưa rõ (thăm dò) | mục 20 |
+| C: cao độ so với bản ghi sạch | Đạt. Số khung lệch không quá 50 cent (CREPE): DPDFNet2 +8,8 [+7,9; +9,9], GTCRN +2,1 [+1,7; +2,5] điểm | mục 20 |
+| D: nhiễu huấn luyện không trùng nhiễu kiểm tra | Đạt. Độ đúng thanh: DPDFNet2 +12,8 [+11,3; +14,3], GTCRN +5,0 [+4,1; +5,9] điểm, lớn hơn khi nhiễu trùng nhau | mục 20 |
+| E: cặp tối thiểu với PhoWhisper | E1: đạt, −1,5 [−1,8; −1,2] điểm. E2: đạt, +1,3 [+1,0; +1,6] điểm | mục 20 |
+| F: nhiễu 0 đến 20 dB | Đạt. Mức tăng WER ở 0 dB trừ mức tăng ở 20 dB: Zipformer +4,0 [+3,0; +5,0], PhoWhisper +5,4 [+4,1; +6,7] | mục 20 |
+| G: bản trộn 75% trên ViMD không thua quá 1 điểm | Đạt. Zipformer +0,2 [−0,2; +0,6], PhoWhisper −1,3 [−1,9; −0,8], Whisper-large-v3 −0,5 [−1,6; +0,7] | mục 20 |
+| V: ViCocktail, nhiễu tự nhiên trong video | Đạt. DPDFNet2: Zipformer +0,6 [+0,3; +1,1], PhoWhisper +0,8 [+0,4; +1,4] | mục 20 |
+| H: mọi tín hiệu cùng mức âm lượng (thăm dò) | Các chênh lệch gần như không đổi: âm lượng không phải nguyên nhân | mục 20 |
+| Bộ kiểm tra bằng người nghe | Đã thiết kế và làm sẵn trang nghe; chưa có người nghe | `protocol_listening.md`, `listening/` |
 
-Thiết kế ghi trước: `protocol_500.md`, `protocol_tone_v2.md`, `protocol_mechanism.md` (M1 đến M3, bổ sung 1 đến 10 và các quy tắc đọc kết quả), `protocol_replication.md`.
+Thiết kế ghi trước: `protocol_500.md`, `protocol_tone_v2.md`, `protocol_mechanism.md` (M1 đến M3, bổ sung 1 đến 10 và các quy tắc đọc kết quả), `protocol_replication.md`, `protocol_intervention.md` (phần A đến H và V, 26 phép kiểm tra, hiệu chỉnh Holm).
 
 ## Đang chạy
 Không còn việc nào đang chạy. Mọi thí nghiệm đã đăng ký đều xong và đã vào bài.
@@ -49,6 +63,7 @@ Cả hai phải in "ALL OK".
 | `results/harmochrono/` | HarmoChrono trên 500 câu: bản chép lời của ba ASR, dự đoán thanh |
 | `results/paper/` | Thống kê dùng trong bài (sinh bằng `code/paper_*.py`) |
 | `results/mechanism/` | M1 đến M6 và huấn luyện chung: `mech_stats`, `mech_extra`, `enc_stats`, `fill_stats`, `split_stats`, `joint_stats`, `large75_stats` (`.txt` để đọc, `.json` để dùng), kèm file thô |
+| `results/intervention/` | Bản thiết kế ngày 25/12: `iv_stats` (`.txt` để đọc, `.json` để dùng), số lỗi theo từng câu (`counts_*.csv.gz`), bản chép lời thô (`raw/`, trừ ViCocktail), cao độ, quyết định của bộ phân loại, `review_extra` (thăm dò, trả lời phản biện) |
 | `results/replication/` | Phép lặp lại: danh sách bản ghi, bản chép lời của ba hệ nhận dạng, quyết định về thanh, `rep_stats` (`.txt`, `.json`), `rep_extra.txt` (thăm dò) |
 | `models/tone_v2/` | Ba mô hình v2 đã chốt (khoảng 1,4 MB mỗi mô hình). `code/tscore.py` đọc chúng từ `<thư mục làm việc>/t2/models/` |
 | `features/big500.pkl.xz` | Đặc trưng thanh điệu v1 |

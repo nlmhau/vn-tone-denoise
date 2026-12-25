@@ -3,6 +3,8 @@
 Mức độ chắc chắn: **[A]** lặp lại trên nhiều hệ hoặc dữ liệu mới; **[B]** rõ trên một tập nhỏ; **[C]** gợi ý, cần kiểm chứng.
 Trừ khi ghi khác: 73 câu FLEURS, WER (%), khoảng tin cậy 95% bootstrap ghép cặp theo câu.
 
+> **Khoảng tin cậy từ ngày 25/12/2026:** bài báo và mọi file thống kê của tập 500 câu giờ lấy mẫu lại **theo người nói** (19 người nói VIVOS; FLEURS không ghi người nói nên lấy theo câu). Các mục 5 đến 19 dưới đây được viết trước đó, với khoảng lấy mẫu theo câu, nên chữ số cuối của khoảng tin cậy có thể khác trong bài. Ước lượng thì giống hệt; trong 6.495 khoảng, 85 khoảng đổi kết luận "có chứa số 0 hay không", không khoảng nào trong số đó được dùng để kết luận trong bài (`results/paper/unit_compare.txt`).
+
 > **Đọc trước:** các câu "khử nhiễu giúp thanh điệu" ở mục 1, 5, 6, 7, 8 nói về **bộ phân loại làm việc trên đặc trưng âm học**. Bên trong các hệ nhận dạng thì không có lợi ích này (mục 11, kết quả ngày 24/12/2026). Bài báo dùng mục 6 trở đi; mục 1 đến 4 là thí nghiệm thử.
 
 ## 1. Khử nhiễu giúp thanh điệu [B]
@@ -416,3 +418,185 @@ Với cùng mô hình, bản trộn 50% trừ DPDFNet2: −3,81 [−4,40; −3,2
 - Nếu muốn tinh chỉnh, tinh chỉnh trên chính bản trộn (`ftm`) cho WER gần như không đổi giữa hai mức huấn luyện (14,93% và 14,99%). So với `fte` thì chưa thấy khác biệt rõ.
 - Thăm dò: khi giới hạn WER mỗi câu ở 100%, hợp nhất sớm vẫn kém `fte` ở 4.000 bước (+0,51 [+0,17; +0,84], khoảng 97,5%). Vậy chữ "không còn rõ" ở trên một phần do vài câu bị bịa chữ làm khoảng tin cậy rộng ra.
 - Giới hạn: 4.000 bước là nghe lại cùng 12,9 giờ tiếng nói nhiều vòng hơn, không phải có thêm dữ liệu; mới thử một hệ nhận dạng và một mô hình khử nhiễu.
+
+## 20. Can thiệp vào tín hiệu, cao độ so với bản sạch, nhiễu chưa gặp, nhiễu tự nhiên [A cho phép kiểm tra đã đạt; tiêu chí ghi trước]
+
+Viết sau bản phản biện ngày 25/12/2026 (`06_review_response.md`). Thiết kế và cách đọc kết quả nằm trong `protocol_intervention.md`, commit trước khi chạy. Khoảng tin cậy 95% lấy mẫu lại theo người nói (VIVOS), theo câu (FLEURS), theo video (ViCocktail). Mọi con số lấy từ `results/intervention/iv_stats.json`; tính lại bằng `code/iv_counts.py` rồi `code/iv_ana.py`.
+
+### 26 phép kiểm tra đã chốt trước
+
+| Mã | Dự đoán | Hệ hoặc mô hình | Kết quả (điểm) | p sau Holm | Đạt? |
+|---|---|---|---|---|---|
+| A1 | Chỉ khử nhiễu âm đầu làm WER tăng | Zipformer | +2,38 [+1,93; +2,84] | 0,0026 | đạt |
+| A2 | Âm đầu thiệt hơn phần vần dài bằng nó | Zipformer | +1,18 [+0,83; +1,54] | 0,0026 | đạt |
+| A1 | Chỉ khử nhiễu âm đầu làm WER tăng | PhoWhisper | +4,42 [+3,74; +5,05] | 0,0026 | đạt |
+| A2 | Âm đầu thiệt hơn phần vần dài bằng nó | PhoWhisper | +2,08 [+1,54; +2,61] | 0,0026 | đạt |
+| B1 | San phẳng cao độ làm WER tăng | Zipformer | +20,99 [+19,42; +22,64] | 0,0026 | đạt |
+| B2 | Khử nhiễu vẫn làm WER tăng khi hai tín hiệu mang cùng cao độ sạch | Zipformer | +2,59 [+2,00; +3,17] | 0,0026 | đạt |
+| B3 | Đường bao phổ sạch giúp nhiều hơn nguồn giọng sạch | Zipformer | +8,48 [+7,13; +9,93] | 0,0026 | đạt |
+| B1 | San phẳng cao độ làm WER tăng | PhoWhisper | +24,87 [+23,31; +26,47] | 0,0026 | đạt |
+| B2 | Khử nhiễu vẫn làm WER tăng khi hai tín hiệu mang cùng cao độ sạch | PhoWhisper | +3,24 [+2,33; +4,17] | 0,0026 | đạt |
+| B3 | Đường bao phổ sạch giúp nhiều hơn nguồn giọng sạch | PhoWhisper | +14,14 [+12,63; +15,71] | 0,0026 | đạt |
+| C1 | Cao độ tiến gần hơn tới bản sạch (CREPE) | GTCRN | +2,09 [+1,72; +2,47] | 0,0026 | đạt |
+| C1 | Cao độ tiến gần hơn tới bản sạch (CREPE) | DPDFNet2 | +8,83 [+7,90; +9,88] | 0,0026 | đạt |
+| C2 | Cao độ tiến gần hơn tới bản sạch (Praat) | GTCRN | +12,76 [+11,25; +14,27] | 0,0026 | đạt |
+| C2 | Cao độ tiến gần hơn tới bản sạch (Praat) | DPDFNet2 | +21,73 [+19,17; +24,27] | 0,0026 | đạt |
+| D1 | Thanh dễ phân loại hơn, nhiễu chưa gặp | GTCRN | +4,99 [+4,09; +5,90] | 0,0026 | đạt |
+| D1 | Thanh dễ phân loại hơn, nhiễu chưa gặp | DPDFNet2 | +12,79 [+11,29; +14,26] | 0,0026 | đạt |
+| D2 | Thanh phục hồi nhiều hơn âm đầu, nhiễu chưa gặp | DPDFNet2 | +34,09 [+26,75; +41,09] | 0,0026 | đạt |
+| E1 | PhoWhisper chọn đúng âm đầu ít đi | PhoWhisper | −1,53 [−1,83; −1,23] | 0,0026 | đạt |
+| E2 | Thanh thay đổi tốt hơn âm đầu khi chọn | PhoWhisper | +1,31 [+1,02; +1,59] | 0,0026 | đạt |
+| F1 | Nhiễu càng yếu, WER tăng càng ít | Zipformer | +4,01 [+2,98; +5,02] | 0,0026 | đạt |
+| F1 | Nhiễu càng yếu, WER tăng càng ít | PhoWhisper | +5,41 [+4,12; +6,71] | 0,0026 | đạt |
+| G1 | Bản trộn 75% không thua tín hiệu có nhiễu quá 1 điểm (ViMD) | Zipformer | +0,19 [−0,19; +0,56] | 0,0026 | đạt |
+| G1 | Bản trộn 75% không thua tín hiệu có nhiễu quá 1 điểm (ViMD) | PhoWhisper | −1,33 [−1,92; −0,78] | 0,0026 | đạt |
+| G1 | Bản trộn 75% không thua tín hiệu có nhiễu quá 1 điểm (ViMD) | Whisper-large-v3 | −0,48 [−1,63; +0,68] | 0,0107 | đạt |
+| V1 | WER tăng trên nhiễu tự nhiên (ViCocktail) | Zipformer | +0,62 [+0,34; +1,07] | 0,0026 | đạt |
+| V1 | WER tăng trên nhiễu tự nhiên (ViCocktail) | PhoWhisper | +0,82 [+0,45; +1,44] | 0,0026 | đạt |
+
+### A. Phần nào của âm tiết làm mất từ? (DPDFNet2, WER %)
+
+Đạt với cả hai hệ nhận dạng tiếng Việt. Khi chỉ âm đầu được khử nhiễu, WER đã tăng 2,4 điểm với Zipformer (1,9 đến 2,8) và 4,4 điểm với PhoWhisper (3,7 đến 5,0). Khi chỉ một đoạn vần dài đúng bằng âm đầu được khử nhiễu, WER chỉ tăng 1,2 điểm với Zipformer và 2,3 điểm với PhoWhisper. Vậy với cùng thời lượng, khử nhiễu âm đầu làm mất nhiều từ hơn khử nhiễu vần: chênh lệch 1,2 điểm với Zipformer (0,8 đến 1,5) và 2,1 điểm với PhoWhisper (1,5 đến 2,6). Chia cả mức tăng WER cho từng phần, âm đầu gánh 56 đến 77% dù chỉ chiếm 34% thời gian của âm tiết; với GTCRN là 42 đến 45% (thăm dò). Khử nhiễu ở khoảng lặng không gây thiệt hại. Lưu ý: tác động của từng phần khi đứng riêng cộng lại thì lớn hơn tác động của cả câu (Zipformer 4,0 so với 3,4 điểm; PhoWhisper 8,1 so với 4,2 điểm), có thể vì tín hiệu lúc được khử nhiễu lúc không cũng gây khó cho hệ nhận dạng. Vì vậy phần đóng góp được lấy trung bình trên mọi thứ tự ghép, còn phép so âm đầu với vần thì hai bên có cùng kiểu ghép nên không bị ảnh hưởng. Không được hiểu là vần vô hại: vần dài hơn nên cả vần sạch lấp được 76 đến 85% khoảng cách tới tiếng nói sạch, còn âm đầu sạch lấp 58 đến 68%.
+
+| Hệ | Có nhiễu | Đã khử nhiễu | Chỉ khử nhiễu âm đầu | … phần vần dài bằng âm đầu | … cả vần | … phần còn lại | Phần của mức tăng: âm đầu / vần / còn lại (%) |
+|---|---|---|---|---|---|---|---|
+| Zipformer | 12,1 | 15,4 | 14,4 | 13,3 | 13,7 | 12,0 | 56 / 46 / -1 |
+| PhoWhisper | 18,8 | 23,0 | 23,2 | 21,1 | 22,4 | 18,9 | 68 / 50 / -18 |
+| Whisper-large-v3 | 19,9 | 25,2 | 26,2 | 23,1 | 24,3 | 20,1 | 77 / 46 / -24 |
+
+| Hệ | Sạch | Âm đầu sạch | Vần sạch | Phần giữa vần sạch, dài bằng âm đầu | Khoảng cách lấp được: âm đầu (%) | vần (%) | phần giữa vần (%) |
+|---|---|---|---|---|---|---|---|
+| Zipformer | 4,9 | 8,2 | 6,4 | 9,3 | 68 [64; 72] | 85 [82; 88] | 58 [54; 62] |
+| PhoWhisper | 5,0 | 12,6 | 9,3 | 14,8 | 58 [55; 61] | 76 [73; 79] | 46 [43; 49] |
+| Whisper-large-v3 | 7,3 | 13,2 | 10,7 | 16,4 | 67 [63; 71] | 81 [77; 84] | 49 [43; 54] |
+
+### B. Cao độ, nguồn giọng, đường bao phổ (DPDFNet2, WER %)
+
+Đạt. Hệ nhận dạng cần cao độ: san phẳng cao độ của tín hiệu đã khử nhiễu làm WER tăng 21,0 điểm với Zipformer và 24,9 điểm với PhoWhisper. Nhưng cao độ bị hỏng chỉ giải thích được một phần nhỏ số từ bị mất: khi tín hiệu có nhiễu và tín hiệu đã khử nhiễu mang cùng một đường cao độ sạch, khử nhiễu vẫn làm WER tăng 2,6 điểm với Zipformer (2,0 đến 3,2) và 3,2 điểm với PhoWhisper (2,3 đến 4,2), tức còn lại 86 đến 97% mức tăng ban đầu (DPDFNet2). Với GTCRN cũng vậy (thăm dò): còn lại 87% (80 đến 94) với Zipformer và 93% (86 đến 101) với PhoWhisper. Với DPDFNet2, phần tăng còn lại chủ yếu đến từ tiếng nhiều người nói (4,6 và 6,5 điểm); với nhiễu môi trường, mức tăng vốn nhỏ nên không tách được (0,6 [0,1; 1,2] và 0,0 [−0,6; 0,6]; thăm dò). Với Whisper-large-v3 thì chưa rõ: còn lại 64% (23 đến 107). Thanh dễ phân loại hơn cũng không tự lấy lại được từ (thăm dò): trên tín hiệu có nhiễu, cao độ sạch làm độ đúng thanh tăng 7,1 [6,3; 8,0] điểm mà WER không đổi rõ rệt (−0,1 [−0,4; 0,3] và −0,5 [−1,1; 0,0] điểm). Đường bao phổ sạch giúp nhiều hơn nguồn giọng sạch: riêng đường bao phổ sạch lấp được 95% khoảng cách tới tiếng nói sạch, riêng nguồn giọng sạch lấp 22 đến 26%. Kiểm tra phép thay: bộ phân loại A thấy cao độ sạch là tốt hơn và cao độ phẳng là kém hơn, đúng như mong đợi (bảng dưới).
+
+| Hệ | Có nhiễu: cao độ của nó / sạch / phẳng | Đã khử nhiễu: cao độ của nó / sạch / phẳng | Mức tăng do khử nhiễu, mỗi tín hiệu giữ cao độ của nó | Mức tăng khi cả hai mang cao độ sạch | Phần còn lại của mức tăng (%) | Khoảng cách tới sạch mà cao độ sạch lấp được (%) |
+|---|---|---|---|---|---|---|
+| Zipformer | 13,1 / 13,0 / 31,1 | 16,1 / 15,6 / 37,1 | +3,0 [+2,4; +3,7] | +2,6 [+2,0; +3,2] | 86 [75; 97] | 5 [2; 7] |
+| PhoWhisper | 20,3 / 19,8 / 44,3 | 23,7 / 23,0 / 48,5 | +3,3 [+2,5; +4,2] | +3,2 [+2,3; +4,2] | 97 [74; 128] | 4 [−1; 7] |
+| Whisper-large-v3 | 21,0 / 22,1 / 44,4 | 25,8 / 25,2 / 53,6 | +4,8 [+3,3; +6,2] | +3,1 [+1,0; +4,9] | 64 [23; 107] | 3 [−2; 9] |
+
+| Hệ | Cả hai đã khử nhiễu | Nguồn giọng sạch | Đường bao phổ sạch | Cả hai sạch | Riêng nguồn giọng sạch lấp được (%) | Riêng đường bao phổ sạch lấp được (%) | Chia đều hai thứ tự thay (Shapley): nguồn giọng / đường bao phổ (%) |
+|---|---|---|---|---|---|---|---|
+| Zipformer | 17,4 | 14,1 | 5,6 | 5,0 | 26 [23; 30] | 95 [93; 96] | 16 / 84 |
+| PhoWhisper | 25,6 | 20,9 | 6,7 | 5,6 | 24 [21; 27] | 95 [93; 96] | 15 / 85 |
+| Whisper-large-v3 | 28,6 | 24,0 | 8,4 | 7,4 | 22 [14; 30] | 95 [94; 97] | 13 / 87 |
+
+| Bộ phân loại thanh | có nhiễu | có nhiễu + cao độ sạch | đã khử nhiễu | đã khử nhiễu + cao độ sạch | đã khử nhiễu + cao độ phẳng | sạch |
+|---|---|---|---|---|---|---|
+| A | 62,3 | 72,6 | 77,3 | 79,7 | 32,4 | 82,6 |
+| B | 63,7 | 65,2 | 72,9 | 74,4 | 40,0 | 79,7 |
+| C | 63,4 | 70,5 | 75,9 | 77,6 | 36,7 | 83,4 |
+
+### A và B với HarmoChrono (thăm dò, viết vào bản thiết kế trước khi chạy)
+
+Bốn tập này chỉ chạy với hai hệ nhận dạng tiếng Việt và không nằm trong 26 phép kiểm tra. Riêng kết luận về cao độ thì **chưa rõ** với HarmoChrono. Với cao độ sạch ở cả hai tín hiệu, WER vẫn tăng 0,8 điểm với Zipformer (0,4 đến 1,3) và 1,2 điểm với PhoWhisper (0,6 đến 1,8). Nhưng mức tăng ban đầu của mô hình này nhỏ, nên không biết chắc bao nhiêu phần của nó còn lại: 60% (34 đến 91) với Zipformer và 90% (46 đến 160) với PhoWhisper. Quy tắc chốt trước đòi cận dưới phải trên một nửa, và cả hai hệ đều không đạt. Đường bao phổ sạch cũng giúp nhiều hơn nguồn giọng sạch (7,1 điểm với Zipformer và 12,7 điểm với PhoWhisper). Âm đầu cũng thiệt hơn phần vần dài bằng nó (0,7 điểm với Zipformer và 1,6 điểm với PhoWhisper).
+
+| Hệ | Có nhiễu | HarmoChrono | Chỉ khử nhiễu âm đầu | … phần vần dài bằng âm đầu | Âm đầu trừ phần vần | Mức tăng khi cả hai mang cao độ sạch | Phần còn lại của mức tăng (%) | Nguồn giọng sạch trừ đường bao phổ sạch |
+|---|---|---|---|---|---|---|---|---|
+| Zipformer | 12,1 | 14,0 | +1,8 [+1,4; +2,2] | +1,1 [+0,8; +1,4] | +0,7 [+0,4; +1,0] | +0,8 [+0,4; +1,3] | 60 [34; 91] | +7,1 [+5,7; +8,5] |
+| PhoWhisper | 18,8 | 21,3 | +3,4 [+2,9; +3,9] | +1,8 [+1,3; +2,3] | +1,6 [+1,0; +2,1] | +1,2 [+0,6; +1,8] | 90 [46; 160] | +12,7 [+11,1; +14,2] |
+
+### C. Cao độ so với bản ghi sạch
+
+Đạt với cả hai mô hình khử nhiễu và cả hai bộ trích cao độ. Phép đo này không dùng bộ phân loại nào, nên nó trả lời trực tiếp nghi ngờ của phản biện rằng "thanh rõ hơn" chỉ là chuyện của bộ phân loại: khử nhiễu thật sự đưa cao độ tới gần cao độ của bản ghi sạch. Khung được tính là khung hữu thanh trong bản sạch mà hai bộ trích khớp nhau (91% số khung hữu thanh). Bộ trích thứ ba (Harvest của WORLD, 50 câu, tính riêng, `code/harvest_check.py`) cho cùng hướng: 54,9% ở tín hiệu có nhiễu, 62,4% sau GTCRN, 80,2% sau DPDFNet2. Không có người nghe, nên không nói gì về điều người nghe thấy.
+
+| Thước đo | có nhiễu | GTCRN | DPDFNet2 | HarmoChrono | bản trộn 50% |
+|---|---|---|---|---|---|
+| CREPE: khung lệch không quá 50 cent (%) | 85,5 | 87,5 | 94,3 | 93,3 | 91,7 |
+| CREPE: khung lệch quá 6 nửa cung (%) | 6,6 | 5,6 | 1,9 | 2,3 | 3,5 |
+| CREPE: tương quan đường nét trong âm tiết | 0,71 | 0,75 | 0,91 | 0,89 | 0,83 |
+| Praat: khung lệch không quá 50 cent (%) | 72,2 | 85,0 | 93,9 | 93,2 | 83,6 |
+| Praat: khung lệch quá 6 nửa cung (%) | 19,0 | 8,3 | 2,1 | 2,1 | 11,0 |
+| Praat: sai cao độ thô, trên 20% (%) | 17,2 | 8,3 | 2,2 | 2,7 | 9,6 |
+| Praat: quyết định hữu thanh sai (%) | 18,9 | 11,7 | 7,9 | 7,9 | 11,4 |
+| Praat: tương quan đường nét trong âm tiết | 0,66 | 0,79 | 0,91 | 0,90 | 0,81 |
+| Praat: sai số tỷ số hài trên nhiễu (dB) | 8,2 | 6,6 | 5,2 | 4,5 | 6,3 |
+
+### D. Bộ phân loại huấn luyện với nhiễu chưa gặp
+
+Đạt cả ba phép kiểm tra. Phản biện đúng ở chỗ câu "có lợi như nhau cho cả hai bản" của bài cũ chưa được kiểm chứng, và câu đó sai. Nhưng sai theo chiều ngược với lo ngại: nhiễu trùng nhau giúp tín hiệu *có nhiễu* nhiều hơn, nên lợi ích của khử nhiễu bị đánh giá *thấp*. Với nhiễu chưa gặp, độ đúng thanh sau DPDFNet2 tăng 12,8 điểm (11,3 đến 14,3), so với 9,3 điểm khi nhiễu trùng nhau; sau GTCRN tăng 5,0 điểm (4,1 đến 5,9), so với 2,9 điểm khi nhiễu trùng nhau. Ba lần huấn luyện cho kết quả rất gần nhau: 12,1 đến 13,3 và 4,5 đến 5,3 điểm. Một điểm không đổi: chỉ dùng log-mel (biến thể B) thì GTCRN không có lợi (+0,0 điểm (−0,8 đến 0,9)).
+
+| Bộ phân loại | Nhiễu huấn luyện | Có nhiễu (%) | GTCRN | DPDFNet2 | HarmoChrono |
+|---|---|---|---|---|---|
+| thanh C, tự nhiên | cũ | 62,2 | +2,9 [+2,0; +3,8] | +9,3 [+7,8; +10,8] | +10,0 [+8,9; +11,1] |
+| thanh C, tự nhiên | chưa gặp | 58,7 | +5,0 [+4,1; +5,9] | +12,8 [+11,3; +14,3] | +13,2 [+12,0; +14,4] |
+| thanh A, tự nhiên | cũ | 62,1 | +4,7 [+3,9; +5,5] | +13,1 [+12,0; +14,2] | +13,1 [+12,1; +14,1] |
+| thanh A, tự nhiên | chưa gặp | 60,2 | +6,4 [+5,6; +7,2] | +15,4 [+14,4; +16,5] | +15,8 [+14,5; +17,0] |
+| thanh B, tự nhiên | cũ | 62,5 | −0,8 [−1,6; −0,1] | +4,8 [+3,5; +6,1] | +4,7 [+3,8; +5,5] |
+| thanh B, tự nhiên | chưa gặp | 60,1 | +0,0 [−0,8; +0,9] | +7,1 [+5,6; +8,6] | +6,9 [+5,8; +8,0] |
+| thanh C, đa điều kiện | cũ | 63,6 | +5,2 [+4,5; +6,0] | +12,1 [+11,0; +13,3] | +10,2 [+9,4; +11,0] |
+| thanh C, đa điều kiện | chưa gặp | 60,4 | +6,7 [+5,9; +7,4] | +15,1 [+14,0; +16,3] | +13,1 [+12,1; +14,1] |
+
+| Phần mất được DPDFNet2 trả lại (%) | thanh | nguyên âm | âm cuối | âm đầu |
+|---|---|---|---|---|
+| nhiễu cũ | 29 [22; 36] | 22 [18; 26] | 3 [−2; 8] | −3 [−7; −0] |
+| nhiễu chưa gặp | 37 [30; 44] | 28 [24; 31] | 12 [8; 16] | 3 [−0; 5] |
+
+### E. Cặp tối thiểu: PhoWhisper chọn đúng bao nhiêu (%)
+
+E1 đạt, E2 đạt. PhoWhisper được cho nghe đoạn âm thanh và biết trước các từ đúng ở bên trái, rồi phải chọn giữa âm tiết đúng và các âm tiết chỉ khác thanh, hoặc chỉ khác âm đầu. Tỷ lệ chọn đúng âm đầu: 96,7% với tín hiệu có nhiễu, 95,1% sau DPDFNet2; chọn đúng thanh: 98,3% và 98,1%. Vậy khi chính hệ nhận dạng quyết định, khử nhiễu không làm nó chọn thanh tốt hơn, còn âm đầu thì mất rõ rệt: âm đầu mất nhiều hơn thanh 1,3 điểm (1,0 đến 1,6). Bản trộn 50% thì cải thiện nhẹ cả hai lựa chọn (+0,2 điểm với âm đầu, +0,2 điểm với thanh; thăm dò). **Phần đoán theo ngữ cảnh (thăm dò):** khi chỉ được nghe im lặng, PhoWhisper vẫn chọn đúng 86,7% số thanh và 70,5% số âm đầu, tức là nó đoán được nhiều từ ngữ cảnh. Vì vậy mình xét riêng những âm tiết mà ngữ cảnh một mình đoán sai: DPDFNet2 làm âm đầu mất 3,0 điểm, thanh thay đổi −0,5 điểm (−1,3 đến 0,4), chênh lệch 2,5 điểm (1,5 đến 3,5). Kết luận không đổi mà còn rõ hơn.
+
+|  | sạch | có nhiễu | GTCRN | DPDFNet2 | bản trộn 50% | im lặng (chỉ ngữ cảnh) |
+|---|---|---|---|---|---|---|
+| chọn thanh | 99,2 | 98,3 | 97,7 | 98,1 | 98,6 | 86,7 |
+| chọn âm đầu | 99,2 | 96,7 | 94,8 | 95,1 | 96,9 | 70,5 |
+| khoảng cách điểm số, thanh (nat) | 17,05 | 15,71 | 15,13 | 15,68 | 15,97 | 7,63 |
+| khoảng cách điểm số, âm đầu (nat) | 17,25 | 14,76 | 13,35 | 13,96 | 14,94 | 3,44 |
+
+### F. Nhiễu yếu hơn (DPDFNet2 trừ tín hiệu có nhiễu)
+
+Đạt với cả hai hệ nhận dạng. Nhiễu càng yếu thì khử nhiễu càng ít làm mất từ: từ 0 đến 20 dB, mức tăng WER thu hẹp từ 4,8 xuống 0,8 điểm với Zipformer và từ 5,8 xuống 0,4 điểm với PhoWhisper. Lợi ích về thanh cũng thu hẹp. Mức SNR ở đây là SNR khi trộn; bộ ước lượng của chúng tôi cho con số cao hơn, nên các bản ghi có nhiễu tự nhiên tương ứng với khoảng 8 đến 16 dB trên thang này.
+
+| SNR (dB) | WER Zipformer | WER PhoWhisper | Độ đúng thanh C |
+|---|---|---|---|
+| 0 | +4,8 [+3,8; +5,8] | +5,8 [+4,6; +7,2] | +14,6 [+13,1; +16,1] |
+| 5 | +2,0 [+1,5; +2,4] | +2,6 [+1,9; +3,3] | +9,2 [+8,1; +10,4] |
+| 10 | +1,0 [+0,7; +1,3] | +1,2 [+0,8; +1,6] | +5,0 [+4,1; +5,9] |
+| 15 | +0,8 [+0,5; +1,0] | +0,9 [+0,5; +1,2] | +1,8 [+1,1; +2,6] |
+| 20 | +0,8 [+0,5; +1,0] | +0,4 [+0,2; +0,7] | +0,9 [+0,2; +1,6] |
+
+### G. Bản trộn 75% trên ViMD
+
+Đạt với cả ba hệ nhận dạng: giới hạn chốt trước là không thua tín hiệu có nhiễu quá 1 điểm WER. Với PhoWhisper, bản trộn 75% còn tốt hơn hẳn. Với Whisper-large-v3, phép kiểm tra dùng WER giới hạn 100% mỗi đoạn; WER thô cho kết quả tương tự nhưng khoảng tin cậy rộng hơn.
+
+| Hệ | Có nhiễu | Bản trộn 75% | Thay đổi |
+|---|---|---|---|
+| Zipformer | 18,8 | 19,0 | +0,2 [−0,2; +0,6] |
+| PhoWhisper | 36,0 | 34,6 | −1,3 [−1,9; −0,8] |
+| Whisper-large-v3 | 35,9 | 35,4 | −0,5 [−1,6; +0,7] |
+
+### V. Nhiễu tự nhiên trong video (ViCocktail)
+
+Đạt với cả hai hệ nhận dạng: DPDFNet2 làm WER thay đổi +0,6 điểm (0,3 đến 1,1) với Zipformer và +0,8 điểm (0,4 đến 1,4) với PhoWhisper. Đơn vị lấy mẫu là 20 video, không phải từng đoạn, nên khoảng tin cậy đã tính tới việc các đoạn cùng video giống nhau. Các video này không ồn lắm (SNR ước lượng trung vị 24,4 dB). Ở một phần ba số đoạn ồn nhất, cả hai tác động đều rõ (thăm dò): độ đúng thanh tăng 2,2 điểm (0,5 đến 3,5), WER tăng 0,9; 1,8 và 4,5 điểm với Zipformer, PhoWhisper và Whisper-large-v3. Với bản trộn 50%, không thấy WER tăng ở hệ nào. **Whisper-large-v3 bịa câu (thăm dò):** sau DPDFNet2, ở 53 trong 1.160 đoạn, hệ này viết một câu kết video kiểu "Hãy subscribe cho kênh…" thay cho lời nói; không khử nhiễu thì chỉ 11 đoạn, với bản trộn 50% là 10 đoạn. Gần như toàn bộ mức tăng WER 5,3 điểm (3,4 đến 7,5) của Whisper-large-v3 nằm ở các đoạn này (`results/intervention/invented.json`, chỉ có số đếm). Kho mã không chứa âm thanh, nhãn hay bản chép lời nào của ViCocktail vì trang dữ liệu không ghi giấy phép.
+
+| Hệ | Để nguyên | GTCRN | DPDFNet2 | Bản trộn 50% |
+|---|---|---|---|---|
+| Zipformer | 9,5 | +0,5 [+0,3; +0,8] | +0,6 [+0,3; +1,1] | +0,0 [−0,1; +0,1] |
+| PhoWhisper | 14,1 | +1,6 [+1,0; +2,2] | +0,8 [+0,4; +1,4] | +0,1 [−0,1; +0,4] |
+| Whisper-large-v3 (WER mỗi đoạn tối đa 100%) | 14,4 | +1,4 [+0,5; +2,6] | +5,3 [+3,4; +7,5] | −0,2 [−0,6; +0,2] |
+| Độ đúng thanh C | 62,1 | +1,2 [+0,3; +2,6] | +1,1 [−0,3; +2,9] | +1,0 [+0,2; +1,8] |
+
+### H. Cùng mức âm lượng (−26 dB)
+
+Phản biện hỏi: khử nhiễu làm tín hiệu nhỏ đi, vậy có phải chênh lệch chỉ do âm lượng? Không. Khi mọi tín hiệu có cùng mức −26 dB, mọi chênh lệch giữ nguyên dấu và chỉ đổi vài phần mười điểm.
+
+| So sánh | Zipformer: mức gốc | Zipformer: cùng mức | PhoWhisper: mức gốc | PhoWhisper: cùng mức |
+|---|---|---|---|---|
+| GTCRN trừ có nhiễu | +5,5 [+4,8; +6,4] | +5,4 [+4,6; +6,3] | +9,7 [+8,6; +10,7] | +9,5 [+8,5; +10,6] |
+| DPDFNet2 trừ có nhiễu | +3,4 [+2,8; +4,0] | +3,4 [+2,8; +4,0] | +4,2 [+3,4; +5,1] | +4,3 [+3,5; +5,1] |
+| bản trộn 50% trừ có nhiễu | −0,5 [−0,8; −0,3] | −0,6 [−0,9; −0,4] | −1,6 [−2,0; −1,2] | −1,5 [−1,9; −1,1] |
+| bản trộn 75% trừ có nhiễu | −0,0 [−0,4; +0,4] | −0,1 [−0,5; +0,3] | −0,8 [−1,4; −0,3] | −1,0 [−1,6; −0,5] |
+| bản trộn 75% trừ DPDFNet2 | −3,4 [−3,9; −2,9] | −3,5 [−4,0; −3,0] | −5,1 [−5,7; −4,4] | −5,3 [−6,0; −4,7] |
+| chỉ trả lại tiếng nói, trừ DPDFNet2 | mục 14 | −9,0 [−10,3; −7,8] | mục 14 | −14,3 [−15,8; −12,9] |
+| chỉ trả lại nhiễu, trừ DPDFNet2 | mục 14 | +3,9 [+3,4; +4,5] | mục 14 | +6,1 [+5,4; +6,7] |
+
+### Điều các phép thử này không cho biết
+- Người nghe có thấy thanh rõ hơn hay không: chưa hỏi người nghe nào.
+- Chuyện gì xảy ra với nhiễu lớn ngoài thực địa: các bản ghi có nhiễu tự nhiên đã thử đều không ồn lắm.
+- Trong đường bao phổ, chi tiết nào bị hỏng: phép thay ở đây đổi cả đường bao phổ một lần.
+- Tái tổng hợp tự nó cũng làm mất từ. Vì vậy mọi so sánh ở phần B đều dùng mốc cũng đã tái tổng hợp, và phần trăm là tỷ lệ trong thang đó.

@@ -7,7 +7,7 @@
 | `sec_front.tex`, `sec_results.tex`, `sec_end.tex` | Các mục của bản tiếng Anh |
 | `vi_front.tex`, `vi_results.tex`, `vi_end.tex` | Các mục của bản tiếng Việt |
 | `refs.bib` | Tài liệu tham khảo; mức độ đã kiểm tra ở `docs/references.md` |
-| `figs/`, `tables/` | Hình và bảng, **sinh tự động** từ `results/`, đừng sửa tay |
+| `figs/`, `tables/` | Hình và bảng, **sinh tự động** từ `results/`, đừng sửa tay. Thêm chữ `extra` vào cuối hai lệnh sinh hình và bảng để có lại các hình, bảng của những bản trước (ví dụ một từ, tỷ lệ trộn, từng thanh, bộ dò, huấn luyện chung) |
 
 ## Dựng lại từ đầu
 ```bash
@@ -16,6 +16,8 @@
 .venv/bin/python code/mech_ana.py . results/mechanism     # các phép kiểm tra M1, M2, M3
 .venv/bin/python code/mech_extra.py . results/mechanism   # phân tích thăm dò
 .venv/bin/python code/by_noise.py .         # tách theo loại nhiễu (thăm dò; sau paper_asr.py và mech_ana.py)
+.venv/bin/python code/iv_ana.py .           # bản thiết kế can thiệp: 26 phép kiểm tra và các ước lượng (khoảng 25 giây)
+.venv/bin/python code/review_extra.py .     # các câu hỏi thêm của phản biện (thăm dò, khoảng 25 giây)
 for l in en vi; do .venv/bin/python code/paper_figs.py . paper/figs $l; .venv/bin/python code/paper_tables.py . paper/tables $l; done
 cd paper && latexmk -pdf main.tex main_vi.tex
 ```
@@ -31,8 +33,19 @@ Các phép thử sau cần kết quả thô tải từ Kaggle; thống kê đã 
 | Bổ sung 8 và 10, mô hình đọc cả hai tín hiệu và đối chứng `ftm`, 1.000 bước | `kaggle/joint_body.py` với `VT_ARMS` | `code/two_ana.py .` (file thô đã có trong `results/mechanism/two/`) |
 | Bổ sung 9 và 10, huấn luyện 4.000 bước | `kaggle/joint_body.py` với `VT_ARMS`, `VT_UP=4000` | `code/long_ana.py .` (file thô trong `results/mechanism/long/`) |
 | Lặp lại trên ViMD và trên bản ghi có nhiễu tự nhiên | `kaggle/rep_body.py` | `code/rep_ana.py .` (file thô trong `results/replication/`) |
+| Bản thiết kế can thiệp, phần A đến H và V (`docs/protocol_intervention.md`) | `kaggle/interv_body.py`, `unseen_body.py`, `extra_body.py` | `kaggle/iv_unpack.py`, rồi `code/iv_counts.py . <tập>`, rồi `code/iv_ana.py .` (số lỗi theo từng câu đã có trong `results/intervention/`, nên chỉ cần lệnh cuối) |
 
-Kiểm tra mọi con số trong lời văn của cả hai bản: `.venv/bin/python scripts/check_paper.py` (phải in "ALL OK"). Con số mới trong bài phải có một câu kiểm tra trong `scripts/paper_statements.py`, hoặc một dòng ghi nguồn trong `scripts/paper_setup.txt` nếu là thông số thiết lập.
+## Khi điền tên tác giả
+Bản tiếng Anh ẩn danh còn trống khoảng 9 dòng ở trang 6. Đã thử: với khối tên gọn dưới đây và lời cảm ơn hai đến ba dòng, bài vẫn đúng 6 trang. Ba khối tên đặt cạnh nhau, mỗi khối năm dòng, thì bài tràn sang trang 7.
+```latex
+\author{\IEEEauthorblockN{Tên một, Tên hai, Tên ba}
+\IEEEauthorblockA{\textit{Khoa, Trường}, Thành phố, Việt Nam \\ email1, email2, email3}}
+```
+Lời cảm ơn đặt trong `\section*{Acknowledgment}`, ngay trước `\bibliographystyle`. IEEE yêu cầu ghi ở đây tên hệ thống AI đã dùng, những mục có dùng, và mức độ dùng. Nếu vẫn cần thêm chỗ, đoạn nên cắt trước là "Where the lost words are" ở mục IV-C (thăm dò, không phần nào khác dựa vào nó); cắt cả đoạn tương ứng trong bản tiếng Việt và câu kiểm tra của nó.
+
+**Đơn vị của khoảng tin cậy.** Từ ngày 25/12/2026, mọi khoảng tin cậy lấy mẫu lại theo người nói (19 người nói VIVOS; FLEURS không ghi người nói nên lấy theo câu), qua `code/resample.py`. Đặt biến môi trường `VT_UNIT=sentence` để có lại cách tính cũ, lấy mẫu theo câu. `code/unit_compare.py <kết quả tính theo câu> .` so hai cách trên 6.495 khoảng tin cậy và ghi `results/paper/unit_compare.txt`.
+
+Kiểm tra mọi con số trong lời văn của cả hai bản: `.venv/bin/python scripts/check_paper.py` (phải in "ALL OK"). Con số mới trong bài phải có một câu kiểm tra trong `scripts/paper_statements.py` hoặc `scripts/paper_statements_iv.py` (phần can thiệp), hoặc một dòng ghi nguồn trong `scripts/paper_setup.txt` nếu là thông số thiết lập.
 
 ## Tác giả phải tự điền trước khi nộp
 - Tên, đơn vị, email, lời cảm ơn, nguồn tài trợ. Các hội nghị phản biện ẩn danh thì giữ nguyên dòng ẩn danh.
