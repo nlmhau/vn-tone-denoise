@@ -721,4 +721,4 @@ Thước đo: tỷ lệ ứng viên mà âm tiết đúng thắng, tức 50% n�
 - **Câu kết video do Whisper-large-v3 bịa** (ViCocktail, 1.160 đoạn; `invented.json`). Không khử nhiễu: 13 đoạn có câu như vậy, trong đó 11 đoạn mất hẳn lời nói. Sau DPDFNet2: 55 và 53. Trong 55 đoạn đó, 49 đoạn là mới (không có câu bịa khi để nguyên); 55 đoạn đến từ 15 trong 20 video (khi để nguyên: 8 video).
 
 ### Lỗi tự phát hiện
-Lần tính đầu, phép hiệu chỉnh Holm chung đếm 56 phép kiểm tra thay vì 33, vì một số dòng bị tính hai lần. Kết luận không đổi; con số đã sửa và mã nay kiểm tra số lượng.
+Lần tính đầu, phép hiệu chỉnh Holm chung đếm 56 phép kiểm tra thay vì 33, vì danh sách 26 phép đầu bị đưa vào hai lần và ba phép của phần S bị bỏ sót. Năm con số đổi sau khi sửa (bốn giá trị p hiệu chỉnh chung, từ 0,0056 thành 0,0033, và số phép trước đó, từ 52 thành 29); không kết luận nào đổi, và phép hiệu chỉnh riêng của phần T, là phép quyết định, không bị ảnh hưởng. Mã nay kiểm tra số lượng (26, 3 và 4).

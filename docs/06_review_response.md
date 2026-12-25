@@ -150,7 +150,7 @@ Bản phản biện thứ hai chấm bài 8,1/10 (chấp nhận yếu) và nêu 
 **Đúng.** Phép tái tổng hợp thay một nhóm tham số, không bảo đảm các tính chất khác đứng yên.
 - Câu chữ: cả hai bản nay viết "mỗi lần thay một nhóm tham số" (tóm tắt, đóng góp 2, chú thích Hình 2).
 - Đo tính chọn lọc (phần T3, 100 câu, 400 đoạn): với mỗi phép thay, đo xem cao độ, tính hữu thanh, đường bao phổ, mức âm lượng và độ tuần hoàn của đầu ra đổi bao nhiêu, so với một thước đo là cặp tín hiệu mà thí nghiệm bàn tới. Quy tắc chốt trước: thay đổi dưới một phần tư thước đo thì coi là nhỏ.
-- Kết quả: áp đường cao độ sạch (lên tín hiệu có nhiễu hoặc đã khử nhiễu) và thay nguồn giọng thì chỉ đổi đúng thứ cần đổi. Thay đường bao phổ thì tính hữu thanh, độ tuần hoàn và mức âm lượng đo được ở đầu ra cũng đổi theo. Lý do: mức âm lượng thuộc về đường bao phổ theo định nghĩa của bộ mã hóa giọng, và bộ dò cao độ quyết định theo mức âm lượng và hình dạng phổ.
+- Kết quả: áp đường cao độ sạch (lên tín hiệu có nhiễu hoặc đã khử nhiễu) và thay nguồn giọng thì chỉ đổi đúng thứ cần đổi. Áp đường cao độ phẳng làm mức âm lượng đổi 0,77 dB, vừa quá ngưỡng 0,70 dB. Thay đường bao phổ thì tính hữu thanh, độ tuần hoàn và mức âm lượng đo được ở đầu ra cũng đổi theo; ở phép thay trong bộ mã hóa giọng (phần B), cả cao độ đo được cũng đổi. Cách hiểu của chúng tôi: mức âm lượng thuộc về đường bao phổ theo định nghĩa của bộ mã hóa giọng, và bộ dò cao độ quyết định theo mức âm lượng và hình dạng phổ.
 - Bài nói rõ điều này ở phần phương pháp và phần hạn chế, và dẫn sang bảng đầy đủ trong tài liệu bổ sung (mục 6). Thí nghiệm S1 vì vậy được đọc là thí nghiệm về "đường bao phổ theo định nghĩa của bộ mã hóa giọng".
 
 ### Vấn đề 2. Cao độ không phải là toàn bộ thanh điệu; đường phẳng xóa cả ngữ điệu
@@ -168,7 +168,7 @@ Bản phản biện thứ hai chấm bài 8,1/10 (chấp nhận yếu) và nêu 
 ### Vấn đề 4. So sánh âm đầu với phần giữa vần còn lẫn yếu tố khác
 **Đúng một phần.** Đã làm bốn trong các phép đối chứng được đề nghị:
 - *Dịch ranh giới* (T1, đã chốt trước): dịch đoạn âm đầu đi 10 và 20 ms về mỗi phía. Tính trung bình bốn đoạn đã dịch, WER vẫn tăng nhiều hơn phần giữa vần 1,2 điểm (0,9 đến 1,5) với Zipformer và 2,1 điểm (1,6 đến 2,5) với PhoWhisper. Vậy kết quả không phụ thuộc vào sai số căn chỉnh cỡ 20 ms.
-- *Phần đầu, giữa và cuối vần*: âm đầu gây thiệt hại nhiều hơn cả ba phần (1,0 đến 2,0 điểm, gộp bốn điều kiện nhiễu, khoảng tin cậy đều trên 0).
+- *Phần đầu, giữa và cuối vần*: âm đầu gây thiệt hại nhiều hơn cả ba phần (1,0 đến 2,1 điểm, gộp bốn điều kiện nhiễu, khoảng tin cậy đều trên 0).
 - *Theo loại nhiễu*: khi có tiếng nhiều người nói, mọi chênh lệch đều rõ. Trong nhiễu môi trường các chênh lệch nhỏ hơn, và với PhoWhisper thì chênh lệch so với phần đầu vần (+0,4; −0,2 đến +1,0) và phần cuối vần (+0,3; −0,2 đến +0,9) không rõ. Bài ghi rõ giới hạn này.
 - *Loại phụ âm*: chênh lệch có ở cả phụ âm tắc, xát và mũi, với cả hai hệ nhận dạng.
 - *SNR cục bộ*: âm đầu có SNR cục bộ thấp hơn (1,6 so với 5,3 dB). Chia các âm tiết thành ba khoảng theo SNR cục bộ thì trong từng khoảng âm đầu vẫn mất nhiều hơn, nhưng không phải khoảng nào cũng rõ (Zipformer ở khoảng thấp nhất: +0,7; −0,0 đến +1,5; PhoWhisper ở khoảng cao nhất: +0,4; −0,3 đến +1,0). Bản kế hoạch ghi: chỉ được nói "SNR thấp hơn không giải thích được kết quả" khi mọi khoảng đều rõ. Điều kiện đó **không đạt**, nên bài viết: SNR cục bộ thấp hơn có thể giải thích một phần chênh lệch.
@@ -194,8 +194,8 @@ Bản phản biện thứ hai chấm bài 8,1/10 (chấp nhận yếu) và nêu 
 
 ## 2. Các nhận xét khác
 
-- **Mục 4.3 (nhiễu chưa gặp).** *Đúng hoàn toàn.* Trên tín hiệu có nhiễu, bộ phân loại huấn luyện với nhiễu chưa gặp kém bản đối chứng 3,5 điểm (2,6 đến 4,3); sau DPDFNet2 hai bộ ngang nhau (71,5 và 71,4%). Bài nay viết: mức tăng lớn hơn là do điểm xuất phát thấp hơn, không phải do điểm đến cao hơn.
-- **Mục 6 (câu kết video do Whisper bịa).** Đã đếm kỹ hơn trên 1.160 đoạn ViCocktail: khi không khử nhiễu có 13 đoạn chứa câu như vậy (11 đoạn mất hẳn lời nói); sau DPDFNet2 là 55 đoạn (53 đoạn mất hẳn lời nói). Trong 55 đoạn đó, 49 đoạn là mới, và chúng đến từ 15 trong 20 video, tức không phải chuyện của riêng một video. Bài giữ đây là phát hiện phụ; chi tiết ở mục 11 của tài liệu bổ sung. Chưa kiểm bằng tai từng đoạn xem trong âm thanh có câu đó hay không.
+- **Mục 4.3 (nhiễu chưa gặp).** *Đúng hoàn toàn.* Trên tín hiệu có nhiễu, bộ phân loại huấn luyện với nhiễu chưa gặp kém bản đối chứng 3,5 điểm (2,6 đến 4,3); sau DPDFNet2 hai bộ ngang nhau (71,4% với nhiễu cũ, 71,5% với nhiễu chưa gặp). Bài nay viết: mức tăng lớn hơn là do điểm xuất phát thấp hơn, không phải do điểm đến cao hơn.
+- **Mục 6 (câu kết video do Whisper bịa).** Đã đếm kỹ hơn trên 1.160 đoạn ViCocktail: khi không khử nhiễu có 13 đoạn chứa câu như vậy (11 đoạn mất hẳn lời nói); sau DPDFNet2 là 55 đoạn (53 đoạn mất hẳn lời nói). Trong 55 đoạn đó, 49 đoạn là mới; 55 đoạn đến từ 15 trong 20 video, tức không phải chuyện của riêng một video. Bài giữ đây là phát hiện phụ; chi tiết ở mục 11 của tài liệu bổ sung. Chưa kiểm bằng tai từng đoạn xem trong âm thanh có câu đó hay không.
 - **Mục 7 (bài quá dày).** Nhiều chi tiết đã chuyển sang tài liệu bổ sung. Các câu chuyển đi vẫn được đối chiếu số tự động (`scripts/check_paper.py` nay chấp nhận một câu nằm trong bài hoặc trong tài liệu bổ sung, nhưng phải cùng chỗ ở cả hai ngôn ngữ). Bản tiếng Anh vừa 6 trang, còn trống khoảng 11 dòng; bản tiếng Việt 7 trang.
 
 ## 3. Năm việc nên làm trước khi nộp
@@ -208,7 +208,7 @@ Bản phản biện thứ hai chấm bài 8,1/10 (chấp nhận yếu) và nêu 
 | 5. Bớt các kết luận đi xa hơn bằng chứng | Đã làm ở tóm tắt, kết quả, bàn luận và kết luận của cả hai bản |
 
 ## 4. Những điều tự phát hiện trong vòng này
-- **Đếm sai số phép kiểm tra.** Lần đầu, phép hiệu chỉnh Holm chung cho mọi phép kiểm tra đếm 56 phép thay vì 33, vì một số dòng bị tính hai lần. Kết luận không đổi (cả 33 đều đạt), nhưng con số in ra sai. Đã sửa và thêm lệnh kiểm tra số lượng vào mã.
+- **Đếm sai số phép kiểm tra.** Lần đầu, phép hiệu chỉnh Holm chung cho mọi phép kiểm tra đếm 56 phép thay vì 33, vì danh sách 26 phép đầu bị đưa vào hai lần và ba phép của phần S bị bỏ sót. Kết luận không đổi (cả 33 đều đạt), nhưng con số in ra sai. Đã sửa và thêm lệnh kiểm tra số lượng vào mã.
 - **Một cách đọc không đạt** (SNR cục bộ, xem vấn đề 4) được báo đúng như bản kế hoạch quy định.
 - **Thuật ngữ.** Bản tiếng Việt của bài và của tài liệu bổ sung từng gọi vocoder bằng hai tên khác nhau; nay thống nhất là "bộ mã hóa giọng".
 - `scripts/verify_results.py` nay đếm lại cả các kết quả của phần T từ bản chép lời thô, bằng mã không dùng chung với mã phân tích.
