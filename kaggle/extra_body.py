@@ -1,8 +1,9 @@
-# Kaggle script for parts E, F, G and V of docs/protocol_intervention.md (built by kbuild_extra.py: FILES + META + TEXTS + SHA + this file).
+# Kaggle script for parts E, F, G, H and V of docs/protocol_intervention.md (built by kbuild_extra.py: FILES + META + TEXTS + SHA + this file).
 # VT_JOB=sweep  (CPU notebook): the 500 sentences with the same noise at 10, 15 and 20 dB, enhanced, mixed; Zipformer, frozen tone classifiers, SNR estimates (part F)
 # VT_JOB=vico   (CPU notebook): the test split of ViCocktail, nothing added; enhanced, mixed; alignment, Zipformer, frozen tone classifiers (part V)
 # VT_JOB=asr    (GPU notebook, inputs: the outputs of the two notebooks above): PhoWhisper-small on their clips, Whisper-large-v3 on the ViCocktail clips, and the minimal pairs of part E
 # VT_JOB=vimd75 (GPU notebook, input: the clips of the replication run): the 75% mix on ViMD with Zipformer, PhoWhisper-small and Whisper-large-v3 (part G)
+# VT_JOB=level  (GPU notebook, input: the clips of the main run): every signal, the 75% mix and its two halves at the same level (RMS -26 dB) with Zipformer and PhoWhisper-small (part H)
 # Transcripts of ViCocktail and what the recognisers make of them stay out of the repository: only error counts per clip are kept.
 import subprocess,sys,os,glob,json,time,zipfile,hashlib,threading,zlib,base64
 IN=os.environ.get('VT_IN','/kaggle/input'); OUT=os.environ.get('VT_OUT','/kaggle/working'); TMP=os.environ.get('VT_TMP','/tmp'); LOCAL=os.environ.get('VT_LOCAL')=='1'; LIM=int(os.environ.get('VT_LIMIT','0')); JOB=os.environ['VT_JOB']; NW=2 if LOCAL else 4; T0=time.time()
@@ -17,26 +18,26 @@ for n,t in FILES.items(): open(f'{SC}/{n}','w',encoding='utf-8').write(t)
 open(SC+'/meta.json','w',encoding='utf-8').write(META); open(SC+'/texts.json','w',encoding='utf-8').write(zlib.decompress(base64.b85decode(TEXTS)).decode())
 CPUJ=JOB in('sweep','vico'); DATA=os.environ['VT_DATA'] if LOCAL else TMP+'/data'; ZF=f'{DATA}/models/{ZN}'
 if not LOCAL:
-    for pk in('sherpa-onnx==2.0.4',)*(JOB!='asr')+('praat-parselmouth==0.4.7',)*(JOB!='vimd75')+('av',)*(JOB=='vico'):
+    for pk in('sherpa-onnx==2.0.4',)*(JOB!='asr')+('praat-parselmouth==0.4.7',)*(JOB not in('vimd75','level'))+('av',)*(JOB=='vico'):
         if sh(f'{sys.executable} -m pip install -q {pk}'): sh(f'{sys.executable} -m pip install -q {pk.split("==")[0]}')
     os.makedirs(DATA+'/models/w2v',exist_ok=True); get=lambda a,f:f'curl -sfL --retry 5 --retry-all-errors -o {f} "{a}"'
     J=[get(REL+f'asr-models/{ZN}.tar.bz2',DATA+'/z.tar.bz2')+f' && tar xjf {DATA}/z.tar.bz2 -C {DATA}/models']*(JOB!='asr')+([get(REL+'speech-enhancement-models/gtcrn_simple.onnx',DATA+'/models/gtcrn.onnx'),get(REL+'speech-enhancement-models/dpdfnet2.onnx',DATA+'/models/dpdfnet2.onnx')] if CPUJ else [])
     J+=([get(W2V+f,f'{DATA}/models/w2v/{f}') for f in('config.json','pytorch_model.bin','vocab.json')]+[get(VICO,DATA+'/vico.tar')]) if JOB=='vico' else []
-    J+=[sys.executable+' -c "from huggingface_hub import snapshot_download as s; s(\'openai/whisper-large-v3\',allow_patterns=[\'*.json\',\'*.txt\',\'model.safetensors\'])"'] if not CPUJ else []
+    J+=[sys.executable+' -c "from huggingface_hub import snapshot_download as s; s(\'openai/whisper-large-v3\',allow_patterns=[\'*.json\',\'*.txt\',\'model.safetensors\'])"'] if JOB in('asr','vimd75') else []
     RC=[None]*len(J); th=[threading.Thread(target=lambda i=i:RC.__setitem__(i,sh(J[i]))) for i in range(len(J))]; [t.start() for t in th]; [t.join() for t in th]; assert not any(RC),RC
 MD=os.path.dirname((find('model_C_cw0_w128.pt') or ['/'])[0]); PATH={**({n:f'{ZF}/{n}' for n in SHA if n.startswith(('encoder','decoder','joiner','tokens'))} if JOB!='asr' else {}),**({**{n:f'{MD}/{n}' for n in SHA if n.startswith('model_')},'gtcrn.onnx':DATA+'/models/gtcrn.onnx','dpdfnet2.onnx':DATA+'/models/dpdfnet2.onnx'} if CPUJ else {}),**({'w2v':DATA+'/models/w2v/pytorch_model.bin'} if JOB=='vico' else {})}
 chk={n:h16(p)==SHA[n] for n,p in PATH.items()}; say('files identical to the ones used for the main results:',chk); assert all(chk.values())
-CLIPS=uq('sweep_part*.npz')+uq('vico_part*.npz') if JOB=='asr' else uq('rep_part*.npz') if JOB=='vimd75' else []; AUD=uq('part*.npz'); WI={}
+AUD=uq('part*.npz'); CLIPS=uq('sweep_part*.npz')+uq('vico_part*.npz') if JOB=='asr' else uq('rep_part*.npz') if JOB=='vimd75' else AUD if JOB=='level' else []; WI={}
 for f in AUD:
     for q in zipfile.ZipFile(f).namelist(): WI.setdefault(int(q.split('|')[0]),f)
-say('job',JOB,'| clip files',len(CLIPS),'| sentences in the test audio',len(WI)); assert LIM or (len(WI)==500 if JOB in('sweep','asr') else True); assert CPUJ or CLIPS
+say('job',JOB,'| clip files',len(CLIPS),'| sentences in the test audio',len(WI)); assert LIM or (len(WI)==500 if JOB in('sweep','asr','level') else True); assert CPUJ or CLIPS
 PHO=([os.path.dirname(f) for f in find('preprocessor_config.json') if os.path.exists(os.path.dirname(f)+'/model.safetensors')] or [''])[0]; assert CPUJ or PHO
 json.dump(dict(JOB=JOB,OUT=OUT,TMP=TMP,SC=SC,FT=FT,DATA=DATA,ZF=ZF,W2V=DATA+'/models/w2v',TAR=os.environ.get('VT_TAR',DATA+'/vico.tar'),WI=WI,CLIPS=CLIPS,PHO=PHO,LARGE=PHO if LOCAL else 'openai/whisper-large-v3',LIM=LIM,LOCAL=LOCAL,NW=NW),open(TMP+'/cfg.json','w'))
 COMMON='''
 import sys,os,io,json,glob,time,re,unicodedata as u,warnings,numpy as np; warnings.filterwarnings("ignore"); C=json.load(open(sys.argv[1])); g=int(sys.argv[2]); T0=time.time(); sys.path.insert(0,C["SC"]); LIM,FT,NW,JOB=C["LIM"],C["FT"],C["NW"],C["JOB"]
 def say(*a): print(f"[{time.strftime('%T')} {TAG}{g}]",*a,flush=True)
 cl=lambda h: re.sub(r"\\s+"," ",re.sub(r"[^\\w\\s]"," ",u.normalize("NFC",str(h).lower()))).strip()
-i16=lambda x:(np.clip(x,-1,1)*32767).astype("int16"); fl=lambda x:x.astype("float32")/32767
+i16=lambda x:(np.clip(x,-1,1)*32767).astype("int16"); fl=lambda x:x if x.dtype==np.float32 else x.astype("float32")/32767
 def snr_(x): e=10*np.log10((x[:len(x)//320*320].reshape(-1,320)**2).mean(1)+1e-12); return float(np.percentile(e,95)-np.percentile(e,8))     # the estimator of protocol_500.md
 def claim(n):
     try: os.close(os.open(f"{C['TMP']}/exlock_{n}",os.O_CREAT|os.O_EXCL)); return True
@@ -48,8 +49,14 @@ def zipformer():
     return f
 def clips(f):                                                     # the clips of one file; for the 75% mix: noisy speech and three quarters DPDFNet2 plus one quarter noisy speech
     z=np.load(f)
-    if JOB!="vimd75": return {k:z[k] for k in z.files}
+    if JOB not in("vimd75","level"): return {k:z[k] for k in z.files}
     O={}
+    if JOB=="level":                                              # equal level; spk25 and noi25: three quarters DPDFNet2 plus a quarter of the speech, or of the noise, in the noisy clip (as in amendment 5 of protocol_mechanism.md)
+        for k in z.files:
+            if not k.endswith("_noisy"): continue
+            b=k[:-5]; y,e,x=fl(z[k]),fl(z[b+"dpdfnet2"]),fl(z[k.split("|")[0]+"|none_99_clean"]); a=float(y@x/(x@x)); A=dict(noisy=y,gtcrn=fl(z[b+"gtcrn"]),dpdfnet2=e,mix50=.5*y+.5*e,mix75=.25*y+.75*e,spk25=.75*e+.25*a*x,noi25=.75*e+.25*(y-a*x))
+            for q,v in A.items(): O[b+q]=(v*(10**(-26/20)/max(float(np.sqrt((v**2).mean())),1e-6))).astype("float32")
+        return O
     for k in z.files:
         if k.startswith("R_") and k.endswith("_noisy"): O[k]=z[k]; O[k[:-5]+"mix75"]=i16(.75*fl(z[k[:-5]+"dpdfnet2"])+.25*fl(z[k]))
     return O
@@ -100,8 +107,9 @@ ZIPW='TAG="cpu"'+COMMON+'''
 asr=zipformer()
 for f in C["CLIPS"]:
     b=os.path.basename(f)[:-4]
-    if not claim("zip_"+b): continue
-    D=clips(f); K=list(D)[:LIM or None]; text(f"{FT}/{JOB}_zip_{b}.jsonl",[json.dumps({"k":k,"hyp":asr(fl(D[k]))},ensure_ascii=False) for k in K]); say("Zipformer",b,len(K),"clips",round(time.time()-T0),"s")
+    for h in range(2 if JOB=="level" else 1):                     # half files, so that four workers end at about the same time
+        if not claim(f"zip_{b}_{h}"): continue
+        D=clips(f); K=list(D)[:LIM or None]; K=K[h::2] if JOB=="level" else K; text(f"{FT}/{JOB}_zip_{b}"+f"_{h}"*(JOB=="level")+".jsonl",[json.dumps({"k":k,"hyp":asr(fl(D[k]))},ensure_ascii=False) for k in K]); say("Zipformer",b,h,len(K),"clips",round(time.time()-T0),"s")
 '''
 GPUW='TAG="gpu"'+COMMON+'''
 if not C["LOCAL"]: os.environ["CUDA_VISIBLE_DEVICES"]=str(g)
@@ -119,7 +127,7 @@ def pairs(m,p):                                                    # part E: sco
             R.append(np.c_[np.full(len(G["rows"]),int(i)),np.array(G["rows"])].astype("int16")); V.append(q.T.cpu().numpy().astype("float32"))
         np.savez_compressed(f"{FT}/pairs_{b:03d}.npz",rows=np.concatenate(R),scores=np.concatenate(V),signals=np.array(SIG+["silence"])); say("minimal pairs",b,len(R),"sentences",round(time.time()-t1),"s")
 def main():
-    for name,path in(("pho",C["PHO"]),("large",C["LARGE"])):
+    for name,path in(("pho",C["PHO"]),("large",C["LARGE"]))[:1 if JOB=="level" else 2]:
         p=WP.from_pretrained(path); m=WM.from_pretrained(path,torch_dtype=dt).to(dev).eval(); nc=0; t1=time.time()
         if name=="pho" and JOB=="asr": pairs(m,p)
         for f in C["CLIPS"]:
@@ -128,7 +136,7 @@ def main():
             if not claim(f"{name}_{b}"): continue
             D=clips(f); K=sorted(D,key=lambda q:len(D[q])); K=K[:3] if C["LOCAL"] else K; o=[]
             for a in range(0,len(K),24):
-                q=K[a:a+24]; x=p.feature_extractor([D[k].astype("float32")/32768 for k in q],sampling_rate=16000,return_tensors="pt").input_features.to(dev,dt)
+                q=K[a:a+24]; x=p.feature_extractor([D[k] if D[k].dtype==np.float32 else D[k].astype("float32")/32768 for k in q],sampling_rate=16000,return_tensors="pt").input_features.to(dev,dt)
                 with torch.no_grad(): r=m.generate(x,language="vi",task="transcribe",num_beams=1,do_sample=False,max_new_tokens=12 if C["LOCAL"] else 225)
                 o+=[json.dumps({"k":k,"hyp":h},ensure_ascii=False) for k,h in zip(q,p.batch_decode(r,skip_special_tokens=True))]
             text(f"{FT}/{JOB}_{name}_{b}.jsonl",o); nc+=len(K); say(name,b,nc,"clips",round(time.time()-t1),"s")
@@ -149,7 +157,7 @@ if CPUJ:
         T_.append(m)
     m=pd.concat(T_,ignore_index=True); m.to_csv(f'{FT}/{JOB}_tone_syllables.csv.gz',index=False); json.dump(INF,open(f'{FT}/{JOB}_info.json','w',encoding='utf-8'),ensure_ascii=False); say('syllable rows',len(m),'| tone accuracy A, B, C, unprocessed clips',[round(float(100*(m[v]==m.ref)[m.cond.str.endswith('_noisy')].mean()),1) for v in 'ABC'])
 else:
-    import torch; NG=1 if LOCAL else max(1,torch.cuda.device_count()); say('gpus',NG); run([(GPUW,NG)]+([(ZIPW,NW)] if JOB=='vimd75' else []))
+    import torch; NG=1 if LOCAL else max(1,torch.cuda.device_count()); say('gpus',NG); run([(GPUW,NG)]+([(ZIPW,NW)] if JOB in('vimd75','level') else []))
 with zipfile.ZipFile(f'{OUT}/{JOB}_small.zip','w',zipfile.ZIP_DEFLATED) as zf:
     for f in sorted(glob.glob(FT+'/*.jsonl')+glob.glob(FT+'/pairs_*.npz')+glob.glob(FT+f'/{JOB}_*.csv.gz')+glob.glob(FT+f'/{JOB}_info.json')): zf.write(f,os.path.basename(f))
 say('packed',os.path.getsize(f'{OUT}/{JOB}_small.zip')//1024,'KB | clip files',len(glob.glob(f'{OUT}/{JOB}_part*.npz')),'| done')

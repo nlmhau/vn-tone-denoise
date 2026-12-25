@@ -93,6 +93,12 @@ All clips with at least 5 words are used, nothing is added. Signals: unprocessed
 
 Expected: a small rise, possibly not separable from zero with 20 videos.
 
+## Part H: is it only the level? (added 03:47 UTC, before any result of parts A to G and V existed)
+The review asks for control of energy between the mixes. Facts from the stored clips: the enhanced signals are aligned with the noisy ones (lag 0 samples in all but one clip), and nothing in the main run was normalised in level; the enhancers lower the speech itself (median gain -3.6 dB for GTCRN, -1.1 dB for DPDFNet2), so signals differ in loudness as well.
+Signals, each scaled to the same root-mean-square level (-26 dB relative to full scale, no clipping because samples stay in floating point): noisy, GTCRN, DPDFNet2, 50% mix, 75% mix, and the two halves of the 75% mix from amendment 5 of `protocol_mechanism.md` (three quarters DPDFNet2 plus a quarter of only the speech, or only the noise, of the noisy clip). 500 sentences, four conditions, Zipformer and PhoWhisper-small (half precision).
+Estimates, no registered test: every difference of the main run and of amendment 5, at equal level next to the original level.
+Reading: a difference whose interval stays on the same side of zero at equal level is not explained by loudness. If one does not, the text says so.
+
 ## What is not done
 No listening test: it needs native listeners. No new field recordings. No further recogniser or enhancer is added. Nothing is tuned on the 500 sentences, on ViMD or on ViCocktail.
 
