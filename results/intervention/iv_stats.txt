@@ -27,6 +27,26 @@
    V|tone C|lowest third|dpdfnet2 - unprocessed               +2.16 [+0.45, +3.46]   (sentences: [+1.16, +3.15]) 
    V|tone C|lowest third|mix50 - unprocessed                  +2.21 [+1.05, +2.96]   (sentences: [+1.55, +2.89]) 
 
+=== H. The same comparisons with every signal at the same level (RMS -26 dB)
+  Zipformer
+   WER %: dpdfnet2 15.5, gtcrn 17.5, mix50 11.4, mix75 12.0, noi25 19.4, noisy 12.1, spk25 6.4
+   H|zip|equal level|gtcrn - noisy                            +5.41 [+4.63, +6.28]   (sentences: [+4.75, +6.14]) original level +5.54 [+4.75, +6.40]
+   H|zip|equal level|dpdfnet2 - noisy                         +3.40 [+2.82, +3.98]   (sentences: [+2.92, +3.94]) original level +3.37 [+2.76, +3.97]
+   H|zip|equal level|mix50 - noisy                            -0.61 [-0.86, -0.37]   (sentences: [-0.87, -0.36]) original level -0.52 [-0.76, -0.29]
+   H|zip|equal level|mix75 - noisy                            -0.08 [-0.47, +0.30]   (sentences: [-0.45, +0.29]) original level -0.02 [-0.39, +0.35]
+   H|zip|equal level|mix75 - dpdfnet2                         -3.48 [-3.98, -2.98]   (sentences: [-3.95, -3.01]) original level -3.38 [-3.88, -2.89]
+   H|zip|equal level|spk25 - dpdfnet2                         -9.02 [-10.31, -7.80]   (sentences: [-10.27, -7.86]) original level -8.99 [-10.34, -7.71] (over sentences)
+   H|zip|equal level|noi25 - dpdfnet2                         +3.94 [+3.43, +4.48]   (sentences: [+3.47, +4.42]) original level +4.03 [+3.53, +4.55] (over sentences)
+  PhoWhisper
+   WER %: dpdfnet2 23.0, gtcrn 28.2, mix50 17.2, mix75 17.7, noi25 29.1, noisy 18.7, spk25 8.7
+   H|pho|equal level|gtcrn - noisy                            +9.52 [+8.50, +10.57]   (sentences: [+8.75, +10.36]) original level +9.67 [+8.61, +10.73]
+   H|pho|equal level|dpdfnet2 - noisy                         +4.31 [+3.51, +5.10]   (sentences: [+3.61, +5.01]) original level +4.23 [+3.39, +5.09]
+   H|pho|equal level|mix50 - noisy                            -1.50 [-1.90, -1.10]   (sentences: [-1.90, -1.09]) original level -1.58 [-2.01, -1.17]
+   H|pho|equal level|mix75 - noisy                            -1.03 [-1.64, -0.45]   (sentences: [-1.58, -0.50]) original level -0.83 [-1.43, -0.27]
+   H|pho|equal level|mix75 - dpdfnet2                         -5.33 [-6.01, -4.65]   (sentences: [-5.93, -4.75]) original level -5.06 [-5.75, -4.43]
+   H|pho|equal level|spk25 - dpdfnet2                         -14.29 [-15.76, -12.87]   (sentences: [-15.69, -12.98]) original level -14.29 [-15.74, -12.89] (over sentences)
+   H|pho|equal level|noi25 - dpdfnet2                         +6.08 [+5.45, +6.69]   (sentences: [+5.49, +6.69]) original level +5.94 [+5.33, +6.54] (over sentences)
+
 === Registered tests of protocol_intervention.md: 4, Holm correction at 5%
    G1 Zipformer           +0.19 [-0.19, +0.56]   p 0.0001   corrected 0.0004   met
    G1 PhoWhisper          -1.33 [-1.92, -0.78]   p 0.0001   corrected 0.0004   met
