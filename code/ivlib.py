@@ -23,6 +23,19 @@ def region_masks(S,n):
         if d>0: M[c-d//2:c-d//2+d]=1
     k=np.hanning(FADE+2)[1:-1]; k=(k/k.sum()).astype('float32'); sm=lambda m: np.convolve(m,k,'same')[FADE:-FADE].astype('float32')
     O,R,M=sm(O),sm(R),sm(M); return dict(O=O,R=R,P=np.clip(1-O-R,0,1),M=M)
+def stretch_masks(S,n):
+    """part T1: the onset stretch moved by -20, -10, +10 and +20 ms (Oa, Ob, Oc, Od), and the first (S) and the last (L) part of each rhyme, as long as the onset of the same syllable (M of region_masks is the middle part). Raised-cosine edges of 10 ms."""
+    f=lambda t:int(round(t*SR))+FADE; D={q:np.zeros(n+2*FADE,'float32') for q in('Oa','Ob','Oc','Od','S','L')}
+    for w,a,r,b in S:
+        if a is None: continue
+        d=min(f(r)-f(a),f(b)-f(r))
+        for q,ms in(('Oa',-20),('Ob',-10),('Oc',10),('Od',20)): s=ms*SR//1000; D[q][max(0,f(a)+s):max(0,f(r)+s)]=1
+        if d>0: D['S'][f(r):f(r)+d]=1; D['L'][f(b)-d:f(b)]=1
+    k=np.hanning(FADE+2)[1:-1]; k=(k/k.sum()).astype('float32'); return {q:np.convolve(m,k,'same')[FADE:-FADE].astype('float32') for q,m in D.items()}
+def slow_fast(t,q,half=.5):
+    """part T2: a pitch contour (times in s, Hz; voiced frames only) -> (slow part, fast part) in Hz. Slow: mean of log Hz over the voiced frames within `half` seconds on either side; fast: the rest, around the median."""
+    if len(t)==0: return q,q
+    l=np.log(q); s=np.array([l[np.abs(t-x)<=half].mean() for x in t]); return np.exp(s),np.exp(l-s+np.median(l))
 def swap(base,other,m): return (base*(1-m)+other*m).astype('float32')
 # ---- source and filter with the WORLD vocoder
 def world_parts(x,lo,hi,f0=None):
