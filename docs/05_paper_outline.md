@@ -1,6 +1,6 @@
 # Đề cương bài báo
 
-Cập nhật 25/12/2026. Loại bài: **phân tích thực nghiệm**. Đề cương dưới đây viết cho bản đầu; bản v6 đổi tên và cấu trúc theo bản phản biện ngày 25/12 (`06_review_response.md`): thêm mục "điều gì làm mất từ" (đổi riêng từng tính chất của tín hiệu), các phép đối chứng cho mức tăng về thanh, và mục "nên dùng tín hiệu nào". Trưa ngày 25/12, sau một lượt đọc độc lập, bài bỏ hình bộ dò theo độ sâu của bộ mã hóa để còn chỗ cho phần S (đường bao phổ tách riêng khỏi nguồn giọng).
+Cập nhật 25/12/2026. Loại bài: **phân tích thực nghiệm**. Đề cương dưới đây viết cho bản đầu; bản v7 (sau bản phản biện thứ hai) chuyển nhiều chi tiết sang tài liệu bổ sung và thêm phần T; bản v6 đổi tên và cấu trúc theo bản phản biện ngày 25/12 (`06_review_response.md`): thêm mục "điều gì làm mất từ" (đổi riêng từng tính chất của tín hiệu), các phép đối chứng cho mức tăng về thanh, và mục "nên dùng tín hiệu nào". Trưa ngày 25/12, sau một lượt đọc độc lập, bài bỏ hình bộ dò theo độ sâu của bộ mã hóa để còn chỗ cho phần S (đường bao phổ tách riêng khỏi nguồn giọng).
 
 ## Nơi gửi và định dạng
 | Hội nghị | Hạn (tham khảo, phải kiểm tra lại trên trang chính thức) | Định dạng |

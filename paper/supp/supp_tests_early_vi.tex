@@ -1,0 +1,78 @@
+% written by code/paper_supp.py, do not edit
+{\footnotesize\begin{longtable}{@{}l@{\hspace{6pt}}P{2.2cm}@{\hspace{6pt}}P{7.3cm}@{\hspace{6pt}}r@{\hspace{7pt}}P{2.3cm}@{}}\caption{Các phép kiểm tra và quy tắc quyết định của ba bản kế hoạch trước, kèm kết quả theo đúng quy tắc của từng kế hoạch. Nơi kế hoạch dự đoán một phía, kết quả là ``đạt'' hoặc ``không đạt''; nơi kế hoạch chỉ quy định cách đọc từng trường hợp, bảng ghi vị trí của khoảng tin cậy. Khoảng tin cậy: 95\%, lấy mẫu lại theo người nói, trừ khi ghi khác.}\label{tab:s-early}\\ \toprule
+Mã & Cho & Câu hỏi & Ước lượng [khoảng] & Kết quả\\ \midrule\endfirsthead \toprule
+Mã & Cho & Câu hỏi & Ước lượng [khoảng] & Kết quả\\ \midrule\endhead \bottomrule\endfoot
+\addlinespace[3pt]\multicolumn{5}{@{}p{\textwidth}@{}}{\textit{Kế hoạch 1, \texttt{docs/protocol\_500.md}: thí nghiệm chính (có trong kho mã từ commit đầu tiên, \texttt{c1aa252}, 23/12/2026). Tám phép kiểm tra chính, Holm trên tám phép; sau đó là phép thử với hệ nhận dạng thứ ba}}\\*
+H1 & GTCRN & Độ đúng thanh: đã khử nhiễu trừ có nhiễu $>0$ & $+$5{,}52 [$+$4{,}67; $+$6{,}41] & đạt ($p$ 0{,}0008)\\
+H1 & DPDFNet2 & Như trên & $+$11{,}90 [$+$10{,}72; $+$13{,}17] & đạt ($p$ 0{,}0008)\\
+H2 & Zipformer & WER: GTCRN trừ có nhiễu $>0$ & $+$5{,}54 [$+$4{,}75; $+$6{,}40] & đạt ($p$ 0{,}0008)\\
+H2 & Zipformer & WER: DPDFNet2 trừ có nhiễu $>0$ & $+$3{,}37 [$+$2{,}76; $+$3{,}97] & đạt ($p$ 0{,}0008)\\
+H2 & PhoWhisper & WER: GTCRN trừ có nhiễu $>0$ & $+$9{,}24 [$+$8{,}22; $+$10{,}27] & đạt ($p$ 0{,}0008)\\
+H2 & PhoWhisper & WER: DPDFNet2 trừ có nhiễu $>0$ & $+$3{,}85 [$+$2{,}98; $+$4{,}70] & đạt ($p$ 0{,}0008)\\
+H3 & Zipformer & WER: bản trộn 50\% trừ có nhiễu $<0$ & $-$0{,}52 [$-$0{,}76; $-$0{,}29] & đạt ($p$ 0{,}0008)\\
+H3 & PhoWhisper & Như trên & $-$1{,}71 [$-$2{,}14; $-$1{,}31] & đạt ($p$ 0{,}0008)\\
+H2 & Whisper-large & WER: GTCRN trừ có nhiễu $>0$ & $+$12{,}00 [$+$9{,}75; $+$14{,}20] & đạt\\
+H2 & Whisper-large & WER: DPDFNet2 trừ có nhiễu $>0$ & $+$5{,}33 [$+$3{,}43; $+$7{,}20] & đạt\\
+H3 & Whisper-large & WER: bản trộn 50\% trừ có nhiễu $<0$ & $-$0{,}71 [$-$2{,}07; $+$0{,}62] & \textbf{không đạt}\\
+\addlinespace[3pt]\multicolumn{5}{@{}p{\textwidth}@{}}{\textit{Kế hoạch 2, \texttt{docs/protocol\_mechanism.md} và mười bổ sung (24/12/2026, commit đầu \texttt{bf01a17}, 02:46 UTC): đối chứng, bộ dò, phép trộn, tinh chỉnh}}\\*
+M1 &  & Độ đúng thanh của bộ phân loại chưa từng gặp tiếng nói đã khử nhiễu: DPDFNet2 trừ có nhiễu $>0$ & $+$9{,}3 [$+$7{,}8; $+$10{,}7] & đạt\\
+M2 & âm đầu & Phần mất do nhiễu mà DPDFNet2 trả lại: thanh trừ âm đầu $>0$ & $+$31 [$+$21; $+$39] & đạt\\
+M2 & nguyên âm & Phần mất do nhiễu mà DPDFNet2 trả lại: thanh trừ nguyên âm $>0$ & $+$8 [$-$1; $+$17] & \textbf{không đạt}\\
+M2 & âm cuối & Phần mất do nhiễu mà DPDFNet2 trả lại: thanh trừ âm cuối $>0$ & $+$19 [$+$10; $+$27] & đạt\\
+M2 & quy tắc & Cả ba đều trên 0 (quy tắc để nói ``khử nhiễu ưu ái thanh hơn âm đoạn'') &  & \textbf{không đạt}\\
+M3 &  & Độ đúng thanh: trung bình quyết định trên tín hiệu có nhiễu và trên tiếng nói đã khử nhiễu, trừ riêng tiếng nói đã khử nhiễu, $>0$ & $-$0{,}34 [$-$0{,}78; $+$0{,}10] & \textbf{không đạt}\\
+M4 & Zipformer & Bộ dò tuyến tính ở lớp cuối của bộ mã hóa, thanh: DPDFNet2 trừ có nhiễu (giúp, làm kém đi hay chưa rõ) & $-$1{,}09 [$-$1{,}59; $-$0{,}58] & làm kém đi\\
+M4 & PhoWhisper & Bộ dò tuyến tính ở lớp cuối của bộ mã hóa, thanh: DPDFNet2 trừ có nhiễu (giúp, làm kém đi hay chưa rõ) & $-$0{,}25 [$-$0{,}96; $+$0{,}48] & chưa rõ\\
+M4 & Whisper-large & Bộ dò tuyến tính ở lớp cuối của bộ mã hóa, thanh: DPDFNet2 trừ có nhiễu (giúp, làm kém đi hay chưa rõ) & $-$1{,}19 [$-$1{,}75; $-$0{,}65] & làm kém đi\\
+M4 & cả ba & Như trên cho âm đầu, nguyên âm và âm cuối (chín bộ dò) &  & làm kém đi ở 9 trên 9\\
+M5 & Zipformer & WER: tiếng nói đã khử nhiễu cộng nhiễu của câu khác, trừ tiếng nói đã khử nhiễu (dưới 0: tổn hại do thứ mà bộ khử nhiễu để lại) & $+$1{,}34 [$+$0{,}93; $+$1{,}76] & trên 0\\
+M5 & PhoWhisper & WER: tiếng nói đã khử nhiễu cộng nhiễu của câu khác, trừ tiếng nói đã khử nhiễu (dưới 0: tổn hại do thứ mà bộ khử nhiễu để lại) & $+$1{,}96 [$+$1{,}42; $+$2{,}48] & trên 0\\
+M5 & Whisper-large & WER: tiếng nói đã khử nhiễu cộng nhiễu của câu khác, trừ tiếng nói đã khử nhiễu (dưới 0: tổn hại do thứ mà bộ khử nhiễu để lại) & $+$1{,}11 [$-$0{,}41; $+$2{,}41] & chứa 0\\
+M6 & Zipformer & WER: ba phần tư tiếng nói đã khử nhiễu cộng một phần tư nhiễu gốc, trừ tiếng nói đã khử nhiễu (dưới 0: riêng nhiễu cũng giúp) & $+$4{,}03 [$+$3{,}53; $+$4{,}55] & trên 0\\
+M6 & PhoWhisper & WER: ba phần tư tiếng nói đã khử nhiễu cộng một phần tư nhiễu gốc, trừ tiếng nói đã khử nhiễu (dưới 0: riêng nhiễu cũng giúp) & $+$5{,}94 [$+$5{,}33; $+$6{,}54] & trên 0\\
+M6 & Whisper-large & WER: ba phần tư tiếng nói đã khử nhiễu cộng một phần tư nhiễu gốc, trừ tiếng nói đã khử nhiễu (dưới 0: riêng nhiễu cũng giúp) & $+$5{,}68 [$+$4{,}09; $+$7{,}19] & trên 0\\
+J1 & PhoWhisper & WER: cổng trộn học được trừ bản trộn 50\% cố định (dưới 0: trộn học được tốt hơn) & $+$0{,}23 [$-$0{,}04; $+$0{,}56] & chứa 0\\
+J1 & Zipformer & WER: cổng trộn học được trừ bản trộn 50\% cố định (dưới 0: trộn học được tốt hơn) & $-$0{,}02 [$-$0{,}13; $+$0{,}08] & chứa 0\\
+J2 &  & Độ đúng thanh: cổng huấn luyện qua hệ nhận dạng, trừ bản trộn 50\% & $-$1{,}12 [$-$1{,}40; $-$0{,}84] & dưới 0\\
+J2 &  & Độ đúng thanh: cổng huấn luyện thêm với hàm mất mát về thanh, trừ bản trộn 50\% & $+$1{,}56 [$+$1{,}17; $+$1{,}99] & trên 0\\
+J1, J2 & quy tắc & Quy tắc để đề xuất cổng trộn học được thành phương pháp: WER thấp hơn bản trộn cố định ở cả hai hệ nhận dạng và độ đúng thanh không thấp hơn &  & \textbf{không đạt}\\
+J3 &  & WER của PhoWhisper tinh chỉnh trên tiếng nói đã khử nhiễu: đầu vào đã khử nhiễu trừ đầu vào có nhiễu, 1.000 bước (trên 0: tổn hại không chỉ do huấn luyện) & $+$1{,}72 [$+$0{,}89; $+$2{,}56] & trên 0\\
+J3 &  & WER của PhoWhisper tinh chỉnh trên tiếng nói đã khử nhiễu: đầu vào đã khử nhiễu trừ đầu vào có nhiễu, 4.000 bước (trên 0: tổn hại không chỉ do huấn luyện) & $+$1{,}14 [$+$0{,}32; $+$2{,}01] & trên 0\\
+J4 &  & WER: cổng trộn và hệ nhận dạng huấn luyện chung, trừ hệ nhận dạng tinh chỉnh trên tín hiệu có nhiễu (dưới 0: bộ khử nhiễu có đóng góp) & $-$1{,}48 [$-$1{,}89; $-$1{,}13] & dưới 0\\
+J5 & hợp nhất sớm, 1.000 & WER: hệ nhận dạng đọc cả hai tín hiệu, trừ hệ tinh chỉnh trên tiếng nói đã khử nhiễu và nhận bản trộn 50\% (khoảng 97,5\%; dưới 0: tốt hơn bản trộn) & $+$1{,}22 [$+$0{,}79; $+$1{,}71] & trên 0\\
+J5 & hợp nhất muộn, 1.000 & WER: hệ nhận dạng đọc cả hai tín hiệu, trừ hệ tinh chỉnh trên tiếng nói đã khử nhiễu và nhận bản trộn 50\% (khoảng 97,5\%; dưới 0: tốt hơn bản trộn) & $+$0{,}22 [$-$0{,}13; $+$0{,}69] & chứa 0\\
+J5 & hợp nhất sớm, 4.000 & WER: hệ nhận dạng đọc cả hai tín hiệu, trừ hệ tinh chỉnh trên tiếng nói đã khử nhiễu và nhận bản trộn 50\% (khoảng 97,5\%; dưới 0: tốt hơn bản trộn) & $+$0{,}51 [$-$0{,}22; $+$1{,}14] & chứa 0\\
+J5 & hợp nhất muộn, 4.000 & WER: hệ nhận dạng đọc cả hai tín hiệu, trừ hệ tinh chỉnh trên tiếng nói đã khử nhiễu và nhận bản trộn 50\% (khoảng 97,5\%; dưới 0: tốt hơn bản trộn) & $-$0{,}28 [$-$0{,}76; $+$0{,}15] & chứa 0\\
+J6 & hợp nhất sớm, 1.000 & WER của cùng mô hình: đầu vào (có nhiễu, đã khử nhiễu) trừ (có nhiễu, có nhiễu) & $-$1{,}68 [$-$2{,}31; $-$1{,}11] & dưới 0\\
+J6 & hợp nhất muộn, 1.000 & WER của cùng mô hình: đầu vào (có nhiễu, đã khử nhiễu) trừ (có nhiễu, có nhiễu) & $-$1{,}46 [$-$1{,}95; $-$1{,}01] & dưới 0\\
+J6 & hợp nhất sớm, 4.000 & WER của cùng mô hình: đầu vào (có nhiễu, đã khử nhiễu) trừ (có nhiễu, có nhiễu) & $-$1{,}84 [$-$2{,}48; $-$1{,}26] & dưới 0\\
+J6 & hợp nhất muộn, 4.000 & WER của cùng mô hình: đầu vào (có nhiễu, đã khử nhiễu) trừ (có nhiễu, có nhiễu) & $-$1{,}47 [$-$1{,}91; $-$1{,}06] & dưới 0\\
+J6 & hợp nhất sớm, 1.000 & WER: cùng mô hình với (có nhiễu, đã khử nhiễu), trừ hệ nhận dạng tinh chỉnh trên tín hiệu có nhiễu & $-$0{,}44 [$-$1{,}06; $+$0{,}16] & chứa 0\\
+J6 & hợp nhất muộn, 1.000 & WER: cùng mô hình với (có nhiễu, đã khử nhiễu), trừ hệ nhận dạng tinh chỉnh trên tín hiệu có nhiễu & $-$1{,}44 [$-$1{,}94; $-$0{,}96] & dưới 0\\
+J6 & hợp nhất sớm, 4.000 & WER: cùng mô hình với (có nhiễu, đã khử nhiễu), trừ hệ nhận dạng tinh chỉnh trên tín hiệu có nhiễu & $-$0{,}48 [$-$1{,}02; $+$0{,}05] & chứa 0\\
+J6 & hợp nhất muộn, 4.000 & WER: cùng mô hình với (có nhiễu, đã khử nhiễu), trừ hệ nhận dạng tinh chỉnh trên tín hiệu có nhiễu & $-$1{,}27 [$-$1{,}66; $-$0{,}87] & dưới 0\\
+J7 & hợp nhất sớm, 1.000 & WER: hệ nhận dạng đọc cả hai tín hiệu, trừ hệ tinh chỉnh trên chính bản trộn 50\% (khoảng 97,5\%) & $+$1{,}15 [$+$0{,}66; $+$1{,}70] & trên 0\\
+J7 & hợp nhất muộn, 1.000 & WER: hệ nhận dạng đọc cả hai tín hiệu, trừ hệ tinh chỉnh trên chính bản trộn 50\% (khoảng 97,5\%) & $+$0{,}14 [$-$0{,}21; $+$0{,}56] & chứa 0\\
+J7 & hợp nhất sớm, 4.000 & WER: hệ nhận dạng đọc cả hai tín hiệu, trừ hệ tinh chỉnh trên chính bản trộn 50\% (khoảng 97,5\%) & $+$0{,}79 [$+$0{,}26; $+$1{,}39] & trên 0\\
+J7 & hợp nhất muộn, 4.000 & WER: hệ nhận dạng đọc cả hai tín hiệu, trừ hệ tinh chỉnh trên chính bản trộn 50\% (khoảng 97,5\%) & 0{,}00 [$-$0{,}40; $+$0{,}38] & chứa 0\\
+\addlinespace[3pt]\multicolumn{5}{@{}p{\textwidth}@{}}{\textit{Kế hoạch 3, \texttt{docs/protocol\_replication.md} (24/12/2026, commit \texttt{bee8afc}, 09:45 UTC): bộ dữ liệu thứ hai (ViMD) và bản ghi có nhiễu tự nhiên}}\\*
+R-H1 & GTCRN & ViMD thêm nhiễu, độ đúng thanh: đã khử nhiễu trừ có nhiễu $>0$ & $+$4{,}38 [$+$3{,}77; $+$5{,}01] & đạt\\
+R-H1 & DPDFNet2 & ViMD thêm nhiễu, độ đúng thanh: đã khử nhiễu trừ có nhiễu $>0$ & $+$8{,}91 [$+$8{,}06; $+$9{,}76] & đạt\\
+R-H2 & Zipformer & ViMD thêm nhiễu, WER: GTCRN trừ có nhiễu $>0$ & $+$6{,}06 [$+$5{,}36; $+$6{,}77] & đạt\\
+R-H2 & Zipformer & ViMD thêm nhiễu, WER: DPDFNet2 trừ có nhiễu $>0$ & $+$4{,}33 [$+$3{,}82; $+$4{,}84] & đạt\\
+R-H2 & PhoWhisper & ViMD thêm nhiễu, WER: GTCRN trừ có nhiễu $>0$ & $+$9{,}44 [$+$8{,}67; $+$10{,}20] & đạt\\
+R-H2 & PhoWhisper & ViMD thêm nhiễu, WER: DPDFNet2 trừ có nhiễu $>0$ & $+$4{,}90 [$+$4{,}23; $+$5{,}56] & đạt\\
+R-H3 & Zipformer & ViMD thêm nhiễu, WER: bản trộn 50\% trừ có nhiễu $<0$ & $-$0{,}77 [$-$1{,}08; $-$0{,}47] & đạt\\
+R-H3 & PhoWhisper & ViMD thêm nhiễu, WER: bản trộn 50\% trừ có nhiễu $<0$ & $-$1{,}89 [$-$2{,}39; $-$1{,}44] & đạt\\
+R-H1--3 & theo vùng & Tám hiệu trên trong từng vùng Bắc, Trung, Nam (phụ, không hiệu chỉnh) &  & 7 trên 8 đúng ở cả ba vùng\\
+N1 & ViMD & Bản ghi có SNR ước lượng thấp, không thêm nhiễu; độ đúng thanh: DPDFNet2 trừ chưa xử lý & $+$2{,}14 [$+$1{,}00; $+$3{,}33] & trên 0\\
+N2 & ViMD, Zipformer & Cùng các bản ghi, WER: DPDFNet2 trừ chưa xử lý & $+$0{,}38 [$+$0{,}03; $+$0{,}73] & trên 0\\
+N2 & ViMD, PhoWhisper & Cùng các bản ghi, WER: DPDFNet2 trừ chưa xử lý & $+$0{,}12 [$-$0{,}86; $+$1{,}09] & chứa 0\\
+N3 & ViMD, Zipformer & Cùng các bản ghi, WER: bản trộn 50\% trừ chưa xử lý & 0{,}00 [$-$0{,}17; $+$0{,}17] & chứa 0\\
+N3 & ViMD, PhoWhisper & Cùng các bản ghi, WER: bản trộn 50\% trừ chưa xử lý & $-$0{,}53 [$-$1{,}01; $-$0{,}05] & dưới 0\\
+N1 & FLEURS & Bản ghi có SNR ước lượng thấp, không thêm nhiễu; độ đúng thanh: DPDFNet2 trừ chưa xử lý & $+$1{,}96 [$+$0{,}79; $+$3{,}14] & trên 0\\
+N2 & FLEURS, Zipformer & Cùng các bản ghi, WER: DPDFNet2 trừ chưa xử lý & $+$0{,}48 [$+$0{,}19; $+$0{,}80] & trên 0\\
+N2 & FLEURS, PhoWhisper & Cùng các bản ghi, WER: DPDFNet2 trừ chưa xử lý & $-$0{,}14 [$-$0{,}41; $+$0{,}10] & chứa 0\\
+N3 & FLEURS, Zipformer & Cùng các bản ghi, WER: bản trộn 50\% trừ chưa xử lý & $+$0{,}05 [0{,}00; $+$0{,}12] & chứa 0\\
+N3 & FLEURS, PhoWhisper & Cùng các bản ghi, WER: bản trộn 50\% trừ chưa xử lý & $-$0{,}02 [$-$0{,}13; $+$0{,}07] & chứa 0\\
+\end{longtable}}

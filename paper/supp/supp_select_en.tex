@@ -1,0 +1,26 @@
+% written by code/paper_supp.py, do not edit
+{\small\begin{longtable}{@{}P{8.6cm}@{\hspace{6pt}}r@{\hspace{8pt}}r@{\hspace{8pt}}r@{\hspace{8pt}}r@{\hspace{8pt}}r@{}}\caption{How much two signals of a clip differ, over the 10-ms frames inside syllables; means over 400 clips of 100 sentences. Pitch: \% of the frames voiced in the clean recording in which the two differ by more than 50 cents or only one is voiced. Voicing: \% of frames with a different voicing decision. Envelope: mel-cepstral distance in dB. Level and periodicity (harmonics-to-noise ratio): absolute difference in dB. \textit{Italic}: the property that the intervention is meant to change. \textbf{Bold}: another property that changes by a quarter of the yardstick or more.}\label{tab:s-select}\\ \toprule
+Pair of signals & Pitch & Voicing & Envelope & Level & Period.\\ \midrule\endfirsthead \toprule
+Pair of signals & Pitch & Voicing & Envelope & Level & Period.\\ \midrule\endhead \bottomrule\endfoot
+\addlinespace[3pt]\multicolumn{6}{@{}l}{\textit{Pitch contour by overlap-add}}\\*
+yardstick (\texttt{pNN}, \texttt{pEE}) & 36.3 & 24.9 & 7.93 & 2.80 & 7.77\\
+enhanced clip: own $\to$ clean contour (\texttt{pEE}, \texttt{pEC}) & \textit{7.6} & 2.4 & 0.84 & 0.04 & 0.17\\
+noisy clip: own $\to$ clean contour (\texttt{pNN}, \texttt{pNC}) & \textit{22.3} & 6.2 & 0.89 & 0.11 & 0.46\\
+enhanced clip: own $\to$ flat contour (\texttt{pEE}, \texttt{pEF}) & \textit{76.0} & 2.5 & 1.42 & \textbf{0.77} & 1.00\\
+\addlinespace[3pt]\multicolumn{6}{@{}l}{\textit{Vocoder, part B}}\\*
+yardstick (\texttt{wEE}, \texttt{wCC}) & 15.5 & 11.1 & 5.16 & 0.90 & 0.76\\
+envelope: enhanced $\to$ clean (\texttt{wEE}, \texttt{wEC}) & \textbf{6.5} & \textbf{8.2} & \textit{5.01} & \textbf{0.90} & \textbf{0.56}\\
+source: enhanced $\to$ clean (\texttt{wEE}, \texttt{wCE}) & \textit{9.6} & \textit{4.8} & 1.20 & 0.02 & \textit{0.26}\\
+\addlinespace[3pt]\multicolumn{6}{@{}l}{\textit{Clean source for both, part S}}\\*
+yardstick (\texttt{N}, \texttt{E}) & 35.3 & 23.4 & 7.89 & 2.88 & 8.31\\
+envelope: noisy $\to$ enhanced (\texttt{xN}, \texttt{xE}) & 8.6 & \textbf{14.1} & \textit{7.44} & \textbf{2.41} & \textbf{4.16}\\
+\addlinespace[3pt]\multicolumn{6}{@{}l}{\textit{Distance to the clean recording, before and after the clean contour is imposed}}\\*
+enhanced clip, own contour & 16.5 & 11.4 & 5.52 & 1.09 & 1.14\\
+enhanced clip, clean contour & 10.3 & 11.3 & 5.51 & 1.11 & 1.11\\
+noisy clip, own contour & 41.6 & 25.3 & 6.50 & 1.73 & 7.91\\
+noisy clip, clean contour & 23.7 & 24.1 & 6.47 & 1.63 & 7.49\\
+\addlinespace[3pt]\multicolumn{6}{@{}l}{\textit{Resynthesis alone against the untouched clip}}\\*
+overlap-add, enhanced clip & 2.8 & 2.0 & 0.77 & 0.06 & 0.57\\
+overlap-add, noisy clip & 7.7 & 5.1 & 0.71 & 0.14 & 0.19\\
+vocoder, enhanced clip & 8.1 & 5.9 & 2.06 & 1.11 & 1.10\\
+\end{longtable}}

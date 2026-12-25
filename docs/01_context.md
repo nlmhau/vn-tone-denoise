@@ -9,6 +9,7 @@
 6. Ngày 24/12/2026 người dùng chốt **bài phân tích có phần phương pháp** và giao làm từ đầu tới cuối. Từ đó có thêm các đối chứng M1 đến M6 và phép thử huấn luyện chung (do người dùng đề nghị).
 
 7. Ngày 25/12/2026 người dùng gửi một bản phản biện độc lập (7,1/10). Hai điểm nặng nhất là đúng: "thanh rõ hơn" chỉ là độ đúng của bộ phân loại, và câu nhân quả ở kết luận đi xa hơn bằng chứng. Vì vậy có thêm bản thiết kế can thiệp (`protocol_intervention.md`), khoảng tin cậy theo người nói, và bài đổi tên thành "Tones Easier to Classify, Words Harder to Recognise". Trả lời từng điểm ở `06_review_response.md`. Cùng ngày, một lượt đọc độc lập chỉ ra rằng con số "đường bao phổ sạch lấp 95% khoảng cách" gồm cả phần do chính nhiễu gây ra; vì vậy có thêm phần S của bản thiết kế, tách riêng thiệt hại của mô hình khử nhiễu.
+8. Cũng ngày 25/12/2026 người dùng gửi bản phản biện thứ hai, trên bản v6 (8,1/10). Các điểm đúng: câu "mỗi lần thay đúng một tính chất" nói quá, cao độ chưa phải toàn bộ thanh điệu, tỷ lệ 86% và 97% không tính lại được từ bảng trong bài, so sánh âm đầu với vần còn lẫn yếu tố khác, và cần một phụ lục liệt kê mọi phép kiểm tra. Vì vậy có thêm phần T của bản thiết kế (dịch ranh giới âm đầu, phần chậm và phần nhanh của cao độ, đo tính chọn lọc) và tài liệu bổ sung của bài; nhiều chi tiết chuyển từ bài sang tài liệu đó (bản v7).
 
 ## Đã bác bỏ hoặc bỏ, đừng làm lại nếu không có lý do mới
 | Ý tưởng | Kết cục |

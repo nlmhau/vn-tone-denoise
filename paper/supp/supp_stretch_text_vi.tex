@@ -1,0 +1,10 @@
+% written by code/paper_supp.py, do not edit
+Phần A cho thấy chỉ khử nhiễu ở âm đầu làm mất nhiều từ hơn so với khử nhiễu ở một đoạn dài bằng như vậy nằm giữa vần. Có hai điều bị đặt câu hỏi: ranh giới lấy từ một bộ căn chỉnh tự động nên có thể sai, và phần giữa chỉ là một phần của vần. Chúng tôi tạo lại các đoạn với đoạn âm đầu dịch đi 10 và 20 ms về mỗi phía, và với phần đầu, phần cuối của mỗi vần (Bảng~\ref{tab:s-stretch}).
+
+\textbf{T1 (đã chốt trước).} WER trung bình của bốn đoạn đã dịch cao hơn WER của phần giữa vần $+$1{,}21 [$+$0{,}88; $+$1{,}53] điểm với Zipformer và $+$2{,}07 [$+$1{,}60; $+$2{,}53] điểm với PhoWhisper; cả hai phép kiểm tra đều đạt. Cả bốn đoạn đã dịch đều làm mất nhiều từ hơn phần giữa vần với cả hai hệ nhận dạng (0{,}99 đến 2{,}54 điểm), nên theo quy tắc của kế hoạch, kết quả vẫn đúng khi ranh giới lệch tới 20 ms.
+
+\textbf{So với đoạn âm đầu không dịch (ước lượng).} Việc dịch chỉ tạo khác biệt rõ ở: Zipformer, $+20$ ms ($+$0{,}37 [$+$0{,}12; $+$0{,}63]); PhoWhisper, $-20$ ms ($-$0{,}53 [$-$1{,}03; $-$0{,}04]).
+
+\textbf{Các phần của vần.} Âm đầu làm mất nhiều từ hơn phần đầu, phần giữa và phần cuối của vần với cả hai hệ nhận dạng (mọi khoảng tin cậy đều trên 0), nên với cùng thời lượng, âm đầu gây thiệt hại nhiều hơn mỗi đoạn trong ba đoạn này của âm tiết.
+
+\textbf{Theo loại nhiễu (ước lượng).} Với mỗi hệ nhận dạng, bốn chênh lệch được tính riêng trong từng loại nhiễu: các đoạn đã dịch trừ phần giữa vần, và âm đầu trừ từng phần trong ba phần của vần. Khi có tiếng nhiều người nói, tám chênh lệch nằm trong khoảng 1{,}23 đến 3{,}67 điểm; mọi khoảng tin cậy đều trên 0. Với nhiễu môi trường, tám chênh lệch nằm trong khoảng 0{,}33 đến 1{,}20 điểm; khoảng tin cậy chạm 0 ở: PhoWhisper, âm đầu trừ phần đầu vần ($+$0{,}41 [$-$0{,}19; $+$0{,}98]); PhoWhisper, âm đầu trừ phần cuối vần ($+$0{,}33 [$-$0{,}23; $+$0{,}87]).

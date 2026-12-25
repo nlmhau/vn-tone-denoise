@@ -2,7 +2,7 @@
 
 Khử nhiễu bằng học sâu làm **thanh điệu** tiếng Việt dễ phân loại hơn, nhưng lại làm **nhận dạng từ (ASR)** kém đi, trên cùng một tín hiệu. Repo này chứa bài báo, mã, kết quả và toàn bộ ngữ cảnh của nghiên cứu, để người hoặc AI agent khác kiểm tra và làm tiếp được.
 
-- **Bài báo:** [bản tiếng Anh](paper/main.pdf) (mẫu IEEE, 6 trang, ẩn danh) và [bản tiếng Việt](paper/main_vi.pdf).
+- **Bài báo:** [bản tiếng Anh](paper/main.pdf) (mẫu IEEE, 6 trang, ẩn danh) và [bản tiếng Việt](paper/main_vi.pdf); tài liệu bổ sung [tiếng Anh](paper/supplement.pdf) và [tiếng Việt](paper/supplement_vi.pdf).
 - **Đọc trước:** [tóm tắt một trang](docs/00_brief.md), rồi [trạng thái](docs/STATUS.md).
 
 ## Bắt đầu
@@ -26,7 +26,7 @@ Cần Linux, macOS hoặc WSL2, Python 3.13 (hoặc `uv`).
 | [docs/02_findings.md](docs/02_findings.md) | Kết quả và mức độ chắc chắn |
 | [docs/protocol_500.md](docs/protocol_500.md), [docs/protocol_mechanism.md](docs/protocol_mechanism.md), [docs/protocol_replication.md](docs/protocol_replication.md), [docs/protocol_intervention.md](docs/protocol_intervention.md) | Thiết kế chốt trước khi có kết quả: 500 câu, cơ chế và huấn luyện, lặp lại trên ViMD, can thiệp vào từng tính chất của tín hiệu |
 | [docs/protocol_listening.md](docs/protocol_listening.md), [listening/](listening/) | Thí nghiệm bằng người nghe: đã thiết kế và làm sẵn công cụ, chưa chạy |
-| [docs/06_review_response.md](docs/06_review_response.md) | Trả lời từng điểm của bản phản biện ngày 25/12/2026 |
+| [docs/06_review_response.md](docs/06_review_response.md) | Trả lời từng điểm của hai bản phản biện ngày 25/12/2026 |
 | [docs/references.md](docs/references.md) | Tài liệu tham khảo: cái nào đã đọc bản gốc, cái nào mới đọc tóm tắt |
 | [docs/03_next_steps.md](docs/03_next_steps.md) | Việc tiếp theo |
 | `results/`, `features/` | Bản nhận dạng thô, thống kê, đặc trưng thanh điệu |

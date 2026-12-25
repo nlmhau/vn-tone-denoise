@@ -4,10 +4,13 @@
 |---|---|
 | `main.pdf`, `main.tex` | Bản chính tiếng Anh, mẫu IEEE hai cột, ẩn danh |
 | `main_vi.pdf`, `main_vi.tex` | Bản tiếng Việt, cùng nội dung |
+| `supplement.pdf`, `supplement.tex` | Tài liệu bổ sung tiếng Anh (13 trang): các bản kế hoạch và mốc thời gian, mọi phép kiểm tra đã chốt trước kể cả phép không đạt, WER của mọi tín hiệu tái tổng hợp, tính chọn lọc của các phép can thiệp, các phép đối chứng thêm, và những câu, bảng, hình mà bài không còn chỗ in |
+| `supplement_vi.pdf`, `supplement_vi.tex` | Tài liệu bổ sung tiếng Việt (14 trang), cùng nội dung |
+| `supp/` | Bảng và đoạn văn của tài liệu bổ sung, **sinh tự động** bằng `code/paper_supp.py`, đừng sửa tay |
 | `sec_front.tex`, `sec_results.tex`, `sec_end.tex` | Các mục của bản tiếng Anh |
 | `vi_front.tex`, `vi_results.tex`, `vi_end.tex` | Các mục của bản tiếng Việt |
 | `refs.bib` | Tài liệu tham khảo; mức độ đã kiểm tra ở `docs/references.md` |
-| `figs/`, `tables/` | Hình và bảng, **sinh tự động** từ `results/`, đừng sửa tay. Thêm chữ `extra` vào cuối hai lệnh sinh hình và bảng để có lại các hình, bảng của những bản trước (ví dụ một từ, tỷ lệ trộn, từng thanh, bộ dò và bộ dò theo độ sâu của bộ mã hóa, huấn luyện chung) |
+| `figs/`, `tables/` | Hình và bảng, **sinh tự động** từ `results/`, đừng sửa tay. Thêm chữ `extra` vào cuối hai lệnh sinh hình và bảng để có lại các hình, bảng của những bản trước (ví dụ một từ, tỷ lệ trộn, từng thanh, bộ dò và bộ dò theo độ sâu của bộ mã hóa, huấn luyện chung). Năm trong số đó nay in trong tài liệu bổ sung |
 
 ## Dựng lại từ đầu
 ```bash
@@ -16,10 +19,12 @@
 .venv/bin/python code/mech_ana.py . results/mechanism     # các phép kiểm tra M1, M2, M3
 .venv/bin/python code/mech_extra.py . results/mechanism   # phân tích thăm dò
 .venv/bin/python code/by_noise.py .         # tách theo loại nhiễu (thăm dò; sau paper_asr.py và mech_ana.py)
-.venv/bin/python code/iv_ana.py .           # bản thiết kế can thiệp: 26 phép kiểm tra, 3 phép của phần S và các ước lượng (khoảng 40 giây)
+.venv/bin/python code/iv_ana.py .           # bản thiết kế can thiệp: 26 phép kiểm tra, 3 phép của phần S, 4 phép của phần T và các ước lượng (khoảng 80 giây)
+.venv/bin/python code/onset_extra.py .      # âm đầu so với phần giữa vần theo loại phụ âm và theo SNR cục bộ (thăm dò)
 .venv/bin/python code/review_extra.py .     # các câu hỏi thêm của phản biện (thăm dò, khoảng 25 giây)
 for l in en vi; do .venv/bin/python code/paper_figs.py . paper/figs $l; .venv/bin/python code/paper_tables.py . paper/tables $l; done
-cd paper && latexmk -pdf main.tex main_vi.tex
+bash scripts/build_supplement.sh             # phần sinh tự động của tài liệu bổ sung, ghi vào paper/supp/ (hai ngôn ngữ)
+cd paper && latexmk -pdf main.tex main_vi.tex supplement.tex supplement_vi.tex
 ```
 Các phép thử sau cần kết quả thô tải từ Kaggle; thống kê đã lưu sẵn trong `results/mechanism/`, nên bình thường không phải chạy lại:
 
@@ -36,16 +41,16 @@ Các phép thử sau cần kết quả thô tải từ Kaggle; thống kê đã 
 | Bản thiết kế can thiệp, phần A đến H, V và S (`docs/protocol_intervention.md`) | `kaggle/interv_body.py`, `unseen_body.py`, `extra_body.py` | `kaggle/iv_unpack.py`, rồi `code/iv_counts.py . <tập>`, rồi `code/iv_ana.py .` (số lỗi theo từng câu đã có trong `results/intervention/`, nên chỉ cần lệnh cuối) |
 
 ## Khi điền tên tác giả
-Bản tiếng Anh ẩn danh còn trống khoảng 16 dòng ở trang 6. Đã thử: với khối tên gọn dưới đây và lời cảm ơn ba dòng, bài vẫn đúng 6 trang và còn thừa khoảng 3 dòng. Ba khối tên đặt cạnh nhau, mỗi khối năm dòng, thì có thể tràn sang trang 7.
+Bản tiếng Anh ẩn danh còn trống khoảng 11 dòng ở trang 6. Đã thử: với khối tên gọn dưới đây và lời cảm ơn ba dòng, bài vẫn đúng 6 trang và còn thừa khoảng 3 dòng. Ba khối tên đặt cạnh nhau, mỗi khối năm dòng, thì có thể tràn sang trang 7.
 ```latex
 \author{\IEEEauthorblockN{Tên một, Tên hai, Tên ba}
 \IEEEauthorblockA{\textit{Khoa, Trường}, Thành phố, Việt Nam \\ email1, email2, email3}}
 ```
-Lời cảm ơn đặt trong `\section*{Acknowledgment}`, ngay trước `\bibliographystyle`. IEEE yêu cầu ghi ở đây tên hệ thống AI đã dùng, những mục có dùng, và mức độ dùng. Nếu vẫn cần thêm chỗ, nên cắt trước hai câu thăm dò mà không phần nào khác dựa vào: câu về độ đúng thanh theo vùng trên bản sạch ("On the clean recordings, tone accuracy ranges from…", mục IV-F) và câu "Among the syllables that are wrong with silent input…" (mục IV-D). Cắt cả câu tương ứng trong bản tiếng Việt và câu kiểm tra của nó trong `scripts/`.
+Lời cảm ơn đặt trong `\section*{Acknowledgment}`, ngay trước `\bibliographystyle`. IEEE yêu cầu ghi ở đây tên hệ thống AI đã dùng, những mục có dùng, và mức độ dùng. Nếu vẫn cần thêm chỗ, nên cắt trước hai câu chỉ dẫn sang tài liệu bổ sung và không mang con số nào: "In the first layers of both Whisper models, DPDFNet2 still helps tone (supplement)." (mục IV-D) và "Whisper-large-v3 (secondary) agrees (supplement)." (mục IV-F). Cắt cả câu tương ứng trong bản tiếng Việt; hai câu này không có câu kiểm tra trong `scripts/` nên không phải sửa gì ở đó. Trong tài liệu bổ sung, dòng tác giả ẩn danh nằm ở đầu `supplement.tex` và `supplement_vi.tex`.
 
 **Đơn vị của khoảng tin cậy.** Từ ngày 25/12/2026, mọi khoảng tin cậy lấy mẫu lại theo người nói (19 người nói VIVOS; FLEURS không ghi người nói nên lấy theo câu), qua `code/resample.py`. Đặt biến môi trường `VT_UNIT=sentence` để có lại cách tính cũ, lấy mẫu theo câu. `code/unit_compare.py <kết quả tính theo câu> .` so hai cách trên 6.489 khoảng tin cậy và ghi `results/paper/unit_compare.txt`.
 
-Kiểm tra mọi con số trong lời văn của cả hai bản: `.venv/bin/python scripts/check_paper.py` (phải in "ALL OK"). Con số mới trong bài phải có một câu kiểm tra trong `scripts/paper_statements.py` hoặc `scripts/paper_statements_iv.py` (phần can thiệp), hoặc một dòng ghi nguồn trong `scripts/paper_setup.txt` nếu là thông số thiết lập.
+Kiểm tra mọi con số trong lời văn của cả hai bản: `.venv/bin/python scripts/check_paper.py` (phải in "ALL OK"). Con số mới trong bài phải có một câu kiểm tra trong `scripts/paper_statements.py` hoặc `scripts/paper_statements_iv.py` (phần can thiệp), hoặc một dòng ghi nguồn trong `scripts/paper_setup.txt` nếu là thông số thiết lập. Một câu kiểm tra được chấp nhận khi nó nằm nguyên văn trong bài hoặc trong tài liệu bổ sung, và phải cùng một nơi ở cả hai ngôn ngữ; vì vậy khi chuyển một câu từ bài sang tài liệu bổ sung thì chuyển ở cả hai bản. Các bảng và đoạn văn còn lại của tài liệu bổ sung do `code/paper_supp.py` viết thẳng từ file kết quả.
 
 ## Tác giả phải tự điền trước khi nộp
 - Tên, đơn vị, email, lời cảm ơn, nguồn tài trợ. Các hội nghị phản biện ẩn danh thì giữ nguyên dòng ẩn danh.

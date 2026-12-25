@@ -130,3 +130,90 @@ Tỷ lệ 100% nghĩa là WER trở về mức của tín hiệu có nhiễu; l�
 - Lời khuyên "đừng thêm mô hình chỉ để tăng quy mô" được làm theo: không thêm hệ nhận dạng hay mô hình khử nhiễu nào.
 - Câu cũ "nhiễu trùng nhau có lợi như nhau cho cả hai bản" không chỉ chưa được kiểm chứng mà còn sai: nhiễu trùng nhau có lợi cho tín hiệu *có nhiễu* nhiều hơn.
 - Một rủi ro thực tế mà WER trung bình che mất: trên video YouTube, sau khi khử nhiễu bằng DPDFNet2, Whisper-large-v3 thay hẳn lời nói bằng một câu kết video tự bịa ở 53 trong 1.160 đoạn, so với 11 đoạn khi để nguyên. Bài có nêu (thăm dò).
+
+---
+
+# Trả lời bản phản biện thứ hai (25/12/2026, trên bản v6)
+
+Bản phản biện thứ hai chấm bài 8,1/10 (chấp nhận yếu) và nêu bảy vấn đề còn lại, hai nhận xét riêng (mục 4.3 và mục 6 của bản phản biện), một nhận xét về trình bày, và năm việc nên làm trước khi nộp. Cách làm như lần trước: đối chiếu từng điểm với số liệu gốc, sửa cả hai bản bài, và chạy các phép kiểm tra còn thiếu mà làm được. Các phép kiểm tra mới được chốt trong `protocol_intervention.md` (phần T) trước khi chạy.
+
+**Tóm tắt**
+- Cả bảy vấn đề đều có lý. Hai điểm đúng hoàn toàn: tỷ lệ 86% và 97% không tính lại được từ các bảng trong bài (vấn đề 3), và mức tăng lớn hơn với nhiễu chưa gặp là do điểm xuất phát thấp hơn (mục 4.3). Năm điểm còn lại là chuyện câu chữ nói rộng hơn bằng chứng, thiếu phép đối chứng, hoặc thiếu minh bạch.
+- Cả năm việc nên làm trước khi nộp đều đã làm. Lời khuyên không thêm hệ nhận dạng hay mô hình khử nhiễu được làm theo.
+- Bốn phép kiểm tra mới đã chốt trước (phần T) đều đạt. Một cách đọc đã chốt trước thì **không đạt**: SNR cục bộ thấp hơn của âm đầu có thể giải thích một phần chênh lệch giữa âm đầu và vần; bài nói đúng như vậy.
+- Bài nay kèm một tài liệu bổ sung (`paper/supplement.pdf` 13 trang, `paper/supplement_vi.pdf` 14 trang), sinh tự động từ file kết quả.
+- Vẫn chưa làm được: kiểm tra bằng người nghe, nhiễu mạnh thu ngoài thực địa, và một mốc thời gian công khai cho bản kế hoạch. Cả ba cần người thật hoặc một bên thứ ba.
+
+## 1. Bảy vấn đề còn lại
+
+### Vấn đề 1. "Mỗi lần thay đúng một tính chất của tín hiệu" là nói quá
+**Đúng.** Phép tái tổng hợp thay một nhóm tham số, không bảo đảm các tính chất khác đứng yên.
+- Câu chữ: cả hai bản nay viết "mỗi lần thay một nhóm tham số" (tóm tắt, đóng góp 2, chú thích Hình 2).
+- Đo tính chọn lọc (phần T3, 100 câu, 400 đoạn): với mỗi phép thay, đo xem cao độ, tính hữu thanh, đường bao phổ, mức âm lượng và độ tuần hoàn của đầu ra đổi bao nhiêu, so với một thước đo là cặp tín hiệu mà thí nghiệm bàn tới. Quy tắc chốt trước: thay đổi dưới một phần tư thước đo thì coi là nhỏ.
+- Kết quả: áp đường cao độ sạch (lên tín hiệu có nhiễu hoặc đã khử nhiễu) và thay nguồn giọng thì chỉ đổi đúng thứ cần đổi. Thay đường bao phổ thì tính hữu thanh, độ tuần hoàn và mức âm lượng đo được ở đầu ra cũng đổi theo. Lý do: mức âm lượng thuộc về đường bao phổ theo định nghĩa của bộ mã hóa giọng, và bộ dò cao độ quyết định theo mức âm lượng và hình dạng phổ.
+- Bài nói rõ điều này ở phần phương pháp và phần hạn chế, và dẫn sang bảng đầy đủ trong tài liệu bổ sung (mục 6). Thí nghiệm S1 vì vậy được đọc là thí nghiệm về "đường bao phổ theo định nghĩa của bộ mã hóa giọng".
+
+### Vấn đề 2. Cao độ không phải là toàn bộ thanh điệu; đường phẳng xóa cả ngữ điệu
+**Đúng.**
+- Câu chữ: dùng đúng hướng viết mà phản biện đề nghị. Tiêu đề đoạn nay là "Phần lớn không phải do đường cao độ"; phần tóm tắt và kết luận viết "thay đổi về đường cao độ không giải thích được phần lớn số từ bị mất, trong các điều kiện đã kiểm tra". Phần hạn chế thêm: chất giọng, trường độ và cường độ chưa được thay.
+- Phép kiểm tra mới T2 (đã chốt trước, 500 câu): tách đường cao độ sạch thành phần chậm (trung bình trong một giây, tức ngữ điệu của câu) và phần nhanh (phần còn lại, tức chuyển động của thanh). Chỉ giữ phần chậm thì WER tăng 18,8 điểm (Zipformer) và 23,4 điểm (PhoWhisper) so với đường sạch, bằng 87,5% (84,6 đến 90,7) và 92,0% (89,2 đến 94,7) thiệt hại của đường phẳng. Chỉ giữ phần nhanh thì WER tăng 2,6 và 3,8 điểm. Vậy thiệt hại của đường phẳng chủ yếu là do mất chuyển động của thanh, không phải do mất ngữ điệu.
+- Phép kiểm chứng thao tác đạt: độ đúng của bộ phân loại A là 79,7% với đường sạch, 74,9% khi chỉ có phần nhanh, 37,1% khi chỉ có phần chậm và 32,4% với đường phẳng.
+
+### Vấn đề 3. Tỷ lệ 86% và 97% không tính lại được; khoảng tin cậy của PhoWhisper rộng
+**Đúng hoàn toàn.** Hai tỷ lệ này tính từ bốn tín hiệu đã tái tổng hợp, không có trong Bảng I.
+- Bài nay in công thức kèm bốn giá trị WER: (15,58 − 12,99)/(16,11 − 13,08) với Zipformer và (23,01 − 19,77)/(23,66 − 20,31) với PhoWhisper.
+- Tài liệu bổ sung có bảng WER của mọi tín hiệu tái tổng hợp (mục 5) và giải thích vì sao mẫu số là mức tăng giữa hai tín hiệu đã tái tổng hợp: riêng việc tái tổng hợp đã làm WER đổi một ít, nên cả tử số lẫn mẫu số phải cùng đi qua bước này.
+- Khoảng tin cậy: phần tóm tắt nay ghi "khoảng tin cậy 95% từ 74% trở lên"; phần kết quả viết "đường cao độ chỉ có thể giải thích nhiều nhất khoảng một phần tư mức tăng". Bài không có câu nào nói cao độ chỉ đóng góp 3%.
+
+### Vấn đề 4. So sánh âm đầu với phần giữa vần còn lẫn yếu tố khác
+**Đúng một phần.** Đã làm bốn trong các phép đối chứng được đề nghị:
+- *Dịch ranh giới* (T1, đã chốt trước): dịch đoạn âm đầu đi 10 và 20 ms về mỗi phía. Tính trung bình bốn đoạn đã dịch, WER vẫn tăng nhiều hơn phần giữa vần 1,2 điểm (0,9 đến 1,5) với Zipformer và 2,1 điểm (1,6 đến 2,5) với PhoWhisper. Vậy kết quả không phụ thuộc vào sai số căn chỉnh cỡ 20 ms.
+- *Phần đầu, giữa và cuối vần*: âm đầu gây thiệt hại nhiều hơn cả ba phần (1,0 đến 2,0 điểm, gộp bốn điều kiện nhiễu, khoảng tin cậy đều trên 0).
+- *Theo loại nhiễu*: khi có tiếng nhiều người nói, mọi chênh lệch đều rõ. Trong nhiễu môi trường các chênh lệch nhỏ hơn, và với PhoWhisper thì chênh lệch so với phần đầu vần (+0,4; −0,2 đến +1,0) và phần cuối vần (+0,3; −0,2 đến +0,9) không rõ. Bài ghi rõ giới hạn này.
+- *Loại phụ âm*: chênh lệch có ở cả phụ âm tắc, xát và mũi, với cả hai hệ nhận dạng.
+- *SNR cục bộ*: âm đầu có SNR cục bộ thấp hơn (1,6 so với 5,3 dB). Chia các âm tiết thành ba khoảng theo SNR cục bộ thì trong từng khoảng âm đầu vẫn mất nhiều hơn, nhưng không phải khoảng nào cũng rõ (Zipformer ở khoảng thấp nhất: +0,7; −0,0 đến +1,5; PhoWhisper ở khoảng cao nhất: +0,4; −0,3 đến +1,0). Bản kế hoạch ghi: chỉ được nói "SNR thấp hơn không giải thích được kết quả" khi mọi khoảng đều rõ. Điều kiện đó **không đạt**, nên bài viết: SNR cục bộ thấp hơn có thể giải thích một phần chênh lệch.
+- Chưa làm: cân bằng năng lượng, tính hữu thanh và mật độ thông tin. Tên đoạn trong bài vẫn là "âm đầu gây thiệt hại nhiều hơn tỷ lệ thời gian của nó", không nói âm đầu "quan trọng hơn" theo nghĩa nào khác.
+
+### Vấn đề 5. Cặp tối thiểu: số ứng viên của thanh và của âm đầu khác nhau
+**Đúng một phần.** Trung bình mỗi từ có 2,5 thanh khác nhưng 10,5 âm đầu khác, nên hai phép chọn không dễ như nhau.
+- Phép so mới (thăm dò, phần T4): cho hệ chọn giữa âm tiết đúng và *từng* ứng viên một, tức xác suất đoán mò là 50% ở cả hai phép. Trên cùng các từ, âm đầu vẫn mất nhiều hơn thanh 0,2 điểm (0,1 đến 0,3).
+- Hai phép chặt hơn cho cùng hướng: chỉ lấy ứng viên có cùng số token (+0,4; 0,1 đến 0,6) và chỉ lấy ứng viên có tần suất không thấp hơn âm tiết đúng (+1,0; 0,5 đến 1,5).
+- Bài in phép so công bằng này cạnh phép kiểm tra đã chốt trước; bảng đầy đủ nằm ở mục 9 của tài liệu bổ sung.
+
+### Vấn đề 6. Bằng chứng trên nhiễu tự nhiên vẫn yếu
+**Đúng, và không sửa được nếu không thu âm mới.** Bài tiếp tục ghi đây là hạn chế chính và là việc cần làm tiếp.
+- Thêm (thăm dò): ở một phần ba số đoạn ồn nhất của ViCocktail, độ đúng thanh tăng 2,2 điểm (0,5 đến 3,5) và WER của cả ba hệ nhận dạng đều tăng.
+- Cách ước lượng SNR được định nghĩa ngay trong bài (hiệu giữa phân vị thứ 95 và phân vị thứ 8 của năng lượng các khung) và được đối chiếu với nhiễu trộn đã biết: nó cho ra 19 dB với nhiễu trộn ở 10 dB. Theo thang đo thô này, các bản ghi tự nhiên ồn tương đương nhiễu trộn ở khoảng 8 đến 16 dB, nên nhiễu yếu hơn có thể giải thích phần lớn khoảng cách so với thí nghiệm chính. Bài cũng nói rõ nhiễu tự nhiên và nhiễu trộn còn khác nhau ở nhiều điểm ngoài cường độ.
+
+### Vấn đề 7. Cần phụ lục liệt kê mọi phép kiểm tra đã chốt trước
+**Đúng.** Tài liệu bổ sung nay có:
+- Bảng 33 phép kiểm tra của bản kế hoạch can thiệp (26 phép chính, 3 phép của phần S, 4 phép của phần T): mã, giả thuyết, ước lượng, khoảng tin cậy, p thô, p sau hiệu chỉnh Holm, kết luận. Cả 33 đều đạt, cả khi hiệu chỉnh riêng từng nhóm lẫn khi hiệu chỉnh chung.
+- Bảng 70 dòng của ba bản kế hoạch trước, gồm cả 6 dòng **không đạt**: H3 với Whisper-large-v3, M2 (nguyên âm), M2 (quy tắc), M3, quy tắc để đề xuất cổng trộn (J1, J2), và phép lặp lại theo từng vùng.
+- Bảng mốc thời gian: bản kế hoạch nào được chốt ở commit nào, lúc nào. Tài liệu ghi rõ bốn giới hạn, trong đó: kho mã không công khai, nên người ngoài chưa kiểm chứng được các mốc này.
+- Danh sách phép kiểm tra không được in trong bài (M3, J2, J4, J6, J7) và lý do: thiếu chỗ, không phụ thuộc kết quả.
+
+## 2. Các nhận xét khác
+
+- **Mục 4.3 (nhiễu chưa gặp).** *Đúng hoàn toàn.* Trên tín hiệu có nhiễu, bộ phân loại huấn luyện với nhiễu chưa gặp kém bản đối chứng 3,5 điểm (2,6 đến 4,3); sau DPDFNet2 hai bộ ngang nhau (71,5 và 71,4%). Bài nay viết: mức tăng lớn hơn là do điểm xuất phát thấp hơn, không phải do điểm đến cao hơn.
+- **Mục 6 (câu kết video do Whisper bịa).** Đã đếm kỹ hơn trên 1.160 đoạn ViCocktail: khi không khử nhiễu có 13 đoạn chứa câu như vậy (11 đoạn mất hẳn lời nói); sau DPDFNet2 là 55 đoạn (53 đoạn mất hẳn lời nói). Trong 55 đoạn đó, 49 đoạn là mới, và chúng đến từ 15 trong 20 video, tức không phải chuyện của riêng một video. Bài giữ đây là phát hiện phụ; chi tiết ở mục 11 của tài liệu bổ sung. Chưa kiểm bằng tai từng đoạn xem trong âm thanh có câu đó hay không.
+- **Mục 7 (bài quá dày).** Nhiều chi tiết đã chuyển sang tài liệu bổ sung. Các câu chuyển đi vẫn được đối chiếu số tự động (`scripts/check_paper.py` nay chấp nhận một câu nằm trong bài hoặc trong tài liệu bổ sung, nhưng phải cùng chỗ ở cả hai ngôn ngữ). Bản tiếng Anh vừa 6 trang, còn trống khoảng 11 dòng; bản tiếng Việt 7 trang.
+
+## 3. Năm việc nên làm trước khi nộp
+| Việc | Tình trạng |
+|---|---|
+| 1. Kiểm tra tính chọn lọc của các phép can thiệp | Đã làm (phần T3, mục 6 của tài liệu bổ sung) |
+| 2. Công bố bảng WER đầy đủ của các thí nghiệm cao độ và WORLD | Đã làm (mục 5 của tài liệu bổ sung; công thức in trong bài) |
+| 3. Phụ lục về các phép kiểm tra đã chốt trước, mã và bản kế hoạch | Đã làm (mục 2 đến 4 của tài liệu bổ sung). Kho mã chưa công khai |
+| 4. Độ nhạy với ranh giới âm đầu và vần | Đã làm (T1 và các phần của vần) |
+| 5. Bớt các kết luận đi xa hơn bằng chứng | Đã làm ở tóm tắt, kết quả, bàn luận và kết luận của cả hai bản |
+
+## 4. Những điều tự phát hiện trong vòng này
+- **Đếm sai số phép kiểm tra.** Lần đầu, phép hiệu chỉnh Holm chung cho mọi phép kiểm tra đếm 56 phép thay vì 33, vì một số dòng bị tính hai lần. Kết luận không đổi (cả 33 đều đạt), nhưng con số in ra sai. Đã sửa và thêm lệnh kiểm tra số lượng vào mã.
+- **Một cách đọc không đạt** (SNR cục bộ, xem vấn đề 4) được báo đúng như bản kế hoạch quy định.
+- **Thuật ngữ.** Bản tiếng Việt của bài và của tài liệu bổ sung từng gọi vocoder bằng hai tên khác nhau; nay thống nhất là "bộ mã hóa giọng".
+- `scripts/verify_results.py` nay đếm lại cả các kết quả của phần T từ bản chép lời thô, bằng mã không dùng chung với mã phân tích.
+
+## 5. Còn mở
+- **Người nghe.** Bộ kiểm tra đã soạn sẵn (`code/listening/`, `protocol_listening.md`), cần nhóm mời người nghe.
+- **Nhiễu mạnh ngoài thực địa.** Cần thu âm mới.
+- **Mốc thời gian công khai của bản kế hoạch.** Kho mã đang là kho riêng. Đưa lên GitHub thì từ lúc đó trở đi mới có bên thứ ba ghi nhận thời gian; các mốc trước đó vẫn chỉ kiểm được qua lịch sử commit.

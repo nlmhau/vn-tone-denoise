@@ -1,9 +1,9 @@
 # Trạng thái
 
-Cập nhật: 25/12/2026, 10:40 UTC (bài v6 bản cuối: sửa theo bản phản biện, theo hai lượt đọc độc lập, và có thêm phần S).
+Cập nhật: 25/12/2026, 13:30 UTC (bài v7: sửa theo bản phản biện thứ hai, có thêm phần T và tài liệu bổ sung).
 
 ## Tóm tắt một dòng
-Bài báo bản v6 (tiếng Anh theo mẫu IEEE, 6 trang, và bản tiếng Việt cùng nội dung) đã sửa theo bản phản biện ngày 25/12 và đã có mọi kết quả đã đăng ký, kể cả các thí nghiệm can thiệp và phần S (thiệt hại của chính mô hình khử nhiễu ở đường bao phổ); cả bốn lệnh kiểm tra đều in "ALL OK". Việc còn lại là của tác giả: xem `03_next_steps.md` mục 1.
+Bài báo bản v7 (tiếng Anh theo mẫu IEEE, 6 trang; bản tiếng Việt cùng nội dung, 7 trang; kèm tài liệu bổ sung 13 và 14 trang) đã sửa theo hai bản phản biện ngày 25/12 và đã có mọi kết quả đã đăng ký, kể cả các thí nghiệm can thiệp, phần S (thiệt hại của chính mô hình khử nhiễu ở đường bao phổ) và phần T (ranh giới âm đầu, phần chậm và phần nhanh của cao độ); cả bốn lệnh kiểm tra đều in "ALL OK". Việc còn lại là của tác giả: xem `03_next_steps.md` mục 1.
 
 ## Đã xong
 Khoảng tin cậy trong các dòng viết trước ngày 25/12 được tính theo câu. Bài báo và mọi dòng từ ngày 25/12 tính theo người nói. Hai cách cho cùng ước lượng; trong 6.489 khoảng, 90 khoảng đổi kết luận "có chứa số 0 hay không" (`results/paper/unit_compare.txt`). Một trong số đó là phép kiểm tra M2: tính theo người nói, thanh không còn hơn nguyên âm một cách rõ rệt với DPDFNet2.
@@ -45,9 +45,16 @@ Khoảng tin cậy trong các dòng viết trước ngày 25/12 được tính t
 | G: bản trộn 75% trên ViMD không thua quá 1 điểm | Đạt. Zipformer +0,2 [−0,2; +0,6], PhoWhisper −1,3 [−1,9; −0,8], Whisper-large-v3 −0,5 [−1,6; +0,7] | mục 20 |
 | V: ViCocktail, nhiễu tự nhiên trong video | Đạt. DPDFNet2: Zipformer +0,6 [+0,3; +1,1], PhoWhisper +0,8 [+0,4; +1,4] | mục 20 |
 | H: mọi tín hiệu cùng mức âm lượng (thăm dò) | Các chênh lệch gần như không đổi: âm lượng không phải nguyên nhân | mục 20 |
+| Phản biện thứ hai (25/12, chấm 8,1/10): kiểm từng điểm, chốt phần T trước khi chạy | Cả bảy vấn đề đều có lý. 4 trên 4 phép kiểm tra mới đạt; cả 33 phép của bản thiết kế can thiệp đạt, cả khi hiệu chỉnh Holm chung | `06_review_response.md` (nửa sau), `protocol_intervention.md` phần T |
+| T1: dịch ranh giới âm đầu 10 và 20 ms; phần đầu, giữa, cuối của vần | Đạt. Bốn đoạn đã dịch trừ phần giữa vần: Zipformer +1,2 [+0,9; +1,5], PhoWhisper +2,1 [+1,6; +2,5]. Âm đầu thiệt hơn cả ba phần của vần (1,0 đến 2,0 điểm). Trong nhiễu môi trường các chênh lệch nhỏ hơn; với PhoWhisper, so với phần đầu và phần cuối vần thì chưa rõ | mục 21 |
+| T2: phần chậm và phần nhanh của đường cao độ | Đạt. Chỉ giữ phần chậm (ngữ điệu câu): WER +18,8 và +23,4 điểm so với đường sạch, bằng 87,5% [84,6; 90,7] và 92,0% [89,2; 94,7] thiệt hại của đường phẳng. Hệ nhận dạng cần chuyển động nhanh của thanh | mục 21 |
+| T3: các phép can thiệp chọn lọc đến đâu (phép đo, 100 câu) | Áp cao độ sạch và thay nguồn giọng: chỉ đổi thứ cần đổi. Thay đường bao phổ: tính hữu thanh, độ tuần hoàn và mức âm lượng đo được cũng đổi. Bài viết "thay một nhóm tham số" | mục 21 |
+| T4: cặp tối thiểu với xác suất đoán mò bằng nhau (thăm dò) | Âm đầu vẫn mất nhiều hơn thanh: +0,2 [+0,1; +0,3] điểm | mục 21 |
+| T5: nhiễu chưa gặp, SNR cục bộ, câu kết video bịa (thăm dò) | Mức tăng lớn hơn với nhiễu chưa gặp là do điểm xuất phát thấp hơn. **Cách đọc "SNR cục bộ không giải thích được chênh lệch âm đầu và vần" không đạt:** SNR thấp hơn của âm đầu có thể giải thích một phần. Câu bịa: 49 trong 55 đoạn là mới, từ 15 trong 20 video | mục 21 |
+| Tài liệu bổ sung của bài | 13 trang (tiếng Anh) và 14 trang (tiếng Việt), sinh từ file kết quả: mốc thời gian của các bản kế hoạch, 33 và 70 dòng phép kiểm tra kể cả 6 dòng không đạt, WER của mọi tín hiệu tái tổng hợp, tính chọn lọc, các câu chuyển từ bài sang | `paper/supplement.pdf`, `paper/supplement_vi.pdf`, `code/paper_supp.py` |
 | Bộ kiểm tra bằng người nghe | Đã thiết kế và làm sẵn trang nghe; chưa có người nghe | `protocol_listening.md`, `listening/` |
 
-Thiết kế ghi trước: `protocol_500.md`, `protocol_tone_v2.md`, `protocol_mechanism.md` (M1 đến M3, bổ sung 1 đến 10 và các quy tắc đọc kết quả), `protocol_replication.md`, `protocol_intervention.md` (phần A đến H và V: 26 phép kiểm tra; phần S: 3 phép kiểm tra; hiệu chỉnh Holm riêng cho mỗi nhóm).
+Thiết kế ghi trước: `protocol_500.md`, `protocol_tone_v2.md`, `protocol_mechanism.md` (M1 đến M3, bổ sung 1 đến 10 và các quy tắc đọc kết quả), `protocol_replication.md`, `protocol_intervention.md` (phần A đến H và V: 26 phép kiểm tra; phần S: 3 phép kiểm tra; phần T: 4 phép kiểm tra; hiệu chỉnh Holm riêng cho mỗi nhóm, và in thêm hiệu chỉnh chung cho cả 33).
 
 ## Đang chạy
 Không còn việc nào đang chạy. Mọi thí nghiệm đã đăng ký đều xong và đã vào bài.
@@ -56,7 +63,7 @@ Không còn việc nào đang chạy. Mọi thí nghiệm đã đăng ký đều
 ```bash
 .venv/bin/python scripts/verify_results.py   # tính lại các con số chính từ file thô
 .venv/bin/python scripts/check_paper.py      # mọi con số trong lời văn của hai bản bài báo
-.venv/bin/python scripts/recompute_stats.py  # tính lại mọi file thống kê (khoảng 52.000 con số) rồi so với file đang lưu
+.venv/bin/python scripts/recompute_stats.py  # tính lại mọi file thống kê (khoảng 53.000 con số) rồi so với file đang lưu
 .venv/bin/python scripts/independent_check.py # tính lại các con số chính từ bản chép lời thô bằng mã viết riêng
 ```
 Cả bốn phải in "ALL OK".
@@ -70,7 +77,7 @@ Cả bốn phải in "ALL OK".
 | `results/harmochrono/` | HarmoChrono trên 500 câu: bản chép lời của ba ASR, dự đoán thanh |
 | `results/paper/` | Thống kê dùng trong bài (sinh bằng `code/paper_*.py`) |
 | `results/mechanism/` | M1 đến M6 và huấn luyện chung: `mech_stats`, `mech_extra`, `enc_stats`, `fill_stats`, `split_stats`, `joint_stats`, `large75_stats` (`.txt` để đọc, `.json` để dùng), kèm file thô |
-| `results/intervention/` | Bản thiết kế ngày 25/12: `iv_stats` (`.txt` để đọc, `.json` để dùng), số lỗi theo từng câu (`counts_*.csv.gz`), bản chép lời thô (`raw/`, trừ ViCocktail), cao độ, quyết định của bộ phân loại, `review_extra` (thăm dò, trả lời phản biện) |
+| `results/intervention/` | Bản thiết kế ngày 25/12: `iv_stats` (`.txt` để đọc, `.json` để dùng), số lỗi theo từng câu (`counts_*.csv.gz`), bản chép lời thô (`raw/`, trừ ViCocktail), cao độ, quyết định của bộ phân loại, `review_extra` (thăm dò, trả lời phản biện); phần T: `counts_robust.csv.gz`, `raw/robust_*.jsonl.gz`, `tone_robust.npz`, `selectivity.json` (T3), `pairs_all.npz` (T4), `local_snr.csv.gz` và `onset_extra` (T5b), `invented.json` (T5c) |
 | `results/replication/` | Phép lặp lại: danh sách bản ghi, bản chép lời của ba hệ nhận dạng, quyết định về thanh, `rep_stats` (`.txt`, `.json`), `rep_extra.txt` (thăm dò) |
 | `models/tone_v2/` | Ba mô hình v2 đã chốt (khoảng 1,4 MB mỗi mô hình). `code/tscore.py` đọc chúng từ `<thư mục làm việc>/t2/models/` |
 | `features/big500.pkl.xz` | Đặc trưng thanh điệu v1 |

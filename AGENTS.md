@@ -11,9 +11,10 @@ Bài đã viết: *Tones Easier to Classify, Words Harder to Recognise: What Spe
 1. `docs/STATUS.md`: việc gì đã xong, việc gì đang dở. **Đây là nguồn đúng nhất về trạng thái.**
 2. `docs/01_context.md`: đề tài hình thành ra sao, đã quyết định gì, bỏ gì và vì sao.
 3. `docs/02_findings.md`: mọi con số, kèm mức độ chắc chắn.
-4. `docs/protocol_500.md`, `docs/protocol_mechanism.md` (kèm mười bổ sung và các quy tắc đọc kết quả), `docs/protocol_replication.md` và `docs/protocol_intervention.md`: thiết kế đã chốt trước khi chạy thí nghiệm. `docs/protocol_listening.md` là thí nghiệm bằng người nghe, chưa chạy, cần nhóm mời người nghe.
+4. `docs/protocol_500.md`, `docs/protocol_mechanism.md` (kèm mười bổ sung và các quy tắc đọc kết quả), `docs/protocol_replication.md` và `docs/protocol_intervention.md` (phần A đến H và V, rồi phần S và phần T viết sau hai bản phản biện): thiết kế đã chốt trước khi chạy thí nghiệm. `docs/protocol_listening.md` là thí nghiệm bằng người nghe, chưa chạy, cần nhóm mời người nghe.
 5. `docs/03_next_steps.md`: các giai đoạn tiếp theo và tiêu chí hoàn thành.
-6. `paper/README.md`: bài báo (bản tiếng Anh và tiếng Việt) và cách dựng lại.
+6. `paper/README.md`: bài báo (bản tiếng Anh và tiếng Việt), tài liệu bổ sung của bài, và cách dựng lại.
+7. `docs/06_review_response.md`: trả lời từng điểm của hai bản phản biện ngày 25/12/2026.
 
 ## Lệnh
 ```bash
@@ -92,7 +93,8 @@ Mọi script trong `code/` nhận thư mục dữ liệu làm tham số đầu, 
 | `kaggle/interv_body.py`, `unseen_body.py`, `extra_body.py` (ghép bằng `kbuild_interv.py`, `kbuild_unseen.py`, `kbuild_extra.py`); `ivlib.py`, `f0fid.py`, `minpairs.py` | Bản thiết kế can thiệp (`docs/protocol_intervention.md`), viết sau phản biện ngày 25/12/2026. `interv_body.py`: đổi âm đầu, vần, cao độ, nguồn giọng, đường bao phổ rồi chép lời lại (với `VT_SET=cross`: phần S, cùng nguồn giọng sạch cho mọi tín hiệu và hai phần của mức khuếch đại); `unseen_body.py`: bộ phân loại huấn luyện với nhiễu chưa gặp, cao độ so với bản sạch, cặp tối thiểu; `extra_body.py`: nhiễu 10 đến 20 dB, ViCocktail, bản trộn 75% trên ViMD, cùng mức âm lượng |
 | `harvest_check.py` | Kiểm tra chéo phần cao độ (C) bằng bộ trích thứ ba, Harvest của WORLD, trên 50 câu |
 | `invented.py` | Đếm số đoạn mà Whisper bịa câu kết video ("Hãy subscribe cho kênh…") thay cho lời nói, theo từng tín hiệu; chỉ lưu số đếm |
-| `kaggle/iv_unpack.py`, `iv_counts.py`, `iv_pitch.py`, `iv_ana.py` | Giải nén kết quả tải về (coi là dữ liệu không tin cậy, chạy với `python -I`), đếm lỗi theo câu, thống kê cao độ, rồi áp dụng các quy tắc đọc kết quả đã chốt cho 26 phép kiểm tra (Holm) và 3 phép kiểm tra của phần S (Holm riêng) |
+| `kaggle/iv_unpack.py`, `iv_counts.py`, `iv_pitch.py`, `iv_ana.py` | Giải nén kết quả tải về (coi là dữ liệu không tin cậy, chạy với `python -I`), đếm lỗi theo câu, thống kê cao độ, rồi áp dụng các quy tắc đọc kết quả đã chốt cho 26 phép kiểm tra (Holm), 3 phép kiểm tra của phần S và 4 phép của phần T (Holm riêng cho mỗi nhóm, và in thêm hiệu chỉnh chung cho cả 33; mã kiểm tra rằng số phép đúng là 33) |
+| `select_check.py`, `pairs_all.py`, `local_snr.py`, `onset_extra.py` | Phần T3 đến T5, viết sau bản phản biện thứ hai. `select_check.py`: mỗi phép can thiệp làm đổi những tính chất nào của tín hiệu (cần âm thanh đã trộn; 100 câu, khoảng 9 phút trên CPU vì Praat và WORLD không chạy trên GPU). `pairs_all.py`: giữ điểm của mọi ứng viên trong cặp tối thiểu để so với xác suất đoán mò bằng nhau (chạy với `python -I` trên output đã tải về). `local_snr.py`: SNR cục bộ của đoạn âm đầu và đoạn giữa vần (cần âm thanh đã trộn). `onset_extra.py`: âm đầu so với phần giữa vần theo loại phụ âm và theo SNR cục bộ, chỉ cần file trong kho mã |
 | `review_extra.py` | Thăm dò, trả lời phản biện: từ bị mất rơi vào âm tiết nào, tương tác giữa loại nhiễu và thành phần âm tiết, độ đúng thanh trên ViMD, tỷ lệ phục hồi R của sáu điều kiện mà phản biện đề nghị |
 | `align_check.py` | Tín hiệu đã khử nhiễu có lệch thời gian so với tín hiệu vào không, và nhỏ đi bao nhiêu dB (cần âm thanh đã trộn; khoảng 90 giây) |
 | `gain_check.py` | Phần S: mức khuếch đại của DPDFNet2 áp lại lên tín hiệu có nhiễu khác đầu ra thật của mô hình ở đâu (pha, mức sàn −50 dB); cần âm thanh đã trộn; khoảng 10 giây |
@@ -103,7 +105,8 @@ Mọi script trong `code/` nhận thư mục dữ liệu làm tham số đầu, 
 | `paper_figs.py`, `paper_tables.py` | Hình và bảng của bài, sinh từ `results/` (`en` hoặc `vi`; thêm chữ `extra` để có cả các hình, bảng không còn in trong bài, ví dụ bộ dò theo độ sâu) |
 | `scripts/recompute_stats.py` | Tính lại mọi file thống kê từ kết quả thô có trong kho mã, trong một thư mục tạm, rồi so từng con số với file đang lưu |
 | `scripts/independent_check.py` | Đếm lại lỗi từ, độ đúng thanh và khoảng tin cậy của các kết quả chính bằng mã viết riêng (chỉ dùng thư viện chuẩn, không dùng `ana.py` hay `resample.py`), để một lỗi trong mã phân tích không thể tự xác nhận chính nó |
-| `scripts/check_paper.py`, `scripts/paper_statements.py`, `scripts/paper_statements_iv.py`, `scripts/paper_setup.txt` | So mọi con số trong lời văn hai bản với `results/`; con số thiết lập ghi nguồn trong `paper_setup.txt`; phải in "ALL OK" |
+| `scripts/check_paper.py`, `scripts/paper_statements.py`, `scripts/paper_statements_iv.py`, `scripts/paper_setup.txt` | So mọi con số trong lời văn hai bản với `results/`; con số thiết lập ghi nguồn trong `paper_setup.txt`; phải in "ALL OK". Mỗi câu kiểm tra phải nằm nguyên văn trong bài hoặc trong tài liệu bổ sung, cùng một nơi ở cả hai ngôn ngữ |
+| `paper_supp.py`, `scripts/build_supplement.sh` | Tài liệu bổ sung của bài (`paper/supplement.tex`, `paper/supplement_vi.tex`): `paper_supp.py` viết mọi bảng và đoạn văn có số liệu vào `paper/supp/` từ file kết quả (mốc thời gian của các bản kế hoạch ghi sẵn trong mã và được đối chiếu với lịch sử git mỗi lần chạy, nếu thư mục có lịch sử); `build_supplement.sh` chạy nó cho hai ngôn ngữ và chép thêm năm hình, bảng của các bản trước |
 
 Mã viết theo kiểu script nghiên cứu: một số file nạp lại phần đầu của file khác bằng `exec`. Có thể dọn thành module, nhưng `verify_results.py` phải vẫn ra "ALL OK" sau khi dọn.
 

@@ -1,0 +1,10 @@
+% written by code/paper_supp.py, do not edit
+Part A found that enhancing only the onsets costs more words than enhancing an equally long stretch in the middle of each rhyme. Two objections were raised: the boundaries come from a forced aligner and may be wrong, and the middle is only one part of the rhyme. We made the clips again with the onset stretch moved by 10 and by 20 ms in either direction, and with the first and the last part of each rhyme (Table~\ref{tab:s-stretch}).
+
+\textbf{T1 (registered).} The mean WER of the four moved stretches exceeds that of the middle of the rhyme by $+$1.21 [$+$0.88, $+$1.53] points for Zipformer and by $+$2.07 [$+$1.60, $+$2.53] for PhoWhisper; both tests are met. Each of the four moved stretches costs more than the middle of the rhyme for both recognisers (0.99 to 2.54 points), so by the rule of the plan the result holds when the boundaries are moved by up to 20 ms.
+
+\textbf{Against the unmoved onset stretch (estimates).} A shift makes a clear difference only for: Zipformer, $+20$ ms ($+$0.37 [$+$0.12, $+$0.63]); PhoWhisper, $-20$ ms ($-$0.53 [$-$1.03, $-$0.04]).
+
+\textbf{Parts of the rhyme.} The onset costs more than the first, the middle and the last part of the rhyme for both recognisers (all intervals above zero), so for equal durations it costs more than any of these three stretches of the syllable.
+
+\textbf{By type of noise (estimates).} For each recogniser four differences are computed within one type of noise: the moved stretches minus the middle of the rhyme, and the onset minus each of the three parts of the rhyme. In babble, the eight differences lie between 1.23 and 3.67 points; all intervals are above zero. In environmental noise, the eight differences lie between 0.33 and 1.20 points; the interval reaches zero for: PhoWhisper, onset minus the first part of the rhyme ($+$0.41 [$-$0.19, $+$0.98]); PhoWhisper, onset minus the last part of the rhyme ($+$0.33 [$-$0.23, $+$0.87]).

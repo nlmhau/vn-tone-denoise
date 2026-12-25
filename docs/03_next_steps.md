@@ -1,9 +1,9 @@
 # Các bước tiếp theo
 
-Cập nhật 25/12/2026, sau khi sửa bài theo bản phản biện (`06_review_response.md`). Mọi thí nghiệm đã đăng ký đều xong. Dưới đây là việc còn lại, theo thứ tự nên làm.
+Cập nhật 25/12/2026, sau khi sửa bài theo hai bản phản biện (`06_review_response.md`). Mọi thí nghiệm đã đăng ký đều xong. Dưới đây là việc còn lại, theo thứ tự nên làm.
 
 ## 1. Việc chỉ tác giả làm được, trước khi nộp
-- Điền tên, đơn vị, email, lời cảm ơn, nguồn tài trợ. Giữ ẩn danh nếu hội nghị phản biện ẩn danh. Bản tiếng Anh còn trống khoảng 16 dòng: đã thử với khối tên gọn (một dòng tên, một dòng đơn vị, một dòng email) và lời cảm ơn ba dòng, bài vẫn đúng 6 trang và còn thừa khoảng 3 dòng.
+- Điền tên, đơn vị, email, lời cảm ơn, nguồn tài trợ. Giữ ẩn danh nếu hội nghị phản biện ẩn danh. Bản tiếng Anh còn trống khoảng 11 dòng: đã thử với khối tên gọn (một dòng tên, một dòng đơn vị, một dòng email) và lời cảm ơn ba dòng, bài vẫn đúng 6 trang và còn thừa khoảng 3 dòng.
 - **Khai báo dùng AI.** Phần lớn mã, phân tích và câu chữ được viết với trợ giúp của AI. IEEE yêu cầu ghi điều này trong lời cảm ơn; xem quy định của hội nghị rồi tự viết câu khai báo.
 - Đọc bản gốc các tài liệu được trích mà mới xem qua tóm tắt hoặc trang mã nguồn: Brunelle 2009, Kirby 2011, Shams và cộng sự 2024, McAuliffe và cộng sự 2026 (MFA), Morise và cộng sự 2016 (WORLD) (`references.md`).
 - **Dấu thời gian kiểm chứng được cho các bản thiết kế:** đưa kho mã lên GitHub. Bài hiện viết rõ rằng các bản thiết kế chỉ nằm trong kho riêng.
@@ -19,4 +19,4 @@ Cập nhật 25/12/2026, sau khi sửa bài theo bản phản biện (`06_review
 | Huấn luyện chung với hệ nhận dạng và mô hình khử nhiễu khác | Mới thử PhoWhisper-small với DPDFNet2 (3 lượt mỗi cách); FLEURS không có nhãn người nói | Thêm một hệ nhận dạng không biết trước dữ liệu huấn luyện, hoặc huấn luyện cả mô hình khử nhiễu |
 
 ## 3. Đã làm, đừng làm lại
-Thí nghiệm 500 câu, bộ phân loại thanh v2, HarmoChrono, đối chứng huấn luyện, bộ dò âm đoạn, bộ dò trong bộ mã hóa, chèn nhiễu, huấn luyện chung, hệ nhận dạng hai luồng, lặp lại trên ViMD theo vùng và trên bản ghi có nhiễu tự nhiên; đổi riêng cao độ, nguồn giọng, đường bao phổ, âm đầu, vần rồi chép lời lại; tách thiệt hại của chính mô hình khử nhiễu ở đường bao phổ, và hai phần của mức khuếch đại (phần S); so cao độ với bản ghi sạch; bộ phân loại huấn luyện với nhiễu chưa gặp; cặp tối thiểu với PhoWhisper; nhiễu 10 đến 20 dB; ViCocktail; bản trộn 75% trên ViMD; mọi tín hiệu ở cùng mức âm lượng. Số liệu ở `02_findings.md`.
+Thí nghiệm 500 câu, bộ phân loại thanh v2, HarmoChrono, đối chứng huấn luyện, bộ dò âm đoạn, bộ dò trong bộ mã hóa, chèn nhiễu, huấn luyện chung, hệ nhận dạng hai luồng, lặp lại trên ViMD theo vùng và trên bản ghi có nhiễu tự nhiên; đổi riêng cao độ, nguồn giọng, đường bao phổ, âm đầu, vần rồi chép lời lại; tách thiệt hại của chính mô hình khử nhiễu ở đường bao phổ, và hai phần của mức khuếch đại (phần S); so cao độ với bản ghi sạch; bộ phân loại huấn luyện với nhiễu chưa gặp; cặp tối thiểu với PhoWhisper; nhiễu 10 đến 20 dB; ViCocktail; bản trộn 75% trên ViMD; mọi tín hiệu ở cùng mức âm lượng; dịch ranh giới âm đầu 10 và 20 ms và đổi riêng phần đầu, giữa, cuối của vần; tách đường cao độ thành phần chậm và phần nhanh; đo tính chọn lọc của các phép can thiệp; cặp tối thiểu với xác suất đoán mò bằng nhau; SNR cục bộ của âm đầu và vần (phần T). Số liệu ở `02_findings.md`.

@@ -1,0 +1,55 @@
+% written by code/paper_supp.py, do not edit
+{\small\begin{longtable}{@{}l@{\hspace{8pt}}P{9.2cm}@{\hspace{8pt}}r@{\hspace{10pt}}r@{\hspace{10pt}}r@{}}\caption{WER (\%) of every signal of the experiments on pitch, voice source and spectral envelope, pooled over the four noise conditions (clean signals: the 500 recordings). The three runs transcribed \texttt{C}, \texttt{N} and \texttt{E} again on their own machine; comparisons are made within a run.}\label{tab:s-signals}\\ \toprule
+Signal & What it is & Zipformer & PhoWhisper & Whisper-large\\ \midrule\endfirsthead \toprule
+Signal & What it is & Zipformer & PhoWhisper & Whisper-large\\ \midrule\endhead \bottomrule\endfoot
+\addlinespace[3pt]\multicolumn{5}{@{}p{\textwidth}@{}}{\textit{Run of part B: pitch by overlap-add (Praat) and vocoder (WORLD; first letter the source, second the envelope)}}\\*
+\texttt{C} & clean recording & 4.85 & 5.04 & 7.26\\
+\texttt{N} & noisy clip & 12.07 & 18.76 & 19.90\\
+\texttt{E} & output of DPDFNet2 & 15.43 & 22.99 & 25.23\\
+\texttt{pCC} & clean recording, own pitch contour & 4.86 & 5.18 & 7.41\\
+\texttt{pCF} & clean recording, flat contour & 14.60 & 21.05 & 21.15\\
+\texttt{pNN} & noisy clip, own contour & 13.08 & 20.31 & 21.04\\
+\texttt{pNC} & noisy clip, contour of the clean recording & 12.99 & 19.77 & 22.09\\
+\texttt{pNF} & noisy clip, flat contour & 31.10 & 44.31 & 44.37\\
+\texttt{pEE} & enhanced clip, own contour & 16.11 & 23.66 & 25.81\\
+\texttt{pEC} & enhanced clip, contour of the clean recording & 15.58 & 23.01 & 25.17\\
+\texttt{pEF} & enhanced clip, flat contour & 37.10 & 48.52 & 53.57\\
+\texttt{wCC} & clean source, clean envelope & 4.98 & 5.64 & 7.41\\
+\texttt{wEE} & source and envelope of the enhanced clip & 17.37 & 25.59 & 28.61\\
+\texttt{wCE} & clean source, enhanced envelope & 14.09 & 20.88 & 23.99\\
+\texttt{wEC} & enhanced source, clean envelope & 5.61 & 6.73 & 8.39\\
+\addlinespace[3pt]\multicolumn{5}{@{}p{\textwidth}@{}}{\textit{Run of part S: the clean voice source for every signal, and the two parts of the gain}}\\*
+\texttt{C} & clean recording & 4.85 & 5.04 & 7.26\\
+\texttt{N} & noisy clip & 12.07 & 18.76 & 19.90\\
+\texttt{E} & output of DPDFNet2 & 15.43 & 22.99 & 25.23\\
+\texttt{xC} & clean source, clean envelope & 5.00 & 5.55 & 7.27\\
+\texttt{xN} & clean source, envelope of the noisy clip & 12.22 & 19.17 & 19.80\\
+\texttt{xE} & clean source, envelope of the enhanced clip & 14.19 & 20.73 & 24.34\\
+\texttt{vN} & clean pitch and voicing; aperiodicity and envelope of the noisy clip & 12.42 & 19.41 & 20.38\\
+\texttt{vE} & clean pitch and voicing; aperiodicity and envelope of the enhanced clip & 14.23 & 20.77 & 23.64\\
+\texttt{gEB} & noisy clip with the broad part of the gain only & 14.96 & 23.61 & 25.84\\
+\texttt{gEF} & noisy clip with the fine part of the gain only & 14.29 & 22.85 & 24.07\\
+\texttt{gEA} & noisy clip with both parts of the gain (check) & 14.58 & 21.65 & 23.79\\
+\texttt{xEB} & clean source, envelope of the clip with the broad part & 14.24 & 22.02 & 24.61\\
+\texttt{xEF} & clean source, envelope of the clip with the fine part & 13.36 & 21.54 & 22.48\\
+\addlinespace[3pt]\multicolumn{5}{@{}p{\textwidth}@{}}{\textit{Run of part T: slow and fast part of the pitch contour; one stretch per syllable enhanced}}\\*
+\texttt{C} & clean recording & 4.85 & 5.04 & --\\
+\texttt{N} & noisy clip & 12.07 & 18.76 & --\\
+\texttt{E} & output of DPDFNet2 & 15.43 & 22.99 & --\\
+\texttt{pCC} & clean recording, own pitch contour & 4.86 & 5.18 & --\\
+\texttt{pCF} & clean recording, flat contour & 14.60 & 21.05 & --\\
+\texttt{pCS} & clean recording, slow part of its contour only & 13.13 & 20.80 & --\\
+\texttt{pCD} & clean recording, fast part of its contour only & 5.54 & 6.78 & --\\
+\texttt{pEC} & enhanced clip, contour of the clean recording & 15.58 & 23.03 & --\\
+\texttt{pEF} & enhanced clip, flat contour & 37.10 & 48.51 & --\\
+\texttt{pES} & enhanced clip, slow part of the clean contour only & 34.42 & 46.46 & --\\
+\texttt{pED} & enhanced clip, fast part of the clean contour only & 18.20 & 26.78 & --\\
+\texttt{rEO} & noisy clip, onsets enhanced & 14.44 & 23.18 & --\\
+\texttt{rEM} & noisy clip, middle of each rhyme enhanced (as long as the onset) & 13.26 & 21.10 & --\\
+\texttt{rES} & noisy clip, first part of each rhyme enhanced & 13.21 & 21.42 & --\\
+\texttt{rEL} & noisy clip, last part of each rhyme enhanced & 13.45 & 21.18 & --\\
+\texttt{rEOa} & onset stretch moved by $-20$ ms & 14.25 & 22.65 & --\\
+\texttt{rEOb} & onset stretch moved by $-10$ ms & 14.25 & 23.18 & --\\
+\texttt{rEOc} & onset stretch moved by $+10$ ms & 14.57 & 23.21 & --\\
+\texttt{rEOd} & onset stretch moved by $+20$ ms & 14.81 & 23.64 & --\\
+\end{longtable}}

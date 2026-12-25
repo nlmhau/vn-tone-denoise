@@ -1,0 +1,16 @@
+% written by code/paper_supp.py, do not edit
+\begin{table}[h]\centering\caption{WER (\%) of PhoWhisper-small before and after tuning, four noise conditions pooled, means of three runs. DP: DPDFNet2. Both: the 50\% mix; for (v) the gate output; for (vi) and (vii) two streams (under Noisy, both carry the noisy signal).}\label{tab:s-joint}\footnotesize
+\input{supp/tab_joint_en}
+\end{table}
+
+\begin{table}[h]\centering\caption{Linear probes on the final encoder layer of the recognisers: accuracy (\%) on noisy speech and change in points after DPDFNet2 (DP), four noise conditions pooled. In parentheses: the 95\% interval includes zero.}\label{tab:s-probes}\footnotesize
+\input{supp/tab_probes_en}
+\end{table}
+
+\begin{table}[h]\centering\caption{Recall by tone (\%, variant C), with the share of each tone, and change in points after GTCRN (GT), DPDFNet2 (DP) and HarmoChrono (HC).}\label{tab:s-tones}\footnotesize
+\input{supp/tab_tones_en}
+\end{table}
+
+\begin{figure}[h]\centering\includegraphics[width=0.62\textwidth]{supp/fig_layers_en.pdf}\caption{Change after DPDFNet2 in the accuracy of linear probes, by depth of the encoder. Bands: 95\% intervals.}\label{fig:s-layers}\end{figure}
+
+\begin{figure}[h]\centering\includegraphics[width=0.62\textwidth]{supp/fig_example_en.pdf}\caption{One word, \vi{chim} (``bird''), in environmental noise at 0\,dB. In italics: what Zipformer, PhoWhisper and Whisper-large-v3 write for it. Chosen by hand as an illustration.}\label{fig:s-example}\end{figure}

@@ -1,0 +1,55 @@
+% written by code/paper_supp.py, do not edit
+{\small\begin{longtable}{@{}l@{\hspace{8pt}}P{9.2cm}@{\hspace{8pt}}r@{\hspace{10pt}}r@{\hspace{10pt}}r@{}}\caption{WER (\%) của mọi tín hiệu trong các thí nghiệm về cao độ, nguồn giọng và đường bao phổ, gộp bốn điều kiện nhiễu (tín hiệu sạch: 500 bản ghi). Ba lượt chạy đều chép lời lại \texttt{C}, \texttt{N} và \texttt{E} trên máy của mình; mọi phép so sánh nằm trong cùng một lượt.}\label{tab:s-signals}\\ \toprule
+Tín hiệu & Nội dung & Zipformer & PhoWhisper & Whisper-large\\ \midrule\endfirsthead \toprule
+Tín hiệu & Nội dung & Zipformer & PhoWhisper & Whisper-large\\ \midrule\endhead \bottomrule\endfoot
+\addlinespace[3pt]\multicolumn{5}{@{}p{\textwidth}@{}}{\textit{Lượt chạy của phần B: đổi cao độ bằng chồng lấp cộng (Praat) và bộ mã hóa giọng WORLD (chữ đầu là nguồn giọng, chữ sau là đường bao phổ)}}\\*
+\texttt{C} & bản ghi sạch & 4{,}85 & 5{,}04 & 7{,}26\\
+\texttt{N} & tín hiệu có nhiễu & 12{,}07 & 18{,}76 & 19{,}90\\
+\texttt{E} & đầu ra của DPDFNet2 & 15{,}43 & 22{,}99 & 25{,}23\\
+\texttt{pCC} & bản ghi sạch, đường cao độ của chính nó & 4{,}86 & 5{,}18 & 7{,}41\\
+\texttt{pCF} & bản ghi sạch, đường cao độ phẳng & 14{,}60 & 21{,}05 & 21{,}15\\
+\texttt{pNN} & tín hiệu có nhiễu, đường cao độ của chính nó & 13{,}08 & 20{,}31 & 21{,}04\\
+\texttt{pNC} & tín hiệu có nhiễu, đường cao độ của bản sạch & 12{,}99 & 19{,}77 & 22{,}09\\
+\texttt{pNF} & tín hiệu có nhiễu, đường cao độ phẳng & 31{,}10 & 44{,}31 & 44{,}37\\
+\texttt{pEE} & tiếng nói đã khử nhiễu, đường cao độ của chính nó & 16{,}11 & 23{,}66 & 25{,}81\\
+\texttt{pEC} & tiếng nói đã khử nhiễu, đường cao độ của bản sạch & 15{,}58 & 23{,}01 & 25{,}17\\
+\texttt{pEF} & tiếng nói đã khử nhiễu, đường cao độ phẳng & 37{,}10 & 48{,}52 & 53{,}57\\
+\texttt{wCC} & nguồn giọng sạch, đường bao phổ sạch & 4{,}98 & 5{,}64 & 7{,}41\\
+\texttt{wEE} & nguồn giọng và đường bao phổ của tiếng nói đã khử nhiễu & 17{,}37 & 25{,}59 & 28{,}61\\
+\texttt{wCE} & nguồn giọng sạch, đường bao phổ đã khử nhiễu & 14{,}09 & 20{,}88 & 23{,}99\\
+\texttt{wEC} & nguồn giọng đã khử nhiễu, đường bao phổ sạch & 5{,}61 & 6{,}73 & 8{,}39\\
+\addlinespace[3pt]\multicolumn{5}{@{}p{\textwidth}@{}}{\textit{Lượt chạy của phần S: cùng nguồn giọng sạch cho mọi tín hiệu, và hai phần của mức khuếch đại}}\\*
+\texttt{C} & bản ghi sạch & 4{,}85 & 5{,}04 & 7{,}26\\
+\texttt{N} & tín hiệu có nhiễu & 12{,}07 & 18{,}76 & 19{,}90\\
+\texttt{E} & đầu ra của DPDFNet2 & 15{,}43 & 22{,}99 & 25{,}23\\
+\texttt{xC} & nguồn giọng sạch, đường bao phổ sạch & 5{,}00 & 5{,}55 & 7{,}27\\
+\texttt{xN} & nguồn giọng sạch, đường bao phổ của tín hiệu có nhiễu & 12{,}22 & 19{,}17 & 19{,}80\\
+\texttt{xE} & nguồn giọng sạch, đường bao phổ của tiếng nói đã khử nhiễu & 14{,}19 & 20{,}73 & 24{,}34\\
+\texttt{vN} & cao độ và hữu thanh sạch; độ phi tuần hoàn và đường bao phổ của tín hiệu có nhiễu & 12{,}42 & 19{,}41 & 20{,}38\\
+\texttt{vE} & cao độ và hữu thanh sạch; độ phi tuần hoàn và đường bao phổ của tiếng nói đã khử nhiễu & 14{,}23 & 20{,}77 & 23{,}64\\
+\texttt{gEB} & tín hiệu có nhiễu chỉ nhận phần thô của mức khuếch đại & 14{,}96 & 23{,}61 & 25{,}84\\
+\texttt{gEF} & tín hiệu có nhiễu chỉ nhận phần mịn của mức khuếch đại & 14{,}29 & 22{,}85 & 24{,}07\\
+\texttt{gEA} & tín hiệu có nhiễu nhận cả hai phần của mức khuếch đại (đối chiếu) & 14{,}58 & 21{,}65 & 23{,}79\\
+\texttt{xEB} & nguồn giọng sạch, đường bao phổ của tín hiệu chỉ có phần thô & 14{,}24 & 22{,}02 & 24{,}61\\
+\texttt{xEF} & nguồn giọng sạch, đường bao phổ của tín hiệu chỉ có phần mịn & 13{,}36 & 21{,}54 & 22{,}48\\
+\addlinespace[3pt]\multicolumn{5}{@{}p{\textwidth}@{}}{\textit{Lượt chạy của phần T: phần chậm và phần nhanh của đường cao độ; mỗi âm tiết một đoạn đã khử nhiễu}}\\*
+\texttt{C} & bản ghi sạch & 4{,}85 & 5{,}04 & --\\
+\texttt{N} & tín hiệu có nhiễu & 12{,}07 & 18{,}76 & --\\
+\texttt{E} & đầu ra của DPDFNet2 & 15{,}43 & 22{,}99 & --\\
+\texttt{pCC} & bản ghi sạch, đường cao độ của chính nó & 4{,}86 & 5{,}18 & --\\
+\texttt{pCF} & bản ghi sạch, đường cao độ phẳng & 14{,}60 & 21{,}05 & --\\
+\texttt{pCS} & bản ghi sạch, chỉ giữ phần chậm của đường cao độ & 13{,}13 & 20{,}80 & --\\
+\texttt{pCD} & bản ghi sạch, chỉ giữ phần nhanh của đường cao độ & 5{,}54 & 6{,}78 & --\\
+\texttt{pEC} & tiếng nói đã khử nhiễu, đường cao độ của bản sạch & 15{,}58 & 23{,}03 & --\\
+\texttt{pEF} & tiếng nói đã khử nhiễu, đường cao độ phẳng & 37{,}10 & 48{,}51 & --\\
+\texttt{pES} & tiếng nói đã khử nhiễu, chỉ phần chậm của đường cao độ sạch & 34{,}42 & 46{,}46 & --\\
+\texttt{pED} & tiếng nói đã khử nhiễu, chỉ phần nhanh của đường cao độ sạch & 18{,}20 & 26{,}78 & --\\
+\texttt{rEO} & tín hiệu có nhiễu, âm đầu đã khử nhiễu & 14{,}44 & 23{,}18 & --\\
+\texttt{rEM} & tín hiệu có nhiễu, phần giữa vần đã khử nhiễu (dài bằng âm đầu) & 13{,}26 & 21{,}10 & --\\
+\texttt{rES} & tín hiệu có nhiễu, phần đầu vần đã khử nhiễu & 13{,}21 & 21{,}42 & --\\
+\texttt{rEL} & tín hiệu có nhiễu, phần cuối vần đã khử nhiễu & 13{,}45 & 21{,}18 & --\\
+\texttt{rEOa} & đoạn âm đầu dịch $-20$ ms & 14{,}25 & 22{,}65 & --\\
+\texttt{rEOb} & đoạn âm đầu dịch $-10$ ms & 14{,}25 & 23{,}18 & --\\
+\texttt{rEOc} & đoạn âm đầu dịch $+10$ ms & 14{,}57 & 23{,}21 & --\\
+\texttt{rEOd} & đoạn âm đầu dịch $+20$ ms & 14{,}81 & 23{,}64 & --\\
+\end{longtable}}

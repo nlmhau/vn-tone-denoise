@@ -6,15 +6,14 @@ Each sentence is mixed at 0 and 5\,dB	docs/protocol_500.md
 (0.05\,M parameters)	GTCRN repository: 48.2 K parameters
 (2.5\,M)	DPDFNet paper, arXiv:2512.16420
 (11.5\,M, 16\,kHz version)	docs/04_harmochrono.md, counted from the released weights (base_16k)
-A 75\% mix has 75\% enhanced and 25\% noisy signal	code/mix.py, kaggle/mech_body.py
-the main weight, 50\%, was chosen in a pilot	docs/protocol_500.md
+A 75\% mix has 25\% noisy signal	code/mix.py, kaggle/mech_body.py
+the main weight, 50\%, comes from a pilot	docs/protocol_500.md
 pre-trained on about 70,000 hours of unlabelled speech	VietASR, arXiv:2505.21527 (tuned afterwards on 50 labelled hours)
 In an English test with 20 listeners	de Oliveira et al. 2026, arXiv:2605.12107
 tuned on 844 hours of Vietnamese	PhoWhisper, arXiv:2406.02555
 from a 0.8\,s window	code/tdata.py: 80 frames of 10 ms
 40 log-mel bands	code/tcommon.py
 five layers of 128 channels	code/tnet.py
-for each 10\,ms frame and mel band	kaggle/joint_body.py
 After a pilot on 73 other sentences	results/res_all.jsonl, docs/02_findings.md section 1
 with 95\% intervals	caption
 the 50\% mix	condition name, defined in the text
@@ -28,7 +27,7 @@ draws 100 test recordings for each region label	docs/protocol_replication.md, ch
 3 to 15\,s long	docs/protocol_replication.md
 Our contributions are: (1)	numbering
 not both; (2)	numbering
-this costs; (3)	numbering
+it costs; (3)	numbering
 (1,160 clips from 20 YouTube videos, 24.4\,dB)	results/intervention/vico_clips.csv.gz; ViCocktail paper, arXiv:2506.04635
 Zipformer in 8-bit	code/run.py (int8 files of the model release)
 within 50\,cents	docs/protocol_intervention.md, part C
@@ -39,6 +38,8 @@ the main ones also for 4,000	docs/protocol_mechanism.md, amendments 9 and 10
 Intervals are 95\% paired bootstrap intervals (5,000 resamples)	code/resample.py
 Bars and bands: 95\% intervals	caption
 50\%: the 50\% mix; otherwise	caption
-the 75\% mix passes a registered non-inferiority test	name of the signal; test G1 of docs/protocol_intervention.md
 ViCocktail and the 75\% mix	docs/protocol_intervention.md (part G)
 (cepstral cut at 1.9\,ms)	code/ivlib.py (gain_split), docs/protocol_intervention.md, part S
+the 95th minus the 8th percentile of the frame energies	code/prep5.py (snr_); docs/protocol_replication.md
+we move the onset stretch by 10 and 20\,ms either way	docs/protocol_intervention.md, T1
+the 75\% mix passes a registered non-inferiority test with a margin of one point for all three recognisers	name of the signal; test G1 of docs/protocol_intervention.md, results/intervention/iv_stats.json

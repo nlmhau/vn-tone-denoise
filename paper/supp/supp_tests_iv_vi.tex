@@ -1,0 +1,41 @@
+% written by code/paper_supp.py, do not edit
+{\footnotesize\begin{longtable}{@{}l@{\hspace{5pt}}l@{\hspace{6pt}}P{6.9cm}@{\hspace{5pt}}r@{\hspace{7pt}}r@{\hspace{7pt}}r@{\hspace{7pt}}l@{}}\caption{33 phép kiểm tra của \texttt{docs/protocol\_intervention.md}. Ước lượng tính bằng điểm WER hoặc điểm độ đúng (D2: điểm của một tỷ lệ), khoảng tin cậy 95\% lấy mẫu lại theo người nói. $p$: hai phía, từ 20.000 lần lấy mẫu lại nên không thể nhỏ hơn 0,0001. Một phép kiểm tra đạt nếu khoảng tin cậy nằm ở phía đã dự đoán và $p$ sau hiệu chỉnh nhỏ hơn 0,05.}\label{tab:s-iv}\\ \toprule
+Mã & Cho & Giả thuyết & Ước lượng [95\%] & $p$ & $p$ Holm & Kết quả\\ \midrule\endfirsthead \toprule
+Mã & Cho & Giả thuyết & Ước lượng [95\%] & $p$ & $p$ Holm & Kết quả\\ \midrule\endhead \bottomrule\endfoot
+\addlinespace[3pt]\multicolumn{7}{@{}p{\textwidth}@{}}{\textit{Phần A đến G và V: 26 phép kiểm tra, chốt ở commit \texttt{eb04a89} (25/12/2026, 03:27 UTC; chi tiết ở \texttt{8705311}, 03:35), Holm trên 26 phép}}\\*
+A1 & Zipformer & WER: tín hiệu có nhiễu mang âm đầu đã khử nhiễu, trừ tín hiệu có nhiễu, $>0$ & $+$2{,}38 [$+$1{,}93; $+$2{,}84] & 0{,}0001 & 0{,}0026 & đạt\\
+A2 & Zipformer & WER: âm đầu đã khử nhiễu trừ phần giữa vần đã khử nhiễu (cùng thời lượng) $>0$ & $+$1{,}18 [$+$0{,}83; $+$1{,}54] & 0{,}0001 & 0{,}0026 & đạt\\
+A1 & PhoWhisper & WER: tín hiệu có nhiễu mang âm đầu đã khử nhiễu, trừ tín hiệu có nhiễu, $>0$ & $+$4{,}42 [$+$3{,}74; $+$5{,}05] & 0{,}0001 & 0{,}0026 & đạt\\
+A2 & PhoWhisper & WER: âm đầu đã khử nhiễu trừ phần giữa vần đã khử nhiễu (cùng thời lượng) $>0$ & $+$2{,}08 [$+$1{,}54; $+$2{,}61] & 0{,}0001 & 0{,}0026 & đạt\\
+B1 & Zipformer & WER: đường cao độ phẳng trừ đường cao độ của chính tín hiệu, tiếng nói đã khử nhiễu, $>0$ & $+$20{,}99 [$+$19{,}42; $+$22{,}64] & 0{,}0001 & 0{,}0026 & đạt\\
+B2 & Zipformer & WER: đã khử nhiễu trừ có nhiễu, cả hai mang đường cao độ sạch, $>0$ & $+$2{,}59 [$+$2{,}00; $+$3{,}17] & 0{,}0001 & 0{,}0026 & đạt\\
+B3 & Zipformer & WER: nguồn giọng sạch trừ đường bao phổ sạch (tái tổng hợp, tiếng nói đã khử nhiễu) $>0$ & $+$8{,}48 [$+$7{,}13; $+$9{,}93] & 0{,}0001 & 0{,}0026 & đạt\\
+B1 & PhoWhisper & WER: đường cao độ phẳng trừ đường cao độ của chính tín hiệu, tiếng nói đã khử nhiễu, $>0$ & $+$24{,}87 [$+$23{,}31; $+$26{,}47] & 0{,}0001 & 0{,}0026 & đạt\\
+B2 & PhoWhisper & WER: đã khử nhiễu trừ có nhiễu, cả hai mang đường cao độ sạch, $>0$ & $+$3{,}24 [$+$2{,}33; $+$4{,}17] & 0{,}0001 & 0{,}0026 & đạt\\
+B3 & PhoWhisper & WER: nguồn giọng sạch trừ đường bao phổ sạch (tái tổng hợp, tiếng nói đã khử nhiễu) $>0$ & $+$14{,}14 [$+$12{,}63; $+$15{,}71] & 0{,}0001 & 0{,}0026 & đạt\\
+C1 & GTCRN & Số khung lệch dưới 50 cent so với cao độ sạch, CREPE: đã khử nhiễu trừ có nhiễu $>0$ & $+$2{,}09 [$+$1{,}72; $+$2{,}47] & 0{,}0001 & 0{,}0026 & đạt\\
+C1 & DPDFNet2 & Số khung lệch dưới 50 cent so với cao độ sạch, CREPE: đã khử nhiễu trừ có nhiễu $>0$ & $+$8{,}83 [$+$7{,}90; $+$9{,}88] & 0{,}0001 & 0{,}0026 & đạt\\
+C2 & GTCRN & Như trên, với Praat, $>0$ & $+$12{,}76 [$+$11{,}25; $+$14{,}27] & 0{,}0001 & 0{,}0026 & đạt\\
+C2 & DPDFNet2 & Như trên, với Praat, $>0$ & $+$21{,}73 [$+$19{,}17; $+$24{,}27] & 0{,}0001 & 0{,}0026 & đạt\\
+D1 & GTCRN & Độ đúng thanh, bộ phân loại huấn luyện với nhiễu chưa gặp: đã khử nhiễu trừ có nhiễu $>0$ & $+$4{,}99 [$+$4{,}09; $+$5{,}90] & 0{,}0001 & 0{,}0026 & đạt\\
+D1 & DPDFNet2 & Độ đúng thanh, bộ phân loại huấn luyện với nhiễu chưa gặp: đã khử nhiễu trừ có nhiễu $>0$ & $+$12{,}79 [$+$11{,}29; $+$14{,}26] & 0{,}0001 & 0{,}0026 & đạt\\
+D2 &  & Phần mất do nhiễu mà DPDFNet2 trả lại, nhiễu chưa gặp: thanh trừ âm đầu $>0$ & $+$34{,}09 [$+$26{,}75; $+$41{,}09] & 0{,}0001 & 0{,}0026 & đạt\\
+E1 &  & Cặp tối thiểu: chọn đúng âm đầu, DPDFNet2 trừ có nhiễu, $<0$ & $-$1{,}53 [$-$1{,}83; $-$1{,}23] & 0{,}0001 & 0{,}0026 & đạt\\
+E2 &  & Cặp tối thiểu: thay đổi ở lựa chọn thanh trừ thay đổi ở lựa chọn âm đầu $>0$ & $+$1{,}31 [$+$1{,}02; $+$1{,}59] & 0{,}0001 & 0{,}0026 & đạt\\
+F1 & Zipformer & Mức tăng WER do DPDFNet2 ở 0 dB trừ mức tăng ở 20 dB $>0$ & $+$4{,}01 [$+$2{,}98; $+$5{,}02] & 0{,}0001 & 0{,}0026 & đạt\\
+F1 & PhoWhisper & Mức tăng WER do DPDFNet2 ở 0 dB trừ mức tăng ở 20 dB $>0$ & $+$5{,}41 [$+$4{,}12; $+$6{,}71] & 0{,}0001 & 0{,}0026 & đạt\\
+G1 & Zipformer & ViMD: WER của bản trộn 75\% trừ tín hiệu có nhiễu nhỏ hơn $+1$ điểm (không thua kém) & $+$0{,}19 [$-$0{,}19; $+$0{,}56] & 0{,}0001 & 0{,}0026 & đạt\\
+G1 & PhoWhisper & ViMD: WER của bản trộn 75\% trừ tín hiệu có nhiễu nhỏ hơn $+1$ điểm (không thua kém) & $-$1{,}33 [$-$1{,}92; $-$0{,}78] & 0{,}0001 & 0{,}0026 & đạt\\
+G1 & Whisper-large-v3 & ViMD: WER của bản trộn 75\% trừ tín hiệu có nhiễu nhỏ hơn $+1$ điểm (không thua kém) & $-$0{,}48 [$-$1{,}63; $+$0{,}68] & 0{,}0107 & 0{,}0107 & đạt\\
+V1 & Zipformer & ViCocktail, nhiễu tự nhiên: WER, DPDFNet2 trừ chưa xử lý, $>0$ & $+$0{,}62 [$+$0{,}34; $+$1{,}07] & 0{,}0001 & 0{,}0026 & đạt\\
+V1 & PhoWhisper & ViCocktail, nhiễu tự nhiên: WER, DPDFNet2 trừ chưa xử lý, $>0$ & $+$0{,}82 [$+$0{,}45; $+$1{,}44] & 0{,}0001 & 0{,}0026 & đạt\\
+\addlinespace[3pt]\multicolumn{7}{@{}p{\textwidth}@{}}{\textit{Phần S: 3 phép kiểm tra, chốt ở commit \texttt{2dbc915} (08:44 UTC), sau khi đã biết mọi kết quả ở trên; Holm trên 3 phép}}\\*
+S2 &  & Độ đúng thanh: chỉ phần mịn của mức khuếch đại trừ chỉ phần thô, $>0$ & $+$8{,}30 [$+$7{,}03; $+$9{,}69] & 0{,}0001 & 0{,}0003 & đạt\\
+S1 & Zipformer & WER: đường bao phổ đã khử nhiễu trừ đường bao phổ có nhiễu, cả hai với nguồn giọng sạch, $>0$ & $+$1{,}97 [$+$1{,}39; $+$2{,}57] & 0{,}0001 & 0{,}0003 & đạt\\
+S1 & PhoWhisper & WER: đường bao phổ đã khử nhiễu trừ đường bao phổ có nhiễu, cả hai với nguồn giọng sạch, $>0$ & $+$1{,}55 [$+$0{,}81; $+$2{,}31] & 0{,}0001 & 0{,}0003 & đạt\\
+\addlinespace[3pt]\multicolumn{7}{@{}p{\textwidth}@{}}{\textit{Phần T: 4 phép kiểm tra, chốt ở commit \texttt{2d1d403} (11:40 UTC), sau bản phản biện thứ hai; Holm trên 4 phép}}\\*
+T1 & Zipformer & WER: trung bình của đoạn âm đầu dịch đi $\pm10$ và $\pm20$ ms, trừ phần giữa vần, $>0$ & $+$1{,}21 [$+$0{,}88; $+$1{,}53] & 0{,}0001 & 0{,}0004 & đạt\\
+T2 & Zipformer & WER: chỉ giữ phần chậm của đường cao độ sạch, trừ cả đường cao độ sạch, $>0$ & $+$18{,}84 [$+$17{,}31; $+$20{,}41] & 0{,}0001 & 0{,}0004 & đạt\\
+T1 & PhoWhisper & WER: trung bình của đoạn âm đầu dịch đi $\pm10$ và $\pm20$ ms, trừ phần giữa vần, $>0$ & $+$2{,}07 [$+$1{,}60; $+$2{,}53] & 0{,}0001 & 0{,}0004 & đạt\\
+T2 & PhoWhisper & WER: chỉ giữ phần chậm của đường cao độ sạch, trừ cả đường cao độ sạch, $>0$ & $+$23{,}44 [$+$21{,}85; $+$25{,}04] & 0{,}0001 & 0{,}0004 & đạt\\
+\end{longtable}}

@@ -1,0 +1,78 @@
+% written by code/paper_supp.py, do not edit
+{\footnotesize\begin{longtable}{@{}l@{\hspace{6pt}}P{2.2cm}@{\hspace{6pt}}P{7.3cm}@{\hspace{6pt}}r@{\hspace{7pt}}P{2.3cm}@{}}\caption{Tests and decision rules of the three earlier plans, each with the outcome that its plan prescribes. Where a plan predicted a side, the result is ``met'' or ``not met''; where it only fixed how each outcome is read, the position of the interval is given. Intervals: 95\% over speakers unless stated.}\label{tab:s-early}\\ \toprule
+ID & For & Question & Estimate [interval] & Outcome\\ \midrule\endfirsthead \toprule
+ID & For & Question & Estimate [interval] & Outcome\\ \midrule\endhead \bottomrule\endfoot
+\addlinespace[3pt]\multicolumn{5}{@{}p{\textwidth}@{}}{\textit{Plan 1, \texttt{docs/protocol\_500.md}: the main experiment (in the repository since its first commit, \texttt{c1aa252}, 23 Dec 2026). Eight primary tests, Holm over the eight; then the check with a third recogniser}}\\*
+H1 & GTCRN & Tone accuracy: enhanced minus noisy $>0$ & $+$5.52 [$+$4.67, $+$6.41] & met ($p$ 0.0008)\\
+H1 & DPDFNet2 & The same & $+$11.90 [$+$10.72, $+$13.17] & met ($p$ 0.0008)\\
+H2 & Zipformer & WER: GTCRN minus noisy $>0$ & $+$5.54 [$+$4.75, $+$6.40] & met ($p$ 0.0008)\\
+H2 & Zipformer & WER: DPDFNet2 minus noisy $>0$ & $+$3.37 [$+$2.76, $+$3.97] & met ($p$ 0.0008)\\
+H2 & PhoWhisper & WER: GTCRN minus noisy $>0$ & $+$9.24 [$+$8.22, $+$10.27] & met ($p$ 0.0008)\\
+H2 & PhoWhisper & WER: DPDFNet2 minus noisy $>0$ & $+$3.85 [$+$2.98, $+$4.70] & met ($p$ 0.0008)\\
+H3 & Zipformer & WER: 50\% mix minus noisy $<0$ & $-$0.52 [$-$0.76, $-$0.29] & met ($p$ 0.0008)\\
+H3 & PhoWhisper & The same & $-$1.71 [$-$2.14, $-$1.31] & met ($p$ 0.0008)\\
+H2 & Whisper-large & WER: GTCRN minus noisy $>0$ & $+$12.00 [$+$9.75, $+$14.20] & met\\
+H2 & Whisper-large & WER: DPDFNet2 minus noisy $>0$ & $+$5.33 [$+$3.43, $+$7.20] & met\\
+H3 & Whisper-large & WER: 50\% mix minus noisy $<0$ & $-$0.71 [$-$2.07, $+$0.62] & \textbf{not met}\\
+\addlinespace[3pt]\multicolumn{5}{@{}p{\textwidth}@{}}{\textit{Plan 2, \texttt{docs/protocol\_mechanism.md} and its ten amendments (24 Dec 2026, first commit \texttt{bf01a17}, 02:46 UTC): controls, probes, mixing, fine-tuning}}\\*
+M1 &  & Tone accuracy of a classifier that never saw enhanced speech: DPDFNet2 minus noisy $>0$ & $+$9.3 [$+$7.8, $+$10.7] & met\\
+M2 & onset & Share of the loss through noise that DPDFNet2 gives back: tone minus onset $>0$ & $+$31 [$+$21, $+$39] & met\\
+M2 & vowel & Share of the loss through noise that DPDFNet2 gives back: tone minus vowel $>0$ & $+$8 [$-$1, $+$17] & \textbf{not met}\\
+M2 & coda & Share of the loss through noise that DPDFNet2 gives back: tone minus coda $>0$ & $+$19 [$+$10, $+$27] & met\\
+M2 & rule & All three above zero (the rule for ``enhancement favours tone over the segments'') &  & \textbf{not met}\\
+M3 &  & Tone accuracy: mean of the decisions on the noisy and on the enhanced clip, minus the enhanced clip alone $>0$ & $-$0.34 [$-$0.78, $+$0.10] & \textbf{not met}\\
+M4 & Zipformer & Linear probe on the last encoder layer, tone: DPDFNet2 minus noisy (helps, harms or unclear) & $-$1.09 [$-$1.59, $-$0.58] & harms\\
+M4 & PhoWhisper & Linear probe on the last encoder layer, tone: DPDFNet2 minus noisy (helps, harms or unclear) & $-$0.25 [$-$0.96, $+$0.48] & unclear\\
+M4 & Whisper-large & Linear probe on the last encoder layer, tone: DPDFNet2 minus noisy (helps, harms or unclear) & $-$1.19 [$-$1.75, $-$0.65] & harms\\
+M4 & all three & The same for onset, vowel and coda (nine probes) &  & harms in 9 of 9\\
+M5 & Zipformer & WER: enhanced clip plus the noise of another sentence, minus the enhanced clip (below zero: the harm is what the enhancer leaves behind) & $+$1.34 [$+$0.93, $+$1.76] & above zero\\
+M5 & PhoWhisper & WER: enhanced clip plus the noise of another sentence, minus the enhanced clip (below zero: the harm is what the enhancer leaves behind) & $+$1.96 [$+$1.42, $+$2.48] & above zero\\
+M5 & Whisper-large & WER: enhanced clip plus the noise of another sentence, minus the enhanced clip (below zero: the harm is what the enhancer leaves behind) & $+$1.11 [$-$0.41, $+$2.41] & includes zero\\
+M6 & Zipformer & WER: three quarters enhanced plus one quarter of the original noise, minus the enhanced clip (below zero: the noise alone helps) & $+$4.03 [$+$3.53, $+$4.55] & above zero\\
+M6 & PhoWhisper & WER: three quarters enhanced plus one quarter of the original noise, minus the enhanced clip (below zero: the noise alone helps) & $+$5.94 [$+$5.33, $+$6.54] & above zero\\
+M6 & Whisper-large & WER: three quarters enhanced plus one quarter of the original noise, minus the enhanced clip (below zero: the noise alone helps) & $+$5.68 [$+$4.09, $+$7.19] & above zero\\
+J1 & PhoWhisper & WER: learned mixing gate minus the fixed 50\% mix (below zero: a learned mix is better) & $+$0.23 [$-$0.04, $+$0.56] & includes zero\\
+J1 & Zipformer & WER: learned mixing gate minus the fixed 50\% mix (below zero: a learned mix is better) & $-$0.02 [$-$0.13, $+$0.08] & includes zero\\
+J2 &  & Tone accuracy: gate trained through the recogniser, minus the 50\% mix & $-$1.12 [$-$1.40, $-$0.84] & below zero\\
+J2 &  & Tone accuracy: gate trained with a tone loss as well, minus the 50\% mix & $+$1.56 [$+$1.17, $+$1.99] & above zero\\
+J1, J2 & rule & Rule for proposing a learned gate as a method: lower WER than the fixed mix for both recognisers and tone accuracy not lower &  & \textbf{not met}\\
+J3 &  & WER of PhoWhisper fine-tuned on enhanced speech: enhanced minus noisy input, 1,000 updates (above zero: the harm is not only a matter of training) & $+$1.72 [$+$0.89, $+$2.56] & above zero\\
+J3 &  & WER of PhoWhisper fine-tuned on enhanced speech: enhanced minus noisy input, 4,000 updates (above zero: the harm is not only a matter of training) & $+$1.14 [$+$0.32, $+$2.01] & above zero\\
+J4 &  & WER: gate and recogniser trained together, minus a recogniser fine-tuned on noisy speech (below zero: the enhancer adds something) & $-$1.48 [$-$1.89, $-$1.13] & below zero\\
+J5 & early fusion, 1,000 & WER: recogniser that reads both signals, minus one fine-tuned on enhanced speech and fed the 50\% mix (97.5\% interval; below zero: better than the mix) & $+$1.22 [$+$0.79, $+$1.71] & above zero\\
+J5 & late fusion, 1,000 & WER: recogniser that reads both signals, minus one fine-tuned on enhanced speech and fed the 50\% mix (97.5\% interval; below zero: better than the mix) & $+$0.22 [$-$0.13, $+$0.69] & includes zero\\
+J5 & early fusion, 4,000 & WER: recogniser that reads both signals, minus one fine-tuned on enhanced speech and fed the 50\% mix (97.5\% interval; below zero: better than the mix) & $+$0.51 [$-$0.22, $+$1.14] & includes zero\\
+J5 & late fusion, 4,000 & WER: recogniser that reads both signals, minus one fine-tuned on enhanced speech and fed the 50\% mix (97.5\% interval; below zero: better than the mix) & $-$0.28 [$-$0.76, $+$0.15] & includes zero\\
+J6 & early fusion, 1,000 & WER of the same model: (noisy, enhanced) minus (noisy, noisy) as its two inputs & $-$1.68 [$-$2.31, $-$1.11] & below zero\\
+J6 & late fusion, 1,000 & WER of the same model: (noisy, enhanced) minus (noisy, noisy) as its two inputs & $-$1.46 [$-$1.95, $-$1.01] & below zero\\
+J6 & early fusion, 4,000 & WER of the same model: (noisy, enhanced) minus (noisy, noisy) as its two inputs & $-$1.84 [$-$2.48, $-$1.26] & below zero\\
+J6 & late fusion, 4,000 & WER of the same model: (noisy, enhanced) minus (noisy, noisy) as its two inputs & $-$1.47 [$-$1.91, $-$1.06] & below zero\\
+J6 & early fusion, 1,000 & WER: the same model on (noisy, enhanced), minus a recogniser fine-tuned on noisy speech & $-$0.44 [$-$1.06, $+$0.16] & includes zero\\
+J6 & late fusion, 1,000 & WER: the same model on (noisy, enhanced), minus a recogniser fine-tuned on noisy speech & $-$1.44 [$-$1.94, $-$0.96] & below zero\\
+J6 & early fusion, 4,000 & WER: the same model on (noisy, enhanced), minus a recogniser fine-tuned on noisy speech & $-$0.48 [$-$1.02, $+$0.05] & includes zero\\
+J6 & late fusion, 4,000 & WER: the same model on (noisy, enhanced), minus a recogniser fine-tuned on noisy speech & $-$1.27 [$-$1.66, $-$0.87] & below zero\\
+J7 & early fusion, 1,000 & WER: recogniser that reads both signals, minus one fine-tuned on the 50\% mix itself (97.5\% interval) & $+$1.15 [$+$0.66, $+$1.70] & above zero\\
+J7 & late fusion, 1,000 & WER: recogniser that reads both signals, minus one fine-tuned on the 50\% mix itself (97.5\% interval) & $+$0.14 [$-$0.21, $+$0.56] & includes zero\\
+J7 & early fusion, 4,000 & WER: recogniser that reads both signals, minus one fine-tuned on the 50\% mix itself (97.5\% interval) & $+$0.79 [$+$0.26, $+$1.39] & above zero\\
+J7 & late fusion, 4,000 & WER: recogniser that reads both signals, minus one fine-tuned on the 50\% mix itself (97.5\% interval) & 0.00 [$-$0.40, $+$0.38] & includes zero\\
+\addlinespace[3pt]\multicolumn{5}{@{}p{\textwidth}@{}}{\textit{Plan 3, \texttt{docs/protocol\_replication.md} (24 Dec 2026, commit \texttt{bee8afc}, 09:45 UTC): a second corpus (ViMD) and recordings with natural noise}}\\*
+R-H1 & GTCRN & ViMD with added noise, tone accuracy: enhanced minus noisy $>0$ & $+$4.38 [$+$3.77, $+$5.01] & met\\
+R-H1 & DPDFNet2 & ViMD with added noise, tone accuracy: enhanced minus noisy $>0$ & $+$8.91 [$+$8.06, $+$9.76] & met\\
+R-H2 & Zipformer & ViMD with added noise, WER: GTCRN minus noisy $>0$ & $+$6.06 [$+$5.36, $+$6.77] & met\\
+R-H2 & Zipformer & ViMD with added noise, WER: DPDFNet2 minus noisy $>0$ & $+$4.33 [$+$3.82, $+$4.84] & met\\
+R-H2 & PhoWhisper & ViMD with added noise, WER: GTCRN minus noisy $>0$ & $+$9.44 [$+$8.67, $+$10.20] & met\\
+R-H2 & PhoWhisper & ViMD with added noise, WER: DPDFNet2 minus noisy $>0$ & $+$4.90 [$+$4.23, $+$5.56] & met\\
+R-H3 & Zipformer & ViMD with added noise, WER: 50\% mix minus noisy $<0$ & $-$0.77 [$-$1.08, $-$0.47] & met\\
+R-H3 & PhoWhisper & ViMD with added noise, WER: 50\% mix minus noisy $<0$ & $-$1.89 [$-$2.39, $-$1.44] & met\\
+R-H1--3 & by region & The same eight differences within North, Central and South (secondary, no correction) &  & 7 of 8 hold in all three regions\\
+N1 & ViMD & Recordings with a low estimated SNR, nothing added; tone accuracy: DPDFNet2 minus unprocessed & $+$2.14 [$+$1.00, $+$3.33] & above zero\\
+N2 & ViMD, Zipformer & The same recordings, WER: DPDFNet2 minus unprocessed & $+$0.38 [$+$0.03, $+$0.73] & above zero\\
+N2 & ViMD, PhoWhisper & The same recordings, WER: DPDFNet2 minus unprocessed & $+$0.12 [$-$0.86, $+$1.09] & includes zero\\
+N3 & ViMD, Zipformer & The same recordings, WER: 50\% mix minus unprocessed & 0.00 [$-$0.17, $+$0.17] & includes zero\\
+N3 & ViMD, PhoWhisper & The same recordings, WER: 50\% mix minus unprocessed & $-$0.53 [$-$1.01, $-$0.05] & below zero\\
+N1 & FLEURS & Recordings with a low estimated SNR, nothing added; tone accuracy: DPDFNet2 minus unprocessed & $+$1.96 [$+$0.79, $+$3.14] & above zero\\
+N2 & FLEURS, Zipformer & The same recordings, WER: DPDFNet2 minus unprocessed & $+$0.48 [$+$0.19, $+$0.80] & above zero\\
+N2 & FLEURS, PhoWhisper & The same recordings, WER: DPDFNet2 minus unprocessed & $-$0.14 [$-$0.41, $+$0.10] & includes zero\\
+N3 & FLEURS, Zipformer & The same recordings, WER: 50\% mix minus unprocessed & $+$0.05 [0.00, $+$0.12] & includes zero\\
+N3 & FLEURS, PhoWhisper & The same recordings, WER: 50\% mix minus unprocessed & $-$0.02 [$-$0.13, $+$0.07] & includes zero\\
+\end{longtable}}

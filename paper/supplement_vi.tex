@@ -1,0 +1,151 @@
+% Tài liệu bổ sung (tiếng Việt). Dựng: latexmk -pdf supplement_vi.tex
+% Mọi file trong supp/ do code/paper_supp.py viết ra từ results/; file này không chứa kết quả nào.
+\documentclass[10pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T5]{fontenc}
+\usepackage[vietnamese]{babel}
+\usepackage[margin=2cm]{geometry}
+\usepackage{amsmath,array,booktabs,longtable,graphicx,url,microtype}
+\newcolumntype{P}[1]{>{\raggedright\arraybackslash}p{#1}}
+\newcommand{\vi}[1]{#1}
+\newcommand{\gen}[1]{\input{supp/supp_#1_vi}}
+\setlength{\LTcapwidth}{\textwidth}
+\setlength{\parskip}{4pt}
+\setlength{\emergencystretch}{2em}
+\title{Tài liệu bổ sung\\[4pt]\large Thanh dễ phân loại hơn, từ khó nhận dạng hơn:\\ tác động của khử nhiễu lên tiếng nói tiếng Việt}
+\author{Tên tác giả được ẩn để phản biện}
+\date{}
+\begin{document}
+\maketitle
+
+\section{Tài liệu này gồm những gì}
+Bài báo bị giới hạn ở sáu trang. Tài liệu này chứa những phần không đủ chỗ: các bản kế hoạch và thời điểm chúng được chốt (Mục~\ref{s:plans}); mọi phép kiểm tra và quy tắc quyết định đã chốt trước khi có dữ liệu, kèm kết quả, kể cả những phép không đạt (Mục~\ref{s:iv} và~\ref{s:early}); các giá trị WER đứng sau những tỷ lệ nêu trong bài (Mục~\ref{s:signals}); phép đo mức chọn lọc của các can thiệp (Mục~\ref{s:select}); các đối chứng thêm về vị trí của tổn hại trong âm tiết, về đường cao độ, về cặp tối thiểu, về nhiễu chưa gặp và về câu bịa (Mục~\ref{s:where} đến~\ref{s:invented}); và các câu, bảng, hình mà bài không còn in vì thiếu chỗ (Mục~\ref{s:extra}).
+
+Mọi bảng và mọi đoạn văn có kết quả trong tài liệu này do script \texttt{code/paper\_supp.py} viết ra từ các file kết quả trong kho mã; không kết quả nào được gõ bằng tay. Sau mỗi ước lượng là khoảng tin cậy 95\% đặt trong ngoặc vuông. Khoảng tin cậy lấy từ 5.000 lần lấy mẫu lại có ghép cặp theo người nói (theo câu nếu bộ dữ liệu không ghi người nói, theo video với ViCocktail), như trong bài. WER là tỷ lệ lỗi từ tính bằng \%, một ``điểm'' là một điểm phần trăm.
+
+\section{Các bản kế hoạch và thời điểm chốt}
+\label{s:plans}
+Mỗi thí nghiệm được lập kế hoạch trong một file văn bản, và file này được commit vào kho mã trước khi thí nghiệm chạy. Bảng~\ref{tab:s-plans} liệt kê các commit đó. Có bốn giới hạn.
+
+\begin{enumerate}
+\item Kho mã chưa công khai. Chưa có ai ngoài nhóm ghi nhận các thời điểm này, và người tạo commit có thể tự đặt thời điểm. Người đọc xem được lịch sử, nhưng không xác minh được nó. Một bản kế hoạch gửi lên một nơi đăng ký công khai sẽ là bằng chứng mạnh hơn; chúng tôi chưa làm việc này.
+\item Bản kế hoạch đầu tiên vào kho mã cùng commit đầu tiên. File trạng thái của commit đó ghi rằng các đoạn kiểm tra đã được tạo và đã được Zipformer chép lời, và chưa ai xem kết quả nào; các file kết quả của thí nghiệm chính được commit khoảng một giờ sau. Bản kế hoạch này lấy mẫu lại theo câu khi tính khoảng tin cậy; ở đây, cũng như trong bài, chúng tôi lấy mẫu lại theo người nói, và file \texttt{results/paper/unit\_compare.txt} so hai cách cho từng khoảng tin cậy.
+\item Phần S và phần T của bản kế hoạch cuối được viết khi đã biết mọi kết quả trước đó, mỗi phần sau một bản phản biện. Bản kế hoạch ghi rõ lúc đó đã biết những gì. Các phép kiểm tra của hai phần này tạo thành nhóm riêng và không được tính vào 26 phép của nhóm chính.
+\item Một bản kế hoạch chốt giả thuyết và quy tắc đọc kết quả, chứ không bảo đảm rằng không có lỗi. Những chỗ phải sửa sau khi đã thấy kết quả được ghi trong chính các bản kế hoạch (mục ``Notes on how the runs were carried out'') và trong \texttt{docs/06\_review\_response.md}.
+\end{enumerate}
+
+\gen{plans}
+
+\section{Các phép kiểm tra đã chốt trước của bản thiết kế can thiệp}
+\label{s:iv}
+\gen{tests_iv_text}
+
+\gen{tests_iv}
+
+\section{Phép kiểm tra và quy tắc quyết định của ba bản kế hoạch trước}
+\label{s:early}
+\gen{tests_early_text}
+
+Bài báo nêu H1 đến H3, M1, M2, M4 đến M6, J3, R-H1 đến R-H3 và N1 đến N3 kèm số liệu (trong lời văn hoặc trong bảng), và nêu J1, J5 bằng lời. M3, J2, J4, J6 và J7 chỉ có trong bảng này: chúng bị lược khỏi bài vì thiếu chỗ, bất kể kết quả ra sao.
+
+\gen{tests_early}
+
+\section{WER của mọi tín hiệu tái tổng hợp}
+\label{s:signals}
+\gen{share}
+
+\gen{signals}
+
+\section{Các can thiệp chọn lọc đến mức nào?}
+\label{s:select}
+Một can thiệp nhằm đổi một tính chất của tín hiệu và giữ nguyên phần còn lại. Tái tổng hợp không bảo đảm được điều đó, nên chúng tôi đo. Chúng tôi lấy cứ năm câu một câu của tập kiểm tra, tạo lại các tín hiệu bằng chính mã của thí nghiệm, rồi đo năm đại lượng giữa hai tín hiệu của mỗi cặp (Bảng~\ref{tab:s-select}). Cạnh mỗi can thiệp là một mốc so sánh: cặp tín hiệu mà thí nghiệm muốn so, được xử lý theo cùng cách. Bản kế hoạch đã chốt trước quy tắc: thay đổi ở một tính chất lẽ ra phải giữ nguyên được gọi là nhỏ nếu trung bình của nó thấp hơn một phần tư trung bình của mốc so sánh.
+
+\gen{select_text}
+
+Vì vậy bài báo không nói rằng mỗi lần chỉ một tính chất của tín hiệu được đổi. Bài nói rõ nhóm tham số tổng hợp nào được đổi, và đọc hai thí nghiệm về đường bao phổ như thí nghiệm về đường bao phổ \emph{theo định nghĩa của bộ mã hóa giọng}, tức gồm cả mức âm lượng và cả ảnh hưởng của đường bao phổ lên việc đầu ra được xác định là hữu thanh đến đâu.
+
+\gen{select}
+
+\section{Khử nhiễu làm mất từ ở chỗ nào trong âm tiết?}
+\label{s:where}
+\gen{stretch_text}
+
+\gen{stretch}
+
+\gen{onset_extra_text}
+
+\gen{onset_extra}
+
+\section{Hệ nhận dạng cần chuyển động nào của cao độ?}
+\label{s:contour}
+\gen{contour_text}
+
+\gen{contour}
+
+\section{Cặp tối thiểu với cơ hội ngang nhau}
+\label{s:pairs}
+\gen{pairs_text}
+
+\gen{pairs}
+
+\section{Nhiễu chưa gặp: mức tăng lớn hơn đến từ đâu}
+\label{s:unseen}
+\gen{unseen_text}
+
+\gen{unseen}
+
+\section{Câu kết do mô hình bịa ra}
+\label{s:invented}
+Các mô hình Whisper đôi khi kết thúc bản chép lời bằng một câu thường gặp ở cuối video trên mạng (``hãy đăng ký kênh'') dù không ai nói câu đó. Chúng tôi đếm số đoạn mà bản chép lời có câu như vậy trong khi bản chép lời bằng tay không có (mẫu tìm kiếm được lưu cùng số đếm trong \texttt{results/intervention/invented.json}).
+
+\gen{invented_text}
+
+\gen{invented}
+
+\section{Các kết quả bài báo không còn in}
+\label{s:extra}
+\subsection*{Các câu chuyển từ bài báo sang đây}
+Để giữ bài trong sáu trang, bài báo dẫn sang tài liệu này cho các kết quả sau. Các câu dưới đây được đối chiếu với file kết quả bằng chính script dùng cho các câu trong bài (\texttt{scripts/check\_paper.py}).
+
+\textbf{Căn thời gian.} Các mô hình khử nhiễu được dùng nguyên bản phát hành. Không mô hình nào cần căn lại thời gian (với GTCRN và DPDFNet2, chỉ một trong 4.000 đoạn bị lệch).
+
+\textbf{Thanh và âm đoạn.} Xét phần độ đúng mà mô hình khử nhiễu trả lại so với phần bị nhiễu lấy mất (huấn luyện tự nhiên, đầu vào log-mel): với cả ba mô hình khử nhiễu, thanh đều hơn từng loại âm đoạn; riêng với GTCRN, thanh không phục hồi mà chỉ mất thêm ít hơn. Với DPDFNet2, khoảng cách giữa thanh và nguyên âm phụ thuộc loại nhiễu: khi có tiếng nhiều người nói, thanh lấy lại 33\% còn nguyên âm không lấy lại được gì; trong nhiễu môi trường, thanh lấy lại 21\%, nguyên âm 45\% (thăm dò). Khi huấn luyện có cả tiếng nói đã khử nhiễu, âm đầu phục hồi được một phần ($+5{,}7$ điểm với DPDFNet2): dấu hiệu của nó không bị xóa hết.
+
+\textbf{Các phần của âm tiết.} Với GTCRN, âm đầu gánh 42 đến 45\% mức tăng và vần gánh 63 đến 70\% (thăm dò). Vần cũng quan trọng, vì nó dài hơn: vần sạch lấp được nhiều khoảng cách hơn (76 đến 85\%) so với âm đầu sạch (58 đến 68\%).
+
+\textbf{Các hệ khác} (thăm dò). Riêng đường bao phổ của GTCRN làm mất từ ở cả hai loại nhiễu. Với HarmoChrono (mô hình chỉ làm WER tăng ít) và với Whisper-large-v3, đường bao phổ sạch giúp nhiều hơn nguồn giọng sạch và âm đầu gây thiệt hại nhiều hơn phần dài bằng như vậy của vần, giống như trong bài. Khi có tiếng nhiều người nói, riêng đường bao phổ đã khử nhiễu làm WER của Whisper-large-v3 tăng 9,7 điểm; đường bao phổ của HarmoChrono làm tăng 1,1 và 0,8 điểm, số sau chưa rõ ràng.
+
+\textbf{Bên trong hệ nhận dạng.} Ở đầu ra bộ mã hóa, thanh cũng có lúc bị hại: GTCRN làm độ đúng thanh của bộ dò giảm ở cả ba hệ nhận dạng ($-2{,}0$ đến $-3{,}9$), còn DPDFNet2 chỉ làm giảm khi có tiếng nhiều người nói ($-1{,}3$ đến $-2{,}9$; trong nhiễu môi trường là $+0{,}3$ đến $+0{,}8$; thăm dò). Ở các tầng đầu của hai mô hình Whisper, DPDFNet2 vẫn giúp thanh, nhiều nhất là 3,8 điểm. Vào sâu hơn, sự trợ giúp này mất dần, có thể vì ngữ cảnh đã bù cho thanh: ở PhoWhisper, độ đúng thanh trên tiếng nói có nhiễu tăng từ 59\% ở đầu vào lên 87\% ở đầu ra (xem hình bộ dò theo độ sâu ở dưới).
+
+\textbf{Cặp tối thiểu.} Trong phép kiểm tra đã chốt trước, sau DPDFNet2 âm đầu mất nhiều hơn thanh. Xét riêng những âm tiết mà hệ chọn sai khi không có âm thanh, tức chỉ dựa vào ngữ cảnh, chênh lệch này là 2,5 điểm (1,5 đến 3,5; thăm dò).
+
+\textbf{Hệ nhận dạng đọc cả hai tín hiệu} (đã chốt trước). Hai biến thể của PhoWhisper-small đọc cả tín hiệu có nhiễu và tín hiệu đã khử nhiễu: ở kiểu \emph{hợp nhất sớm}, tầng tích chập đầu nhận cả hai phổ; ở kiểu \emph{hợp nhất muộn}, bộ giải mã chú ý đến kết quả mã hóa của từng tín hiệu. So với hệ nhận dạng được tinh chỉnh trên tiếng nói đã khử nhiễu và nhận bản trộn 50\%, hợp nhất sớm kém hơn 1,2 điểm (0,8 đến 1,7; khoảng tin cậy 97,5\% vì có hai mô hình được so sánh), còn hợp nhất muộn không khác biệt rõ ($+0{,}2$); sau 4.000 bước, cả hai đều không khác biệt rõ ($+0{,}5$ và $-0{,}3$).
+
+\textbf{Hai phần của mức khuếch đại.} Phần mịn trong mức khuếch đại của DPDFNet2 mang lại phần lớn mức tăng về thanh, nhưng không vô hại với từ: đứng một mình, nó làm WER tăng 2,2 và 4,1 điểm, phần thô làm tăng 2,9 và 4,8 điểm, còn cả hai cùng lúc làm tăng 2,5 và 2,9 điểm (thăm dò).
+
+\textbf{Nhiễu chưa gặp.} Trên tín hiệu có nhiễu, bộ phân loại huấn luyện với nhiễu chưa gặp kém bản đối chứng 3,5 điểm (2,6 đến 4,3); sau DPDFNet2 hai bộ ngang nhau (71,5 và 71,4\%; thăm dò).
+
+\textbf{Bản trộn trả lại điều gì.} Bài báo cho thấy bản trộn 75\% có ích là nhờ phần tiếng nói mà một phần tư tín hiệu có nhiễu trả lại, không phải nhờ phần nhiễu. Khi mọi tín hiệu có cùng mức âm lượng, kết quả vẫn như vậy (thăm dò).
+
+\textbf{Tinh chỉnh trên tiếng nói đã khử nhiễu.} Trên bản trộn 50\%, WER của PhoWhisper đã tinh chỉnh trên tiếng nói đã khử nhiễu cũng thấp hơn 2,3 điểm so với mô hình phát hành (1,8 đến 2,9; thăm dò).
+
+\textbf{Cổng trộn} (đã chốt trước). Qua PhoWhisper bản phát hành, chúng tôi huấn luyện một cổng trộn đặt tỷ lệ của tín hiệu đã khử nhiễu cho từng khung 10\,ms và từng dải mel. Cổng này không tốt hơn bản trộn cố định (PhoWhisper: $+0{,}2$; $0{,}0$ đến $+0{,}6$).
+
+\textbf{Lời phỏng vấn.} Trên các bản ghi sạch của ViMD, độ đúng thanh thay đổi từ 56,6\% (miền Trung) đến 68,5\% (miền Nam, nơi xây dựng VIVOS, phần lớn dữ liệu huấn luyện của chúng tôi). Bản trộn 75\% đạt phép kiểm tra không thua kém đã chốt trước (biên một điểm) với Zipformer ($+0{,}2$; $-0{,}2$ đến $+0{,}6$), PhoWhisper ($-1{,}3$; $-1{,}9$ đến $-0{,}8$) và Whisper-large-v3 ($-0{,}5$; $-1{,}6$ đến $+0{,}7$; WER có giới hạn). Khi thêm nhiễu, WER của Whisper-large-v3 (phép kiểm tra phụ) cũng thay đổi theo cùng hướng (GTCRN $+9{,}6$, DPDFNet2 $+5{,}3$, bản trộn $-3{,}0$ điểm).
+
+\textbf{ViCocktail.} Ở một phần ba số đoạn ồn nhất của ViCocktail, DPDFNet2 làm WER của ba hệ nhận dạng tăng 0,9; 1,8 và 4,5 điểm (số cuối có giới hạn; thăm dò). Sau DPDFNet2, Whisper-large-v3 viết câu kết video thay cho lời nói thường xuyên hơn nhiều (Mục~\ref{s:invented}). Phần lớn các câu này là mới, và chúng đến từ 15 trong 20 video.
+
+\subsection*{Bảng và hình của các bản trước}
+Các bảng và hình dưới đây từng có trong những bản trước và đã nhường chỗ cho các can thiệp. Số liệu của chúng không đổi và vẫn là cơ sở cho các câu trong bài về tinh chỉnh, về bộ dò và về từng thanh.
+
+\gen{extra}
+
+\section{Những việc chưa làm}
+\begin{itemize}
+\item \textbf{Chưa có kiểm tra bằng người nghe.} Mọi nhận định về thanh điệu dựa trên bộ phân loại, bộ trích cao độ và hệ nhận dạng. Một phép kiểm tra với người nghe bản ngữ đã được thiết kế (\texttt{docs/protocol\_listening.md}) và tài liệu đã chuẩn bị (\texttt{code/listening/}); phép kiểm tra này chưa chạy.
+\item \textbf{Chưa có nhiễu tự nhiên mạnh.} Ở các thí nghiệm chính, nhiễu được thêm vào bản ghi sạch. Ba tập có nhiễu tự nhiên ít nhiễu hơn nhiều so với thí nghiệm chính, và ở đó các tác động nhỏ hoặc chưa rõ.
+\item \textbf{Chưa đăng ký công khai} (Mục~\ref{s:plans}).
+\item \textbf{Phần lớn can thiệp chỉ dùng một bộ khử nhiễu.} Các can thiệp được lập kế hoạch cho DPDFNet2; GTCRN và HarmoChrono được thêm dưới dạng phân tích thăm dò, và các phép kiểm tra đã chốt trước của phần S và phần T chỉ dành cho hai hệ nhận dạng tiếng Việt.
+\item \textbf{Cao độ không phải toàn bộ thanh điệu.} Các can thiệp về cao độ đổi đường cao độ ở những chỗ tín hiệu hữu thanh. Chất giọng, thứ đánh dấu một số thanh của giọng Bắc, cùng với trường độ và cường độ, vẫn giữ nguyên như trong từng tín hiệu.
+\end{itemize}
+\end{document}

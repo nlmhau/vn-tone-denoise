@@ -1,0 +1,16 @@
+% written by code/paper_supp.py, do not edit
+\begin{table}[h]\centering\caption{WER (\%) của PhoWhisper-small trước và sau khi tinh chỉnh, gộp bốn điều kiện nhiễu, trung bình ba lượt. DP: DPDFNet2. Cả hai: bản trộn 50\%; với (v) là đầu ra của cổng trộn; với (vi) và (vii) là hai luồng (ở cột Có nhiễu, cả hai luồng đều mang tín hiệu có nhiễu).}\label{tab:s-joint}\footnotesize
+\input{supp/tab_joint_vi}
+\end{table}
+
+\begin{table}[h]\centering\caption{Bộ dò tuyến tính ở lớp cuối bộ mã hóa của các hệ nhận dạng: độ đúng (\%) trên tín hiệu có nhiễu và mức thay đổi (điểm) sau DPDFNet2 (DP), gộp bốn điều kiện nhiễu. Trong ngoặc: khoảng tin cậy 95\% chứa 0.}\label{tab:s-probes}\footnotesize
+\input{supp/tab_probes_vi}
+\end{table}
+
+\begin{table}[h]\centering\caption{Tỷ lệ nhận ra từng thanh (\%, biến thể C), kèm tỷ lệ của mỗi thanh trong dữ liệu, và mức thay đổi (điểm) sau GTCRN (GT), DPDFNet2 (DP) và HarmoChrono (HC).}\label{tab:s-tones}\footnotesize
+\input{supp/tab_tones_vi}
+\end{table}
+
+\begin{figure}[h]\centering\includegraphics[width=0.62\textwidth]{supp/fig_layers_vi.pdf}\caption{Mức thay đổi sau DPDFNet2 ở độ đúng của bộ dò tuyến tính, theo độ sâu của bộ mã hóa. Dải màu: khoảng tin cậy 95\%.}\label{fig:s-layers}\end{figure}
+
+\begin{figure}[h]\centering\includegraphics[width=0.62\textwidth]{supp/fig_example_vi.pdf}\caption{Một từ, \vi{chim}, trong nhiễu môi trường ở 0\,dB. Chữ nghiêng: nội dung mà Zipformer, PhoWhisper và Whisper-large-v3 viết ra cho từ này. Được chọn bằng tay để minh họa.}\label{fig:s-example}\end{figure}

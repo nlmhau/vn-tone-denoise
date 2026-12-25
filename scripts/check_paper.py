@@ -1,15 +1,22 @@
 #!/usr/bin/env python3
 # Checks that the numbers printed in the text of both versions of the paper equal the stored statistics (tables and figures are generated from the same files).
+# A sentence may also stand in the supplement (paper/supplement.tex, paper/supplement_vi.tex); the other text of the supplement is written by code/paper_supp.py from the same files.
 # usage: check_paper.py [repo root]. Prints one line per statement and "ALL OK" if every sentence is found with the computed numbers.
 import sys,json,os,re; R=sys.argv[1] if len(sys.argv)>1 else os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 rd=lambda f:json.load(open(R+'/results/'+f)); A={(r['asr'],r['scope'],r['proc'],r['measure']):r for r in rd('paper/asr_stats.json')}; T=rd('paper/tone_stats.json'); M=rd('mechanism/mech_stats.json') if os.path.exists(R+'/results/mechanism/mech_stats.json') else {}; X=rd('mechanism/mech_extra.json') if os.path.exists(R+'/results/mechanism/mech_extra.json') else {}
 sq=lambda s:re.sub(r'\s+',' ',re.sub(r'(?<!\\)%.*','',s)); EN=sq(' '.join(open(f'{R}/paper/{f}',encoding='utf-8').read() for f in('main.tex','sec_front.tex','sec_results.tex','sec_end.tex') if os.path.exists(f'{R}/paper/{f}'))); VI=sq(' '.join(open(f'{R}/paper/{f}',encoding='utf-8').read() for f in('main_vi.tex','vi_front.tex','vi_results.tex','vi_end.tex') if os.path.exists(f'{R}/paper/{f}')))
 n=lambda x,k=1:f'{x:.{k}f}'; s=lambda x,k=1:('+' if x>=0 else '-')+f'{abs(x):.{k}f}'; bad=[0]; seen={'en':[],'vi':[]}
+# sentences that left the paper for want of space stand in the supplement and are checked in the same way
+SUP={lg:(sq(open(f'{R}/paper/{f}',encoding='utf-8').read()) if os.path.exists(f'{R}/paper/{f}') else '') for lg,f in(('en','supplement.tex'),('vi','supplement_vi.tex'))}
 def say(what,en,vi=None):
-    # en: expected English text; vi: expected Vietnamese text (default: the numbers of en with decimal commas are not checked)
+    # en: expected English text; vi: expected Vietnamese text (default: the numbers of en with decimal commas are not checked). The text must stand in the paper or, in both languages, in the supplement.
+    place=set()
     for lang,exp,src in(('en',en,EN),('vi',vi,VI)):
         if exp is None: continue
-        exp=sq(exp); ok=exp in src; bad[0]+=not ok; seen[lang].append(exp); print('OK  ' if ok else 'FAIL',lang,what,'' if ok else '| expected: '+exp)
+        exp=sq(exp); inp=exp in src; ok=inp or exp in SUP[lang]; bad[0]+=not ok; place.add('paper' if inp else 'supplement' if ok else 'nowhere')
+        if inp: seen[lang].append(exp)
+        print('OK  ' if ok else 'FAIL',lang,what+('' if inp or not ok else ' [supplement]'),'' if ok else '| expected: '+exp)
+    if place=={'paper','supplement'}: bad[0]+=1; print('FAIL',what,'| in the paper in one language, in the supplement in the other')
 def v(t): return re.sub(r'(?<=\d)\.(?=\d)','{,}',t) if '$' in t else re.sub(r'(?<=\d)\.(?=\d)',',',t)   # decimal comma, braces inside math
 def tone(var,p,b='clean',sc='pooled'): return T[f'{var}|{b}|{sc}|{p}']
 E3=('gtcrn','dpdfnet2','hc'); RG=(('zipformer',)*3,('PhoWhisper fp16',)*3,('Whisper-large-v3',)*3); pairs=[(a,p) for g in RG for a,p in zip(g,E3)]

@@ -1,0 +1,41 @@
+% written by code/paper_supp.py, do not edit
+{\footnotesize\begin{longtable}{@{}l@{\hspace{5pt}}l@{\hspace{6pt}}P{6.9cm}@{\hspace{5pt}}r@{\hspace{7pt}}r@{\hspace{7pt}}r@{\hspace{7pt}}l@{}}\caption{The 33 tests of \texttt{docs/protocol\_intervention.md}. Estimates in points of WER or of accuracy (D2: points of a share), 95\% interval over speakers. $p$: two-sided, from 20,000 resamples, so never below 0.0001. A test is met if its interval lies on the predicted side and its corrected $p$ is below 0.05.}\label{tab:s-iv}\\ \toprule
+ID & For & Hypothesis & Estimate [95\%] & $p$ & Holm $p$ & Result\\ \midrule\endfirsthead \toprule
+ID & For & Hypothesis & Estimate [95\%] & $p$ & Holm $p$ & Result\\ \midrule\endhead \bottomrule\endfoot
+\addlinespace[3pt]\multicolumn{7}{@{}p{\textwidth}@{}}{\textit{Parts A to G and V: 26 tests, fixed at commit \texttt{eb04a89} (25 Dec 2026, 03:27 UTC; details \texttt{8705311}, 03:35), Holm over the 26}}\\*
+A1 & Zipformer & WER: noisy clip with enhanced onsets minus noisy clip $>0$ & $+$2.38 [$+$1.93, $+$2.84] & 0.0001 & 0.0026 & met\\
+A2 & Zipformer & WER: enhanced onsets minus enhanced middle of the rhyme (equal duration) $>0$ & $+$1.18 [$+$0.83, $+$1.54] & 0.0001 & 0.0026 & met\\
+A1 & PhoWhisper & WER: noisy clip with enhanced onsets minus noisy clip $>0$ & $+$4.42 [$+$3.74, $+$5.05] & 0.0001 & 0.0026 & met\\
+A2 & PhoWhisper & WER: enhanced onsets minus enhanced middle of the rhyme (equal duration) $>0$ & $+$2.08 [$+$1.54, $+$2.61] & 0.0001 & 0.0026 & met\\
+B1 & Zipformer & WER: flat pitch contour minus own contour, enhanced clip $>0$ & $+$20.99 [$+$19.42, $+$22.64] & 0.0001 & 0.0026 & met\\
+B2 & Zipformer & WER: enhanced minus noisy, both with the clean pitch contour $>0$ & $+$2.59 [$+$2.00, $+$3.17] & 0.0001 & 0.0026 & met\\
+B3 & Zipformer & WER: clean source minus clean envelope (vocoder, enhanced clip) $>0$ & $+$8.48 [$+$7.13, $+$9.93] & 0.0001 & 0.0026 & met\\
+B1 & PhoWhisper & WER: flat pitch contour minus own contour, enhanced clip $>0$ & $+$24.87 [$+$23.31, $+$26.47] & 0.0001 & 0.0026 & met\\
+B2 & PhoWhisper & WER: enhanced minus noisy, both with the clean pitch contour $>0$ & $+$3.24 [$+$2.33, $+$4.17] & 0.0001 & 0.0026 & met\\
+B3 & PhoWhisper & WER: clean source minus clean envelope (vocoder, enhanced clip) $>0$ & $+$14.14 [$+$12.63, $+$15.71] & 0.0001 & 0.0026 & met\\
+C1 & GTCRN & Frames within 50 cents of the clean pitch, CREPE: enhanced minus noisy $>0$ & $+$2.09 [$+$1.72, $+$2.47] & 0.0001 & 0.0026 & met\\
+C1 & DPDFNet2 & Frames within 50 cents of the clean pitch, CREPE: enhanced minus noisy $>0$ & $+$8.83 [$+$7.90, $+$9.88] & 0.0001 & 0.0026 & met\\
+C2 & GTCRN & The same with Praat $>0$ & $+$12.76 [$+$11.25, $+$14.27] & 0.0001 & 0.0026 & met\\
+C2 & DPDFNet2 & The same with Praat $>0$ & $+$21.73 [$+$19.17, $+$24.27] & 0.0001 & 0.0026 & met\\
+D1 & GTCRN & Tone accuracy, classifier trained with unseen noise: enhanced minus noisy $>0$ & $+$4.99 [$+$4.09, $+$5.90] & 0.0001 & 0.0026 & met\\
+D1 & DPDFNet2 & Tone accuracy, classifier trained with unseen noise: enhanced minus noisy $>0$ & $+$12.79 [$+$11.29, $+$14.26] & 0.0001 & 0.0026 & met\\
+D2 &  & Share of the loss through noise that DPDFNet2 gives back, unseen noise: tone minus onset $>0$ & $+$34.09 [$+$26.75, $+$41.09] & 0.0001 & 0.0026 & met\\
+E1 &  & Minimal pairs: correct choice of the onset, DPDFNet2 minus noisy $<0$ & $-$1.53 [$-$1.83, $-$1.23] & 0.0001 & 0.0026 & met\\
+E2 &  & Minimal pairs: change of the tone choice minus change of the onset choice $>0$ & $+$1.31 [$+$1.02, $+$1.59] & 0.0001 & 0.0026 & met\\
+F1 & Zipformer & Rise in WER through DPDFNet2 at 0 dB minus the rise at 20 dB $>0$ & $+$4.01 [$+$2.98, $+$5.02] & 0.0001 & 0.0026 & met\\
+F1 & PhoWhisper & Rise in WER through DPDFNet2 at 0 dB minus the rise at 20 dB $>0$ & $+$5.41 [$+$4.12, $+$6.71] & 0.0001 & 0.0026 & met\\
+G1 & Zipformer & ViMD: WER of the 75\% mix minus noisy speech below $+1$ point (non-inferiority) & $+$0.19 [$-$0.19, $+$0.56] & 0.0001 & 0.0026 & met\\
+G1 & PhoWhisper & ViMD: WER of the 75\% mix minus noisy speech below $+1$ point (non-inferiority) & $-$1.33 [$-$1.92, $-$0.78] & 0.0001 & 0.0026 & met\\
+G1 & Whisper-large-v3 & ViMD: WER of the 75\% mix minus noisy speech below $+1$ point (non-inferiority) & $-$0.48 [$-$1.63, $+$0.68] & 0.0107 & 0.0107 & met\\
+V1 & Zipformer & ViCocktail, natural noise: WER, DPDFNet2 minus unprocessed $>0$ & $+$0.62 [$+$0.34, $+$1.07] & 0.0001 & 0.0026 & met\\
+V1 & PhoWhisper & ViCocktail, natural noise: WER, DPDFNet2 minus unprocessed $>0$ & $+$0.82 [$+$0.45, $+$1.44] & 0.0001 & 0.0026 & met\\
+\addlinespace[3pt]\multicolumn{7}{@{}p{\textwidth}@{}}{\textit{Part S: 3 tests, fixed at commit \texttt{2dbc915} (08:44 UTC), after all results above were known; Holm over the 3}}\\*
+S2 &  & Tone accuracy: fine part of the gain alone minus broad part alone $>0$ & $+$8.30 [$+$7.03, $+$9.69] & 0.0001 & 0.0003 & met\\
+S1 & Zipformer & WER: enhanced minus noisy envelope, both with the clean voice source $>0$ & $+$1.97 [$+$1.39, $+$2.57] & 0.0001 & 0.0003 & met\\
+S1 & PhoWhisper & WER: enhanced minus noisy envelope, both with the clean voice source $>0$ & $+$1.55 [$+$0.81, $+$2.31] & 0.0001 & 0.0003 & met\\
+\addlinespace[3pt]\multicolumn{7}{@{}p{\textwidth}@{}}{\textit{Part T: 4 tests, fixed at commit \texttt{2d1d403} (11:40 UTC), after a second review; Holm over the 4}}\\*
+T1 & Zipformer & WER: mean of the onset stretch moved by $\pm10$ and $\pm20$ ms, minus the middle of the rhyme $>0$ & $+$1.21 [$+$0.88, $+$1.53] & 0.0001 & 0.0004 & met\\
+T2 & Zipformer & WER: only the slow part of the clean pitch contour minus the whole clean contour $>0$ & $+$18.84 [$+$17.31, $+$20.41] & 0.0001 & 0.0004 & met\\
+T1 & PhoWhisper & WER: mean of the onset stretch moved by $\pm10$ and $\pm20$ ms, minus the middle of the rhyme $>0$ & $+$2.07 [$+$1.60, $+$2.53] & 0.0001 & 0.0004 & met\\
+T2 & PhoWhisper & WER: only the slow part of the clean pitch contour minus the whole clean contour $>0$ & $+$23.44 [$+$21.85, $+$25.04] & 0.0001 & 0.0004 & met\\
+\end{longtable}}
