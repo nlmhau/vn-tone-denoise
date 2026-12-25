@@ -18,10 +18,10 @@ def main():
     with ProcessPoolExecutor(4) as ex:
         for a,h in T_:
             for k,q,_ in ex.map(one,sorted(h.items()),chunksize=100): i,c=k.split('|'); nz,sn,p=c.split('_'); Q.append((a,int(i),nz,int(sn),p,q[0],q[1]))
-    d=pd.concat([old,pd.DataFrame(Q,columns=old.columns)]); B=np.random.default_rng(0).integers(500,size=(5000,500))
+    d=pd.concat([old,pd.DataFrame(Q,columns=old.columns)]); B=__import__('resample').weights(RR)
     def cell(a,p,c=None):
         x=d[(d.asr==a)&(d.proc==p)]; x=x if c is None else x[(x.noise==c[0])&(x.snr==c[1])]; g=x.groupby('i')[['err','n']].sum().reindex(range(500)); assert g.notna().all().all(),(a,p); return g.err.values.astype(float),g.n.values.astype(float)
-    w=lambda t:100*t[0].sum()/t[1].sum(); bs=lambda t:100*t[0][B].sum(1)/t[1][B].sum(1); dif=lambda x,y:dict(diff=w(x)-w(y),ci=[float(np.percentile(bs(x)-bs(y),q)) for q in(2.5,97.5)]); fm=lambda r:f"{r['diff']:+.2f} [{r['ci'][0]:+.2f},{r['ci'][1]:+.2f}]"
+    w=lambda t:100*t[0].sum()/t[1].sum(); bs=lambda t:100*(B@t[0])/(B@t[1]); dif=lambda x,y:dict(diff=w(x)-w(y),ci=[float(np.percentile(bs(x)-bs(y),q)) for q in(2.5,97.5)]); fm=lambda r:f"{r['diff']:+.2f} [{r['ci'][0]:+.2f},{r['ci'][1]:+.2f}]"
     for a in list(REL.values())+(['zip again'] if LF else []):
         C={p:cell(a,p) for p in('noisy','dpdfnet2','mix75','spk25','noi25') if ((d.asr==a)&(d.proc==p)).any()}; J[a]=dict(wer={p:w(t) for p,t in C.items()}); say('\n'+a,{p:round(float(w(t)),2) for p,t in C.items()})
         for x,y in(('noi25','dpdfnet2'),('spk25','dpdfnet2'),('mix75','spk25'),('mix75','noi25'),('noi25','noisy'),('spk25','noisy')):

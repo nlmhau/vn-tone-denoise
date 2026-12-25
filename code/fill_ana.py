@@ -15,10 +15,10 @@ def main():
         for a,h in N.items():
             K_=[k for k in h if k.endswith('_dpdfnet2')]; same=sum(cl(h[k])==cl(S[a][k]) for k in K_); say(f'{a}: DPDFNet2 clips transcribed again, same transcript {same} of {len(K_)}'); J.setdefault('decoder',{})[a]=dict(same=same,n=len(K_))
             for k,q,_ in ex.map(one,sorted((k,v) for k,v in h.items() if not k.endswith('_dpdfnet2')),chunksize=100): i,c=k.split('|'); nz,sn,p=c.split('_'); Q.append((a,int(i),nz,int(sn),p,q[0],q[1]))
-    d=pd.concat([old,pd.DataFrame(Q,columns=old.columns)]); B=np.random.default_rng(0).integers(500,size=(5000,500))
+    d=pd.concat([old,pd.DataFrame(Q,columns=old.columns)]); B=__import__('resample').weights(RR)
     def cell(a,p,c=None):
         x=d[(d.asr==a)&(d.proc==p)]; x=x if c is None else x[(x.noise==c[0])&(x.snr==c[1])]; g=x.groupby('i')[['err','n']].sum().reindex(range(500)); assert g.notna().all().all(),(a,p); return g.err.values.astype(float),g.n.values.astype(float)
-    w=lambda t:100*t[0].sum()/t[1].sum(); bs=lambda t:100*t[0][B].sum(1)/t[1][B].sum(1); ci=lambda v:[float(np.percentile(v,2.5)),float(np.percentile(v,97.5))]; dif=lambda x,y:dict(diff=w(x)-w(y),ci=ci(bs(x)-bs(y))); fm=lambda r:f"{r['diff']:+.2f} [{r['ci'][0]:+.2f},{r['ci'][1]:+.2f}]"
+    w=lambda t:100*t[0].sum()/t[1].sum(); bs=lambda t:100*(B@t[0])/(B@t[1]); ci=lambda v:[float(np.percentile(v,2.5)),float(np.percentile(v,97.5))]; dif=lambda x,y:dict(diff=w(x)-w(y),ci=ci(bs(x)-bs(y))); fm=lambda r:f"{r['diff']:+.2f} [{r['ci'][0]:+.2f},{r['ci'][1]:+.2f}]"
     say('\nWER, 4 noise conditions pooled'); has=lambda a,p:((d.asr==a)&(d.proc==p)).any(); call={}
     for a in NM.values():
         C={p:cell(a,p) for p in('clean','noisy','dpdfnet2','fill25','fill50','cfill25','mix75','mix50') if has(a,p)}; J[a]=dict(wer={p:w(t) for p,t in C.items()}); say(f'{a:17s}',' | '.join(f'{p} {w(t):.2f}' for p,t in C.items()))
@@ -32,6 +32,6 @@ def main():
     z=[np.load(f) for f in sorted(glob.glob(KF+'/tone_*.npz'))]; t=pd.DataFrame(dict(i=np.concatenate([x['i'] for x in z]),cond=np.concatenate([x['cond'] for x in z]),ref=np.concatenate([x['ref'] for x in z]))); P=np.concatenate([x['pred'] for x in z]); t['proc']=t.cond.str.split('_').str[2]; m=np.load(RR+'/results/mechanism/mech_pred.npz'); cn=np.array([str(x) for x in m['conds']])[m['row'][:,1]]; nm=[str(x) for x in m['names']]; mp=np.array([x.split('_')[2] for x in cn]); nz=np.array([x.split('_')[0] for x in cn])!='none'; say('\ntone accuracy of the frozen classifiers, boundaries from clean speech')
     for k,v in enumerate('ABC'):
         ok=P[:,k]==t.ref.values; o=m['pred_clean'][:,nm.index(f'tone_{v}_frozen')]==m['row'][:,3]; ce=lambda ok,i,s:(np.bincount(i[s],ok[s].astype(float),500),np.bincount(i[s],None,500).astype(float)); C={p:ce(ok,t.i.values,(t.proc==p).values) for p in('fill25','fill50','cfill25')}; C.update({p:ce(o,m['row'][:,0].astype(int),(mp==p)&nz) for p in('noisy','mix50','mix75','dpdfnet2')}); C['clean']=ce(o,m['row'][:,0].astype(int),mp=='clean')
-        bt=lambda t_:100*t_[0][B].sum(1)/t_[1][B].sum(1); J['tone_'+v]=dict(acc={p:w(x) for p,x in C.items()},**{f'{x} - {y}':dict(diff=w(C[x])-w(C[y]),ci=ci(bt(C[x])-bt(C[y]))) for x,y in(('fill25','noisy'),('fill25','dpdfnet2'),('fill25','mix75'),('fill50','noisy'),('fill50','mix50'))}); say(v,{p:round(w(x),1) for p,x in C.items()},'| fill25 minus noisy',fm(J['tone_'+v]['fill25 - noisy']),'| fill25 minus dpdfnet2',fm(J['tone_'+v]['fill25 - dpdfnet2']))
+        bt=lambda t_:100*(B@t_[0])/(B@t_[1]); J['tone_'+v]=dict(acc={p:w(x) for p,x in C.items()},**{f'{x} - {y}':dict(diff=w(C[x])-w(C[y]),ci=ci(bt(C[x])-bt(C[y]))) for x,y in(('fill25','noisy'),('fill25','dpdfnet2'),('fill25','mix75'),('fill50','noisy'),('fill50','mix50'))}); say(v,{p:round(w(x),1) for p,x in C.items()},'| fill25 minus noisy',fm(J['tone_'+v]['fill25 - noisy']),'| fill25 minus dpdfnet2',fm(J['tone_'+v]['fill25 - dpdfnet2']))
     json.dump(J,open(OUT+'/fill_stats.json','w',encoding='utf-8'),indent=0,ensure_ascii=False,default=float); log.close()
 if __name__=='__main__': main()

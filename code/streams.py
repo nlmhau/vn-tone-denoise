@@ -30,13 +30,13 @@ class Runs:
                 for k,q,_ in ex.map(one,sorted(h.items()),chunksize=200): i,c=k.split('|'); nz,sn,p=c.split('_'); rows.append((up,r,g,int(i),nz,int(sn),p,q[0],q[1],q[2]))
         d=pd.DataFrame(rows,columns=['up','run','arm','i','noise','snr','proc','n','err','cap']); s.E={}
         for k,x in d.groupby(['up','run','arm','proc','noise','snr']): x=x.sort_values('i'); assert (x.i.values==np.arange(500)).all(),k; s.E[k]=np.stack([x.err.values,x.n.values,x.cap.values]).astype(float)
-        s.B=np.random.default_rng(0).integers(500,size=(5000,500)); v=(pd.read_csv(ROOT_+'/results/list_500.csv').corpus=='vivos').values; s.sub=dict(all=np.ones(500,bool),vivos=v,fleurs=~v); s.memo={}
+        s.B=__import__('resample').weights(ROOT_); v=(pd.read_csv(ROOT_+'/results/list_500.csv').corpus=='vivos').values; s.sub=dict(all=np.ones(500,bool),vivos=v,fleurs=~v); s.memo={}
     def cell(s,up,a,p,R,c=None,cap=False,sub='all'):               # errors and words of the 500 sentences, added over the runs R and the noise conditions
         keys=[k for k in s.E if k[0]==up and k[1] in R and k[2:4]==(a,p) and c in(None,k[4:])]; assert len(keys)==len(R)*(1 if c or p=='clean' else 4),(up,a,p,R,c,len(keys)); t=sum(s.E[k] for k in keys); return np.stack([t[2] if cap else t[0],t[1]])*s.sub[sub]
     def wer(s,*a,**k): t=s.cell(*a,**k); return float(100*t[0].sum()/t[1].sum())
     def boot(s,up,a,p,R,c=None,cap=False,sub='all'):
         k=(up,a,p,tuple(R),c,cap,sub)
-        if k not in s.memo: t=s.cell(up,a,p,R,c,cap,sub); s.memo[k]=100*t[0][s.B].sum(1)/t[1][s.B].sum(1)
+        if k not in s.memo: t=s.cell(up,a,p,R,c,cap,sub); s.memo[k]=100*(s.B@t[0])/(s.B@t[1])
         return s.memo[k]
     def full(s,terms,level=95.,cap=False,detail=True):              # terms: (sign, updates, arm, signal), for example a difference of two models or the change of a difference
         R=sorted(set.intersection(*[set(s.have.get(t[1:3],[])) for t in terms])); h=(100-level)/2

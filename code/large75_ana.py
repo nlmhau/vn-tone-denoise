@@ -13,10 +13,10 @@ def main():
     with ProcessPoolExecutor(4) as ex:
         for a,h in (('large',{k:v for k,v in L.items() if not k.endswith('_dpdfnet2')}),('zip again',Z),('zip again',G)):
             for k,q,_ in ex.map(one,sorted(h.items()),chunksize=100): i,c=k.split('|'); nz,sn,p=c.split('_'); Q.append(('Whisper-large-v3' if a=='large' else a,int(i),nz,int(sn),p,q[0],q[1]))
-    d=pd.concat([old,pd.DataFrame(Q,columns=old.columns)]); B=np.random.default_rng(0).integers(500,size=(5000,500))
+    d=pd.concat([old,pd.DataFrame(Q,columns=old.columns)]); B=__import__('resample').weights(RR)
     def cell(a,p,c=None):
         x=d[(d.asr==a)&(d.proc==p)]; x=x if c is None else x[(x.noise==c[0])&(x.snr==c[1])]; g=x.groupby('i')[['err','n']].sum().reindex(range(500)); assert g.notna().all().all(),(a,p); return g.err.values.astype(float),g.n.values.astype(float)
-    w=lambda t:100*t[0].sum()/t[1].sum(); bs=lambda t:100*t[0][B].sum(1)/t[1][B].sum(1); dif=lambda x,y:dict(diff=w(x)-w(y),ci=[float(np.percentile(bs(x)-bs(y),q)) for q in(2.5,97.5)]); fm=lambda r:f"{r['diff']:+.2f} [{r['ci'][0]:+.2f},{r['ci'][1]:+.2f}]"
+    w=lambda t:100*t[0].sum()/t[1].sum(); bs=lambda t:100*(B@t[0])/(B@t[1]); dif=lambda x,y:dict(diff=w(x)-w(y),ci=[float(np.percentile(bs(x)-bs(y),q)) for q in(2.5,97.5)]); fm=lambda r:f"{r['diff']:+.2f} [{r['ci'][0]:+.2f},{r['ci'][1]:+.2f}]"
     a='Whisper-large-v3'; C={p:cell(a,p) for p in('noisy','mix25','mix50','mix75','dpdfnet2')}; J[a]=dict(wer={p:w(t) for p,t in C.items()}); say('\n'+a,{p:round(w(t),2) for p,t in C.items()})
     for x,y in(('mix25','noisy'),('mix50','noisy'),('mix75','noisy'),('dpdfnet2','noisy'),('mix75','dpdfnet2'),('mix75','mix50')): J[a][f'{x} - {y}']=r=dif(C[x],C[y]); r['cond']={f'{n} {s}':dif(cell(a,x,(n,s)),cell(a,y,(n,s))) for n in('babble','env') for s in(0,5)}; say(f'   {x} minus {y}: {fm(r)} |',{k:fm(v) for k,v in r['cond'].items()})
     say('\nZipformer, stored transcripts against the new ones (other processor)'); P=('clean','noisy','dpdfnet2','mix25','mix50','mix75'); J['zipformer']={}

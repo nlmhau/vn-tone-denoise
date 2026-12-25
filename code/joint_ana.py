@@ -41,7 +41,7 @@ def main():
             for g in GATES:
                 Z=[np.load(f) for f in fl(K,f'tone_{g}','npz')]
                 if Z: ok=np.concatenate([z['pred'][:,k]==z['ref'] for z in Z]); i=np.concatenate([z['i'] for z in Z]).astype(int); assert len(ok)==TN[-1,v,'noisy'][1].sum(),(r,g,len(ok)); TN[r,v,g]=ct(ok,i,slice(None))
-    B=np.random.default_rng(0).integers(500,size=(5000,500)); viv=(pd.read_csv(RR+'/results/list_500.csv').corpus=='vivos').values; w=lambda t:100*t[0].sum()/t[1].sum(); bs=lambda t:100*t[0][B].sum(1)/t[1][B].sum(1); dif=lambda x,y:dict(diff=float(w(x)-w(y)),ci=[float(np.percentile(bs(x)-bs(y),q)) for q in(2.5,97.5)])
+    B=__import__('resample').weights(RR); viv=(pd.read_csv(RR+'/results/list_500.csv').corpus=='vivos').values; w=lambda t:100*t[0].sum()/t[1].sum(); bs=lambda t:100*(B@t[0])/(B@t[1]); dif=lambda x,y:dict(diff=float(w(x)-w(y)),ci=[float(np.percentile(bs(x)-bs(y),q)) for q in(2.5,97.5)])
     def stat(runs):
         J={}; R=(-1,)+tuple(runs); has=lambda a,p:any((r,a,p)==k[:3] for r in R for k in E)
         def cell(a,p,c=None): K=[k for k in E if k[0] in R and k[1:3]==(a,p) and c in(None,k[3:])]; assert K,(a,p,c); return sum(E[k] for k in K)

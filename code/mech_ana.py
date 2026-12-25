@@ -8,10 +8,10 @@ OK={}
 for m,n in enumerate(names):
     y=d[n.split('_')[0]].values
     for b in('clean','own'): OK[n,b]=(z['pred_'+b][:,m]==y)
-I=np.sort(d.i.unique()); B=np.random.default_rng(0).integers(len(I),size=(5000,len(I))); PR=['noisy','gtcrn','dpdfnet2','hc','mix25','mix50','mix75','mix50hc']; ENH=['gtcrn','dpdfnet2','hc','mix50','mix50hc']
+I=np.sort(d.i.unique()); B=__import__('resample').weights(ROOT); assert len(I)==500; PR=['noisy','gtcrn','dpdfnet2','hc','mix25','mix50','mix75','mix50hc']; ENH=['gtcrn','dpdfnet2','hc','mix50','mix50hc']
 pos=np.searchsorted(I,d.i.values); NZ=(d.noise!='none').values; proc=d.proc.values
 def cell(ok,mask): return np.bincount(pos[mask],ok[mask].astype(float),len(I)),np.bincount(pos[mask],None,len(I)).astype(float)
-acc=lambda t:100*t[0].sum()/t[1].sum(); bs=lambda t:100*t[0][B].sum(1)/t[1][B].sum(1); ci=lambda v:(float(np.percentile(v,2.5)),float(np.percentile(v,97.5)))
+acc=lambda t:100*t[0].sum()/t[1].sum(); bs=lambda t:100*(B@t[0])/(B@t[1]); ci=lambda v:(float(np.percentile(v,2.5)),float(np.percentile(v,97.5)))
 f=lambda x,v:f'{x:+.1f} [{ci(v)[0]:+.1f},{ci(v)[1]:+.1f}]'
 def pooled(ok,extra=None):
     e=np.ones(len(d),bool) if extra is None else extra

@@ -1,0 +1,86 @@
+6495 intervals compared; point estimates identical; width over speakers divided by width over sentences: median 1.01, 5% to 95% 0.91 to 1.31; 85 intervals change their verdict:
+paper/asr_stats.json/zipformer|pooled|mix75|coda: +0.19 | speakers [+0.00, +0.39] above | sentences [-0.00, +0.38] includes zero
+paper/asr_stats.json/zipformer|env|mix25|coda: -0.11 | speakers [-0.23, -0.01] below | sentences [-0.24, +0.00] includes zero
+paper/asr_stats.json/zipformer|babble 0|mix50|tone: +0.51 | speakers [+0.00, +1.05] includes zero | sentences [+0.01, +1.02] above
+paper/asr_stats.json/zipformer|babble 5|mix25|tone: -0.23 | speakers [-0.46, -0.01] below | sentences [-0.47, +0.00] includes zero
+paper/asr_stats.json/zipformer|env 5|mix25|err: -0.20 | speakers [-0.44, +0.00] includes zero | sentences [-0.42, -0.01] below
+paper/asr_stats.json/zipformer|env 5|mix25|cap: -0.20 | speakers [-0.44, +0.00] includes zero | sentences [-0.42, -0.01] below
+paper/asr_stats.json/zipformer|vivos|hc|toneonly: +0.08 | speakers [+0.01, +0.18] above | sentences [-0.01, +0.19] includes zero
+paper/asr_stats.json/zipformer|vivos|mix50hc|err: -0.30 | speakers [-0.62, +0.04] includes zero | sentences [-0.58, -0.01] below
+paper/asr_stats.json/zipformer|vivos|mix50hc|cap: -0.30 | speakers [-0.62, +0.04] includes zero | sentences [-0.58, -0.01] below
+paper/asr_stats.json/PhoWhisper int8|babble|dpdfnet2|toneonly: -0.20 | speakers [-0.41, -0.01] below | sentences [-0.43, +0.02] includes zero
+paper/asr_stats.json/PhoWhisper int8|env|mix50|segonly: -0.35 | speakers [-0.68, -0.02] below | sentences [-0.70, +0.00] includes zero
+paper/asr_stats.json/PhoWhisper int8|babble 0|dpdfnet2|toneonly: -0.28 | speakers [-0.57, -0.01] below | sentences [-0.62, +0.06] includes zero
+paper/asr_stats.json/PhoWhisper int8|babble 5|gtcrn|toneonly: +0.23 | speakers [+0.00, +0.45] includes zero | sentences [+0.01, +0.45] above
+paper/asr_stats.json/PhoWhisper int8|babble 5|mix50|segonly: -0.46 | speakers [-0.95, +0.02] includes zero | sentences [-0.92, -0.03] below
+paper/asr_stats.json/PhoWhisper int8|env 0|gtcrn|toneonly: +0.19 | speakers [+0.01, +0.36] above | sentences [+0.00, +0.39] includes zero
+paper/asr_stats.json/PhoWhisper int8|fleurs|dpdfnet2|segtone: +0.82 | speakers [-0.01, +1.64] includes zero | sentences [+0.02, +1.63] above
+paper/asr_stats.json/PhoWhisper int8|vivos|dpdfnet2|tone: +0.98 | speakers [-0.01, +1.94] includes zero | sentences [+0.41, +1.56] above
+paper/asr_stats.json/PhoWhisper int8|vivos|gtcrn|toneonly: +0.18 | speakers [+0.05, +0.32] above | sentences [-0.01, +0.38] includes zero
+paper/asr_stats.json/PhoWhisper int8|vivos|mix50|ins: -0.29 | speakers [-0.63, -0.01] below | sentences [-0.58, +0.01] includes zero
+paper/asr_stats.json/PhoWhisper fp16|pooled|mix75|vowel: -0.44 | speakers [-0.91, +0.00] includes zero | sentences [-0.90, -0.01] below
+paper/asr_stats.json/PhoWhisper fp16|babble|hc|coda: +0.53 | speakers [-0.03, +1.08] includes zero | sentences [+0.01, +1.07] above
+paper/asr_stats.json/PhoWhisper fp16|babble|hc|segonly: +0.53 | speakers [-0.01, +1.07] includes zero | sentences [+0.02, +1.04] above
+paper/asr_stats.json/PhoWhisper fp16|babble 0|hc|err: +1.39 | speakers [-0.25, +3.02] includes zero | sentences [+0.03, +2.78] above
+paper/asr_stats.json/PhoWhisper fp16|babble 5|hc|sub: +0.73 | speakers [-0.06, +1.54] includes zero | sentences [+0.01, +1.48] above
+paper/asr_stats.json/PhoWhisper fp16|env 0|mix50|segonly: -0.51 | speakers [-0.97, -0.04] below | sentences [-1.02, +0.00] includes zero
+paper/asr_stats.json/PhoWhisper fp16|vivos|dpdfnet2|ins: +0.36 | speakers [+0.04, +0.64] above | sentences [-0.01, +0.73] includes zero
+paper/asr_stats.json/PhoWhisper fp16|vivos|hc|segtone: +0.44 | speakers [+0.02, +0.88] above | sentences [-0.01, +0.88] includes zero
+paper/asr_stats.json/PhoWhisper fp16|vivos|mix50hc|ins: -0.22 | speakers [-0.48, +0.02] includes zero | sentences [-0.43, -0.01] below
+paper/asr_stats.json/PhoWhisper fp16|vivos|mix50hc|coda: -0.35 | speakers [-0.69, +0.00] includes zero | sentences [-0.64, -0.07] below
+paper/asr_stats.json/Whisper-large-v3|babble|mix50|onset: -0.45 | speakers [-0.91, -0.02] below | sentences [-0.92, +0.00] includes zero
+paper/asr_stats.json/Whisper-large-v3|babble|mix50hc|vowel: -0.49 | speakers [-1.00, +0.04] includes zero | sentences [-0.94, -0.01] below
+paper/asr_stats.json/Whisper-large-v3|env|dpdfnet2|vowel: +0.65 | speakers [+0.01, +1.24] above | sentences [-0.01, +1.33] includes zero
+paper/asr_stats.json/Whisper-large-v3|env|mix50hc|sub: -0.39 | speakers [-0.79, -0.01] below | sentences [-0.82, +0.04] includes zero
+paper/asr_stats.json/Whisper-large-v3|env|mix50hc|coda: -0.28 | speakers [-0.57, -0.01] below | sentences [-0.60, +0.03] includes zero
+paper/asr_stats.json/Whisper-large-v3|babble 0|mix50|onset: -0.75 | speakers [-1.56, -0.01] below | sentences [-1.57, +0.03] includes zero
+paper/asr_stats.json/Whisper-large-v3|babble 0|mix50hc|vowel: -0.88 | speakers [-1.73, +0.04] includes zero | sentences [-1.62, -0.10] below
+paper/asr_stats.json/Whisper-large-v3|babble 5|dpdfnet2|toneonly: +0.21 | speakers [+0.00, +0.42] includes zero | sentences [+0.01, +0.43] above
+paper/asr_stats.json/Whisper-large-v3|babble 5|gtcrn|toneonly: +0.16 | speakers [-0.01, +0.36] includes zero | sentences [+0.01, +0.32] above
+paper/asr_stats.json/Whisper-large-v3|env 0|mix50hc|vowel: -0.51 | speakers [-1.00, -0.04] below | sentences [-1.07, +0.00] includes zero
+paper/asr_stats.json/Whisper-large-v3|env 5|dpdfnet2|sub: +0.83 | speakers [+0.04, +1.58] above | sentences [+0.00, +1.63] includes zero
+paper/asr_stats.json/Whisper-large-v3|env 5|mix50|sub: -0.54 | speakers [-1.08, -0.05] below | sentences [-1.11, +0.01] includes zero
+paper/asr_stats.json/Whisper-large-v3|env 5|mix50|onset: -0.51 | speakers [-1.05, -0.04] below | sentences [-1.09, +0.01] includes zero
+paper/tone_stats.json/A|own|babble 0|gtcrn: +1.31 | speakers [-0.04, +2.64] includes zero | sentences [+0.01, +2.63] above
+paper/tone_stats.json/recall|B|hoi|gtcrn: +1.80 | speakers [-0.03, +3.54] includes zero | sentences [+0.03, +3.54] above
+mechanism/by_noise.json/acoustic|B|nat|env|dpdfnet2/tone_minus/coda: -10.95 | speakers [-27.97, +3.50] includes zero | sentences [-23.16, -0.13] below
+mechanism/by_noise.json/acoustic|B|nat|env|gtcrn/tone_minus/coda: +11.35 | speakers [-0.94, +22.70] includes zero | sentences [+0.58, +21.49] above
+mechanism/by_noise.json/acoustic|B|nat|env|hc/tone_minus/vowel: +11.10 | speakers [-0.21, +22.26] includes zero | sentences [+0.76, +20.54] above
+mechanism/by_noise.json/acoustic|B|nat|pooled|dpdfnet2/tone_minus/vowel: +7.75 | speakers [-1.27, +16.53] includes zero | sentences [+1.10, +14.32] above
+mechanism/by_noise.json/acoustic|C|nat|babble|gtcrn/change/tone: -1.12 | speakers [-2.33, +0.06] includes zero | sentences [-2.06, -0.16] below
+mechanism/by_noise.json/acoustic|C|nat|babble|gtcrn/share/tone: -4.96 | speakers [-10.83, +0.23] includes zero | sentences [-9.42, -0.70] below
+mechanism/by_noise.json/encoder|Whisper-large-v3|multi|pooled|hc/tone: -0.36 | speakers [-0.76, +0.02] includes zero | sentences [-0.73, -0.00] below
+mechanism/by_noise.json/encoder|Whisper-large-v3|nat|babble|hc/tone: -0.55 | speakers [-1.18, +0.08] includes zero | sentences [-1.10, -0.01] below
+mechanism/enc_stats.json/large|32|multi|tone/hc: -0.36 | speakers [-0.76, +0.02] includes zero | sentences [-0.73, -0.00] below
+mechanism/enc_stats.json/pho|0|nat|coda/gtcrn: -0.66 | speakers [-1.34, +0.02] includes zero | sentences [-1.28, -0.03] below
+mechanism/enc_stats.json/pho|12|nat|vowel|babble|0|hc: -0.90 | speakers [-1.80, +0.03] includes zero | sentences [-1.72, -0.08] below
+mechanism/enc_stats.json/pho|12|nat|vowel|tone_minus|mix50hc: +0.33 | speakers [-0.00, +0.67] includes zero | sentences [+0.02, +0.65] above
+mechanism/enc_stats.json/pho|12|multi|vowel|babble|5|mix50: +0.44 | speakers [+0.03, +0.86] above | sentences [-0.01, +0.91] includes zero
+mechanism/enc_stats.json/zip|1|nat|tone|babble|5|hc: -0.58 | speakers [-1.22, +0.00] includes zero | sentences [-1.14, -0.05] below
+mechanism/enc_stats.json/zip|1|nat|tone|env|5|mix50hc: -0.25 | speakers [-0.53, -0.01] below | sentences [-0.54, +0.03] includes zero
+mechanism/enc_stats.json/zip|1|nat|coda|babble|5|mix50: -0.36 | speakers [-0.70, -0.02] below | sentences [-0.74, +0.02] includes zero
+mechanism/enc_stats.json/zip|1|multi|vowel|tone_minus|hc: +0.47 | speakers [-0.00, +0.93] includes zero | sentences [+0.05, +0.91] above
+mechanism/enc_stats.json/zip|1|nat100|tone/mix50hc: -0.20 | speakers [-0.40, +0.02] includes zero | sentences [-0.38, -0.01] below
+mechanism/enc_stats.json/zip|1|nat100|vowel|tone_minus|mix50: -0.31 | speakers [-0.64, +0.01] includes zero | sentences [-0.61, -0.02] below
+mechanism/enc_stats.json/zip|1|nat100|coda|env|5|dpdfnet2: +0.62 | speakers [-0.01, +1.26] includes zero | sentences [+0.03, +1.20] above
+mechanism/large75_stats.json/Whisper-large-v3/mix75 - dpdfnet2/cond/babble 5: -3.05 | speakers [-5.17, -0.17] below | sentences [-5.27, +0.26] includes zero
+mechanism/joint_stats.json/zipformer/jgate - noisy/cond/babble 5: -0.31 | speakers [-0.60, -0.01] below | sentences [-0.61, +0.00] includes zero
+mechanism/joint_stats.json/zipformer/jtone - mix50/cond/babble 0: +0.47 | speakers [+0.00, +0.93] above | sentences [-0.03, +0.96] includes zero
+mechanism/joint_stats.json/PhoWhisper fp16/jtone - mix50/cond/babble 0: +0.75 | speakers [+0.02, +1.48] above | sentences [-0.06, +1.55] includes zero
+mechanism/joint_stats.json/Whisper-large-v3/jtone - mix50/cond/babble 5: -2.63 | speakers [-6.40, -0.01] below | sentences [-6.61, +0.05] includes zero
+mechanism/joint_stats.json/cross/ftn on clean minus released on clean: -0.33 | speakers [-0.63, -0.04] below | sentences [-0.68, +0.00] includes zero
+mechanism/two_stats.json/ftm/ftm minus ftn, clean: +0.16 | speakers [-0.00, +0.34] includes zero | sentences [+0.01, +0.32] above
+mechanism/long_stats.json/4000/dual/J6 ftn: -0.48 | speakers [-1.02, +0.05] includes zero | sentences [-0.95, -0.00] below
+mechanism/long_stats.json/4000/dual/J7/corpus/vivos: +0.60 | speakers [-0.03, +1.26] includes zero | sentences [+0.10, +1.12] above
+mechanism/long_stats.json/4000/late/clean/corpus/vivos: +0.35 | speakers [+0.03, +0.66] above | sentences [-0.00, +0.74] includes zero
+mechanism/long_stats.json/4000/late/capped/J5: -0.27 | speakers [-0.53, -0.00] below | sentences [-0.55, +0.01] includes zero
+mechanism/long_stats.json/4000/ftm/ftm minus ftn, clean: +0.16 | speakers [+0.02, +0.30] above | sentences [-0.01, +0.33] includes zero
+mechanism/long_stats.json/4000/ftm/other/ftm minus ftn, both on mix50/cond/env 0: -0.66 | speakers [-1.59, -0.01] below | sentences [-1.59, +0.01] includes zero
+mechanism/long_stats.json/1000/ftm/ftm minus ftn, clean: +0.16 | speakers [-0.00, +0.34] includes zero | sentences [+0.01, +0.32] above
+mechanism/long_stats.json/more/fte/dpdfnet2/cond/env 0: +0.43 | speakers [+0.02, +0.85] above | sentences [-0.00, +0.87] includes zero
+mechanism/long_stats.json/more/ftm/dpdfnet2/corpus/vivos: -0.41 | speakers [-0.82, -0.06] below | sentences [-1.02, +0.08] includes zero
+mechanism/long_stats.json/more/late/clean: +0.24 | speakers [+0.04, +0.44] above | sentences [+0.00, +0.49] includes zero
+mechanism/long_stats.json/J3/ftn/change/corpus/vivos: -0.38 | speakers [-0.76, -0.02] below | sentences [-0.80, +0.04] includes zero
+mechanism/long_stats.json/J3/ftn/change/corpus/fleurs: +0.64 | speakers [+0.01, +1.41] above | sentences [-0.01, +1.40] includes zero
+mechanism/long_stats.json/verdict/late/change/cond/env 5: -0.51 | speakers [-1.04, -0.02] below | sentences [-1.06, +0.02] includes zero
+mechanism/long_stats.json/verdict/late/change/corpus/vivos: -0.29 | speakers [-0.57, -0.06] below | sentences [-0.77, +0.21] includes zero

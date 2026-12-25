@@ -33,7 +33,7 @@ if __name__=='__main__':
         for a,h in S.items():
             for k,q,fl in ex.map(one,sorted(h.items()),chunksize=200): i,c=k.split('|'); nz,sn,p=c.split('_'); R.append([a,int(i),nz,int(sn),p]+q); FL[f'{a}|{k}']=np.array(fl,bool)
     d=pd.DataFrame(R,columns=['asr','i','noise','snr','proc']+K); O=ROOT+'/results/paper/'; os.makedirs(O,exist_ok=True); d.to_csv(O+'asr_clips.csv.gz',index=False); np.savez_compressed(O+'asr_words.npz',**FL)
-    I=np.arange(500); B=np.random.default_rng(0).integers(500,size=(5000,500)); J=[]; out=open(O+'asr_stats.txt','w',encoding='utf-8')
+    I=np.arange(500); B=__import__('resample').weights(ROOT); J=[]; out=open(O+'asr_stats.txt','w',encoding='utf-8')
     def say(*a): print(*a); print(*a,file=out)
     for a,x in d.groupby('asr',sort=False):
         say(f'\n===== {a}'); g=x.groupby(['noise','snr','proc'])[K].sum(); say('WER %'); say((100*g.err/g.n).unstack().round(1).to_string()); N=x[x.noise!='none']
@@ -44,7 +44,7 @@ if __name__=='__main__':
                 for m in K[1:]:
                     v=lambda t:100*t[m].values.sum()/t.n.values.sum(); r=dict(asr=a,scope=sc,proc=p,measure=m,value=v(T[p]))
                     if p not in('noisy','clean') and 'noisy' in T:
-                        q=lambda t:100*t[m].values[B].sum(1)/t.n.values[B].sum(1); e=q(T[p])-q(T['noisy']); r.update(diff=v(T[p])-v(T['noisy']),lo=np.percentile(e,2.5),hi=np.percentile(e,97.5))
+                        q=lambda t:100*(B@t[m].values)/(B@t.n.values); e=q(T[p])-q(T['noisy']); r.update(diff=v(T[p])-v(T['noisy']),lo=np.percentile(e,2.5),hi=np.percentile(e,97.5))
                     J.append(r)
         t=pd.DataFrame([r for r in J if r['asr']==a and r['scope']=='pooled' and 'diff' in r]); t['s']=[f'{x:+.1f} [{y:+.1f},{z:+.1f}]' for x,y,z in zip(t['diff'],t.lo,t.hi)]; say('difference to the noisy clips, pooled'); say(t.pivot(index='measure',columns='proc',values='s').reindex(K[1:]).to_string())
     json.dump(J,open(O+'asr_stats.json','w'),indent=0); out.close(); print('rows',len(d),'saved')

@@ -1,14 +1,14 @@
 # Exploratory: the main effects of enhancement separately for babble and for environmental sound (0 and 5 dB pooled within each).
 # Added after an independent reading of the draft had pointed out that the pooled segment probes hide opposite changes. No hypothesis was fixed in advance.
 # usage: by_noise.py <repo root>. Reads results/mechanism/mech_pred.npz, results/mechanism/enc/probe_*.npz, results/paper/asr_stats.json, results/paper/asr_clips.csv.gz; writes results/mechanism/by_noise.{txt,json}
-import sys,json,numpy as np; R=sys.argv[1]; O=R+'/results/mechanism/by_noise'; log=open(O+'.txt','w',encoding='utf-8'); J={}
+import sys,json,numpy as np; R=sys.argv[1]; sys.path.insert(0,R+'/code'); import resample as rsm; O=R+'/results/mechanism/by_noise'; log=open(O+'.txt','w',encoding='utf-8'); J={}
 def say(*a): print(*a); print(*a,file=log)
 TG=('tone','onset','vowel','coda'); E3=('gtcrn','dpdfnet2','hc'); G={'pooled':('babble_0','babble_5','env_0','env_5'),'babble':('babble_0','babble_5'),'env':('env_0','env_5')}
 ci=lambda v:[float(np.percentile(v,2.5)),float(np.percentile(v,97.5))]; f=lambda q:f'{q["diff"]:+.1f} [{q["ci"][0]:+.1f},{q["ci"][1]:+.1f}]'
 class Boot:                                                     # accuracy per set of conditions, with 5,000 resamples of the sentences (seed 0)
-    def __init__(s,i,cond): s.I=np.sort(np.unique(i)); s.pos=np.searchsorted(s.I,i); s.cond=cond; s.B=np.random.default_rng(0).integers(len(s.I),size=(5000,len(s.I)))
+    def __init__(s,i,cond): s.I=np.sort(np.unique(i)); s.pos=np.searchsorted(s.I,i); s.cond=cond; s.B=rsm.weights(R); assert len(s.I)==500
     def acc(s,ok,cs):
-        m=np.isin(s.cond,cs); x=np.bincount(s.pos[m],ok[m].astype(float),len(s.I)); n=np.bincount(s.pos[m],None,len(s.I)).astype(float); return np.r_[100*x.sum()/n.sum(),100*x[s.B].sum(1)/n[s.B].sum(1)]
+        m=np.isin(s.cond,cs); x=np.bincount(s.pos[m],ok[m].astype(float),len(s.I)); n=np.bincount(s.pos[m],None,len(s.I)).astype(float); return np.r_[100*x.sum()/n.sum(),100*(s.B@x)/(s.B@n)]
 D=lambda a,b:dict(diff=float((a-b)[0]),ci=ci((a-b)[1:]))
 z=np.load(R+'/results/mechanism/mech_pred.npz'); row=z['row']; cn=np.array([str(x) for x in z['conds']]); names=[str(x) for x in z['names']]; b=Boot(row[:,0].astype(int),cn[row[:,1]])
 say('######## tone and segment classifiers (input: acoustic features), boundaries from clean speech. Change in points against the noisy clips [95% interval over sentences]')
@@ -40,8 +40,8 @@ for a in('zipformer','PhoWhisper int8','PhoWhisper fp16','Whisper-large-v3'):
             r=A.get((a,g,p,'err'))
             if r: J[f'wer|{a}|{g}|{p}']=dict(diff=r['diff'],ci=[r['lo'],r['hi']]); say(f'{a:16s} {g:6s} {p:8s}',f(J[f'wer|{a}|{g}|{p}']))
 say('\n######## WER: change in babble minus change in environmental sound')
-import pandas as pd; q=pd.read_csv(R+'/results/paper/asr_clips.csv.gz'); I=np.sort(q.i.unique()); B=np.random.default_rng(0).integers(len(I),size=(5000,len(I)))
-def wer(a,nz,p): g=q[(q.asr==a)&(q.noise==nz)&(q.proc==p)].groupby('i')[['err','n']].sum().reindex(I).fillna(0); x,n=g.err.values.astype(float),g.n.values.astype(float); return np.r_[100*x.sum()/n.sum(),100*x[B].sum(1)/n[B].sum(1)]
+import pandas as pd; q=pd.read_csv(R+'/results/paper/asr_clips.csv.gz'); I=np.sort(q.i.unique()); B=rsm.weights(R)
+def wer(a,nz,p): g=q[(q.asr==a)&(q.noise==nz)&(q.proc==p)].groupby('i')[['err','n']].sum().reindex(I).fillna(0); x,n=g.err.values.astype(float),g.n.values.astype(float); return np.r_[100*x.sum()/n.sum(),100*(B@x)/(B@n)]
 for a in('zipformer','PhoWhisper int8','PhoWhisper fp16','Whisper-large-v3'):
     for p in E3:
         if ((q.asr==a)&(q.proc==p)).any(): r=D(wer(a,'babble',p)-wer(a,'babble','noisy'),wer(a,'env',p)-wer(a,'env','noisy')); J[f'wer|{a}|babble minus env|{p}']=r; say(f'{a:16s} {p:8s}',f(r))

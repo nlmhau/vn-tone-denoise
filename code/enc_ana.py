@@ -2,8 +2,7 @@
 # usage: enc_ana.py <repo root> <folder with the unpacked enc_results.zip> [out folder]
 import sys,os,json,glob,numpy as np; ROOT,KG=sys.argv[1:3]; OUT=sys.argv[3] if len(sys.argv)>3 else ROOT+'/results/mechanism'; os.makedirs(OUT,exist_ok=True); log=open(OUT+'/enc_stats.txt','w',encoding='utf-8'); J={}
 def say(*a): print(*a); print(*a,file=log)
-TG=['tone','onset','vowel','coda']; PR=['noisy','gtcrn','dpdfnet2','hc','mix50','mix50hc']; NM=dict(pho='PhoWhisper-small',large='Whisper-large-v3',zip='Zipformer'); B=np.random.default_rng(0).integers(500,size=(5000,500)); CW=np.zeros((5000,500),'float32')
-for r in range(5000): CW[r]=np.bincount(B[r],None,500)
+TG=['tone','onset','vowel','coda']; PR=['noisy','gtcrn','dpdfnet2','hc','mix50','mix50hc']; NM=dict(pho='PhoWhisper-small',large='Whisper-large-v3',zip='Zipformer'); sys.path.insert(0,ROOT+'/code'); import resample as rsm; CW=rsm.weights(ROOT)
 ci=lambda v:[float(np.percentile(v,2.5)),float(np.percentile(v,97.5))]
 class T:                                                       # correct syllables and syllables per sentence
     def __init__(s,ok,i): s.k=np.bincount(i,ok.astype(float),500); s.n=np.bincount(i,None,500).astype(float); s.acc=100*s.k.sum()/s.n.sum(); s.b=100*(CW@s.k)/(CW@s.n)

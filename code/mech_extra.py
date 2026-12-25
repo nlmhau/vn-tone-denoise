@@ -3,8 +3,8 @@
 import sys,json,os,numpy as np,pandas as pd; np.seterr(all='ignore'); ROOT,KG=sys.argv[1:3]; OUT=sys.argv[3] if len(sys.argv)>3 else ROOT+'/results/mechanism'; log=open(OUT+'/mech_extra.txt','w',encoding='utf-8'); J={}
 def say(*a): print(*a); print(*a,file=log)
 z=np.load(KG+'/mech_pred.npz'); d=pd.DataFrame(z['row'],columns=['i','c','j','tone','onset','vowel','coda']); k=pd.Series(z['conds'][d.c]).str.split('_',expand=True); d['noise'],d['snr'],d['proc']=k[0],k[1].astype(int),k[2]; names=[str(x) for x in z['names']]; TN=[str(x) for x in z['tone_names']]
-CL=json.load(open(KG+'/classes.json')); I=np.sort(d.i.unique()); B=np.random.default_rng(0).integers(len(I),size=(5000,len(I))); pos=np.searchsorted(I,d.i.values); NZ=(d.noise!='none').values; proc=d.proc.values
-cell=lambda ok,m:(np.bincount(pos[m],ok[m].astype(float),len(I)),np.bincount(pos[m],None,len(I)).astype(float)); acc=lambda t:100*t[0].sum()/t[1].sum(); bs=lambda t:100*t[0][B].sum(1)/t[1][B].sum(1); ci=lambda v:(float(np.nanpercentile(v,2.5)),float(np.nanpercentile(v,97.5)))
+CL=json.load(open(KG+'/classes.json')); I=np.sort(d.i.unique()); B=__import__('resample').weights(ROOT); assert len(I)==500; pos=np.searchsorted(I,d.i.values); NZ=(d.noise!='none').values; proc=d.proc.values
+cell=lambda ok,m:(np.bincount(pos[m],ok[m].astype(float),len(I)),np.bincount(pos[m],None,len(I)).astype(float)); acc=lambda t:100*t[0].sum()/t[1].sum(); bs=lambda t:100*(B@t[0])/(B@t[1]); ci=lambda v:(float(np.nanpercentile(v,2.5)),float(np.nanpercentile(v,97.5)))
 G=dict(onset={'stops':'p b t đ c k tr ch th q qu'.split(),'fricatives':'ph v x s d gi r kh g gh h'.split(),'nasals':'m n nh ng ngh'.split(),'lateral':['l'],'none':['']},coda={'none':[''],'nasals':'m n ng nh'.split(),'stops':'p t c ch'.split()})
 say('exploratory: accuracy of the segment probes by class of consonant (variant B, boundaries from clean speech, 4 noise conditions pooled)')
 for t in('onset','coda'):
@@ -32,7 +32,7 @@ for S in(('noisy','dpdfnet2'),('noisy','hc'),('noisy','gtcrn'),('gtcrn','dpdfnet
 import re,unicodedata as u; sys.path.insert(0,ROOT+'/code'); import tcommon as tc; from seglab import seg
 say('\nexploratory: reference words that are wrong or missing in the transcript, by class of onset consonant (%, 4 noise conditions pooled)')
 cl=lambda h: re.sub(r'\s+',' ',re.sub(r'[^\w\s]',' ',u.normalize('NFC',str(h).lower()))).strip(); fl=np.load(ROOT+'/results/paper/asr_words.npz'); GO={x:g for g,m in G['onset'].items() for x in m}; S=[(i,n,GO[seg(b)[0]]) for i,t in enumerate(pd.read_csv(ROOT+'/results/list_500.csv').txt) for n,w in enumerate(cl(t).split()) for b,_ in [tc.sp(w)] if tc.SYL.fullmatch(b)]
-si=np.array([x[0] for x in S]); sg=np.array([x[2] for x in S]); B5=np.random.default_rng(0).integers(500,size=(5000,500)); rt=lambda v,m:(np.bincount(si[m],v[m],500),4.*np.bincount(si[m],None,500))
+si=np.array([x[0] for x in S]); sg=np.array([x[2] for x in S]); B5=B; rt=lambda v,m:(np.bincount(si[m],v[m],500),4.*np.bincount(si[m],None,500))
 def wrong(a,p):
     e=np.zeros(len(S))
     for c0 in('babble_0','babble_5','env_0','env_5'): D=[fl[f'{a}|{i}|{c0}_{p}'] for i in range(500)]; e+=[not D[i][w] for i,w,_ in S]
@@ -43,7 +43,7 @@ for a in('zipformer','PhoWhisper int8','PhoWhisper fp16','Whisper-large-v3'):
         if f'{a}|0|env_0_{p}' not in fl.files: continue
         E=wrong(a,p); s=[]; X={}
         for g in list(G['onset'])+['rest']:
-            m=sg==g if g!='rest' else sg!='nasals'; k,t=rt(E-N,m); X[g]=(100*k.sum()/t.sum(),100*k[B5].sum(1)/t[B5].sum(1)); v=ci(X[g][1])
+            m=sg==g if g!='rest' else sg!='nasals'; k,t=rt(E-N,m); X[g]=(100*k.sum()/t.sum(),100*(B5@k)/(B5@t)); v=ci(X[g][1])
             if g!='rest': J[f'words|{a}|{p}|{g}']=dict(noisy=100*N[m].sum()/t.sum(),enh=100*E[m].sum()/t.sum(),diff=X[g][0],ci=v); s.append(f'{g} {X[g][0]:+.1f} [{v[0]:+.1f},{v[1]:+.1f}]')
         v=ci(X['nasals'][1]-X['rest'][1]); x=X['nasals'][0]-X['rest'][0]; J[f'words|{a}|{p}|nasals minus rest']=dict(diff=x,ci=v); say(f'{a:17s}{p:9s}',' | '.join(s),f'| nasals minus the rest {x:+.1f} [{v[0]:+.1f},{v[1]:+.1f}]')
 json.dump(J,open(OUT+'/mech_extra.json','w'),indent=0,default=float); log.close()
