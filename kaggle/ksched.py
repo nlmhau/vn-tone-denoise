@@ -10,6 +10,8 @@ SRC='vn-tone-audio500 vn-tone-phowhisper-small k:vn-tone-tonecnn k:vn-tone-mech 
 JOB=dict(rep=dict(gpu=0,h=2,out=['rep_results.zip']),two1=dict(gpu=1,h=1.4,out=['joint_results.zip']),two2=dict(gpu=1,h=1.4,out=['joint_results.zip']),
          repg=dict(gpu=1,h=1.5,out=['rep_asr.zip'],dep='rep',only='1',src=['vn-tone-phowhisper-small','k:vn-tone-rep']),
          **{f'long{r}a':dict(gpu=1,h=3.1,out=['joint_results.zip'],src=SRC) for r in '012'},**{f'long{r}b':dict(gpu=1,h=5.4 if r!='0' else 4.9,out=['joint_results.zip'],src=SRC) for r in '012'},ftmx=dict(gpu=1,h=3.0,out=['joint_results.zip'],src=SRC))
+if os.path.exists(W+'/kg/jobs.json') and not DRY: JOB=json.load(open(W+'/kg/jobs.json'))          # later rounds: the jobs are listed in this file (gpu, h, out; for a queued job also src, only, dep = list of jobs)
+deps=lambda j:[j['dep']] if isinstance(j.get('dep'),str) else j.get('dep') or []
 if os.path.exists(SF): S=json.load(open(SF))
 else: S=dict(run={'1':dict(rep=0,two1=0,two2=0),'2':dict(long0b=0,long0a=0)},queue=['repg','long1b','long2b','long1a','long2a'],done={},hold_until='12:15')
 save=lambda:json.dump(S,open(SF,'w'),indent=0)
@@ -40,16 +42,16 @@ def fetch(acc,n):
 def push(acc,n):
     g='gpu' if JOB[n]['gpu'] else 'cpu'
     if acc=='1': return cmd([HERE+'/kgo_mcp.py',W,n,g]+JOB[n]['src'])
-    return cmd([HERE+'/kgo2.py',W,n,g,'k:vn-tone-bundle2'],env={'VT_KUSER':'.user2','VT_KCHECK':'0'})
+    return cmd([HERE+'/kgo2.py',W,n,g]+(JOB[n].get('src') if JOB[n].get('only')=='2' else ['k:vn-tone-bundle2']),env={'VT_KUSER':'.user2','VT_KCHECK':'0'})
 def fill():
     for acc in('1','2'):
         while sum(JOB[n]['gpu'] for n in S['run'][acc])<2 and S['queue']:
             pick=None
             for n in S['queue']:
-                j=JOB[n]; ready=not j.get('dep') or S['done'].get(j['dep'])=='COMPLETE'
+                j=JOB[n]; ready=all(S['done'].get(d)=='COMPLETE' for d in deps(j))
                 if j.get('only',acc)!=acc: continue
                 if not ready:
-                    if hhmm()<S['hold_until'] and S['done'].get(j['dep']) is None: break          # keep the slot for the job that comes first, for a limited time
+                    if hhmm()<S['hold_until'] and any(S['done'].get(d) is None for d in deps(j)): break          # keep the slot for the job that comes first, for a limited time
                     continue
                 if acc=='1' and n.startswith(('long','ftm')):
                     q=quota(); need=j['h']+sum(max(0.,JOB[m]['h']-(NOW()-(t or NOW()))/3600) for m,t in S['run'][acc].items() if JOB[m]['gpu'])+(JOB['repg']['h'] if 'repg' in S['queue'] else 0)

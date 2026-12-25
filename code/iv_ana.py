@@ -1,0 +1,152 @@
+# Statistics of docs/protocol_intervention.md, parts A to G and V, and H1 to H3 of protocol_500.md with the same bootstrap.
+# usage: iv_ana.py <repo root> [--incomplete]     reads results/intervention/ (counts_*.csv.gz from iv_counts.py, pitch_counts.csv.gz from iv_pitch.py, tone_source.npz, unseen_pred.npz, pairs_items.npz, sweep_tone_syllables.csv.gz, vico_*.csv.gz) and the stored main results
+# writes iv_stats.json, iv_stats.txt there. Interval: 95% percentile bootstrap, 5,000 resamples, seed 0; unit: VIVOS speaker (19) or FLEURS sentence (150), drawn within each corpus. p: 20,000 resamples, two-sided. Holm over all registered tests.
+import sys,os,json,numpy as np,pandas as pd; R=sys.argv[1]; INC='--incomplete' in sys.argv; I=R+'/results/intervention/'; have=lambda f:os.path.exists(I+f) or (not INC and sys.exit('missing: '+f))
+LST=pd.read_csv(R+'/results/list_500.csv'); SPK=np.where(LST.corpus=='vivos',LST.spk,['F%03d'%i for i in range(500)]); STR=np.where(LST.corpus=='vivos',0,1); J={}; REG=[]; OUT=[]
+def say(*a): t=' '.join(str(x) for x in a); print(t); OUT.append(t)
+class Boot:
+    """units and strata of the items -> matrices of how often every unit is drawn"""
+    def __init__(s,unit,stratum):
+        q=pd.DataFrame(dict(u=unit,s=stratum)).drop_duplicates('u').sort_values(['s','u']); s.names=list(q.u); s.of=pd.Series(np.arange(len(q)),index=q.u); s.st=q.s.values; s.M={}
+    def draws(s,B):
+        if B not in s.M:
+            g=np.random.default_rng(0); M=np.zeros((B,len(s.st)),'float32')
+            for v in np.unique(s.st): k=np.flatnonzero(s.st==v); M[:,k]=g.multinomial(len(k),np.full(len(k),1/len(k)),size=B)
+            s.M[B]=M
+        return s.M[B]
+class Table:
+    """num and den per item (sentence) and arm -> values and bootstrap of any function of the pooled values"""
+    def __init__(s,d,num,den,item='key',arm='arm',units=None,strata=None,scale=100.):
+        s.scale=scale; it=sorted(d[item].unique(),key=str); u=units if units is not None else {i:str(i) for i in it}; st=strata if strata is not None else {i:0 for i in it}; s.arms=list(dict.fromkeys(d[arm])); ai={a:k for k,a in enumerate(s.arms)}; s.b={}; s.X={}
+        for nm,un in(('unit',u),('item',{i:str(i) for i in it})):
+            b=Boot([un[i] for i in it],[st[i] for i in it]); r=b.of.reindex([un[i] for i in d[item]]).values; c=d[arm].map(ai).values; N,D=np.zeros((len(b.names),len(s.arms))),np.zeros((len(b.names),len(s.arms))); np.add.at(N,(r,c),d[num].values.astype(float)); np.add.at(D,(r,c),(d[den].values if isinstance(den,str) else np.full(len(d),float(den)))); s.b[nm]=b; s.X[nm]=(N,D)
+    def val(s,nm='unit',B=None):
+        N,D=s.X[nm]
+        if B is None: n,m=N.sum(0),D.sum(0)
+        else: W=s.b[nm].draws(B); n,m=W@N,W@D
+        v=s.scale*n/np.maximum(m,1e-9); return {a:v[...,k] for k,a in enumerate(s.arms)}
+    def stat(s,g,p=False):
+        e=float(g(s.val())); r=dict(est=e)
+        for nm,a in(('unit',''),('item','_item')): x=g(s.val(nm,5000)); r['lo'+a],r['hi'+a]=[float(q) for q in np.percentile(x,[2.5,97.5])]
+        if p: x=g(s.val('unit',20000)); n=len(x); r['p']=float(min(1.,2*min((np.sum(x<=0)+1)/(n+1),(np.sum(x>=0)+1)/(n+1))))
+        return r
+f2=lambda r,k=2: f"{r['est']:+.{k}f} [{r['lo']:+.{k}f}, {r['hi']:+.{k}f}]"
+def put(key,T,g,k=2,note=''): r=T.stat(g); J[key]=r; say(f'   {key:58s} {f2(r,k)}   (sentences: [{r["lo_item"]:+.{k}f}, {r["hi_item"]:+.{k}f}]) {note}'); return r
+def test(name,key,T,g,sign,shift=0.):                              # a registered test: sign +1 or -1 is the predicted side of zero
+    r=T.stat(lambda v:g(v)-shift,p=True); r.update(est=r['est']+shift,**{q:r[q]+shift for q in('lo','hi','lo_item','hi_item')}); r.update(test=name,sign=sign,shift=shift,side=bool(sign*(r['est']-shift)>0 and sign*((r['lo'] if sign>0 else r['hi'])-shift)>0)); J[key]=r; REG.append(key); say(f'   {key:58s} {f2(r)}   p {r["p"]:.4f}   (sentences: [{r["lo_item"]:+.2f}, {r["hi_item"]:+.2f}])')
+unit5={str(i):SPK[i] for i in range(500)}; strat5={str(i):int(STR[i]) for i in range(500)}; NICE={'zip':'Zipformer','pho':'PhoWhisper','large':'Whisper-large-v3'}; MAIN=('zip','pho'); g_=lambda a,b:lambda v:v[a]-v[b]
+def counts(s): d=pd.read_csv(f'{I}counts_{s}.csv.gz',dtype=dict(key=str)); d['arm']=d.arm.astype(str); return d
+def t500(d,num='err',den='n',arm='arm'): return Table(d,num,den,arm=arm,units=unit5,strata=strat5)
+def wers(T,tag):
+    v=T.val()
+    for a in T.arms: J[f'{tag}|wer|{a}']=float(v[a])
+    say('   WER %:',', '.join(f'{a} {v[a]:.1f}' for a in T.arms))
+def shapley3(v,p='rE',full='E'):
+    f=lambda s:v['N'] if s=='' else v[full] if s=='ORP' else v[p+s]; S={}
+    S['O']=(f('O')-f(''))/3+(f('OR')-f('R'))/6+(f('OP')-f('P'))/6+(f('ORP')-f('RP'))/3; S['R']=(f('R')-f(''))/3+(f('OR')-f('O'))/6+(f('RP')-f('P'))/6+(f('ORP')-f('OP'))/3; S['P']=(f('P')-f(''))/3+(f('OP')-f('O'))/6+(f('RP')-f('R'))/6+(f('ORP')-f('OR'))/3; return S
+# ================= A
+if have('counts_region.csv.gz'):
+    d=counts('region'); say('\n=== A. Regions of the syllable'); G5=json.load(open(I+'regions_500.json')); q=[(r-a,e-r) for v in G5.values() for w,a,r,e in v if a is not None]; J['A|onset ms']=float(np.median([a for a,_ in q])); J['A|rhyme ms']=float(np.median([b for _,b in q])); J['A|words without boundaries']=sum(w[1] is None for v in G5.values() for w in v); J['A|onset share of the syllable']=float(100*sum(a for a,_ in q)/sum(a+b for a,b in q)); say('   median onset, rhyme (ms)',J['A|onset ms'],J['A|rhyme ms'],'| onset share of the syllable time %',round(J['A|onset share of the syllable'],1),'| words without boundaries',J['A|words without boundaries'])
+    for a in('zip','pho','large'):
+        x=d[d.asr==a]
+        if not len(x): continue
+        T=t500(x); say(' ',NICE[a]); wers(T,f'A|{a}'); tt=test if a in MAIN else (lambda n,k,T_,g,s:put(k,T_,g))
+        tt('A1 '+NICE[a],f'A|{a}|A1 enhanced onsets - noisy',T,g_('rEO','N'),1); tt('A2 '+NICE[a],f'A|{a}|A2 enhanced onsets - enhanced M',T,g_('rEO','rEM'),1)
+        put(f'A|{a}|rise: enhanced - noisy',T,g_('E','N')); put(f'A|{a}|enhanced M - noisy',T,g_('rEM','N')); put(f'A|{a}|enhanced rhymes - noisy',T,g_('rER','N')); put(f'A|{a}|enhanced rest - noisy',T,g_('rEP','N')); put(f'A|{a}|noisy M in enhanced - enhanced',T,g_('rNM','E'))
+        for s,nm in(('O','onset'),('R','rhyme'),('P','rest')): put(f'A|{a}|share of the rise, {nm}',T,lambda v,s=s:shapley3(v)[s]); put(f'A|{a}|share of the rise in %, {nm}',T,lambda v,s=s:100*shapley3(v)[s]/(v['E']-v['N']),1)
+        for s,nm in(('O','onsets'),('R','rhymes'),('M','M')): put(f'A|{a}|gap closed by clean {nm} in %',T,lambda v,s=s:100*(v['E']-v['cE'+s])/(v['E']-v['C']),1)
+        if a in MAIN:
+            for s,nm in(('O','onset'),('R','rhyme'),('P','rest')): put(f'A|{a}|GTCRN, share of the rise, {nm}',T,lambda v,s=s:shapley3(v,'rG','G')[s])
+            put(f'A|{a}|GTCRN rise',T,g_('G','N')); put(f'A|{a}|GTCRN enhanced onsets - noisy',T,g_('rGO','N'))
+            for nz,y in x[x.noise!='none'].groupby('noise'): Ty=t500(y); put(f'A|{a}|{nz}|A1',Ty,g_('rEO','N')); put(f'A|{a}|{nz}|A2',Ty,g_('rEO','rEM'))
+# ================= B
+if have('counts_source.csv.gz') and have('tone_source.npz'):
+    say('\n=== B. Pitch, voice source, envelope'); z=np.load(I+'tone_source.npz'); row=z['row'].astype(int); ar=np.array([str(c).split('_',2)[2] for c in z['conds']])[row[:,1]]; Tt={}
+    for n,v in enumerate('ABC'):
+        T=t500(pd.DataFrame(dict(key=row[:,0].astype(str),arm=ar,ok=z['pred'][:,n]==row[:,3])),'ok',1.); Tt[v]=T; w=T.val(); J.update({f'B|tone {v}|{a}':float(w[a]) for a in T.arms}); say(f'   tone accuracy {v}:',', '.join(f'{a} {w[a]:.1f}' for a in T.arms))
+        for a,b in(('pEC','pEE'),('pEF','pEE'),('pNC','pNN'),('wCE','wEE'),('wEC','wEE')): put(f'B|tone {v}|{a} - {b}',T,g_(a,b))
+    J['B|check met']=bool(J['B|tone A|pEC - pEE']['lo']>0 and J['B|tone A|pEF - pEE']['hi']<0); say('   check of the manipulation (classifier A: clean contour better, flat contour worse than its own contour):',J['B|check met']); d=counts('source')
+    for a in('zip','pho','large'):
+        x=d[d.asr==a]
+        if not len(x): continue
+        T=t500(x); say(' ',NICE[a]); wers(T,f'B|{a}'); tt=test if a in MAIN else (lambda n,k,T_,g,s:put(k,T_,g))
+        tt('B1 '+NICE[a],f'B|{a}|B1 flat - own pitch, enhanced',T,g_('pEF','pEE'),1); tt('B2 '+NICE[a],f'B|{a}|B2 enhanced - noisy, both with the clean pitch',T,g_('pEC','pNC'),1); tt('B3 '+NICE[a],f'B|{a}|B3 clean source - clean envelope',T,g_('wCE','wEC'),1)
+        put(f'B|{a}|flat - own pitch, noisy',T,g_('pNF','pNN')); put(f'B|{a}|flat - own pitch, clean',T,g_('pCF','pCC')); put(f'B|{a}|enhanced - noisy, own pitch',T,g_('pEE','pNN')); put(f'B|{a}|rise that remains with the clean pitch in %',T,lambda v:100*(v['pEC']-v['pNC'])/(v['pEE']-v['pNN']),1)
+        put(f'B|{a}|clean - own pitch, enhanced',T,g_('pEC','pEE')); put(f'B|{a}|clean - own pitch, noisy',T,g_('pNC','pNN')); put(f'B|{a}|resynthesis alone, enhanced (overlap-add)',T,g_('pEE','E')); put(f'B|{a}|resynthesis alone, noisy (overlap-add)',T,g_('pNN','N')); put(f'B|{a}|resynthesis alone, clean (overlap-add)',T,g_('pCC','C')); put(f'B|{a}|resynthesis alone, enhanced (vocoder)',T,g_('wEE','E')); put(f'B|{a}|resynthesis alone, clean (vocoder)',T,g_('wCC','C'))
+        put(f'B|{a}|gap closed by the clean pitch in %',T,lambda v:100*(v['pEE']-v['pEC'])/(v['pEE']-v['pCC']),1); put(f'B|{a}|gap closed by clean onsets in %',T,lambda v:100*(v['pEE']-v['pEEo'])/(v['pEE']-v['pCC']),1); put(f'B|{a}|gap closed by clean pitch and onsets in %',T,lambda v:100*(v['pEE']-v['pECo'])/(v['pEE']-v['pCC']),1)
+        put(f'B|{a}|gap closed by the clean source in %',T,lambda v:50*((v['wEE']-v['wCE'])+(v['wEC']-v['wCC']))/(v['wEE']-v['wCC']),1); put(f'B|{a}|gap closed by the clean envelope in %',T,lambda v:50*((v['wEE']-v['wEC'])+(v['wCE']-v['wCC']))/(v['wEE']-v['wCC']),1); put(f'B|{a}|clean source alone in %',T,lambda v:100*(v['wEE']-v['wCE'])/(v['wEE']-v['wCC']),1); put(f'B|{a}|clean envelope alone in %',T,lambda v:100*(v['wEE']-v['wEC'])/(v['wEE']-v['wCC']),1)
+        if a in MAIN:
+            put(f'B|{a}|GTCRN, enhanced - noisy, own pitch',T,g_('pGG','pNN')); put(f'B|{a}|GTCRN, enhanced - noisy, both with the clean pitch',T,g_('pGC','pNC')); put(f'B|{a}|GTCRN, flat - own pitch',T,g_('pGF','pGG')); put(f'B|{a}|GTCRN, clean source - clean envelope',T,g_('wCG','wGC'))
+            for nz,y in x[x.noise!='none'].groupby('noise'): Ty=t500(y); put(f'B|{a}|{nz}|enhanced - noisy, both with the clean pitch',Ty,g_('pEC','pNC')); put(f'B|{a}|{nz}|enhanced - noisy, own pitch',Ty,g_('pEE','pNN'))
+# ================= C
+if have('pitch_counts.csv.gz'):
+    say('\n=== C. Pitch of the enhanced signal against the clean recording'); d=pd.read_csv(I+'pitch_counts.csv.gz',dtype=dict(key=str)); d['arm']=d.proc; PR=[p for p in('noisy','gtcrn','dpdfnet2','hc','mix50') if p in set(d.proc)]
+    for tr,no in(('crepe','C1'),('praat','C2')):
+        x=d[d.tracker==tr]; T=t500(x,'hit50','ref'); v=T.val(); J.update({f'C|{tr}|within 50 cents|{p}':float(v[p]) for p in PR}); say(f'  {tr}: frames within 50 cents of the clean pitch %',{p:round(float(v[p]),1) for p in PR},'| reference frames',int(x[x.proc=='noisy'].ref.sum()))
+        for p in PR[1:]: (test if p in('gtcrn','dpdfnet2') else lambda n,k,T_,g,s:put(k,T_,g))(f'{no} {p}',f'C|{tr}|{no} within 50 cents, {p} - noisy',T,g_(p,'noisy'),1)
+        for num,den,nm in(('hit100','ref','within 100 cents'),('octave','ref','more than 6 semitones off'))+((('verr','frames','voicing decision wrong'),('gross','both','gross pitch error'),('hnr_abs','voiced','HNR error, dB')) if tr=='praat' else ())+(('contour_r','contours','contour correlation'),):
+            T=Table(x,num,den,units=unit5,strata=strat5,scale=1. if nm.startswith(('HNR','contour')) else 100.); v=T.val(); J.update({f'C|{tr}|{nm}|{p}':float(v[p]) for p in PR}); say('  ',tr,nm,{p:round(float(v[p]),2) for p in PR}); [put(f'C|{tr}|{nm}, {p} - noisy',T,g_(p,'noisy')) for p in PR[1:3]]
+        for nz,y in x.groupby('noise'): T=t500(y,'hit50','ref'); put(f'C|{tr}|{nz}|within 50 cents, dpdfnet2 - noisy',T,g_('dpdfnet2','noisy'))
+# ================= D
+if have('unseen_pred.npz'):
+    say('\n=== D. Classifiers trained with noise that shares nothing with the test'); z=np.load(I+'unseen_pred.npz'); row=z['row'].astype(int); names=[str(n) for n in z['names']]; cp=np.array([str(c).split('_') for c in z['conds']]); pr=cp[row[:,1],2]; COL=dict(tone=3,onset=4,vowel=5,coda=6); P=[]
+    pr=np.where(pr=='mix50hc','x',pr); keep=pr!='x'
+    for n,nm in enumerate(names): q=nm.split('_'); P.append(pd.DataFrame(dict(key=row[keep,0].astype(str),arm=np.char.add(('_'.join(q[:-1]) if q[-1].isdigit() else nm)+'|',pr[keep].astype(str)),seed=np.char.add(nm+'|',pr[keep].astype(str)),ok=(z['pred'][keep,n]==row[keep,COL[q[0]]]).astype(float),one=1.)))
+    P=pd.concat(P); T=t500(P.groupby(['key','arm'],as_index=False)[['ok','one']].sum(),'ok','one'); Ts=t500(P.groupby(['key','seed'],as_index=False)[['ok','one']].sum(),'ok','one',arm='seed'); v=T.val(); J.update({f'D|accuracy|{a}':float(v[a]) for a in T.arms})
+    for m in dict.fromkeys(a.split('|')[0] for a in T.arms): say(f'   {m:26s}',{p:round(float(v[f"{m}|{p}"]),1) for p in('clean','noisy','gtcrn','dpdfnet2','hc','mix50') if f'{m}|{p}' in v})
+    for p in('gtcrn','dpdfnet2'): test(f'D1 {p}',f'D|D1 tone C, unseen noise, {p} - noisy',T,g_(f'tone_C_nat_unseen|{p}',f'tone_C_nat_unseen|noisy'),1)
+    rec=lambda m,p='dpdfnet2':lambda v:100*(v[f'{m}|{p}']-v[f'{m}|noisy'])/(v[f'{m}|clean']-v[f'{m}|noisy']); test('D2',f'D|D2 share recovered, tone - onset, unseen noise',T,lambda v:rec('tone_B_nat_unseen')(v)-rec('onset_B_nat_unseen')(v),1)
+    for z_ in('seen','unseen'):
+        for m in('tone','vowel','coda','onset'): put(f'D|share recovered in %, {m} B, {z_} noise',T,rec(f'{m}_B_nat_{z_}'),1)
+        for m in('tone_C_nat','tone_A_nat','tone_B_nat','tone_C_multi'): [put(f'D|{m}, {z_} noise, {p} - noisy',T,g_(f'{m}_{z_}|{p}',f'{m}_{z_}|noisy')) for p in('gtcrn','dpdfnet2','hc')]
+    for m in('tone_C_nat','tone_A_nat','tone_B_nat','tone_C_multi'): [put(f'D|{m}, {p}: gain with old noise - gain with unseen noise',T,lambda v,m=m,p=p:(v[f'{m}_seen|{p}']-v[f'{m}_seen|noisy'])-(v[f'{m}_unseen|{p}']-v[f'{m}_unseen|noisy'])) for p in('gtcrn','dpdfnet2')]
+    for s in range(3): [put(f'D|seed {s}, tone C, unseen noise, {p} - noisy',Ts,g_(f'tone_C_nat_unseen_{s}|{p}',f'tone_C_nat_unseen_{s}|noisy')) for p in('gtcrn','dpdfnet2')]
+# ================= E
+if have('pairs_items.npz'):
+    say('\n=== E. Minimal pairs, PhoWhisper-small'); z=np.load(I+'pairs_items.npz'); it=z['items'].astype(int); S=z['ref'].astype('float64')-z['rival'].astype('float64'); sg=[str(s) for s in z['signals']]; P=[]          # items: sentence, word, kind (0 tone, 1 onset), number of rivals, index of the syllable for the tone classifier or -1
+    for c,s in enumerate(sg): pc=s.split('_')[-1]; P.append(pd.DataFrame(dict(key=it[:,0].astype(str),kind=np.array(['tone','onset'])[it[:,2]],arm=pc,ok=(S[:,c]>0).astype(float),margin=S[:,c],one=1.)))
+    P=pd.concat(P); P['arm']=P.kind+'|'+P.arm; T=t500(P,'ok','one'); v=T.val(); J.update({f'E|choice correct|{a}':float(v[a]) for a in T.arms}); J['E|items']={k:int(((it[:,2]==n)).sum()) for n,k in enumerate(('tone','onset'))}; say('   items',J['E|items'],'| rivals on average',{k:round(float(it[it[:,2]==n,3].mean()),1) for n,k in enumerate(('tone','onset'))})
+    for k in('tone','onset'): say(f'   {k} choice correct %',{p:round(float(v[f"{k}|{p}"]),1) for p in('clean','noisy','gtcrn','dpdfnet2','mix50','silence')})
+    ch=lambda k,p='dpdfnet2':lambda v:v[f'{k}|{p}']-v[f'{k}|noisy']; test('E1','E|E1 onset choice, dpdfnet2 - noisy',T,ch('onset'),-1); test('E2','E|E2 tone choice - onset choice, change by dpdfnet2',T,lambda v:ch('tone')(v)-ch('onset')(v),1)
+    for p in('gtcrn','dpdfnet2','mix50'): [put(f'E|{k} choice, {p} - noisy',T,ch(k,p)) for k in('tone','onset')]
+    M=Table(P,'margin','one',units=unit5,strata=strat5,scale=1.); v=M.val(); J.update({f'E|margin|{a}':float(v[a]) for a in M.arms}); [put(f'E|margin in nats, {k}, {p} - noisy',M,ch(k,p)) for k in('tone','onset') for p in('gtcrn','dpdfnet2','mix50')]
+# ================= F
+if have('counts_sweep.csv.gz') and have('sweep_tone_syllables.csv.gz'):
+    say('\n=== F. Weaker noise'); d=counts('sweep'); o=pd.read_csv(R+'/results/paper/asr_clips.csv.gz'); o['key']=o.i.astype(str); PR=('noisy','gtcrn','dpdfnet2','mix50')
+    for a,nm in(('zip','zipformer'),('pho','PhoWhisper fp16')):
+        x=pd.concat([d[d.asr==a][['key','noise','snr','arm','n','err']],o[(o.asr==nm)&(o.noise!='none')&o.proc.isin(PR)].rename(columns=dict(proc='arm'))[['key','noise','snr','arm','n','err']]]); x['arm']=x.snr.astype(int).astype(str)+'|'+x.arm; T=t500(x); v=T.val(); say(' ',NICE[a],{s:{p:round(float(v[f'{s}|{p}']),1) for p in PR} for s in(0,5,10,15,20)}); J.update({f'F|{a}|wer|{k}':float(q) for k,q in v.items()}); up=lambda s,p='dpdfnet2':lambda v:v[f'{s}|{p}']-v[f'{s}|noisy']
+        test('F1 '+NICE[a],f'F|{a}|F1 rise at 0 dB - rise at 20 dB',T,lambda v:up(0)(v)-up(20)(v),1); [put(f'F|{a}|{s} dB, {p} - noisy',T,up(s,p)) for s in(0,5,10,15,20) for p in PR[1:]]
+    m=pd.read_csv(I+'sweep_tone_syllables.csv.gz'); m=m.assign(key=m.key.astype(str),ok=(m.C==m.ref).astype(float),arm=m.cond.str.split('_').str[1]+'|'+m.cond.str.split('_').str[2])[['key','arm','ok']]; q=pd.read_csv(R+'/results/tone_v2/tone_v2_own_syllables.csv.gz'); c=q.cond.str.split('_',expand=True); q=q.assign(key=q.i.astype(str),ok=(q.C_clean==q.ref).astype(float),arm=c[1]+'|'+c[2])[c[0]!='none'][['key','arm','ok']]; m=pd.concat([m,q[q.arm.str.split('|').str[1].isin(PR)]]); T=t500(m,'ok',1.); v=T.val(); J.update({f'F|tone C|{k}':float(x) for k,x in v.items()}); say('  tone accuracy C',{s:{p:round(float(v[f'{s}|{p}']),1) for p in PR} for s in(0,5,10,15,20)}); [put(f'F|tone C|{s} dB, {p} - noisy',T,up(s,p)) for s in(0,5,10,15,20) for p in('gtcrn','dpdfnet2')]
+    if os.path.exists(I+'sweep_snr.json'): q=json.load(open(I+'sweep_snr.json')); J['F|SNR estimate, median']={k:float(np.median([w[k] for w in q.values()])) for k in next(iter(q.values()))}; say('   median of the SNR estimate:',{k:round(x,1) for k,x in J['F|SNR estimate, median'].items()})
+# ================= G
+if have('counts_vimd75.csv.gz'):
+    say('\n=== G. 75% mix on ViMD (300 recordings, one per speaker)'); d=counts('vimd75')
+    for a in('zip','pho','large'):
+        x=d[d.asr==a]
+        if not len(x): continue
+        ms='cap' if a=='large' else 'err'; T=Table(x,ms,'n'); v=T.val(); J.update({f'G|{a}|wer|{k}':float(q) for k,q in v.items()}); say(' ',NICE[a],{k:round(float(q),1) for k,q in v.items()},'(capped)' if a=='large' else ''); test('G1 '+NICE[a],f'G|{a}|G1 75% mix - noisy, margin +1.0',T,g_('mix75','noisy'),-1,shift=1.)
+        if a=='large': put('G|large|75% mix - noisy, raw WER',Table(x,'err','n'),g_('mix75','noisy'))
+# ================= V
+if have('counts_vico.csv.gz') and have('vico_clips.csv.gz'):
+    say('\n=== V. Natural recordings (ViCocktail test split)'); d=counts('vico'); q=pd.read_csv(I+'vico_clips.csv.gz',dtype=dict(key=str)); un=dict(zip(q.key,q.video)); st={k:0 for k in un}; low=set(q.sort_values('snr').key[:round(len(q)/3)]); J['V|clips']=len(q); J['V|videos']=int(q.video.nunique()); J['V|SNR estimate, median']=float(q.snr.median()); J['V|SNR estimate, lowest third below']=float(q[q.key.isin(low)].snr.max()); say('   clips',len(q),'videos',J['V|videos'],'| SNR estimate: median',round(J['V|SNR estimate, median'],1),'lowest third below',round(J['V|SNR estimate, lowest third below'],1))
+    for a in('zip','pho','large'):
+        x=d[d.asr==a]
+        if not len(x): continue
+        for sc,y in(('all',x),('lowest third',x[x.key.isin(low)])):
+            T=Table(y,'cap' if a=='large' else 'err','n',units=un,strata=st); v=T.val(); J.update({f'V|{a}|{sc}|wer|{k}':float(w) for k,w in v.items()}); say(' ',NICE[a],sc,{k:round(float(w),1) for k,w in v.items()},'words',int(y[y.arm=='noisy'].n.sum()),'(capped)' if a=='large' else ''); tt=test if a in MAIN and sc=='all' else (lambda n,k,T_,g,s:put(k,T_,g)); tt('V1 '+NICE[a],f'V|{a}|{sc}|V1 dpdfnet2 - unprocessed',T,g_('dpdfnet2','noisy'),1); put(f'V|{a}|{sc}|gtcrn - unprocessed',T,g_('gtcrn','noisy')); put(f'V|{a}|{sc}|mix50 - unprocessed',T,g_('mix50','noisy'))
+    if os.path.exists(I+'vico_tone.csv.gz'):
+        m=pd.read_csv(I+'vico_tone.csv.gz',dtype=dict(key=str))
+        for sc,y in(('all',m),('lowest third',m[m.key.isin(low)])): T=Table(y,'C','n',units=un,strata=st); v=T.val(); J.update({f'V|tone C|{sc}|{k}':float(w) for k,w in v.items()}); say('   tone accuracy C',sc,{k:round(float(w),1) for k,w in v.items()}); [put(f'V|tone C|{sc}|{p} - unprocessed',T,g_(p,'noisy')) for p in('gtcrn','dpdfnet2','mix50')]
+def holm(keys):
+    o=sorted(keys,key=lambda k:J[k]['p']); m=len(o); a=0.
+    for n,k in enumerate(o): a=max(a,min(1.,(m-n)*J[k]['p'])); J[k]['p_holm']=a; J[k]['met']=bool(J[k]['side'] and a<.05)
+say(f'\n=== Registered tests of protocol_intervention.md: {len(REG)}, Holm correction at 5%'); holm(REG)
+for k in REG: say(f"   {J[k]['test']:22s} {f2(J[k])}   p {J[k]['p']:.4f}   corrected {J[k]['p_holm']:.4f}   {'met' if J[k]['met'] else 'NOT met'}")
+J['registered']=[dict(test=J[k]['test'],key=k,met=J[k]['met']) for k in REG]
+# ================= H1 to H3 again, speakers as units
+say('\n=== H1 to H3 of protocol_500.md with speakers as units (Holm over these eight)'); H=[]; REG,keep=[],REG; o=pd.read_csv(R+'/results/paper/asr_clips.csv.gz'); o=o[o.noise!='none'].assign(key=lambda x:x.i.astype(str),arm=lambda x:x.proc); q=pd.read_csv(R+'/results/tone_v2/tone_v2_own_syllables.csv.gz'); c=q.cond.str.split('_',expand=True); q=q.assign(key=q.i.astype(str),ok=(q.C_clean==q.ref).astype(float),arm=c[2])[c[0]!='none']; T=t500(q,'ok',1.)
+for p in('gtcrn','dpdfnet2'): test(f'H1 {p}',f'H|H1 tone C, {p} - noisy',T,g_(p,'noisy'),1)
+for a,nm in(('zipformer','Zipformer'),('PhoWhisper int8','PhoWhisper')):
+    T=t500(o[o.asr==a]); [test(f'H2 {nm} {p}',f'H|H2 {nm}, {p} - noisy',T,g_(p,'noisy'),1) for p in('gtcrn','dpdfnet2')]; test(f'H3 {nm}',f'H|H3 {nm}, 50% mix - noisy',T,g_('mix50','noisy'),-1)
+holm(REG); [say(f"   {J[k]['test']:22s} {f2(J[k])}   corrected {J[k]['p_holm']:.4f}   {'met' if J[k]['met'] else 'NOT met'}") for k in REG]
+json.dump(J,open(I+'iv_stats.json','w'),indent=0,ensure_ascii=False); open(I+'iv_stats.txt','w',encoding='utf-8').write('\n'.join(OUT)+'\n')
