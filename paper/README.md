@@ -46,7 +46,7 @@ Các phép thử sau cần kết quả thô tải từ Kaggle; thống kê đã 
 | Bản thiết kế can thiệp, phần A đến H, V và S (`docs/protocol_intervention.md`) | `kaggle/interv_body.py`, `unseen_body.py`, `extra_body.py` | `kaggle/iv_unpack.py`, rồi `code/iv_counts.py . <tập>`, rồi `code/iv_ana.py .` (số lỗi theo từng câu đã có trong `results/intervention/`, nên chỉ cần lệnh cuối) |
 
 ## Khi điền tên tác giả
-Phần này nói về bản hai cột `main_ieee.pdf`; bản một cột không bị giới hạn trang. Bản tiếng Anh ẩn danh còn trống khoảng 8 dòng ở trang 6. Đã thử: với khối tên gọn dưới đây và lời cảm ơn ba dòng, bài vẫn đúng 6 trang (thử lại ngày 28/12/2026). Ba khối tên đặt cạnh nhau, mỗi khối năm dòng, thì có thể tràn sang trang 7.
+Phần này nói về bản hai cột `main_ieee.pdf`; bản một cột không bị giới hạn trang. Bản tiếng Anh ẩn danh còn trống vài dòng ở trang 6. Đã thử: với khối tên gọn dưới đây và lời cảm ơn ba dòng, bài vẫn đúng 6 trang (thử lại ngày 28/12/2026). Ba khối tên đặt cạnh nhau, mỗi khối năm dòng, thì có thể tràn sang trang 7.
 ```latex
 \author{\IEEEauthorblockN{Tên một, Tên hai, Tên ba}
 \IEEEauthorblockA{\textit{Khoa, Trường}, Thành phố, Việt Nam \\ email1, email2, email3}}

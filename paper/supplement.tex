@@ -21,7 +21,7 @@
 \maketitle
 
 \section{What this document holds}
-The paper exists in two layouts with nearly the same text: one column, and two columns for conferences that limit a paper to six pages. This document holds what did not fit: the plans and when they were fixed (Section~\ref{s:plans}); every test and decision rule that was fixed before its data existed, with its outcome, including those that were not met (Sections~\ref{s:iv} and~\ref{s:early}); the word error rates behind the shares quoted in the paper (Section~\ref{s:signals}); measurements of how selective our interventions are (Section~\ref{s:select}); further controls on the place of the damage in the syllable, on the pitch contour, on the minimal pairs, on unseen noise and on invented text (Sections~\ref{s:where} to~\ref{s:invented}); the kinds of errors, and the results for men and women (Section~\ref{s:sexes}); the settings (Section~\ref{s:settings}); and sentences, tables and figures that the paper no longer prints for want of space (Section~\ref{s:extra}).
+The paper exists in two layouts with nearly the same text: one column, and a shorter one in two columns for conferences with a page limit. This document holds what did not fit: the plans and when they were fixed (Section~\ref{s:plans}); every test and decision rule that was fixed before its data existed, with its outcome, including those that were not met (Sections~\ref{s:iv} and~\ref{s:early}); the word error rates behind the shares quoted in the paper (Section~\ref{s:signals}); measurements of how selective our interventions are (Section~\ref{s:select}); further controls on the place of the damage in the syllable, on the pitch contour, on the minimal pairs, on unseen noise and on invented text (Sections~\ref{s:where} to~\ref{s:invented}); the kinds of errors, and the results for men and women (Section~\ref{s:sexes}); the settings (Section~\ref{s:settings}); and sentences, tables and figures that the paper no longer prints for want of space (Section~\ref{s:extra}).
 
 Every table and every paragraph with results up to Section~\ref{s:sexes} is written by the script \texttt{code/paper\_supp.py} from the result files of the repository. The sentences of Section~\ref{s:extra} are typed by hand and compared with the result files by a second script. An estimate is followed by its 95\% interval in brackets. Intervals come from 5,000 paired bootstrap resamples that draw speakers (sentences where a corpus names no speakers, videos for ViCocktail), as in the paper. WER is the word error rate in \%, a ``point'' is a percentage point.
 
@@ -53,7 +53,7 @@ Each experiment was planned in a text file that was committed to our repository 
 \label{s:early}
 \gen{tests_early_text}
 
-The paper gives H1 to H3, M1, M2, M4 to M6, J3, R-H1 to R-H3 and N1 to N3 with numbers (in its text or its tables) and J1 and J5 in words. M3, J2, J4, J6 and J7 appear only in this table: they were left out of the paper for want of space, whatever their outcome.
+The paper gives H1 to H3, M1, M2, M4, M6, J3, R-H1 to R-H3 and N1 to N3 with numbers (in its text or its tables) and J1, J5 and M5 in words. M3, J2, J4, J6 and J7 appear only in this table: they were left out of the paper for want of space, whatever their outcome.
 
 \gen{tests_early}
 
@@ -143,7 +143,11 @@ The code is the full record; this list gives the settings that a reader needs to
 \section{Results that the paper no longer prints}
 \label{s:extra}
 \subsection*{Sentences moved here from the paper}
-To keep the paper readable and its two-column version within six pages, the paper points to this document for the following results. These sentences are checked against the result files by the same script as the sentences of the paper (\texttt{scripts/check\_paper.py}).
+To keep the paper readable and its two-column version short, the paper points to this document for the following results. These sentences are checked against the result files by the same script as the sentences of the paper (\texttt{scripts/check\_paper.py}).
+
+\textbf{Scores of intelligibility and quality.} With DPDFNet2 and HarmoChrono, the mean scores of intelligibility (STOI) and quality (PESQ) rise in all four noise conditions, so they give no warning that words are lost.
+
+\textbf{Boundaries for the tone classifier.} The syllable boundaries are placed on the clean recording. Placed on the scored signal itself, they give nearly the same gains for tone.
 
 \textbf{Time alignment.} The enhancers are used as released. None needs time alignment (one of 4,000 GTCRN and DPDFNet2 clips shifted).
 
@@ -173,18 +177,18 @@ To keep the paper readable and its two-column version within six pages, the pape
 
 \textbf{What the mix gives back.} If the noisy quarter of the 75\% mix is replaced by equally loud noise of another sentence, WER does not fall below that of the DPDFNet2 output either ($+1.3$, $+2.0$ and $+1.1$, the last not clear). The paper shows that the 75\% mix helps through the speech that its noisy quarter gives back, not through the noise. This holds at equal loudness too (exploratory).
 
-\textbf{Tuning on enhanced speech.} On the 50\% mix, the PhoWhisper tuned on enhanced speech also does 2.3 points better than the released model (1.8 to 2.9; exploratory).
+\textbf{Tuning on enhanced speech.} After PhoWhisper is tuned on clean, noisy and enhanced speech, on the 50\% mix this model does 2.1 points better than on the noisy signal (1.6 to 2.7) (exploratory). On the 50\% mix, the PhoWhisper tuned on enhanced speech also does 2.3 points better than the released model (1.8 to 2.9; exploratory).
 
 \textbf{A learned gate} (registered). Through the released PhoWhisper, a gate was trained that sets the share of the enhanced signal for each 10\,ms frame and mel band. It is no better than the fixed mix (PhoWhisper: $+0.2$, $0.0$ to $+0.6$).
 
 \textbf{Interviews.} The 50\% mix lowers WER in all three regions, though not clearly for Zipformer in the North ($-0.6$, $-1.2$ to $0.0$). On the clean recordings of ViMD, tone accuracy ranges from 56.6\% (Central) to 68.5\% (South, where VIVOS, most of our training speech, was made). The 75\% mix passes the registered non-inferiority test with a margin of one point for Zipformer ($+0.2$, $-0.2$ to $+0.6$), PhoWhisper ($-1.3$, $-1.9$ to $-0.8$) and Whisper-large-v3 ($-0.5$, $-1.6$ to $+0.7$, capped). With added noise, the WER of Whisper-large-v3 (secondary) agrees (GTCRN $+9.6$, DPDFNet2 $+5.3$, mix $-3.0$ points).
 
-\textbf{ViCocktail.} Over all clips, the WER of Whisper-large-v3 rises by 5.3 points (3.4 to 7.5, capped), because in 53 of 1,160 clips it writes a closing line such as ``please subscribe'' instead of the speech, against 11 without enhancement. In the noisiest third of its clips, tone accuracy rises by 2.2 points (0.5 to 3.5) and the WER of all three recognisers rises (exploratory). There, DPDFNet2 raises WER by 0.9, 1.8 and 4.5 points (three recognisers, the last capped; exploratory). After DPDFNet2, Whisper-large-v3 far more often writes a closing line in place of the speech (Section~\ref{s:invented}). These lines are mostly new and come from 15 of the 20 videos.
+\textbf{ViCocktail.} Over all clips, the WER of Whisper-large-v3 rises by 5.3 points (3.4 to 7.5, capped), because in 53 of 1,160 clips it writes a closing line such as ``please subscribe'' instead of the speech, against 11 without enhancement. In the noisiest third of its clips, tone accuracy rises by 2.2 points (0.5 to 3.5) and the WER of all three recognisers rises (exploratory): there, DPDFNet2 raises WER by 0.9, 1.8 and 4.5 points (three recognisers, the last capped; exploratory). The closing lines (Section~\ref{s:invented}) are mostly new and come from 15 of the 20 videos.
 
 \textbf{How noisy the natural recordings are.} Our SNR estimate (the 95th minus the 8th percentile of the frame energies) reads added noise of 10\,dB as 19\,dB; on this rough scale the natural recordings match added noise of about 8 to 16\,dB. At 10 and 15\,dB the rise is 0.8 to 1.2 points, so weaker noise may explain much of the gap to the main tests; natural and added noise differ in more than level (exploratory).
 
 \subsection*{Tables and figures of earlier versions}
-The following tables and figures were part of earlier versions and gave way to the interventions. Their numbers are unchanged and still underlie the sentences of the paper on fine-tuning, on the probes and on single tones.
+The following tables and figures were part of earlier versions and gave way to the interventions. Their numbers are unchanged and still underlie the sentences of the paper on fine-tuning, on the probes.
 
 \gen{extra}
 

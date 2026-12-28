@@ -2,7 +2,7 @@
 {\small\begin{longtable}{@{}l@{\hspace{8pt}}P{9.2cm}@{\hspace{8pt}}r@{\hspace{10pt}}r@{\hspace{10pt}}r@{}}\caption{WER (\%) của mọi tín hiệu trong các thí nghiệm về cao độ, nguồn giọng và đường bao phổ, gộp bốn điều kiện nhiễu (tín hiệu sạch: 500 bản ghi). Ba lượt chạy đều chép lời lại \texttt{C}, \texttt{N} và \texttt{E} trên máy của mình; mọi phép so sánh nằm trong cùng một lượt.}\label{tab:s-signals}\\ \toprule
 Tín hiệu & Nội dung & Zipformer & PhoWhisper & Whisper-large\\ \midrule\endfirsthead \toprule
 Tín hiệu & Nội dung & Zipformer & PhoWhisper & Whisper-large\\ \midrule\endhead \bottomrule\endfoot
-\addlinespace[3pt]\multicolumn{5}{@{}p{\textwidth}@{}}{\textit{Lượt chạy của phần B: đổi cao độ bằng chồng lấp cộng (Praat) và bộ mã hóa giọng WORLD (chữ đầu là nguồn giọng, chữ sau là đường bao phổ)}}\\*
+\addlinespace[3pt]\multicolumn{5}{@{}p{\textwidth}@{}}{\textit{Lượt chạy của phần B: đổi cao độ bằng cộng chồng (Praat) và bộ mã hóa giọng WORLD (chữ đầu là nguồn giọng, chữ sau là đường bao phổ)}}\\*
 \texttt{C} & bản ghi sạch & 4{,}85 & 5{,}04 & 7{,}26\\
 \texttt{N} & tín hiệu có nhiễu & 12{,}07 & 18{,}76 & 19{,}90\\
 \texttt{E} & đầu ra của DPDFNet2 & 15{,}43 & 22{,}99 & 25{,}23\\
@@ -25,8 +25,8 @@ Tín hiệu & Nội dung & Zipformer & PhoWhisper & Whisper-large\\ \midrule\end
 \texttt{xC} & nguồn giọng sạch, đường bao phổ sạch & 5{,}00 & 5{,}55 & 7{,}27\\
 \texttt{xN} & nguồn giọng sạch, đường bao phổ của tín hiệu có nhiễu & 12{,}22 & 19{,}17 & 19{,}80\\
 \texttt{xE} & nguồn giọng sạch, đường bao phổ của tiếng nói đã khử nhiễu & 14{,}19 & 20{,}73 & 24{,}34\\
-\texttt{vN} & cao độ và hữu thanh sạch; độ phi tuần hoàn và đường bao phổ của tín hiệu có nhiễu & 12{,}42 & 19{,}41 & 20{,}38\\
-\texttt{vE} & cao độ và hữu thanh sạch; độ phi tuần hoàn và đường bao phổ của tiếng nói đã khử nhiễu & 14{,}23 & 20{,}77 & 23{,}64\\
+\texttt{vN} & cao độ và hữu thanh sạch; độ không tuần hoàn và đường bao phổ của tín hiệu có nhiễu & 12{,}42 & 19{,}41 & 20{,}38\\
+\texttt{vE} & cao độ và hữu thanh sạch; độ không tuần hoàn và đường bao phổ của tiếng nói đã khử nhiễu & 14{,}23 & 20{,}77 & 23{,}64\\
 \texttt{gEB} & tín hiệu có nhiễu chỉ nhận phần thô của mức khuếch đại & 14{,}96 & 23{,}61 & 25{,}84\\
 \texttt{gEF} & tín hiệu có nhiễu chỉ nhận phần mịn của mức khuếch đại & 14{,}29 & 22{,}85 & 24{,}07\\
 \texttt{gEA} & tín hiệu có nhiễu nhận cả hai phần của mức khuếch đại (đối chiếu) & 14{,}58 & 21{,}65 & 23{,}79\\

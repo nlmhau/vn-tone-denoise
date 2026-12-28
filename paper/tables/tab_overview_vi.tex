@@ -2,13 +2,13 @@
 \begin{tabular}{@{}l@{\hspace{6pt}}P{.225\textwidth}@{\hspace{7pt}}P{.32\textwidth}@{\hspace{7pt}}l@{\hspace{7pt}}P{.225\textwidth}@{}}\toprule
 Mục & Câu hỏi & So sánh & Loại & Trả lời\\ \midrule
 \psec{sec:first} & Khử nhiễu làm thanh và từ thay đổi ra sao? & tín hiệu đã khử nhiễu so với tín hiệu có nhiễu: 3 mô hình khử nhiễu, bộ phân loại thanh, 3 hệ nhận dạng & chốt trước & độ đúng thanh $+$5,5 đến $+$11,9 điểm, WER $+$2,0 đến $+$12,0 điểm\\
-\psec{sec:first} & Lỗi tăng thêm là lỗi gì? & từng loại lỗi, DPDFNet2 & thăm dò & mất từ, sai phụ âm hoặc nguyên âm; không phải từ chỉ sai thanh\\
+\psec{sec:first} & Lỗi tăng thêm là lỗi gì? & từng loại lỗi (DPDFNet2) & thăm dò & bỏ sót từ, sai phụ âm hoặc nguyên âm; không phải từ chỉ sai thanh\\
 \psec{sec:first} & Nam và nữ có như nhau không? & tách theo giới tính người nói & thăm dò & cùng chiều; với tiếng nền toàn giọng nam, giọng nữ mất nhiều từ hơn\\
-\psec{sec:real} & Mức tăng về thanh có thật không? & bộ phân loại chưa gặp tiếng nói đã khử nhiễu hay nhiễu kiểm tra; bộ trích cao độ & chốt trước & có; với GTCRN thì nhỏ hơn nhiều\\
+\psec{sec:real} & Mức tăng về thanh có thật không? & bộ phân loại chưa gặp tiếng nói đã khử nhiễu hay nhiễu kiểm tra; bộ trích cao độ & chốt trước & có, với DPDFNet2 và HarmoChrono; với GTCRN thì nhỏ và không đúng với mọi đầu vào\\
 \psec{sec:cause} & Có phải do đường cao độ không? & hai tín hiệu mang cùng đường cao độ sạch (DPDFNet2) & chốt trước & không, với phần lớn số từ mất, khi có tiếng nhiều người nói\\
 \psec{sec:cause} & Có phải do đường bao phổ không? & hai tín hiệu mang cùng nguồn giọng sạch (DPDFNet2) & chốt trước & có làm mất từ, khi có tiếng nhiều người nói\\
 \psec{sec:cause} & Phần nào của âm tiết? & chỉ khử nhiễu âm đầu, hoặc chỉ một phần vần dài bằng âm đầu (DPDFNet2) & chốt trước & âm đầu làm mất nhiều từ hơn\\
-\psec{sec:inside} & Hệ nhận dạng có hưởng lợi không? & bộ dò trong bộ mã hóa; cặp tối thiểu & chốt trước & thanh không được lợi; âm đầu mất nhiều nhất\\
-\psec{sec:use} & Hệ thống nên dùng tín hiệu nào? & bản trộn 50\%; tinh chỉnh, cổng trộn, hệ đọc cả hai tín hiệu & chốt trước & bản trộn: WER $-$0,5 và $-$1,6 điểm so với tín hiệu có nhiễu; không cách dùng tín hiệu đã khử nhiễu nào khác hơn được\\
-\psec{sec:rep} & Ở dữ liệu khác có vậy không? & lời phỏng vấn trộn nhiễu; nhiễu tự nhiên; nhiễu yếu hơn & chốt trước & lời phỏng vấn: có; nhiễu tự nhiên và nhiễu yếu: nhỏ hoặc không rõ\\
+\psec{sec:inside} & Hệ nhận dạng có hưởng lợi không? & bộ dò trên bộ mã hóa; cặp tối thiểu (DPDFNet2) & chốt trước & ở đầu ra bộ mã hóa, thanh không được lợi; âm đầu mất nhiều nhất\\
+\psec{sec:use} & Hệ thống nên dùng tín hiệu nào? & bản trộn 50\%; tinh chỉnh, cổng trộn, hệ đọc cả hai tín hiệu (DPDFNet2) & chốt trước & bản trộn: WER $-$0,5 và $-$1,6 điểm so với tín hiệu có nhiễu; không cách dùng tín hiệu đã khử nhiễu nào khác hơn được\\
+\psec{sec:rep} & Ở dữ liệu khác có vậy không? & lời phỏng vấn trộn nhiễu; nhiễu tự nhiên; nhiễu yếu hơn & chốt trước & lời phỏng vấn: có; nhiễu tự nhiên và nhiễu yếu: nhỏ hoặc không rõ với các hệ nhận dạng tiếng Việt\\
 \bottomrule\end{tabular}

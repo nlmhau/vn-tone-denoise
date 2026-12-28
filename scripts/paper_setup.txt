@@ -1,6 +1,6 @@
 # Set-up facts in the English prose of the paper that are not results: phrase as in the text, tab, source. Read by check_paper.py.
 (20 sentences, 10\,dB)	PESEM-VS repository (docs/references.md, group 1)
-there over about 180\,ms	Kim et al. 2026, arXiv:2511.12285
+draw on about 180\,ms of the signal	Kim et al. 2026, arXiv:2511.12285
 of at least 32\,dB	threshold in code/mklist.py and docs/protocol_500.md
 Each sentence is mixed at 0 and 5\,dB	docs/protocol_500.md
 (0.05\,M parameters)	GTCRN repository: 48.2 K parameters
@@ -43,3 +43,6 @@ an 8-bit PhoWhisper	kaggle run with the int8 weights (docs/protocol_500.md)
 errors per 100 words	caption, unit of the table
 (cepstral cut at 1.9\,ms)	code/ivlib.py (gain_split), docs/protocol_intervention.md, part S
 we move the onset stretch by 10 and 20\,ms either way	docs/protocol_intervention.md, T1
+The 25\% mix with DPDFNet2	name of the signal
+In the 75\% mix, the noisy part	name of the signal
+The 75\% mix helps through	name of the signal

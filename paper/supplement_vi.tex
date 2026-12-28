@@ -22,7 +22,7 @@
 \maketitle
 
 \section{Tài liệu này gồm những gì}
-Bài báo có hai cách trình bày với nội dung gần như giống nhau: bản một cột, và bản hai cột cho những hội nghị giới hạn bài ở sáu trang. Tài liệu này chứa những phần không đủ chỗ: các bản kế hoạch và thời điểm chúng được chốt (Mục~\ref{s:plans}); mọi phép kiểm tra và quy tắc quyết định đã chốt trước khi có dữ liệu, kèm kết quả, kể cả những phép không đạt (Mục~\ref{s:iv} và~\ref{s:early}); các giá trị WER đứng sau những tỷ lệ nêu trong bài (Mục~\ref{s:signals}); phép đo mức chọn lọc của các can thiệp (Mục~\ref{s:select}); các đối chứng thêm về vị trí của tổn hại trong âm tiết, về đường cao độ, về cặp tối thiểu, về nhiễu chưa gặp và về câu bịa (Mục~\ref{s:where} đến~\ref{s:invented}); từng loại lỗi, và kết quả theo nam và nữ (Mục~\ref{s:sexes}); các thiết lập (Mục~\ref{s:settings}); và các câu, bảng, hình mà bài không còn in vì thiếu chỗ (Mục~\ref{s:extra}).
+Bài báo có hai cách trình bày với nội dung gần như giống nhau: bản một cột, và bản hai cột ngắn hơn cho những hội nghị giới hạn số trang. Tài liệu này chứa những phần không đủ chỗ: các bản kế hoạch và thời điểm chúng được chốt (Mục~\ref{s:plans}); mọi phép kiểm tra và quy tắc quyết định đã chốt trước khi có dữ liệu, kèm kết quả, kể cả những phép không đạt (Mục~\ref{s:iv} và~\ref{s:early}); các giá trị WER đứng sau những tỷ lệ nêu trong bài (Mục~\ref{s:signals}); phép đo mức chọn lọc của các can thiệp (Mục~\ref{s:select}); các đối chứng thêm về vị trí của tổn hại trong âm tiết, về đường cao độ, về cặp tối thiểu, về nhiễu chưa gặp và về câu bịa (Mục~\ref{s:where} đến~\ref{s:invented}); từng loại lỗi, và kết quả theo nam và nữ (Mục~\ref{s:sexes}); các thiết lập (Mục~\ref{s:settings}); và các câu, bảng, hình mà bài không còn in vì thiếu chỗ (Mục~\ref{s:extra}).
 
 Mọi bảng và mọi đoạn văn có kết quả từ đầu đến hết Mục~\ref{s:sexes} do script \texttt{code/paper\_supp.py} viết ra từ các file kết quả trong kho mã. Các câu của Mục~\ref{s:extra} được gõ bằng tay và được một script khác đối chiếu với file kết quả. Sau mỗi ước lượng là khoảng tin cậy 95\% đặt trong ngoặc vuông. Khoảng tin cậy lấy từ 5.000 lần lấy mẫu lại có ghép cặp theo người nói (theo câu nếu bộ dữ liệu không ghi người nói, theo video với ViCocktail), như trong bài. WER là tỷ lệ lỗi từ tính bằng \%, một ``điểm'' là một điểm phần trăm.
 
@@ -54,7 +54,7 @@ Mỗi thí nghiệm được lập kế hoạch trong một file văn bản, và
 \label{s:early}
 \gen{tests_early_text}
 
-Bài báo nêu H1 đến H3, M1, M2, M4 đến M6, J3, R-H1 đến R-H3 và N1 đến N3 kèm số liệu (trong lời văn hoặc trong bảng), và nêu J1, J5 bằng lời. M3, J2, J4, J6 và J7 chỉ có trong bảng này: chúng bị lược khỏi bài vì thiếu chỗ, bất kể kết quả ra sao.
+Bài báo nêu H1 đến H3, M1, M2, M4, M6, J3, R-H1 đến R-H3 và N1 đến N3 kèm số liệu (trong lời văn hoặc trong bảng), và nêu J1, J5, M5 bằng lời. M3, J2, J4, J6 và J7 chỉ có trong bảng này: chúng bị lược khỏi bài vì thiếu chỗ, bất kể kết quả ra sao.
 
 \gen{tests_early}
 
@@ -144,7 +144,11 @@ Mã nguồn là bản ghi đầy đủ; danh sách này nêu những thiết l�
 \section{Các kết quả bài báo không còn in}
 \label{s:extra}
 \subsection*{Các câu chuyển từ bài báo sang đây}
-Để bài dễ đọc và bản hai cột không quá sáu trang, bài báo dẫn sang tài liệu này cho các kết quả sau. Các câu dưới đây được đối chiếu với file kết quả bằng chính script dùng cho các câu trong bài (\texttt{scripts/check\_paper.py}).
+Để bài dễ đọc và bản hai cột đủ ngắn, bài báo dẫn sang tài liệu này cho các kết quả sau. Các câu dưới đây được đối chiếu với file kết quả bằng chính script dùng cho các câu trong bài (\texttt{scripts/check\_paper.py}).
+
+\textbf{Thước đo độ dễ hiểu và chất lượng.} Với DPDFNet2 và HarmoChrono, điểm trung bình về độ dễ hiểu (STOI) và chất lượng (PESQ) đều tăng ở cả bốn điều kiện nhiễu, nên các điểm này không cảnh báo rằng từ bị mất.
+
+\textbf{Ranh giới cho bộ phân loại thanh.} Ranh giới âm tiết được đặt theo bản ghi sạch. Nếu đặt theo chính tín hiệu được chấm thì mức tăng về thanh gần như nhau.
 
 \textbf{Căn thời gian.} Các mô hình khử nhiễu được dùng nguyên bản phát hành. Không mô hình nào cần căn lại thời gian (với GTCRN và DPDFNet2, chỉ một trong 4.000 đoạn bị lệch).
 
@@ -170,22 +174,22 @@ Mã nguồn là bản ghi đầy đủ; danh sách này nêu những thiết l�
 
 \textbf{Nhiễu chưa gặp.} Trên tín hiệu có nhiễu, bộ phân loại huấn luyện với nhiễu chưa gặp kém bản đối chứng 3,5 điểm (2,6 đến 4,3); sau DPDFNet2 hai bộ ngang nhau (71,5 và 71,4\%; thăm dò). Mức tăng lớn hơn này là do điểm xuất phát trên tín hiệu có nhiễu thấp hơn, không phải do điểm đến cao hơn. Với đầu vào log-mel, DPDFNet2 trả lại 37\% phần mất do nhiễu cho thanh và 3\% cho âm đầu.
 
-\textbf{Tỷ lệ trộn.} Với bản trộn 50\%, WER của Whisper-large-v3 không thay đổi rõ ràng ($-0{,}7$; $-2{,}1$ đến $+0{,}6$) vì mô hình này đôi khi bịa chữ; nếu giới hạn WER của mỗi câu ở mức 100\% thì rõ ràng ($-0{,}8$; $-1{,}3$ đến $-0{,}4$). Khi tỷ lệ của tín hiệu đã khử nhiễu tăng dần, độ đúng của bộ phân loại thanh C tăng đều, 10,4 điểm ở tỷ lệ 75\%. Tuy vậy, trên tập kiểm tra chính, khi có tiếng nhiều người nói, Zipformer đã thiệt 0,8 điểm với bản trộn này (0,3 đến 1,4).
+\textbf{Tỷ lệ trộn.} Với bản trộn 50\%, WER của Whisper-large-v3, mô hình đôi khi bịa chữ, không thay đổi rõ ràng ($-0{,}7$; $-2{,}1$ đến $+0{,}6$); nếu giới hạn WER của mỗi câu ở mức 100\% thì rõ ràng ($-0{,}8$; $-1{,}3$ đến $-0{,}4$). Khi tỷ lệ của tín hiệu đã khử nhiễu tăng dần, độ đúng của bộ phân loại thanh C tăng đều, 10,4 điểm ở tỷ lệ 75\%. Tuy vậy, trên tập kiểm tra chính, khi có tiếng nhiều người nói, Zipformer đã thiệt 0,8 điểm với bản trộn này (0,3 đến 1,4).
 
 \textbf{Bản trộn trả lại điều gì.} Nếu một phần tư tín hiệu có nhiễu của bản trộn 75\% được thay bằng nhiễu to bằng như vậy của một câu khác, WER cũng không thấp hơn mức của đầu ra DPDFNet2 ($+1{,}3$; $+2{,}0$ và $+1{,}1$, số cuối không rõ ràng). Bài báo cho thấy bản trộn 75\% có ích là nhờ phần tiếng nói mà một phần tư tín hiệu có nhiễu trả lại, không phải nhờ phần nhiễu. Khi mọi tín hiệu có cùng mức âm lượng, kết quả vẫn như vậy (thăm dò).
 
-\textbf{Tinh chỉnh trên tiếng nói đã khử nhiễu.} Trên bản trộn 50\%, WER của PhoWhisper đã tinh chỉnh trên tiếng nói đã khử nhiễu cũng thấp hơn 2,3 điểm so với mô hình phát hành (1,8 đến 2,9; thăm dò).
+\textbf{Tinh chỉnh trên tiếng nói đã khử nhiễu.} Sau khi PhoWhisper được tinh chỉnh trên tiếng nói sạch, có nhiễu và đã khử nhiễu, trên bản trộn 50\%, WER của mô hình này thấp hơn 2,1 điểm so với trên tín hiệu có nhiễu (1,6 đến 2,7) (thăm dò). Trên bản trộn 50\%, WER của PhoWhisper đã tinh chỉnh trên tiếng nói đã khử nhiễu cũng thấp hơn 2,3 điểm so với mô hình phát hành (1,8 đến 2,9; thăm dò).
 
 \textbf{Cổng trộn} (đã chốt trước). Qua PhoWhisper bản phát hành, chúng tôi huấn luyện một cổng trộn đặt tỷ lệ của tín hiệu đã khử nhiễu cho từng khung 10\,ms và từng dải mel. Cổng này không tốt hơn bản trộn cố định (PhoWhisper: $+0{,}2$; $0{,}0$ đến $+0{,}6$).
 
 \textbf{Lời phỏng vấn.} Bản trộn 50\% làm WER giảm ở cả ba vùng, tuy không rõ ràng với Zipformer ở miền Bắc ($-0{,}6$; $-1{,}2$ đến $0{,}0$). Trên các bản ghi sạch của ViMD, độ đúng thanh thay đổi từ 56,6\% (miền Trung) đến 68,5\% (miền Nam, nơi xây dựng VIVOS, phần lớn dữ liệu huấn luyện của chúng tôi). Bản trộn 75\% đạt phép kiểm tra không thua kém đã chốt trước (biên một điểm) với Zipformer ($+0{,}2$; $-0{,}2$ đến $+0{,}6$), PhoWhisper ($-1{,}3$; $-1{,}9$ đến $-0{,}8$) và Whisper-large-v3 ($-0{,}5$; $-1{,}6$ đến $+0{,}7$; WER có giới hạn). Khi thêm nhiễu, WER của Whisper-large-v3 (phép kiểm tra phụ) cũng thay đổi theo cùng hướng (GTCRN $+9{,}6$, DPDFNet2 $+5{,}3$, bản trộn $-3{,}0$ điểm).
 
-\textbf{ViCocktail.} Tính trên mọi đoạn, WER (có giới hạn) của Whisper-large-v3 tăng 5,3 điểm (3,4 đến 7,5), vì ở 53 trong 1.160 đoạn hệ này viết một câu kết video kiểu ``hãy subscribe'' thay cho lời nói, so với 11 đoạn khi không khử nhiễu. Ở một phần ba số đoạn ồn nhất của tập này, độ đúng thanh tăng 2,2 điểm (0,5 đến 3,5) và WER của cả ba hệ nhận dạng đều tăng (thăm dò). Cũng ở nhóm này, DPDFNet2 làm WER của ba hệ nhận dạng tăng 0,9; 1,8 và 4,5 điểm (số cuối có giới hạn; thăm dò). Sau DPDFNet2, Whisper-large-v3 viết câu kết video thay cho lời nói thường xuyên hơn nhiều (Mục~\ref{s:invented}). Phần lớn các câu này là mới, và chúng đến từ 15 trong 20 video.
+\textbf{ViCocktail.} Tính trên mọi đoạn, WER (có giới hạn) của Whisper-large-v3 tăng 5,3 điểm (3,4 đến 7,5), vì ở 53 trong 1.160 đoạn hệ này viết một câu kết video kiểu ``hãy subscribe'' thay cho lời nói, so với 11 đoạn khi không khử nhiễu. Ở một phần ba số đoạn ồn nhất của tập này, độ đúng thanh tăng 2,2 điểm (0,5 đến 3,5) và WER của cả ba hệ nhận dạng đều tăng (thăm dò): cũng ở nhóm này, DPDFNet2 làm WER của ba hệ nhận dạng tăng 0,9; 1,8 và 4,5 điểm (số cuối có giới hạn; thăm dò). Phần lớn các câu kết này (Mục~\ref{s:invented}) là mới, và chúng đến từ 15 trong 20 video.
 
 \textbf{Các bản ghi tự nhiên ồn đến mức nào.} Cách ước lượng SNR của chúng tôi (hiệu giữa phân vị thứ 95 và phân vị thứ 8 của năng lượng các khung) cho ra 19\,dB với nhiễu trộn ở 10\,dB; theo thang đo thô này, các bản ghi tự nhiên ồn tương đương nhiễu trộn ở khoảng 8 đến 16\,dB. Ở 10 và 15\,dB, mức tăng WER là 0,8 đến 1,2 điểm, nên nhiễu yếu hơn có thể giải thích phần lớn khoảng cách so với thí nghiệm chính; nhiễu tự nhiên và nhiễu trộn còn khác nhau ở nhiều điểm ngoài cường độ (thăm dò).
 
 \subsection*{Bảng và hình của các bản trước}
-Các bảng và hình dưới đây từng có trong những bản trước và đã nhường chỗ cho các can thiệp. Số liệu của chúng không đổi và vẫn là cơ sở cho các câu trong bài về tinh chỉnh, về bộ dò và về từng thanh.
+Các bảng và hình dưới đây từng có trong những bản trước và đã nhường chỗ cho các can thiệp. Số liệu của chúng không đổi và vẫn là cơ sở cho các câu trong bài về tinh chỉnh và về bộ dò.
 
 \gen{extra}
 
