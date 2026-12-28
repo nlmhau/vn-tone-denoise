@@ -1,0 +1,11 @@
+% written by code/paper_tables.py, do not edit
+\begin{tabular}{@{}l@{\hspace{8pt}}r@{\hspace{6pt}}r@{\hspace{10pt}}r@{\hspace{6pt}}r@{}}\toprule
+ & \multicolumn{2}{c}{Zipformer} & \multicolumn{2}{c}{PhoWhisper}\\ \cmidrule(r{6pt}){2-3}\cmidrule{4-5}
+Loại lỗi & Nhiễu & DP & Nhiễu & DP\\ \midrule
+Mất từ & 5,3 & $+$1,5 & 1,0 & $+$1,7\\
+Thừa từ & 0,8 & ($+$0,1) & 2,6 & $-$0,4\\
+Sai từ: chỉ sai thanh & 0,3 & (0,0) & 0,9 & $-$0,2\\
+Sai từ: chỉ sai phụ âm, nguyên âm & 3,7 & $+$0,8 & 7,8 & $+$1,7\\
+Sai từ: sai cả hai & 1,9 & $+$0,9 & 6,4 & $+$1,4\\
+\midrule Tổng (WER) & 12,0 & $+$3,4 & 18,8 & $+$4,2\\
+\bottomrule\end{tabular}

@@ -1,0 +1,2147 @@
+{
+"babble pool": {
+"recordings": 361,
+"male": 361,
+"female": 0
+},
+"speakers": {
+"main test": {
+"MALE": {
+"sentences": 273,
+"VIVOS_speakers": 12,
+"VIVOS_sentences": 221,
+"FLEURS_sentences": 52
+},
+"FEMALE": {
+"sentences": 227,
+"VIVOS_speakers": 7,
+"VIVOS_sentences": 129,
+"FLEURS_sentences": 98
+}
+},
+"ViMD": {
+"MALE": 204,
+"FEMALE": 96
+}
+},
+"main|WER Zipformer|pooled|MALE|noisy": {
+"value": 17.837564916330063,
+"lo": 14.841082002531449,
+"hi": 21.04378849604733
+},
+"main|WER Zipformer|pooled|MALE|gtcrn": {
+"est": 5.503462204270054,
+"lo": 4.497654198456909,
+"hi": 6.543161299206533
+},
+"main|WER Zipformer|pooled|MALE|dpdfnet2": {
+"est": 2.3225620311598405,
+"lo": 1.5545938759635576,
+"hi": 3.132996975418862
+},
+"main|WER Zipformer|pooled|MALE|hc": {
+"est": 2.495672244662437,
+"lo": 1.8205662330125743,
+"hi": 3.2364645399612693
+},
+"main|WER Zipformer|pooled|MALE|mix50": {
+"est": -0.815060588574724,
+"lo": -1.2076360205098968,
+"hi": -0.4459020310040601
+},
+"main|WER Zipformer|pooled|FEMALE|noisy": {
+"value": 7.559299490135225,
+"lo": 6.482898390555769,
+"hi": 8.70553901355619
+},
+"main|WER Zipformer|pooled|FEMALE|gtcrn": {
+"est": 5.575260474395921,
+"lo": 4.569097296409699,
+"hi": 6.724737964926304
+},
+"main|WER Zipformer|pooled|FEMALE|dpdfnet2": {
+"est": 4.1675903347373096,
+"lo": 3.4128616508500165,
+"hi": 4.960056106106473
+},
+"main|WER Zipformer|pooled|FEMALE|hc": {
+"est": 1.6071824429173125,
+"lo": 1.132979128422768,
+"hi": 2.0986913045104
+},
+"main|WER Zipformer|pooled|FEMALE|mix50": {
+"est": -0.29372644646419843,
+"lo": -0.5865408172127203,
+"hi": -0.01684220014681282
+},
+"main|WER Zipformer|pooled|FEMALE - MALE|noisy": {
+"est": -10.278265426194839,
+"lo": -13.701625835727492,
+"hi": -7.033315706948741
+},
+"main|WER Zipformer|pooled|FEMALE - MALE|gtcrn": {
+"est": 0.07179827012586681,
+"lo": -1.4398072115739111,
+"hi": 1.6360192465665957
+},
+"main|WER Zipformer|pooled|FEMALE - MALE|dpdfnet2": {
+"est": 1.845028303577469,
+"lo": 0.7140156374511678,
+"hi": 2.968062467748149
+},
+"main|WER Zipformer|pooled|FEMALE - MALE|hc": {
+"est": -0.8884898017451244,
+"lo": -1.75380213439673,
+"hi": -0.05216363277080373
+},
+"main|WER Zipformer|pooled|FEMALE - MALE|mix50": {
+"est": 0.5213341421105255,
+"lo": 0.04096457971393369,
+"hi": 1.0021134878048403
+},
+"main|WER Zipformer|babble|MALE|noisy": {
+"value": 22.547605308713216,
+"lo": 18.832067987063088,
+"hi": 26.469786759855996
+},
+"main|WER Zipformer|babble|MALE|gtcrn": {
+"est": 6.967686093479514,
+"lo": 5.271505210006342,
+"hi": 8.684685150424759
+},
+"main|WER Zipformer|babble|MALE|dpdfnet2": {
+"est": 3.8517022504327727,
+"lo": 2.5537099065063185,
+"hi": 5.214183867944149
+},
+"main|WER Zipformer|babble|MALE|hc": {
+"est": 1.9763416041546442,
+"lo": 1.0453331839038027,
+"hi": 2.9256177430391346
+},
+"main|WER Zipformer|babble|MALE|mix50": {
+"est": -0.37507212925562783,
+"lo": -0.8754368232052465,
+"hi": 0.12886967393360227
+},
+"main|WER Zipformer|babble|FEMALE|noisy": {
+"value": 8.778541343382843,
+"lo": 7.518192064236642,
+"hi": 10.045691377561619
+},
+"main|WER Zipformer|babble|FEMALE|gtcrn": {
+"est": 8.224340500997561,
+"lo": 6.517766199537777,
+"hi": 10.262750160643236
+},
+"main|WER Zipformer|babble|FEMALE|dpdfnet2": {
+"est": 6.672578142318775,
+"lo": 5.398704481544914,
+"hi": 8.014076010537773
+},
+"main|WER Zipformer|babble|FEMALE|hc": {
+"est": 0.9975615162935032,
+"lo": 0.33578832560074157,
+"hi": 1.6333780970802243
+},
+"main|WER Zipformer|babble|FEMALE|mix50": {
+"est": 0.011084016847703992,
+"lo": -0.41841116418553786,
+"hi": 0.45742866550870254
+},
+"main|WER Zipformer|babble|FEMALE - MALE|noisy": {
+"est": -13.769063965330373,
+"lo": -17.91227049734795,
+"hi": -9.800034414391318
+},
+"main|WER Zipformer|babble|FEMALE - MALE|gtcrn": {
+"est": 1.256654407518047,
+"lo": -1.2619080257129813,
+"hi": 3.9243960392120014
+},
+"main|WER Zipformer|babble|FEMALE - MALE|dpdfnet2": {
+"est": 2.8208758918860024,
+"lo": 0.9649841940492567,
+"hi": 4.704648402341799
+},
+"main|WER Zipformer|babble|FEMALE - MALE|hc": {
+"est": -0.978780087861141,
+"lo": -2.132854578308746,
+"hi": 0.16484184990342599
+},
+"main|WER Zipformer|babble|FEMALE - MALE|mix50": {
+"est": 0.3861561461033318,
+"lo": -0.2853930541445264,
+"hi": 1.057752478592286
+},
+"main|WER Zipformer|env|MALE|noisy": {
+"value": 13.127524523946914,
+"lo": 10.237335880429413,
+"hi": 16.237252818472296
+},
+"main|WER Zipformer|env|MALE|gtcrn": {
+"est": 4.039238315060587,
+"lo": 3.1104609559908236,
+"hi": 5.078264354580142
+},
+"main|WER Zipformer|env|MALE|dpdfnet2": {
+"est": 0.7934218118869012,
+"lo": 0.13058334723010603,
+"hi": 1.4938049380830707
+},
+"main|WER Zipformer|env|MALE|hc": {
+"est": 3.015002885170226,
+"lo": 2.0541954789033543,
+"hi": 4.040125454304459
+},
+"main|WER Zipformer|env|MALE|mix50": {
+"est": -1.2550490478938272,
+"lo": -1.8502604999630208,
+"hi": -0.7205670664270413
+},
+"main|WER Zipformer|env|FEMALE|noisy": {
+"value": 6.340057636887608,
+"lo": 5.302065867732523,
+"hi": 7.463671295595218
+},
+"main|WER Zipformer|env|FEMALE|gtcrn": {
+"est": 2.926180447794281,
+"lo": 2.157798885304531,
+"hi": 3.8038707485642305
+},
+"main|WER Zipformer|env|FEMALE|dpdfnet2": {
+"est": 1.6626025271558413,
+"lo": 1.1495319568692979,
+"hi": 2.212674720865193
+},
+"main|WER Zipformer|env|FEMALE|hc": {
+"est": 2.216803369541121,
+"lo": 1.6036597006863536,
+"hi": 2.9318243426743655
+},
+"main|WER Zipformer|env|FEMALE|mix50": {
+"est": -0.5985369097761026,
+"lo": -0.9306094023380236,
+"hi": -0.30520034802429646
+},
+"main|WER Zipformer|env|FEMALE - MALE|noisy": {
+"est": -6.787466887059305,
+"lo": -10.130822282925672,
+"hi": -3.7370404538471997
+},
+"main|WER Zipformer|env|FEMALE - MALE|gtcrn": {
+"est": -1.1130578672663054,
+"lo": -2.3899882765004263,
+"hi": 0.177328863081568
+},
+"main|WER Zipformer|env|FEMALE - MALE|dpdfnet2": {
+"est": 0.8691807152689401,
+"lo": 0.00547761091908535,
+"hi": 1.7344642825098158
+},
+"main|WER Zipformer|env|FEMALE - MALE|hc": {
+"est": -0.7981995156291051,
+"lo": -1.9998123497445224,
+"hi": 0.3855324409239312
+},
+"main|WER Zipformer|env|FEMALE - MALE|mix50": {
+"est": 0.6565121381177246,
+"lo": 0.022145941602438487,
+"hi": 1.3237817130307135
+},
+"main|WER PhoWhisper|pooled|MALE|noisy": {
+"value": 25.887189844200808,
+"lo": 22.0924989104054,
+"hi": 29.970787993189724
+},
+"main|WER PhoWhisper|pooled|MALE|gtcrn": {
+"est": 8.489613387189845,
+"lo": 7.18959383040309,
+"hi": 9.783860273474913
+},
+"main|WER PhoWhisper|pooled|MALE|dpdfnet2": {
+"est": 2.026832083092902,
+"lo": 0.9965332389333161,
+"hi": 3.011130029672444
+},
+"main|WER PhoWhisper|pooled|MALE|hc": {
+"est": 2.6182919792267754,
+"lo": 1.5226029548084896,
+"hi": 3.6639915819463345
+},
+"main|WER PhoWhisper|pooled|MALE|mix50": {
+"est": -2.546162723600691,
+"lo": -3.2542873626712905,
+"hi": -1.8915935155284789
+},
+"main|WER PhoWhisper|pooled|FEMALE|noisy": {
+"value": 13.284194191975171,
+"lo": 11.748803359512424,
+"hi": 14.976706223170961
+},
+"main|WER PhoWhisper|pooled|FEMALE|gtcrn": {
+"est": 10.579694081135003,
+"lo": 9.321837235290024,
+"hi": 11.83053091391111
+},
+"main|WER PhoWhisper|pooled|FEMALE|dpdfnet2": {
+"est": 5.929949013522503,
+"lo": 4.947304103414389,
+"hi": 7.012426691405435
+},
+"main|WER PhoWhisper|pooled|FEMALE|hc": {
+"est": 2.4329416980713816,
+"lo": 1.6051647169728909,
+"hi": 3.255381934202506
+},
+"main|WER PhoWhisper|pooled|FEMALE|mix50": {
+"est": -0.8368432720017722,
+"lo": -1.2831980666681615,
+"hi": -0.36481706934086694
+},
+"main|WER PhoWhisper|pooled|FEMALE - MALE|noisy": {
+"est": -12.602995652225637,
+"lo": -16.90167151972827,
+"hi": -8.410187334981863
+},
+"main|WER PhoWhisper|pooled|FEMALE - MALE|gtcrn": {
+"est": 2.0900806939451577,
+"lo": 0.24300291848288078,
+"hi": 3.840686470155882
+},
+"main|WER PhoWhisper|pooled|FEMALE - MALE|dpdfnet2": {
+"est": 3.9031169304296007,
+"lo": 2.4565240955891583,
+"hi": 5.410810844877606
+},
+"main|WER PhoWhisper|pooled|FEMALE - MALE|hc": {
+"est": -0.18535028115539376,
+"lo": -1.5158922435723226,
+"hi": 1.1764665548018136
+},
+"main|WER PhoWhisper|pooled|FEMALE - MALE|mix50": {
+"est": 1.709319451598919,
+"lo": 0.9144874746461651,
+"hi": 2.5705447432770376
+},
+"main|WER PhoWhisper|babble|MALE|noisy": {
+"value": 35.06924408540104,
+"lo": 30.452970383622517,
+"hi": 39.99433702382027
+},
+"main|WER PhoWhisper|babble|MALE|gtcrn": {
+"est": 11.136757068667052,
+"lo": 8.816019950537672,
+"hi": 13.456077544031308
+},
+"main|WER PhoWhisper|babble|MALE|dpdfnet2": {
+"est": 3.1881130986728223,
+"lo": 1.4092329567924125,
+"hi": 4.942142623869212
+},
+"main|WER PhoWhisper|babble|MALE|hc": {
+"est": 1.9474899019042127,
+"lo": -0.04326632001859476,
+"hi": 3.8187678343723053
+},
+"main|WER PhoWhisper|babble|MALE|mix50": {
+"est": -3.303519907674552,
+"lo": -4.522127113968203,
+"hi": -2.085627132734075
+},
+"main|WER PhoWhisper|babble|FEMALE|noisy": {
+"value": 16.52626911992906,
+"lo": 14.814752755436402,
+"hi": 18.39286307152343
+},
+"main|WER PhoWhisper|babble|FEMALE|gtcrn": {
+"est": 15.839060075371314,
+"lo": 13.570548477519175,
+"hi": 18.270132298938332
+},
+"main|WER PhoWhisper|babble|FEMALE|dpdfnet2": {
+"est": 9.74285080913323,
+"lo": 7.979046530659942,
+"hi": 11.611705118166563
+},
+"main|WER PhoWhisper|babble|FEMALE|hc": {
+"est": 0.47661272445134273,
+"lo": -0.7227285295460135,
+"hi": 1.62175230008682
+},
+"main|WER PhoWhisper|babble|FEMALE|mix50": {
+"est": -0.6207049434715124,
+"lo": -1.3720376933334477,
+"hi": 0.12046398512028941
+},
+"main|WER PhoWhisper|babble|FEMALE - MALE|noisy": {
+"est": -18.542974965471977,
+"lo": -23.9255794254589,
+"hi": -13.490816094611317
+},
+"main|WER PhoWhisper|babble|FEMALE - MALE|gtcrn": {
+"est": 4.702303006704263,
+"lo": 1.415965693797504,
+"hi": 8.0686650212053
+},
+"main|WER PhoWhisper|babble|FEMALE - MALE|dpdfnet2": {
+"est": 6.554737710460408,
+"lo": 3.9977499038404805,
+"hi": 9.187820253201332
+},
+"main|WER PhoWhisper|babble|FEMALE - MALE|hc": {
+"est": -1.47087717745287,
+"lo": -3.744980930597402,
+"hi": 0.7886976375470253
+},
+"main|WER PhoWhisper|babble|FEMALE - MALE|mix50": {
+"est": 2.6828149642030397,
+"lo": 1.2674352174123722,
+"hi": 4.137156606803509
+},
+"main|WER PhoWhisper|env|MALE|noisy": {
+"value": 16.705135603000578,
+"lo": 13.072972059465133,
+"hi": 20.585836431460223
+},
+"main|WER PhoWhisper|env|MALE|gtcrn": {
+"est": 5.842469705712638,
+"lo": 4.613506310916221,
+"hi": 7.130612377329093
+},
+"main|WER PhoWhisper|env|MALE|dpdfnet2": {
+"est": 0.8655510675129818,
+"lo": -0.15123590271221898,
+"hi": 1.8651630732753592
+},
+"main|WER PhoWhisper|env|MALE|hc": {
+"est": 3.2890940565493345,
+"lo": 2.1949078922397023,
+"hi": 4.438256776341489
+},
+"main|WER PhoWhisper|env|MALE|mix50": {
+"est": -1.788805539526832,
+"lo": -2.55223041128963,
+"hi": -1.117844004355901
+},
+"main|WER PhoWhisper|env|FEMALE|noisy": {
+"value": 10.04211926402128,
+"lo": 8.397243879095086,
+"hi": 11.835398906803032
+},
+"main|WER PhoWhisper|env|FEMALE|gtcrn": {
+"est": 5.320328086898693,
+"lo": 4.443914463486226,
+"hi": 6.280425652708953
+},
+"main|WER PhoWhisper|env|FEMALE|dpdfnet2": {
+"est": 2.1170472179117716,
+"lo": 1.3927813926260297,
+"hi": 2.93586192240349
+},
+"main|WER PhoWhisper|env|FEMALE|hc": {
+"est": 4.389270671691422,
+"lo": 3.414712315565289,
+"hi": 5.444693138062395
+},
+"main|WER PhoWhisper|env|FEMALE|mix50": {
+"est": -1.052981600532032,
+"lo": -1.5288602535971618,
+"hi": -0.5762404118841735
+},
+"main|WER PhoWhisper|env|FEMALE - MALE|noisy": {
+"est": -6.663016338979297,
+"lo": -10.862982911657296,
+"hi": -2.6859226817942523
+},
+"main|WER PhoWhisper|env|FEMALE - MALE|gtcrn": {
+"est": -0.5221416188139454,
+"lo": -2.06351758190677,
+"hi": 1.0074560688272178
+},
+"main|WER PhoWhisper|env|FEMALE - MALE|dpdfnet2": {
+"est": 1.2514961503987898,
+"lo": 0.006674174831173259,
+"hi": 2.5424774909207954
+},
+"main|WER PhoWhisper|env|FEMALE - MALE|hc": {
+"est": 1.1001766151420878,
+"lo": -0.40354960043236837,
+"hi": 2.6015510709717544
+},
+"main|WER PhoWhisper|env|FEMALE - MALE|mix50": {
+"est": 0.7358239389948,
+"lo": -0.09850281140624252,
+"hi": 1.6425110475368618
+},
+"main|WER Whisper-large-v3|pooled|MALE|noisy": {
+"value": 29.52250432775534,
+"lo": 24.325979704460337,
+"hi": 35.2943660572337
+},
+"main|WER Whisper-large-v3|pooled|MALE|gtcrn": {
+"est": 11.071840738603573,
+"lo": 6.727594235369684,
+"hi": 15.401986261611974
+},
+"main|WER Whisper-large-v3|pooled|MALE|dpdfnet2": {
+"est": 3.195326024235431,
+"lo": -0.5580453025282288,
+"hi": 7.082862591734262
+},
+"main|WER Whisper-large-v3|pooled|MALE|hc": {
+"est": 1.997980380842467,
+"lo": -0.9222084866527944,
+"hi": 4.431563271512137
+},
+"main|WER Whisper-large-v3|pooled|MALE|mix50": {
+"est": -0.7357184073860381,
+"lo": -3.656481127268865,
+"hi": 2.1002147650467538
+},
+"main|WER Whisper-large-v3|pooled|FEMALE|noisy": {
+"value": 12.502771004211926,
+"lo": 11.131491027597738,
+"hi": 13.96091124417017
+},
+"main|WER Whisper-large-v3|pooled|FEMALE|gtcrn": {
+"est": 12.707825315894482,
+"lo": 10.783497795952623,
+"hi": 14.811482792372875
+},
+"main|WER Whisper-large-v3|pooled|FEMALE|dpdfnet2": {
+"est": 6.966304588782975,
+"lo": 5.8307991460229225,
+"hi": 8.122791103204092
+},
+"main|WER Whisper-large-v3|pooled|FEMALE|hc": {
+"est": 4.472400798049215,
+"lo": 2.6137007841014133,
+"hi": 7.308031964904047
+},
+"main|WER Whisper-large-v3|pooled|FEMALE|mix50": {
+"est": -0.681667036133895,
+"lo": -1.3867122321746472,
+"hi": -0.06627994601685397
+},
+"main|WER Whisper-large-v3|pooled|FEMALE - MALE|noisy": {
+"est": -17.019733323543413,
+"lo": -22.92906658623382,
+"hi": -11.634163396025912
+},
+"main|WER Whisper-large-v3|pooled|FEMALE - MALE|gtcrn": {
+"est": 1.635984577290909,
+"lo": -3.1318156083403026,
+"hi": 6.602612600030436
+},
+"main|WER Whisper-large-v3|pooled|FEMALE - MALE|dpdfnet2": {
+"est": 3.770978564547544,
+"lo": -0.28355699192084344,
+"hi": 7.721749338203853
+},
+"main|WER Whisper-large-v3|pooled|FEMALE - MALE|hc": {
+"est": 2.4744204172067477,
+"lo": -0.7592085708980961,
+"hi": 6.409257543056474
+},
+"main|WER Whisper-large-v3|pooled|FEMALE - MALE|mix50": {
+"est": 0.0540513712521431,
+"lo": -2.8786159403137757,
+"hi": 3.098043649089362
+},
+"main|WER Whisper-large-v3|babble|MALE|noisy": {
+"value": 35.93479515291402,
+"lo": 29.756730135858376,
+"hi": 42.62884302387095
+},
+"main|WER Whisper-large-v3|babble|MALE|gtcrn": {
+"est": 15.579919215233701,
+"lo": 8.091520636450571,
+"hi": 23.848128780241936
+},
+"main|WER Whisper-large-v3|babble|MALE|dpdfnet2": {
+"est": 7.4870167339873035,
+"lo": 0.850291646561269,
+"hi": 14.469779554922917
+},
+"main|WER Whisper-large-v3|babble|MALE|hc": {
+"est": 2.091748413156381,
+"lo": -2.4444684117062776,
+"hi": 5.478419844053596
+},
+"main|WER Whisper-large-v3|babble|MALE|mix50": {
+"est": -0.11540680900172617,
+"lo": -5.753419023744447,
+"hi": 5.519233596175485
+},
+"main|WER Whisper-large-v3|babble|FEMALE|noisy": {
+"value": 14.364885834626469,
+"lo": 12.772144831602352,
+"hi": 16.003533684807696
+},
+"main|WER Whisper-large-v3|babble|FEMALE|gtcrn": {
+"est": 19.58545776989581,
+"lo": 15.98228309554614,
+"hi": 23.486748814373392
+},
+"main|WER Whisper-large-v3|babble|FEMALE|dpdfnet2": {
+"est": 11.782309909111062,
+"lo": 9.766826031773196,
+"hi": 13.78569743757325
+},
+"main|WER Whisper-large-v3|babble|FEMALE|hc": {
+"est": 2.3387275548658852,
+"lo": 1.1630361218398313,
+"hi": 3.5143552463871415
+},
+"main|WER Whisper-large-v3|babble|FEMALE|mix50": {
+"est": -0.5763688760806911,
+"lo": -1.7055492707499182,
+"hi": 0.4872013107043361
+},
+"main|WER Whisper-large-v3|babble|FEMALE - MALE|noisy": {
+"est": -21.56990931828755,
+"lo": -28.374130058070367,
+"hi": -15.183344377457946
+},
+"main|WER Whisper-large-v3|babble|FEMALE - MALE|gtcrn": {
+"est": 4.00553855466211,
+"lo": -4.988843492175251,
+"hi": 12.69425309384381
+},
+"main|WER Whisper-large-v3|babble|FEMALE - MALE|dpdfnet2": {
+"est": 4.295293175123758,
+"lo": -2.9466343886226922,
+"hi": 11.106335201395016
+},
+"main|WER Whisper-large-v3|babble|FEMALE - MALE|hc": {
+"est": 0.2469791417095042,
+"lo": -3.324442321494645,
+"hi": 4.827717582224444
+},
+"main|WER Whisper-large-v3|babble|FEMALE - MALE|mix50": {
+"est": -0.4609620670789649,
+"lo": -6.220584790726807,
+"hi": 5.347612340036201
+},
+"main|WER Whisper-large-v3|env|MALE|noisy": {
+"value": 23.110213502596654,
+"lo": 17.52056495327386,
+"hi": 29.764468137345677
+},
+"main|WER Whisper-large-v3|env|MALE|gtcrn": {
+"est": 6.563762261973455,
+"lo": 2.1809332013444287,
+"hi": 10.089962990257929
+},
+"main|WER Whisper-large-v3|env|MALE|dpdfnet2": {
+"est": -1.0963646855164448,
+"lo": -5.012903668684215,
+"hi": 1.5584249242856891
+},
+"main|WER Whisper-large-v3|env|MALE|hc": {
+"est": 1.9042123485285636,
+"lo": -2.174085725767966,
+"hi": 4.72064755795586
+},
+"main|WER Whisper-large-v3|env|MALE|mix50": {
+"est": -1.356030005770343,
+"lo": -2.1369004242808156,
+"hi": -0.6086952154766428
+},
+"main|WER Whisper-large-v3|env|FEMALE|noisy": {
+"value": 10.640656173797383,
+"lo": 9.206413828935398,
+"hi": 12.136399674361687
+},
+"main|WER Whisper-large-v3|env|FEMALE|gtcrn": {
+"est": 5.830192861893151,
+"lo": 4.518894497610451,
+"hi": 7.256491586557067
+},
+"main|WER Whisper-large-v3|env|FEMALE|dpdfnet2": {
+"est": 2.150299268454889,
+"lo": 1.0129410666842324,
+"hi": 3.3468404277720762
+},
+"main|WER Whisper-large-v3|env|FEMALE|hc": {
+"est": 6.606074041232544,
+"lo": 3.3067838617876784,
+"hi": 11.958166690631439
+},
+"main|WER Whisper-large-v3|env|FEMALE|mix50": {
+"est": -0.7869651961870971,
+"lo": -1.573760944001388,
+"hi": -0.1544823782655406
+},
+"main|WER Whisper-large-v3|env|FEMALE - MALE|noisy": {
+"est": -12.46955732879927,
+"lo": -19.25211818037924,
+"hi": -6.803551961368887
+},
+"main|WER Whisper-large-v3|env|FEMALE - MALE|gtcrn": {
+"est": -0.7335694000803041,
+"lo": -4.479210710221064,
+"hi": 3.8543637251480347
+},
+"main|WER Whisper-large-v3|env|FEMALE - MALE|dpdfnet2": {
+"est": 3.246663953971334,
+"lo": 0.27803340328039855,
+"hi": 7.268013802026806
+},
+"main|WER Whisper-large-v3|env|FEMALE - MALE|hc": {
+"est": 4.7018616927039805,
+"lo": -0.14570454211049577,
+"hi": 11.530526453238549
+},
+"main|WER Whisper-large-v3|env|FEMALE - MALE|mix50": {
+"est": 0.5690648095832458,
+"lo": -0.51386249652466,
+"hi": 1.6155524218898352
+},
+"main|tone C|pooled|MALE|noisy": {
+"value": 61.780523255813954,
+"lo": 58.88699226183797,
+"hi": 64.30855778820582
+},
+"main|tone C|pooled|MALE|gtcrn": {
+"est": 5.792151162790695,
+"lo": 4.856259852856335,
+"hi": 6.72749032338135
+},
+"main|tone C|pooled|MALE|dpdfnet2": {
+"est": 12.122093023255808,
+"lo": 10.786345030761089,
+"hi": 13.403628698310623
+},
+"main|tone C|pooled|MALE|hc": {
+"est": 9.89825581395349,
+"lo": 8.541578389830507,
+"hi": 11.192980193730818
+},
+"main|tone C|pooled|MALE|mix50": {
+"est": 7.3110465116279,
+"lo": 6.534702388989343,
+"hi": 8.092462051810173
+},
+"main|tone C|pooled|FEMALE|noisy": {
+"value": 65.67634481206392,
+"lo": 62.867597269135175,
+"hi": 68.51472528531882
+},
+"main|tone C|pooled|FEMALE|gtcrn": {
+"est": 5.317353139770432,
+"lo": 4.131722809953929,
+"hi": 6.544900994683774
+},
+"main|tone C|pooled|FEMALE|dpdfnet2": {
+"est": 11.72068422237227,
+"lo": 9.838967565098216,
+"hi": 13.626916916548094
+},
+"main|tone C|pooled|FEMALE|hc": {
+"est": 10.488408732838181,
+"lo": 9.058965780787895,
+"hi": 11.878095532591527
+},
+"main|tone C|pooled|FEMALE|mix50": {
+"est": 6.9435066396578975,
+"lo": 6.059897892960691,
+"hi": 7.82848989060964
+},
+"main|tone C|pooled|FEMALE - MALE|noisy": {
+"est": 3.895821556249963,
+"lo": 0.13712245970044165,
+"hi": 7.871201733264871
+},
+"main|tone C|pooled|FEMALE - MALE|gtcrn": {
+"est": -0.47479802302026286,
+"lo": -1.969821859044836,
+"hi": 1.0448603068611102
+},
+"main|tone C|pooled|FEMALE - MALE|dpdfnet2": {
+"est": -0.40140880088353725,
+"lo": -2.6443065601576934,
+"hi": 1.8967209586785516
+},
+"main|tone C|pooled|FEMALE - MALE|hc": {
+"est": 0.5901529188846908,
+"lo": -1.3475036046640179,
+"hi": 2.581526688958987
+},
+"main|tone C|pooled|FEMALE - MALE|mix50": {
+"est": -0.3675398719700027,
+"lo": -1.5615241984581023,
+"hi": 0.797528743398988
+},
+"main|tone C|babble|MALE|noisy": {
+"value": 60.75581395348837,
+"lo": 57.33323657474601,
+"hi": 63.725740083629034
+},
+"main|tone C|babble|MALE|gtcrn": {
+"est": 1.0610465116279073,
+"lo": 0.041815970135034165,
+"hi": 2.1757564699495453
+},
+"main|tone C|babble|MALE|dpdfnet2": {
+"est": 7.369186046511629,
+"lo": 5.68709899749374,
+"hi": 9.040555632979506
+},
+"main|tone C|babble|MALE|hc": {
+"est": 5.232558139534888,
+"lo": 3.6904368495015656,
+"hi": 6.71643387455194
+},
+"main|tone C|babble|MALE|mix50": {
+"est": 5.566860465116278,
+"lo": 4.626988846838578,
+"hi": 6.497267020927864
+},
+"main|tone C|babble|FEMALE|noisy": {
+"value": 60.73598919648886,
+"lo": 57.52042321269558,
+"hi": 63.86743075113483
+},
+"main|tone C|babble|FEMALE|gtcrn": {
+"est": 1.9243754220121545,
+"lo": 0.6050252134179029,
+"hi": 3.337787416884658
+},
+"main|tone C|babble|FEMALE|dpdfnet2": {
+"est": 13.02048165653838,
+"lo": 10.225694030454918,
+"hi": 15.93207155522249
+},
+"main|tone C|babble|FEMALE|hc": {
+"est": 13.099257258609043,
+"lo": 11.007575081030245,
+"hi": 15.102320075757575
+},
+"main|tone C|babble|FEMALE|mix50": {
+"est": 7.236101733063251,
+"lo": 5.852872234472057,
+"hi": 8.571857605270091
+},
+"main|tone C|babble|FEMALE - MALE|noisy": {
+"est": -0.019824756999511806,
+"lo": -4.454565515900338,
+"hi": 4.558159019647478
+},
+"main|tone C|babble|FEMALE - MALE|gtcrn": {
+"est": 0.8633289103842472,
+"lo": -0.8811162996884947,
+"hi": 2.6256839898084494
+},
+"main|tone C|babble|FEMALE - MALE|dpdfnet2": {
+"est": 5.65129561002675,
+"lo": 2.4190851817899195,
+"hi": 9.033245107340626
+},
+"main|tone C|babble|FEMALE - MALE|hc": {
+"est": 7.8666991190741555,
+"lo": 5.245449964874096,
+"hi": 10.473194053340489
+},
+"main|tone C|babble|FEMALE - MALE|mix50": {
+"est": 1.6692412679469726,
+"lo": -0.02727886715586646,
+"hi": 3.3118577570260586
+},
+"main|tone C|env|MALE|noisy": {
+"value": 62.80523255813954,
+"lo": 60.0892165189445,
+"hi": 65.32450087360023
+},
+"main|tone C|env|MALE|gtcrn": {
+"est": 10.523255813953483,
+"lo": 8.837765936049019,
+"hi": 12.200097093573936
+},
+"main|tone C|env|MALE|dpdfnet2": {
+"est": 16.875,
+"lo": 14.657540642024257,
+"hi": 18.997513983193453
+},
+"main|tone C|env|MALE|hc": {
+"est": 14.563953488372093,
+"lo": 12.606093588611088,
+"hi": 16.466687410737283
+},
+"main|tone C|env|MALE|mix50": {
+"est": 9.055232558139537,
+"lo": 7.995788804700069,
+"hi": 10.16739491395023
+},
+"main|tone C|env|FEMALE|noisy": {
+"value": 70.61670042763899,
+"lo": 67.8867649956539,
+"hi": 73.49092294583654
+},
+"main|tone C|env|FEMALE|gtcrn": {
+"est": 8.710330857528689,
+"lo": 7.244479904098757,
+"hi": 10.21055983918402
+},
+"main|tone C|env|FEMALE|dpdfnet2": {
+"est": 10.420886788206161,
+"lo": 8.872383642530039,
+"hi": 11.986337019925008
+},
+"main|tone C|env|FEMALE|hc": {
+"est": 7.87756020706729,
+"lo": 6.506691926317552,
+"hi": 9.240759485071841
+},
+"main|tone C|env|FEMALE|mix50": {
+"est": 6.65091154625253,
+"lo": 5.903502667594523,
+"hi": 7.39920886288198
+},
+"main|tone C|env|FEMALE - MALE|noisy": {
+"est": 7.811467869499452,
+"lo": 4.161520213056862,
+"hi": 11.668237552194988
+},
+"main|tone C|env|FEMALE - MALE|gtcrn": {
+"est": -1.8129249564247942,
+"lo": -4.071508857810676,
+"hi": 0.37765600979439423
+},
+"main|tone C|env|FEMALE - MALE|dpdfnet2": {
+"est": -6.454113211793839,
+"lo": -9.04581152957309,
+"hi": -3.723440145754569
+},
+"main|tone C|env|FEMALE - MALE|hc": {
+"est": -6.686393281304802,
+"lo": -9.01813479334303,
+"hi": -4.267595483844152
+},
+"main|tone C|env|FEMALE - MALE|mix50": {
+"est": -2.4043210118870064,
+"lo": -3.7503894975777015,
+"hi": -1.0692551901485647
+},
+"ViMD|WER Zipformer|pooled|MALE|noisy": {
+"value": 20.10762607626076,
+"lo": 18.43221402631879,
+"hi": 21.933796336632877
+},
+"ViMD|WER Zipformer|pooled|MALE|gtcrn": {
+"est": 5.82718327183272,
+"lo": 5.135532671934509,
+"hi": 6.551150617675703
+},
+"ViMD|WER Zipformer|pooled|MALE|dpdfnet2": {
+"est": 3.717712177121772,
+"lo": 3.1246014029846467,
+"hi": 4.301654231457094
+},
+"ViMD|WER Zipformer|pooled|MALE|mix50": {
+"est": -1.1592865928659286,
+"lo": -1.5420662894682313,
+"hi": -0.8058336850463803
+},
+"ViMD|WER Zipformer|pooled|FEMALE|noisy": {
+"value": 15.789837061585198,
+"lo": 13.513323321244037,
+"hi": 18.11853314591387
+},
+"ViMD|WER Zipformer|pooled|FEMALE|gtcrn": {
+"est": 6.579674123170394,
+"lo": 5.100574649451897,
+"hi": 8.342835924503802
+},
+"ViMD|WER Zipformer|pooled|FEMALE|dpdfnet2": {
+"est": 5.709748688207677,
+"lo": 4.782902314680342,
+"hi": 6.714534207769727
+},
+"ViMD|WER Zipformer|pooled|FEMALE|mix50": {
+"est": 0.0966583816625235,
+"lo": -0.4107241823817541,
+"hi": 0.6111443710432141
+},
+"ViMD|WER Zipformer|pooled|FEMALE - MALE|noisy": {
+"est": -4.317789014675563,
+"lo": -7.19997727396838,
+"hi": -1.4302890544088869
+},
+"ViMD|WER Zipformer|pooled|FEMALE - MALE|gtcrn": {
+"est": 0.752490851337674,
+"lo": -0.9311209204730581,
+"hi": 2.6674197451231243
+},
+"ViMD|WER Zipformer|pooled|FEMALE - MALE|dpdfnet2": {
+"est": 1.9920365110859048,
+"lo": 0.8999981218794403,
+"hi": 3.179906073300472
+},
+"ViMD|WER Zipformer|pooled|FEMALE - MALE|mix50": {
+"est": 1.255944974528452,
+"lo": 0.6474852262313445,
+"hi": 1.8797360181292626
+},
+"ViMD|WER Zipformer|babble|MALE|noisy": {
+"value": 25.645756457564577,
+"lo": 23.383944070268086,
+"hi": 28.094049651438553
+},
+"ViMD|WER Zipformer|babble|MALE|gtcrn": {
+"est": 7.964329643296434,
+"lo": 6.984692817945551,
+"hi": 8.973602551230009
+},
+"ViMD|WER Zipformer|babble|MALE|dpdfnet2": {
+"est": 5.861008610086099,
+"lo": 4.8103810839749785,
+"hi": 6.899308856905001
+},
+"ViMD|WER Zipformer|babble|MALE|mix50": {
+"est": -1.3468634686346874,
+"lo": -1.9329940129736702,
+"hi": -0.7778022585792553
+},
+"ViMD|WER Zipformer|babble|FEMALE|noisy": {
+"value": 17.688483844241922,
+"lo": 15.018552816585244,
+"hi": 20.523649935169395
+},
+"ViMD|WER Zipformer|babble|FEMALE|gtcrn": {
+"est": 10.024855012427505,
+"lo": 7.348268768122092,
+"hi": 13.202268229383604
+},
+"ViMD|WER Zipformer|babble|FEMALE|dpdfnet2": {
+"est": 9.334438000552332,
+"lo": 7.681489082479224,
+"hi": 11.117122357519172
+},
+"ViMD|WER Zipformer|babble|FEMALE|mix50": {
+"est": 0.44186688760010995,
+"lo": -0.413936827967182,
+"hi": 1.3086957935907095
+},
+"ViMD|WER Zipformer|babble|FEMALE - MALE|noisy": {
+"est": -7.957272613322655,
+"lo": -11.559877798658347,
+"hi": -4.348376763780704
+},
+"ViMD|WER Zipformer|babble|FEMALE - MALE|gtcrn": {
+"est": 2.0605253691310708,
+"lo": -0.8120129393610714,
+"hi": 5.42725313955524
+},
+"ViMD|WER Zipformer|babble|FEMALE - MALE|dpdfnet2": {
+"est": 3.473429390466233,
+"lo": 1.485430428175141,
+"hi": 5.5728753054584965
+},
+"ViMD|WER Zipformer|babble|FEMALE - MALE|mix50": {
+"est": 1.7887303562347974,
+"lo": 0.7565518227857807,
+"hi": 2.8662749674432932
+},
+"ViMD|WER Zipformer|env|MALE|noisy": {
+"value": 14.569495694956949,
+"lo": 13.25042957196767,
+"hi": 15.991147109523709
+},
+"ViMD|WER Zipformer|env|MALE|gtcrn": {
+"est": 3.6900369003690052,
+"lo": 2.993827070247484,
+"hi": 4.434318304232771
+},
+"ViMD|WER Zipformer|env|MALE|dpdfnet2": {
+"est": 1.5744157441574416,
+"lo": 0.9848154490748746,
+"hi": 2.192005597338231
+},
+"ViMD|WER Zipformer|env|MALE|mix50": {
+"est": -0.9717097170971698,
+"lo": -1.3250306767476443,
+"hi": -0.6502125506835748
+},
+"ViMD|WER Zipformer|env|FEMALE|noisy": {
+"value": 13.891190278928473,
+"lo": 11.693864500715767,
+"hi": 16.191158228487136
+},
+"ViMD|WER Zipformer|env|FEMALE|gtcrn": {
+"est": 3.1344932339132825,
+"lo": 2.2663128822426426,
+"hi": 4.043547633100316
+},
+"ViMD|WER Zipformer|env|FEMALE|dpdfnet2": {
+"est": 2.085059375863022,
+"lo": 1.3153966291205073,
+"hi": 2.9256040744907628
+},
+"ViMD|WER Zipformer|env|FEMALE|mix50": {
+"est": -0.24855012427506296,
+"lo": -0.7452877969333441,
+"hi": 0.23487638297261007
+},
+"ViMD|WER Zipformer|env|FEMALE - MALE|noisy": {
+"est": -0.6783054160284756,
+"lo": -3.302392218665422,
+"hi": 1.9564420683758474
+},
+"ViMD|WER Zipformer|env|FEMALE - MALE|gtcrn": {
+"est": -0.5555436664557227,
+"lo": -1.669868117387508,
+"hi": 0.5622495300677116
+},
+"ViMD|WER Zipformer|env|FEMALE - MALE|dpdfnet2": {
+"est": 0.5106436317055802,
+"lo": -0.48063572902527985,
+"hi": 1.528439445791467
+},
+"ViMD|WER Zipformer|env|FEMALE - MALE|mix50": {
+"est": 0.7231595928221068,
+"lo": 0.1329643172020601,
+"hi": 1.3158794285062316
+},
+"ViMD|WER PhoWhisper|pooled|MALE|noisy": {
+"value": 38.37638376383764,
+"lo": 36.253865017134,
+"hi": 40.663299634438005
+},
+"ViMD|WER PhoWhisper|pooled|MALE|gtcrn": {
+"est": 8.809963099630998,
+"lo": 7.975535326729432,
+"hi": 9.667215037943972
+},
+"ViMD|WER PhoWhisper|pooled|MALE|dpdfnet2": {
+"est": 4.0375153751537525,
+"lo": 3.22818802148159,
+"hi": 4.846911648663753
+},
+"ViMD|WER PhoWhisper|pooled|MALE|mix50": {
+"est": -2.1094710947109476,
+"lo": -2.71396942274814,
+"hi": -1.529115219802505
+},
+"ViMD|WER PhoWhisper|pooled|FEMALE|noisy": {
+"value": 30.495719414526373,
+"lo": 26.93809364240046,
+"hi": 34.17470414184654
+},
+"ViMD|WER PhoWhisper|pooled|FEMALE|gtcrn": {
+"est": 10.867163766915215,
+"lo": 9.36209757714925,
+"hi": 12.539820675084716
+},
+"ViMD|WER PhoWhisper|pooled|FEMALE|dpdfnet2": {
+"est": 6.828224247445458,
+"lo": 5.730020830502329,
+"hi": 7.944032559373891
+},
+"ViMD|WER PhoWhisper|pooled|FEMALE|mix50": {
+"est": -1.3877381938690974,
+"lo": -2.074513162639739,
+"hi": -0.6856171167694595
+},
+"ViMD|WER PhoWhisper|pooled|FEMALE - MALE|noisy": {
+"est": -7.880664349311264,
+"lo": -12.109320231269093,
+"hi": -3.709255417379915
+},
+"ViMD|WER PhoWhisper|pooled|FEMALE - MALE|gtcrn": {
+"est": 2.057200667284217,
+"lo": 0.2986849223039231,
+"hi": 3.9302328182260102
+},
+"ViMD|WER PhoWhisper|pooled|FEMALE - MALE|dpdfnet2": {
+"est": 2.790708872291706,
+"lo": 1.402349423710628,
+"hi": 4.1522436895708905
+},
+"ViMD|WER PhoWhisper|pooled|FEMALE - MALE|mix50": {
+"est": 0.7217329008418503,
+"lo": -0.1861094884851468,
+"hi": 1.6583658780296746
+},
+"ViMD|WER PhoWhisper|babble|MALE|noisy": {
+"value": 46.89421894218942,
+"lo": 44.27399383415734,
+"hi": 49.66605470249895
+},
+"ViMD|WER PhoWhisper|babble|MALE|gtcrn": {
+"est": 10.17835178351784,
+"lo": 8.765446309180074,
+"hi": 11.539465092154828
+},
+"ViMD|WER PhoWhisper|babble|MALE|dpdfnet2": {
+"est": 5.375153751537518,
+"lo": 3.869659933332607,
+"hi": 6.759438492831259
+},
+"ViMD|WER PhoWhisper|babble|MALE|mix50": {
+"est": -2.730627306273057,
+"lo": -3.742246126849339,
+"hi": -1.7882336758637436
+},
+"ViMD|WER PhoWhisper|babble|FEMALE|noisy": {
+"value": 33.789008561170945,
+"lo": 29.908183648580355,
+"hi": 37.68943963035735
+},
+"ViMD|WER PhoWhisper|babble|FEMALE|gtcrn": {
+"est": 15.769124551228941,
+"lo": 13.172599969474968,
+"hi": 18.70254069999339
+},
+"ViMD|WER PhoWhisper|babble|FEMALE|dpdfnet2": {
+"est": 12.648439657553162,
+"lo": 10.829437922499446,
+"hi": 14.475799273511937
+},
+"ViMD|WER PhoWhisper|babble|FEMALE|mix50": {
+"est": -0.12427506213752793,
+"lo": -1.099651039550296,
+"hi": 0.8885299729245235
+},
+"ViMD|WER PhoWhisper|babble|FEMALE - MALE|noisy": {
+"est": -13.105210381018473,
+"lo": -17.826603566400433,
+"hi": -8.474357660748261
+},
+"ViMD|WER PhoWhisper|babble|FEMALE - MALE|gtcrn": {
+"est": 5.590772767711101,
+"lo": 2.6067705613550007,
+"hi": 8.812399132684838
+},
+"ViMD|WER PhoWhisper|babble|FEMALE - MALE|dpdfnet2": {
+"est": 7.273285906015644,
+"lo": 4.916593647051905,
+"hi": 9.712915240865614
+},
+"ViMD|WER PhoWhisper|babble|FEMALE - MALE|mix50": {
+"est": 2.606352244135529,
+"lo": 1.210818500556635,
+"hi": 4.03922012514741
+},
+"ViMD|WER PhoWhisper|env|MALE|noisy": {
+"value": 29.858548585485856,
+"lo": 27.776945957073643,
+"hi": 32.018972231715516
+},
+"ViMD|WER PhoWhisper|env|MALE|gtcrn": {
+"est": 7.441574415744157,
+"lo": 6.419762919761109,
+"hi": 8.506221753432078
+},
+"ViMD|WER PhoWhisper|env|MALE|dpdfnet2": {
+"est": 2.6998769987699873,
+"lo": 1.5387589925024125,
+"hi": 3.92054582394248
+},
+"ViMD|WER PhoWhisper|env|MALE|mix50": {
+"est": -1.4883148831488313,
+"lo": -2.172833603999056,
+"hi": -0.8124834184743523
+},
+"ViMD|WER PhoWhisper|env|FEMALE|noisy": {
+"value": 27.2024302678818,
+"lo": 23.482160340419853,
+"hi": 31.13039587632366
+},
+"ViMD|WER PhoWhisper|env|FEMALE|gtcrn": {
+"est": 5.96520298260149,
+"lo": 4.47396316791342,
+"hi": 7.493790529427045
+},
+"ViMD|WER PhoWhisper|env|FEMALE|dpdfnet2": {
+"est": 1.0080088373377514,
+"lo": -0.30183244963576294,
+"hi": 2.354924940893894
+},
+"ViMD|WER PhoWhisper|env|FEMALE|mix50": {
+"est": -2.6512013256006632,
+"lo": -3.5977935529579246,
+"hi": -1.7392997126571026
+},
+"ViMD|WER PhoWhisper|env|FEMALE - MALE|noisy": {
+"est": -2.6561183176040544,
+"lo": -7.054553038402068,
+"hi": 1.7289664357532122
+},
+"ViMD|WER PhoWhisper|env|FEMALE - MALE|gtcrn": {
+"est": -1.476371433142667,
+"lo": -3.333495557522091,
+"hi": 0.35251696975616365
+},
+"ViMD|WER PhoWhisper|env|FEMALE - MALE|dpdfnet2": {
+"est": -1.691868161432236,
+"lo": -3.499000479929578,
+"hi": 0.12478320389168962
+},
+"ViMD|WER PhoWhisper|env|FEMALE - MALE|mix50": {
+"est": -1.162886442451832,
+"lo": -2.327875267258869,
+"hi": -0.037449175976373185
+},
+"ViMD|WER Whisper-large-v3|pooled|MALE|noisy": {
+"value": 41.79274292742927,
+"lo": 38.88670374187844,
+"hi": 44.84079635651505
+},
+"ViMD|WER Whisper-large-v3|pooled|MALE|gtcrn": {
+"est": 8.185731857318572,
+"lo": 5.1421597497680365,
+"hi": 11.230112139206517
+},
+"ViMD|WER Whisper-large-v3|pooled|MALE|dpdfnet2": {
+"est": 4.225092250922508,
+"lo": 1.362821541953571,
+"hi": 7.125271186358958
+},
+"ViMD|WER Whisper-large-v3|pooled|MALE|mix50": {
+"est": -3.416359163591636,
+"lo": -5.635506562534719,
+"hi": -1.2088685037688751
+},
+"ViMD|WER Whisper-large-v3|pooled|FEMALE|noisy": {
+"value": 28.003314001657,
+"lo": 24.257807821245592,
+"hi": 31.953143621055684
+},
+"ViMD|WER Whisper-large-v3|pooled|FEMALE|gtcrn": {
+"est": 12.876277271471974,
+"lo": 8.932703197627815,
+"hi": 17.269479547660296
+},
+"ViMD|WER Whisper-large-v3|pooled|FEMALE|dpdfnet2": {
+"est": 7.636012151339411,
+"lo": 4.0948412413673525,
+"hi": 11.242076751577645
+},
+"ViMD|WER Whisper-large-v3|pooled|FEMALE|mix50": {
+"est": -2.0160176746755027,
+"lo": -4.122463231868086,
+"hi": -0.48746007280099407
+},
+"ViMD|WER Whisper-large-v3|pooled|FEMALE - MALE|noisy": {
+"est": -13.789428925772274,
+"lo": -18.559657872896974,
+"hi": -8.922607112693933
+},
+"ViMD|WER Whisper-large-v3|pooled|FEMALE - MALE|gtcrn": {
+"est": 4.6905454141534015,
+"lo": -0.28428464332939857,
+"hi": 9.831771016917664
+},
+"ViMD|WER Whisper-large-v3|pooled|FEMALE - MALE|dpdfnet2": {
+"est": 3.4109199004169035,
+"lo": -1.1693117298797362,
+"hi": 7.9936049870220245
+},
+"ViMD|WER Whisper-large-v3|pooled|FEMALE - MALE|mix50": {
+"est": 1.4003414889161334,
+"lo": -1.607018164764284,
+"hi": 4.211751867378403
+},
+"ViMD|WER Whisper-large-v3|babble|MALE|noisy": {
+"value": 49.981549815498155,
+"lo": 46.04943674180315,
+"hi": 54.26804752717749
+},
+"ViMD|WER Whisper-large-v3|babble|MALE|gtcrn": {
+"est": 9.70479704797048,
+"lo": 5.168100511802964,
+"hi": 14.370222307143601
+},
+"ViMD|WER Whisper-large-v3|babble|MALE|dpdfnet2": {
+"est": 8.284132841328415,
+"lo": 4.001010250344961,
+"hi": 12.647155342207926
+},
+"ViMD|WER Whisper-large-v3|babble|MALE|mix50": {
+"est": -4.335793357933582,
+"lo": -8.420270658098646,
+"hi": -0.5360054319061697
+},
+"ViMD|WER Whisper-large-v3|babble|FEMALE|noisy": {
+"value": 30.309306821320078,
+"lo": 26.348983555318643,
+"hi": 34.4763457242587
+},
+"ViMD|WER Whisper-large-v3|babble|FEMALE|gtcrn": {
+"est": 19.67688483844242,
+"lo": 13.23994419564324,
+"hi": 27.264600462716636
+},
+"ViMD|WER Whisper-large-v3|babble|FEMALE|dpdfnet2": {
+"est": 14.747307373653683,
+"lo": 9.630206849812893,
+"hi": 20.023756612403318
+},
+"ViMD|WER Whisper-large-v3|babble|FEMALE|mix50": {
+"est": -0.9251587959127328,
+"lo": -2.9168779680389445,
+"hi": 0.8114742472836918
+},
+"ViMD|WER Whisper-large-v3|babble|FEMALE - MALE|noisy": {
+"est": -19.672242994178077,
+"lo": -25.46552536093273,
+"hi": -13.832306633507288
+},
+"ViMD|WER Whisper-large-v3|babble|FEMALE - MALE|gtcrn": {
+"est": 9.972087790471939,
+"lo": 2.0664091213966382,
+"hi": 18.840393266551704
+},
+"ViMD|WER Whisper-large-v3|babble|FEMALE - MALE|dpdfnet2": {
+"est": 6.463174532325269,
+"lo": -0.36355315987655773,
+"hi": 13.186613724498
+},
+"ViMD|WER Whisper-large-v3|babble|FEMALE - MALE|mix50": {
+"est": 3.4106345620208494,
+"lo": -0.8421577022691146,
+"hi": 7.77249229831862
+},
+"ViMD|WER Whisper-large-v3|env|MALE|noisy": {
+"value": 33.60393603936039,
+"lo": 30.536246330754132,
+"hi": 36.75650254062905
+},
+"ViMD|WER Whisper-large-v3|env|MALE|gtcrn": {
+"est": 6.666666666666671,
+"lo": 3.3803808547554537,
+"hi": 9.996352303041318
+},
+"ViMD|WER Whisper-large-v3|env|MALE|dpdfnet2": {
+"est": 0.16605166051660802,
+"lo": -3.1216344479088978,
+"hi": 3.4768142862608404
+},
+"ViMD|WER Whisper-large-v3|env|MALE|mix50": {
+"est": -2.49692496924969,
+"lo": -4.772277732947695,
+"hi": -0.410421682382332
+},
+"ViMD|WER Whisper-large-v3|env|FEMALE|noisy": {
+"value": 25.697321181993924,
+"lo": 21.288081430480833,
+"hi": 30.945071196503438
+},
+"ViMD|WER Whisper-large-v3|env|FEMALE|gtcrn": {
+"est": 6.075669704501518,
+"lo": 1.7946690785307706,
+"hi": 9.9117669164572
+},
+"ViMD|WER Whisper-large-v3|env|FEMALE|dpdfnet2": {
+"est": 0.5247169290251321,
+"lo": -3.678149994044947,
+"hi": 4.032400122388318
+},
+"ViMD|WER Whisper-large-v3|env|FEMALE|mix50": {
+"est": -3.1068765534382763,
+"lo": -6.948184999095084,
+"hi": -0.8064249938243725
+},
+"ViMD|WER Whisper-large-v3|env|FEMALE - MALE|noisy": {
+"est": -7.906614857366467,
+"lo": -13.406949370720838,
+"hi": -1.69376831862212
+},
+"ViMD|WER Whisper-large-v3|env|FEMALE - MALE|gtcrn": {
+"est": -0.5909969621651534,
+"lo": -6.026800426715277,
+"hi": 4.417987186990453
+},
+"ViMD|WER Whisper-large-v3|env|FEMALE - MALE|dpdfnet2": {
+"est": 0.3586652685085241,
+"lo": -4.970401497455457,
+"hi": 5.046213525757465
+},
+"ViMD|WER Whisper-large-v3|env|FEMALE - MALE|mix50": {
+"est": -0.6099515841885861,
+"lo": -5.055730139354602,
+"hi": 2.8428356382552873
+},
+"ViMD|tone C|pooled|MALE|noisy": {
+"value": 46.128495749661205,
+"lo": 44.53934143159184,
+"hi": 47.74254105454238
+},
+"ViMD|tone C|pooled|MALE|gtcrn": {
+"est": 4.576814093877047,
+"lo": 3.830669653237025,
+"hi": 5.327031085493024
+},
+"ViMD|tone C|pooled|MALE|dpdfnet2": {
+"est": 9.033509917457188,
+"lo": 7.997249887486254,
+"hi": 10.083967467992917
+},
+"ViMD|tone C|pooled|MALE|mix50": {
+"est": 5.359122828631264,
+"lo": 4.803374110663037,
+"hi": 5.916673643093332
+},
+"ViMD|tone C|pooled|FEMALE|noisy": {
+"value": 50.826388888888886,
+"lo": 48.135049932777974,
+"hi": 53.52360422276918
+},
+"ViMD|tone C|pooled|FEMALE|gtcrn": {
+"est": 3.9236111111111143,
+"lo": 2.751970472845753,
+"hi": 5.10136313686934
+},
+"ViMD|tone C|pooled|FEMALE|dpdfnet2": {
+"est": 8.625,
+"lo": 7.148720501905755,
+"hi": 10.052585759281834
+},
+"ViMD|tone C|pooled|FEMALE|mix50": {
+"est": 5.25694444444445,
+"lo": 4.45001835936496,
+"hi": 6.032623074054886
+},
+"ViMD|tone C|pooled|FEMALE - MALE|noisy": {
+"est": 4.697893139227681,
+"lo": 1.5955285536984145,
+"hi": 7.774956507077577
+},
+"ViMD|tone C|pooled|FEMALE - MALE|gtcrn": {
+"est": -0.6532029827659329,
+"lo": -2.0588998981332813,
+"hi": 0.7422786227560195
+},
+"ViMD|tone C|pooled|FEMALE - MALE|dpdfnet2": {
+"est": -0.408509917457188,
+"lo": -2.2167350424645784,
+"hi": 1.340219693572678
+},
+"ViMD|tone C|pooled|FEMALE - MALE|mix50": {
+"est": -0.10217838418681424,
+"lo": -1.0898484721661132,
+"hi": 0.8764401386398925
+},
+"ViMD|tone C|babble|MALE|noisy": {
+"value": 43.97560675126278,
+"lo": 42.3016075766317,
+"hi": 45.68111600492945
+},
+"ViMD|tone C|babble|MALE|gtcrn": {
+"est": 1.0718245657262528,
+"lo": 0.3344819534024824,
+"hi": 1.8123946669500837
+},
+"ViMD|tone C|babble|MALE|dpdfnet2": {
+"est": 7.256375508192683,
+"lo": 5.967277163436171,
+"hi": 8.531905955584628
+},
+"ViMD|tone C|babble|MALE|mix50": {
+"est": 4.127140569175808,
+"lo": 3.446761672918564,
+"hi": 4.804319473962495
+},
+"ViMD|tone C|babble|FEMALE|noisy": {
+"value": 47.875,
+"lo": 45.154286555236325,
+"hi": 50.55028626248659
+},
+"ViMD|tone C|babble|FEMALE|gtcrn": {
+"est": 1.1666666666666643,
+"lo": -0.21267854199655198,
+"hi": 2.4937722025527833
+},
+"ViMD|tone C|babble|FEMALE|dpdfnet2": {
+"est": 8.152777777777779,
+"lo": 6.1588847978649826,
+"hi": 10.0774204792116
+},
+"ViMD|tone C|babble|FEMALE|mix50": {
+"est": 5.361111111111114,
+"lo": 4.340520145201284,
+"hi": 6.373017031480108
+},
+"ViMD|tone C|babble|FEMALE - MALE|noisy": {
+"est": 3.899393248737219,
+"lo": 0.6811813606288626,
+"hi": 7.043021028974042
+},
+"ViMD|tone C|babble|FEMALE - MALE|gtcrn": {
+"est": 0.09484210094041146,
+"lo": -1.4236502573717558,
+"hi": 1.6616179900623735
+},
+"ViMD|tone C|babble|FEMALE - MALE|dpdfnet2": {
+"est": 0.8964022695850957,
+"lo": -1.4412437642363465,
+"hi": 3.2541396783460352
+},
+"ViMD|tone C|babble|FEMALE - MALE|mix50": {
+"est": 1.2339705419353066,
+"lo": 0.01995408611013688,
+"hi": 2.4792170636799287
+},
+"ViMD|tone C|env|MALE|noisy": {
+"value": 48.28138474805963,
+"lo": 46.601846455828536,
+"hi": 49.98769366499204
+},
+"ViMD|tone C|env|MALE|gtcrn": {
+"est": 8.081803622027842,
+"lo": 6.948274252019386,
+"hi": 9.244368474755612
+},
+"ViMD|tone C|env|MALE|dpdfnet2": {
+"est": 10.810644326721693,
+"lo": 9.568216156702992,
+"hi": 12.076472836431371
+},
+"ViMD|tone C|env|MALE|mix50": {
+"est": 6.591105088086728,
+"lo": 5.839856483806707,
+"hi": 7.324125123926151
+},
+"ViMD|tone C|env|FEMALE|noisy": {
+"value": 53.77777777777778,
+"lo": 50.86894512320617,
+"hi": 56.68486869727852
+},
+"ViMD|tone C|env|FEMALE|gtcrn": {
+"est": 6.680555555555557,
+"lo": 5.158833413910997,
+"hi": 8.162193924467045
+},
+"ViMD|tone C|env|FEMALE|dpdfnet2": {
+"est": 9.097222222222221,
+"lo": 7.481331543973786,
+"hi": 10.708572237444733
+},
+"ViMD|tone C|env|FEMALE|mix50": {
+"est": 5.152777777777779,
+"lo": 4.120310603460497,
+"hi": 6.185194882364246
+},
+"ViMD|tone C|env|FEMALE - MALE|noisy": {
+"est": 5.496393029718149,
+"lo": 2.10805685283335,
+"hi": 8.840904966710843
+},
+"ViMD|tone C|env|FEMALE - MALE|gtcrn": {
+"est": -1.4012480664722844,
+"lo": -3.290351439091473,
+"hi": 0.4326945898871896
+},
+"ViMD|tone C|env|FEMALE - MALE|dpdfnet2": {
+"est": -1.7134221044994717,
+"lo": -3.804570321712687,
+"hi": 0.2665752626139502
+},
+"ViMD|tone C|env|FEMALE - MALE|mix50": {
+"est": -1.4383273103089493,
+"lo": -2.7156252081737087,
+"hi": -0.16001262339329686
+},
+"interventions|Zipformer|onsets - middle of the rhyme|pooled|MALE": {
+"est": 1.4497980380842463,
+"lo": 0.8320943701628724,
+"hi": 2.1070214669372898
+},
+"interventions|Zipformer|onsets - middle of the rhyme|pooled|FEMALE": {
+"est": 0.9753934825980934,
+"lo": 0.5775728005504575,
+"hi": 1.3834831699531298
+},
+"interventions|Zipformer|onsets - middle of the rhyme|pooled|FEMALE - MALE": {
+"est": -0.4744045554861529,
+"lo": -1.24368947974845,
+"hi": 0.2697892463385936
+},
+"interventions|Zipformer|onsets - middle of the rhyme|babble|MALE": {
+"est": 1.3560300057703394,
+"lo": 0.35626191541980384,
+"hi": 2.3406196359145133
+},
+"interventions|Zipformer|onsets - middle of the rhyme|babble|FEMALE": {
+"est": 1.4630902238971402,
+"lo": 0.8318314404153568,
+"hi": 2.105615163464968
+},
+"interventions|Zipformer|onsets - middle of the rhyme|babble|FEMALE - MALE": {
+"est": 0.10706021812680078,
+"lo": -1.0664079461102633,
+"hi": 1.2907053139574043
+},
+"interventions|Zipformer|onsets - middle of the rhyme|env|MALE": {
+"est": 1.5435660703981533,
+"lo": 0.7739473793839439,
+"hi": 2.3929739087694726
+},
+"interventions|Zipformer|onsets - middle of the rhyme|env|FEMALE": {
+"est": 0.4876967412990467,
+"lo": 0.022341376228776057,
+"hi": 0.9739542733597094
+},
+"interventions|Zipformer|onsets - middle of the rhyme|env|FEMALE - MALE": {
+"est": -1.0558693290991066,
+"lo": -2.0365434122569956,
+"hi": -0.15200370544824568
+},
+"interventions|Zipformer|onsets - noisy|pooled|MALE": {
+"est": 2.495672244662437,
+"lo": 1.7909524586550047,
+"hi": 3.299941820400478
+},
+"interventions|Zipformer|onsets - noisy|pooled|FEMALE": {
+"est": 2.2888494790512084,
+"lo": 1.798513961955539,
+"hi": 2.7940860760790103
+},
+"interventions|Zipformer|onsets - noisy|pooled|FEMALE - MALE": {
+"est": -0.20682276561122848,
+"lo": -1.1346998659755778,
+"hi": 0.6660209497083542
+},
+"interventions|Zipformer|onsets - noisy|babble|MALE": {
+"est": 3.1881130986728223,
+"lo": 2.076696123218398,
+"hi": 4.397268488161033
+},
+"interventions|Zipformer|onsets - noisy|babble|FEMALE": {
+"est": 3.4360452227887386,
+"lo": 2.62402259996249,
+"hi": 4.245322144457938
+},
+"interventions|Zipformer|onsets - noisy|babble|FEMALE - MALE": {
+"est": 0.24793212411591625,
+"lo": -1.1967056024683198,
+"hi": 1.6251777280784219
+},
+"interventions|Zipformer|onsets - noisy|env|MALE": {
+"est": 1.8032313906520496,
+"lo": 1.0853471086294835,
+"hi": 2.584550337849225
+},
+"interventions|Zipformer|onsets - noisy|env|FEMALE": {
+"est": 1.1416537353136773,
+"lo": 0.769908968292157,
+"hi": 1.5338299852952573
+},
+"interventions|Zipformer|onsets - noisy|env|FEMALE - MALE": {
+"est": -0.6615776553383723,
+"lo": -1.5183654163236064,
+"hi": 0.15881348028941497
+},
+"interventions|Zipformer|enhanced - noisy, own pitch|pooled|MALE": {
+"est": 1.7311021350259672,
+"lo": 0.9415007303335463,
+"hi": 2.5446561354793027
+},
+"interventions|Zipformer|enhanced - noisy, own pitch|pooled|FEMALE": {
+"est": 4.0234981157171354,
+"lo": 3.2703825204082695,
+"hi": 4.823690626375697
+},
+"interventions|Zipformer|enhanced - noisy, own pitch|pooled|FEMALE - MALE": {
+"est": 2.2923959806911682,
+"lo": 1.1737344797871825,
+"hi": 3.396864511348991
+},
+"interventions|Zipformer|enhanced - noisy, own pitch|babble|MALE": {
+"est": 2.8130409694171945,
+"lo": 1.5848493075450474,
+"hi": 4.122578847686102
+},
+"interventions|Zipformer|enhanced - noisy, own pitch|babble|FEMALE": {
+"est": 6.982930614054535,
+"lo": 5.656613679719439,
+"hi": 8.344540039067526
+},
+"interventions|Zipformer|enhanced - noisy, own pitch|babble|FEMALE - MALE": {
+"est": 4.16988964463734,
+"lo": 2.2736338884185843,
+"hi": 6.000226540899764
+},
+"interventions|Zipformer|enhanced - noisy, own pitch|env|MALE": {
+"est": 0.6491633006347381,
+"lo": -0.18537017488641072,
+"hi": 1.51011928022126
+},
+"interventions|Zipformer|enhanced - noisy, own pitch|env|FEMALE": {
+"est": 1.0640656173797387,
+"lo": 0.5016549392478669,
+"hi": 1.6782820706468398
+},
+"interventions|Zipformer|enhanced - noisy, own pitch|env|FEMALE - MALE": {
+"est": 0.41490231674500055,
+"lo": -0.6120812991491668,
+"hi": 1.430681379967892
+},
+"interventions|Zipformer|enhanced - noisy, both with the clean pitch|pooled|MALE": {
+"est": 1.7238892094633584,
+"lo": 0.8849879930878395,
+"hi": 2.5548263773223527
+},
+"interventions|Zipformer|enhanced - noisy, both with the clean pitch|pooled|FEMALE": {
+"est": 3.253158944801596,
+"lo": 2.531076640795037,
+"hi": 4.027734899401054
+},
+"interventions|Zipformer|enhanced - noisy, both with the clean pitch|pooled|FEMALE - MALE": {
+"est": 1.5292697353382376,
+"lo": 0.42163531414547445,
+"hi": 2.649463352419193
+},
+"interventions|Zipformer|enhanced - noisy, both with the clean pitch|babble|MALE": {
+"est": 3.0438545874206575,
+"lo": 1.7221557871107143,
+"hi": 4.3484764810288
+},
+"interventions|Zipformer|enhanced - noisy, both with the clean pitch|babble|FEMALE": {
+"est": 5.708268676568389,
+"lo": 4.44645223033719,
+"hi": 7.026164390334075
+},
+"interventions|Zipformer|enhanced - noisy, both with the clean pitch|babble|FEMALE - MALE": {
+"est": 2.6644140891477317,
+"lo": 0.8155031742529002,
+"hi": 4.570724198214386
+},
+"interventions|Zipformer|enhanced - noisy, both with the clean pitch|env|MALE": {
+"est": 0.40392383150605937,
+"lo": -0.3716017091173799,
+"hi": 1.1880687489206754
+},
+"interventions|Zipformer|enhanced - noisy, both with the clean pitch|env|FEMALE": {
+"est": 0.7980492130348038,
+"lo": 0.11016320542786713,
+"hi": 1.511882319684776
+},
+"interventions|Zipformer|enhanced - noisy, both with the clean pitch|env|FEMALE - MALE": {
+"est": 0.39412538152874443,
+"lo": -0.6289125233194964,
+"hi": 1.4704851295698507
+},
+"interventions|Zipformer|enhanced - noisy envelope, both with the clean source|pooled|MALE": {
+"est": 1.8032313906520478,
+"lo": 1.0346278131513031,
+"hi": 2.6066004607010242
+},
+"interventions|Zipformer|enhanced - noisy envelope, both with the clean source|pooled|FEMALE": {
+"est": 2.105963201064066,
+"lo": 1.3663266644259775,
+"hi": 2.8729207796943297
+},
+"interventions|Zipformer|enhanced - noisy envelope, both with the clean source|pooled|FEMALE - MALE": {
+"est": 0.302731810412018,
+"lo": -0.7953616160875564,
+"hi": 1.3851813162944724
+},
+"interventions|Zipformer|enhanced - noisy envelope, both with the clean source|babble|MALE": {
+"est": 4.024812463935373,
+"lo": 2.811525041434571,
+"hi": 5.308686544332259
+},
+"interventions|Zipformer|enhanced - noisy envelope, both with the clean source|babble|FEMALE": {
+"est": 4.92130348038129,
+"lo": 3.7772955304573186,
+"hi": 6.116492097595168
+},
+"interventions|Zipformer|enhanced - noisy envelope, both with the clean source|babble|FEMALE - MALE": {
+"est": 0.8964910164459177,
+"lo": -0.8801109972520189,
+"hi": 2.5628139861401626
+},
+"interventions|Zipformer|enhanced - noisy envelope, both with the clean source|env|MALE": {
+"est": -0.41834968263127514,
+"lo": -1.2802048433457454,
+"hi": 0.44078587429216615
+},
+"interventions|Zipformer|enhanced - noisy envelope, both with the clean source|env|FEMALE": {
+"est": -0.7093770782531603,
+"lo": -1.578947368421053,
+"hi": 0.09143181304937725
+},
+"interventions|Zipformer|enhanced - noisy envelope, both with the clean source|env|FEMALE - MALE": {
+"est": -0.2910273956218852,
+"lo": -1.5215011349317276,
+"hi": 0.9279382719787463
+},
+"interventions|PhoWhisper|onsets - middle of the rhyme|pooled|MALE": {
+"est": 2.1783035199076757,
+"lo": 1.260256143955266,
+"hi": 3.163029339485306
+},
+"interventions|PhoWhisper|onsets - middle of the rhyme|pooled|FEMALE": {
+"est": 2.011749057858566,
+"lo": 1.4555340008638078,
+"hi": 2.5496939369872655
+},
+"interventions|PhoWhisper|onsets - middle of the rhyme|pooled|FEMALE - MALE": {
+"est": -0.16655446204910973,
+"lo": -1.273157142356642,
+"hi": 0.8975137841092162
+},
+"interventions|PhoWhisper|onsets - middle of the rhyme|babble|MALE": {
+"est": 3.779572994806692,
+"lo": 2.157076080399539,
+"hi": 5.466032899717302
+},
+"interventions|PhoWhisper|onsets - middle of the rhyme|babble|FEMALE": {
+"est": 3.2808689869208614,
+"lo": 2.282016740137031,
+"hi": 4.287416479938923
+},
+"interventions|PhoWhisper|onsets - middle of the rhyme|babble|FEMALE - MALE": {
+"est": -0.4987040078858307,
+"lo": -2.53536923879336,
+"hi": 1.459536965176607
+},
+"interventions|PhoWhisper|onsets - middle of the rhyme|env|MALE": {
+"est": 0.5770340450086557,
+"lo": -0.29394906110592345,
+"hi": 1.495318969447653
+},
+"interventions|PhoWhisper|onsets - middle of the rhyme|env|FEMALE": {
+"est": 0.7426291287962759,
+"lo": -0.04595490365769925,
+"hi": 1.455460088536468
+},
+"interventions|PhoWhisper|onsets - middle of the rhyme|env|FEMALE - MALE": {
+"est": 0.1655950837876201,
+"lo": -1.0459448165613323,
+"hi": 1.3204297461231527
+},
+"interventions|PhoWhisper|onsets - noisy|pooled|MALE": {
+"est": 3.4549913444893257,
+"lo": 2.546990458795317,
+"hi": 4.395547976319578
+},
+"interventions|PhoWhisper|onsets - noisy|pooled|FEMALE": {
+"est": 5.165151851030814,
+"lo": 4.445847939705845,
+"hi": 5.8928865198223574
+},
+"interventions|PhoWhisper|onsets - noisy|pooled|FEMALE - MALE": {
+"est": 1.710160506541488,
+"lo": 0.548270509363876,
+"hi": 2.879363790432002
+},
+"interventions|PhoWhisper|onsets - noisy|babble|MALE": {
+"est": 5.265435660703979,
+"lo": 3.7070236276447273,
+"hi": 6.8421499166468225
+},
+"interventions|PhoWhisper|onsets - noisy|babble|FEMALE": {
+"est": 8.301928618931502,
+"lo": 7.027674299367713,
+"hi": 9.566073707670792
+},
+"interventions|PhoWhisper|onsets - noisy|babble|FEMALE - MALE": {
+"est": 3.036492958227523,
+"lo": 1.02998516422847,
+"hi": 5.069362996120253
+},
+"interventions|PhoWhisper|onsets - noisy|env|MALE": {
+"est": 1.644547028274669,
+"lo": 0.6973556091445147,
+"hi": 2.603089325299301
+},
+"interventions|PhoWhisper|onsets - noisy|env|FEMALE": {
+"est": 2.0283750831301273,
+"lo": 1.2837114766764632,
+"hi": 2.8072666710494585
+},
+"interventions|PhoWhisper|onsets - noisy|env|FEMALE - MALE": {
+"est": 0.38382805485545823,
+"lo": -0.8339654796422544,
+"hi": 1.5981359451743717
+},
+"interventions|PhoWhisper|enhanced - noisy, own pitch|pooled|MALE": {
+"est": 1.4209463358338148,
+"lo": 0.4493544985138561,
+"hi": 2.3925940255778246
+},
+"interventions|PhoWhisper|enhanced - noisy, own pitch|pooled|FEMALE": {
+"est": 4.82154732875194,
+"lo": 3.7390209140234174,
+"hi": 5.924875185598793
+},
+"interventions|PhoWhisper|enhanced - noisy, own pitch|pooled|FEMALE - MALE": {
+"est": 3.4006009929181253,
+"lo": 1.934442947646349,
+"hi": 4.825677847432473
+},
+"interventions|PhoWhisper|enhanced - noisy, own pitch|babble|MALE": {
+"est": 2.437968840161574,
+"lo": 0.8239778467840585,
+"hi": 4.125431363573403
+},
+"interventions|PhoWhisper|enhanced - noisy, own pitch|babble|FEMALE": {
+"est": 8.911549545555307,
+"lo": 7.015378848450972,
+"hi": 10.938575096375846
+},
+"interventions|PhoWhisper|enhanced - noisy, own pitch|babble|FEMALE - MALE": {
+"est": 6.473580705393733,
+"lo": 3.8581035425339545,
+"hi": 9.039043989319161
+},
+"interventions|PhoWhisper|enhanced - noisy, own pitch|env|MALE": {
+"est": 0.40392383150605937,
+"lo": -0.5324009650411179,
+"hi": 1.3361501884168268
+},
+"interventions|PhoWhisper|enhanced - noisy, own pitch|env|FEMALE": {
+"est": 0.7315451119485701,
+"lo": 0.011136062058318743,
+"hi": 1.4458175984170019
+},
+"interventions|PhoWhisper|enhanced - noisy, own pitch|env|FEMALE - MALE": {
+"est": 0.3276212804425107,
+"lo": -0.8830442593622907,
+"hi": 1.4726292251242286
+},
+"interventions|PhoWhisper|enhanced - noisy, both with the clean pitch|pooled|MALE": {
+"est": 2.019619157530297,
+"lo": 0.7525093817348074,
+"hi": 3.3065132765930634
+},
+"interventions|PhoWhisper|enhanced - noisy, both with the clean pitch|pooled|FEMALE": {
+"est": 4.178674351585016,
+"lo": 3.0656453386892153,
+"hi": 5.481006592728417
+},
+"interventions|PhoWhisper|enhanced - noisy, both with the clean pitch|pooled|FEMALE - MALE": {
+"est": 2.1590551940547194,
+"lo": 0.4352562798247805,
+"hi": 3.9733506888657684
+},
+"interventions|PhoWhisper|enhanced - noisy, both with the clean pitch|babble|MALE": {
+"est": 3.8228505481823447,
+"lo": 1.653041057717611,
+"hi": 6.128879718357348
+},
+"interventions|PhoWhisper|enhanced - noisy, both with the clean pitch|babble|FEMALE": {
+"est": 8.601197073819552,
+"lo": 6.554487943409315,
+"hi": 11.08623816917805
+},
+"interventions|PhoWhisper|enhanced - noisy, both with the clean pitch|babble|FEMALE - MALE": {
+"est": 4.7783465256372075,
+"lo": 1.6188367724737076,
+"hi": 8.013858825784876
+},
+"interventions|PhoWhisper|enhanced - noisy, both with the clean pitch|env|MALE": {
+"est": 0.21638776687824546,
+"lo": -0.7799935926019524,
+"hi": 1.1887683849712491
+},
+"interventions|PhoWhisper|enhanced - noisy, both with the clean pitch|env|FEMALE": {
+"est": -0.24384837064952336,
+"lo": -0.9704669453557176,
+"hi": 0.4824837116970367
+},
+"interventions|PhoWhisper|enhanced - noisy, both with the clean pitch|env|FEMALE - MALE": {
+"est": -0.4602361375277688,
+"lo": -1.6830465101861125,
+"hi": 0.7543544062576277
+},
+"interventions|PhoWhisper|enhanced - noisy envelope, both with the clean source|pooled|MALE": {
+"est": 1.1540680900173115,
+"lo": 0.1954241794366623,
+"hi": 2.1217514862518083
+},
+"interventions|PhoWhisper|enhanced - noisy envelope, both with the clean source|pooled|FEMALE": {
+"est": 1.8621148304145407,
+"lo": 0.8500992844942408,
+"hi": 2.883336348131881
+},
+"interventions|PhoWhisper|enhanced - noisy envelope, both with the clean source|pooled|FEMALE - MALE": {
+"est": 0.7080467403972293,
+"lo": -0.6419784891631621,
+"hi": 2.076317355919916
+},
+"interventions|PhoWhisper|enhanced - noisy envelope, both with the clean source|babble|MALE": {
+"est": 4.140219272937106,
+"lo": 2.463354269305422,
+"hi": 5.794197352942014
+},
+"interventions|PhoWhisper|enhanced - noisy envelope, both with the clean source|babble|FEMALE": {
+"est": 6.306805586344492,
+"lo": 4.878814435219018,
+"hi": 7.858918231460137
+},
+"interventions|PhoWhisper|enhanced - noisy envelope, both with the clean source|babble|FEMALE - MALE": {
+"est": 2.166586313407386,
+"lo": -0.012200796554891197,
+"hi": 4.38441912601789
+},
+"interventions|PhoWhisper|enhanced - noisy envelope, both with the clean source|env|MALE": {
+"est": -1.8320830929024794,
+"lo": -2.904381369847915,
+"hi": -0.7616683373935869
+},
+"interventions|PhoWhisper|enhanced - noisy envelope, both with the clean source|env|FEMALE": {
+"est": -2.582575925515407,
+"lo": -3.9211616327502745,
+"hi": -1.4762998729306627
+},
+"interventions|PhoWhisper|enhanced - noisy envelope, both with the clean source|env|FEMALE - MALE": {
+"est": -0.7504928326129274,
+"lo": -2.429260762034644,
+"hi": 0.8421016931063077
+},
+"share|Zipformer|pooled|of the rise between the resynthesised clips": {
+"est": 85.50724637681162,
+"lo": 74.5772779168574,
+"hi": 97.28104590657479
+},
+"share|Zipformer|pooled|of the rise between the untouched clips": {
+"est": 77.05223880597018,
+"lo": 66.39846620764548,
+"hi": 87.26039775886848
+},
+"share|Zipformer|babble|of the rise between the resynthesised clips": {
+"est": 88.0,
+"lo": 77.30896054318035,
+"hi": 100.35615899252257
+},
+"share|Zipformer|babble|of the rise between the untouched clips": {
+"est": 85.31139835487663,
+"lo": 75.18467206644952,
+"hi": 95.1793062477214
+},
+"share|PhoWhisper|pooled|of the rise between the resynthesised clips": {
+"est": 96.90721649484534,
+"lo": 74.35230007289144,
+"hi": 127.73056842190799
+},
+"share|PhoWhisper|pooled|of the rise between the untouched clips": {
+"est": 76.53589933382673,
+"lo": 59.448805415886206,
+"hi": 96.1994045073554
+},
+"share|PhoWhisper|babble|of the rise between the resynthesised clips": {
+"est": 106.98869475847899,
+"lo": 83.16148977084556,
+"hi": 141.87358101135183
+},
+"share|PhoWhisper|babble|of the rise between the untouched clips": {
+"est": 94.63636363636364,
+"lo": 75.22260313216194,
+"hi": 119.52713676897784
+},
+"registered tone classifier|gtcrn - noisy": {
+"est": 9.165791546337616,
+"lo": 8.341101204898237,
+"hi": 9.975220524880537
+},
+"registered tone classifier|dpdfnet2 - noisy": {
+"est": 19.814912050406924,
+"lo": 18.259636291104147,
+"hi": 21.33477751332999
+}
+}

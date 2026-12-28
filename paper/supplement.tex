@@ -1,5 +1,5 @@
 % Supplementary material (English). Build: latexmk -pdf supplement.tex
-% Every file in supp/ is written by code/paper_supp.py from results/; this file holds no result.
+% Every file in supp/ is written by code/paper_supp.py from results/. The sentences of Section "Results that the paper no longer prints" are typed here and checked by scripts/check_paper.py.
 \documentclass[10pt,a4paper]{article}
 \usepackage[utf8]{inputenc}
 \usepackage[T5,T1]{fontenc}
@@ -8,6 +8,9 @@
 \newcolumntype{P}[1]{>{\raggedright\arraybackslash}p{#1}}
 \newcommand{\vi}[1]{{\fontencoding{T5}\selectfont #1}}
 \newcommand{\gen}[1]{\input{supp/supp_#1_en}}
+\makeatletter % sections of the one-column paper, for the overview of the experiments
+\@namedef{ps@sec:first}{4.1}\@namedef{ps@sec:real}{4.2}\@namedef{ps@sec:cause}{4.3}\@namedef{ps@sec:inside}{4.4}\@namedef{ps@sec:use}{4.5}\@namedef{ps@sec:rep}{4.6}
+\newcommand{\psec}[1]{\@nameuse{ps@#1}}\makeatother
 \setlength{\LTcapwidth}{\textwidth}
 \setlength{\parskip}{4pt}
 \setlength{\emergencystretch}{2em}
@@ -18,9 +21,14 @@
 \maketitle
 
 \section{What this document holds}
-The conference version is limited to six pages. This document holds what did not fit: the plans and when they were fixed (Section~\ref{s:plans}); every test and decision rule that was fixed before its data existed, with its outcome, including those that were not met (Sections~\ref{s:iv} and~\ref{s:early}); the word error rates behind the shares quoted in the paper (Section~\ref{s:signals}); measurements of how selective our interventions are (Section~\ref{s:select}); further controls on the place of the damage in the syllable, on the pitch contour, on the minimal pairs, on unseen noise and on invented text (Sections~\ref{s:where} to~\ref{s:invented}); and sentences, tables and figures that the paper no longer prints for want of space (Section~\ref{s:extra}).
+The paper exists in two layouts with nearly the same text: one column, and two columns for conferences that limit a paper to six pages. This document holds what did not fit: the plans and when they were fixed (Section~\ref{s:plans}); every test and decision rule that was fixed before its data existed, with its outcome, including those that were not met (Sections~\ref{s:iv} and~\ref{s:early}); the word error rates behind the shares quoted in the paper (Section~\ref{s:signals}); measurements of how selective our interventions are (Section~\ref{s:select}); further controls on the place of the damage in the syllable, on the pitch contour, on the minimal pairs, on unseen noise and on invented text (Sections~\ref{s:where} to~\ref{s:invented}); the kinds of errors, and the results for men and women (Section~\ref{s:sexes}); the settings (Section~\ref{s:settings}); and sentences, tables and figures that the paper no longer prints for want of space (Section~\ref{s:extra}).
 
-Every table and every paragraph with results in this document is written by the script \texttt{code/paper\_supp.py} from the result files of the repository; no result is typed by hand. An estimate is followed by its 95\% interval in brackets. Intervals come from 5,000 paired bootstrap resamples that draw speakers (sentences where a corpus names no speakers, videos for ViCocktail), as in the paper. WER is the word error rate in \%, a ``point'' is a percentage point.
+Every table and every paragraph with results up to Section~\ref{s:sexes} is written by the script \texttt{code/paper\_supp.py} from the result files of the repository. The sentences of Section~\ref{s:extra} are typed by hand and compared with the result files by a second script. An estimate is followed by its 95\% interval in brackets. Intervals come from 5,000 paired bootstrap resamples that draw speakers (sentences where a corpus names no speakers, videos for ViCocktail), as in the paper. WER is the word error rate in \%, a ``point'' is a percentage point.
+
+\subsection*{All experiments of the paper on one page}
+The first column gives the section of the one-column paper. Registered: the main test was fixed before its result existed.
+
+{\footnotesize\noindent\input{tables/tab_overview_en}}
 
 \section{The plans and when they were fixed}
 \label{s:plans}
@@ -30,7 +38,7 @@ Each experiment was planned in a text file that was committed to our repository 
 \item The repository is not public. Nobody outside the group has recorded these times, and the author of a commit can set its time. A reader can inspect the history, not verify it. A plan filed with a public registry would be stronger evidence; we did not file one.
 \item The first plan entered the repository with its first commit. The status file of that commit says that the test clips had been made and transcribed by the Zipformer and that no result had been looked at; the result files of the main experiment were committed about one hour later. The plan drew sentences for its intervals; here, as in the paper, speakers are drawn, and the file \texttt{results/paper/unit\_compare.txt} compares the two for every interval.
 \item Parts S and T of the last plan were written after all earlier results were known, each after a review of a draft. The plan states what was known at that time. Their tests form families of their own and are not counted among the 26 tests of the main family.
-\item A plan fixes hypotheses and reading rules, not the absence of errors. Corrections made after a result was seen are listed in the plans themselves (``Notes on how the runs were carried out'') and in \texttt{docs/06\_review\_response.md}.
+\item A plan fixes hypotheses and reading rules, not the absence of errors. Corrections made after a result was seen are noted, with their dates, in \texttt{docs/protocol\_intervention.md}, \texttt{docs/06\_review\_response.md} and \texttt{docs/STATUS.md}. The largest one is described in Section~\ref{s:where}.
 \end{enumerate}
 
 \gen{plans}
@@ -49,7 +57,7 @@ The paper gives H1 to H3, M1, M2, M4 to M6, J3, R-H1 to R-H3 and N1 to N3 with n
 
 \gen{tests_early}
 
-\section{Word error rates of every resynthesised signal}
+\section{Word error rates of the resynthesised signals}
 \label{s:signals}
 \gen{share}
 
@@ -101,38 +109,79 @@ Whisper models sometimes end a transcript with a line that closes many videos on
 
 \gen{invented}
 
+\section{Kinds of errors, men and women}
+\label{s:sexes}
+Both analyses are exploratory. Table~\ref{tab:s-errors} splits the rise in WER with DPDFNet2 by kind of error. A wrong word is compared with the reference word by onset, vowel, coda and tone.
+
+\begin{table}[h]\centering\caption{Which errors DPDFNet2 adds: errors per 100 words on the noisy signal and change with DPDFNet2 (DP), four noise conditions pooled. In parentheses: the 95\% interval includes zero.}\label{tab:s-errors}\footnotesize
+\input{tables/tab_errors_en}
+\end{table}
+
+\gen{sexes_text}
+
+\gen{sexes}
+
+\gen{sexes_iv}
+
+\section{Settings}
+\label{s:settings}
+The code is the full record; this list gives the settings that a reader needs to compare our conditions with those of other work.
+\begin{itemize}
+\item \textbf{Audio.} 16\,kHz, one channel. The peak of the clean recording is set to 0.5 of full scale. A mixture is scaled down only if its peak would exceed full scale.
+\item \textbf{SNR of added noise.} The ratio of the mean power of the speech to that of the noise over the whole file, pauses included. A definition that leaves out pauses would give higher values for the same mixtures.
+\item \textbf{Babble.} For each sentence, six recordings are drawn without replacement from the 361 recordings of the development part of Vietnamese FLEURS, all by men. Each is set to the same mean power, shifted by a random amount, repeated to the length of the sentence, and added.
+\item \textbf{Environmental sound.} For each sentence, one of eight classes of ESC-50 is drawn (rain, wind, engine, washing machine, vacuum cleaner, train, car horn, thunderstorm); clips of this class, set to the same mean power, are joined to the length of the sentence.
+\item \textbf{Unseen noise.} Other classes of ESC-50, and babble from VIVOS recordings that are not training sentences.
+\item \textbf{Boundaries.} Syllables: CTC segmentation with \texttt{nguyenvulebinh/wav2vec2-base-vietnamese-250h}. Onsets and rhymes: Montreal Forced Aligner 3.4.5 with the acoustic model and dictionary \texttt{vietnamese\_mfa} 3.0.0.
+\item \textbf{Pitch.} Range of 65 to 350\,Hz for men and 100 to 500\,Hz for women.
+\item \textbf{Tone and segment classifiers.} AdamW with a one-cycle schedule (highest learning rate 0.004, weight decay 0.01), 15 epochs, batches of 256 syllables, dropout 0.2, label smoothing 0.05.
+\item \textbf{Encoder probes.} Multinomial logistic regression, AdamW, 400 steps on the full batch, learning rate 0.002 falling linearly to zero, weight decay 0.05.
+\item \textbf{Tuning of PhoWhisper-small.} AdamW, learning rate $10^{-5}$ (gate and stream weights: $10^{-3}$), weight decay 0.01, rise over the first tenth of the updates and linear fall to zero, batches of 16 clips, all weights trained.
+\item \textbf{Intervals.} Percentile bootstrap; the resampling is done within each corpus.
+\end{itemize}
+
 \section{Results that the paper no longer prints}
 \label{s:extra}
 \subsection*{Sentences moved here from the paper}
-To stay within six pages, the paper points to this document for the following results. These sentences are checked against the result files by the same script as the sentences of the paper (\texttt{scripts/check\_paper.py}).
+To keep the paper readable and its two-column version within six pages, the paper points to this document for the following results. These sentences are checked against the result files by the same script as the sentences of the paper (\texttt{scripts/check\_paper.py}).
 
 \textbf{Time alignment.} The enhancers are used as released. None needs time alignment (one of 4,000 GTCRN and DPDFNet2 clips shifted).
 
-\textbf{Tone and segments.} In what an enhancer gives back of the loss through noise (natural training, log-mel input), tone leads each segment with all three enhancers; with GTCRN it only loses less. With DPDFNet2, the lead of tone over the vowel depends on the noise: in babble tone gets back 33\%, the vowel nothing; in environmental noise 21 and 45\% (exploratory). With enhanced speech in training, the onset partly recovers ($+5.7$ points with DPDFNet2): not all of its cues are erased.
+\textbf{Registered runs of H1 to H3.} These runs used an earlier, weaker tone classifier ($+9.2$ with GTCRN, $+19.8$ with DPDFNet2) and PhoWhisper with 8-bit weights ($+9.2$ and $+3.9$). The paper reports classifier C and half precision, chosen later; the verdicts are the same.
 
-\textbf{Parts of the syllable.} With GTCRN, the onsets carry 42 to 45\% of the rise and the rhymes 63 to 70\% (exploratory). Rhymes matter too, being longer: when clean, they close 76 to 85\% of the gap, onsets 58 to 68\%.
+\textbf{Tone and segments.} In what an enhancer gives back of the loss through noise (natural training, log-mel input), tone leads each segment with all three enhancers; with GTCRN it only loses less. With DPDFNet2, the lead of tone over the vowel depends on the noise: in babble tone gets back 33\%, the vowel nothing; in environmental noise 21 and 45\% (exploratory). The lead of tone over the vowel is not clear ($-1$ to $+17$ points; drawing sentences, as this plan said, $+1$ to $+14$). With enhanced speech in training, the onset partly recovers ($+5.7$ points with DPDFNet2): not all of its cues are erased.
+
+\textbf{Pitch contour.} Most of the cost of a flat contour is the fast movement of the tones: a contour that keeps only the slow part of the clean one (the melody of the sentence) costs 87.5\% (84.6 to 90.7) and 92.0\% (89.2 to 94.7) as much as a flat one. With the same clean contour on both signals, the rise in WER that remains comes from babble (4.6 and 6.5 points); in environmental noise, 0.6 and 0.0 remain of a rise of 0.9 and 0.6 (exploratory). Better tone cues bring back few words at most: on the noisy signal, the clean contour raises tone accuracy by 7.1 points without a clear change in WER ($-0.1$ and $-0.5$; exploratory).
+
+\textbf{Envelope and voice source.} Alone, the clean envelope closes 95\% of the gap to clean speech, the clean source 22 to 26\% and the clean pitch contour 3 to 5\%. With the same clean source on both signals, the enhanced envelope costs 2.0 (1.4 to 2.6) and 1.6 points (0.8 to 2.3), 59\% (45 to 73) and 37\% (20 to 53) of the full rise. All of it comes from babble ($+4.5$ and $+5.4$); in environmental noise ($-0.6$ and $-2.3$) the clean source itself harms the noisy signal (exploratory).
+
+\textbf{Parts of the syllable.} The result holds when the onset stretch is moved by 10 or 20\,ms either way: on average the four moved stretches cost 1.2 (0.9 to 1.5) and 2.1 points (1.6 to 2.5) more than the middle of the rhyme. The onset also costs more than the first and the last part of the rhyme (by 1.0 to 2.0 points). In environmental noise these differences are smaller, and for PhoWhisper those to the first and the last part are not clear. The onsets, 34\% of the syllable time, carry 56 to 77\% of the rise and the rhymes 46 to 50\%; the rest costs nothing ($-24$ to $-1$\%, so the others exceed 100\%). A part's share of the rise is its effect averaged over all orders of adding the parts (Shapley value); the ranges run over the recognisers. With GTCRN, the onsets carry 42 to 45\% of the rise and the rhymes 63 to 70\% (exploratory). Rhymes matter too, being longer: when clean, they close 76 to 85\% of the gap, onsets 58 to 68\%.
 
 \textbf{Other systems} (exploratory). The envelope of GTCRN alone costs words in both types of noise. With HarmoChrono, whose rise in WER is small, and with Whisper-large-v3, the clean envelope helps more than the clean source and the onsets cost more than equally long parts of the rhymes, as in the paper. In babble, the enhanced envelope alone costs Whisper-large-v3 9.7 points; that of HarmoChrono, 1.1 and 0.8, the latter not clear.
 
-\textbf{Inside the recognisers.} At the output of the encoders, tone is not immune: GTCRN lowers the accuracy of the probes for tone in all three ($-2.0$ to $-3.9$), DPDFNet2 only in babble ($-1.3$ to $-2.9$; in environmental noise $+0.3$ to $+0.8$; exploratory). In the first layers of both Whisper models, DPDFNet2 still helps tone, by up to 3.8 points. Further in, this help fades, perhaps because context supplies the tone: in PhoWhisper, accuracy in noise climbs from 59\% (input) to 87\% (output) (see the figure of the probes by depth below).
+\textbf{Inside the recognisers.} With DPDFNet2, the accuracy of the probes for tone falls slightly in Zipformer ($-1.1$, $-1.6$ to $-0.6$) and Whisper-large-v3 ($-1.2$, $-1.7$ to $-0.6$), not clearly in PhoWhisper ($-0.3$, $-1.0$ to $+0.5$). At the output of the encoders, tone is not immune: GTCRN lowers the accuracy of the probes for tone in all three ($-2.0$ to $-3.9$), DPDFNet2 only in babble ($-1.3$ to $-2.9$; in environmental noise $+0.3$ to $+0.8$; exploratory). In the first layers of both Whisper models, DPDFNet2 still helps tone, by up to 3.8 points. Further in, this help fades, perhaps because context supplies the tone: in PhoWhisper, accuracy in noise climbs from 59\% (input) to 87\% (output) (see the figure of the probes by depth below).
 
-\textbf{Minimal pairs.} In the registered test, the onset loses more than the tone after DPDFNet2. Among the syllables that are wrong with silent input, this gap is 2.5 points (1.5 to 3.5; exploratory).
+\textbf{Minimal pairs.} In the registered test, the onset loses more than the tone after DPDFNet2. Among the syllables that are wrong with silent input, this gap is 2.5 points (1.5 to 3.5; exploratory). In two-way choices against single rivals, where chance is 50\% for both, the onset still loses more on the same words (by 0.2 points, 0.1 to 0.3; exploratory).
 
 \textbf{Recognisers that read both signals} (registered). Two variants of PhoWhisper-small read the noisy and the enhanced signal: in \emph{early fusion} the first convolution reads both spectra, in \emph{late fusion} the decoder attends to the encoding of each. Against the recogniser tuned on enhanced speech and fed the 50\% mix, early fusion is worse by 1.2 points (0.8 to 1.7; 97.5\% interval for two comparisons) and late fusion shows no clear difference ($+0.2$); after 4,000 updates, neither does ($+0.5$ and $-0.3$).
 
 \textbf{Two parts of the gain.} The fine part of the gain of DPDFNet2 brings most of the gain for tone, but it costs words too: alone, it raises WER by 2.2 and 4.1 points, the broad part by 2.9 and 4.8, both together by 2.5 and 2.9 (exploratory).
 
-\textbf{Unseen noise.} On noisy speech, the classifier trained with unseen noise is 3.5 points behind its twin (2.6 to 4.3); after DPDFNet2 the two are level (71.5 and 71.4\%; exploratory).
+\textbf{Unseen noise.} On noisy speech, the classifier trained with unseen noise is 3.5 points behind its twin (2.6 to 4.3); after DPDFNet2 the two are level (71.5 and 71.4\%; exploratory). The larger gain reflects a lower start on noisy speech, not a higher end. With log-mel input, DPDFNet2 gives back 37\% of the noise loss for tone, 3\% for the onset.
 
-\textbf{What the mix gives back.} The paper shows that the 75\% mix helps through the speech that its noisy quarter gives back, not through the noise. This holds at equal loudness too (exploratory).
+\textbf{Amounts of the mix.} With the 50\% mix, the WER of Whisper-large-v3, which sometimes invents text, does not change clearly ($-0.7$, $-2.1$ to $+0.6$) until the WER of each sentence is capped at 100\% ($-0.8$, $-1.3$ to $-0.4$). As the share of the enhanced signal grows, tone accuracy rises steadily, by 10.4 points at a share of 75\%. But in the main test's babble, Zipformer loses 0.8 points with it (0.3 to 1.4).
+
+\textbf{What the mix gives back.} If the noisy quarter of the 75\% mix is replaced by equally loud noise of another sentence, WER does not fall below that of the DPDFNet2 output either ($+1.3$, $+2.0$ and $+1.1$, the last not clear). The paper shows that the 75\% mix helps through the speech that its noisy quarter gives back, not through the noise. This holds at equal loudness too (exploratory).
 
 \textbf{Tuning on enhanced speech.} On the 50\% mix, the PhoWhisper tuned on enhanced speech also does 2.3 points better than the released model (1.8 to 2.9; exploratory).
 
 \textbf{A learned gate} (registered). Through the released PhoWhisper, a gate was trained that sets the share of the enhanced signal for each 10\,ms frame and mel band. It is no better than the fixed mix (PhoWhisper: $+0.2$, $0.0$ to $+0.6$).
 
-\textbf{Interviews.} On the clean recordings of ViMD, tone accuracy ranges from 56.6\% (Central) to 68.5\% (South, where VIVOS, most of our training speech, was made). The 75\% mix passes the registered non-inferiority test with a margin of one point for Zipformer ($+0.2$, $-0.2$ to $+0.6$), PhoWhisper ($-1.3$, $-1.9$ to $-0.8$) and Whisper-large-v3 ($-0.5$, $-1.6$ to $+0.7$, capped). With added noise, the WER of Whisper-large-v3 (secondary) agrees (GTCRN $+9.6$, DPDFNet2 $+5.3$, mix $-3.0$ points).
+\textbf{Interviews.} The 50\% mix lowers WER in all three regions, though not clearly for Zipformer in the North ($-0.6$, $-1.2$ to $0.0$). On the clean recordings of ViMD, tone accuracy ranges from 56.6\% (Central) to 68.5\% (South, where VIVOS, most of our training speech, was made). The 75\% mix passes the registered non-inferiority test with a margin of one point for Zipformer ($+0.2$, $-0.2$ to $+0.6$), PhoWhisper ($-1.3$, $-1.9$ to $-0.8$) and Whisper-large-v3 ($-0.5$, $-1.6$ to $+0.7$, capped). With added noise, the WER of Whisper-large-v3 (secondary) agrees (GTCRN $+9.6$, DPDFNet2 $+5.3$, mix $-3.0$ points).
 
-\textbf{ViCocktail.} In the noisiest third of the ViCocktail clips, DPDFNet2 raises WER by 0.9, 1.8 and 4.5 points (three recognisers, the last capped; exploratory). After DPDFNet2, Whisper-large-v3 far more often writes a closing line in place of the speech (Section~\ref{s:invented}). These lines are mostly new and come from 15 of the 20 videos.
+\textbf{ViCocktail.} Over all clips, the WER of Whisper-large-v3 rises by 5.3 points (3.4 to 7.5, capped), because in 53 of 1,160 clips it writes a closing line such as ``please subscribe'' instead of the speech, against 11 without enhancement. In the noisiest third of its clips, tone accuracy rises by 2.2 points (0.5 to 3.5) and the WER of all three recognisers rises (exploratory). There, DPDFNet2 raises WER by 0.9, 1.8 and 4.5 points (three recognisers, the last capped; exploratory). After DPDFNet2, Whisper-large-v3 far more often writes a closing line in place of the speech (Section~\ref{s:invented}). These lines are mostly new and come from 15 of the 20 videos.
+
+\textbf{How noisy the natural recordings are.} Our SNR estimate (the 95th minus the 8th percentile of the frame energies) reads added noise of 10\,dB as 19\,dB; on this rough scale the natural recordings match added noise of about 8 to 16\,dB. At 10 and 15\,dB the rise is 0.8 to 1.2 points, so weaker noise may explain much of the gap to the main tests; natural and added noise differ in more than level (exploratory).
 
 \subsection*{Tables and figures of earlier versions}
 The following tables and figures were part of earlier versions and gave way to the interventions. Their numbers are unchanged and still underlie the sentences of the paper on fine-tuning, on the probes and on single tones.
@@ -141,7 +190,9 @@ The following tables and figures were part of earlier versions and gave way to t
 
 \section{What has not been done}
 \begin{itemize}
-\item \textbf{No listening test.} All statements about tone rest on classifiers, pitch trackers and recognisers. A test with native listeners is designed (\texttt{docs/protocol\_listening.md}) and its material is prepared (\texttt{code/listening/}); it has not been run.
+\item \textbf{No listening test.} All statements about tone rest on classifiers, pitch trackers and recognisers. A test with native listeners is designed (\texttt{docs/protocol\_listening.md}) and its material is prepared (\texttt{listening/}); it has not been run.
+\item \textbf{No babble with women's voices} (Section~\ref{s:sexes}).
+\item \textbf{No interventions on the tuned recogniser.} All interventions use the recognisers as released. Tuning removes more than half of the harm of DPDFNet2 for PhoWhisper; where the rest comes from is not known.
 \item \textbf{No loud natural noise.} In the main tests noise is added to clean recordings. The three sets with natural noise are far less noisy than the main test, and there the effects are small or not clear.
 \item \textbf{No public registration} (Section~\ref{s:plans}).
 \item \textbf{One enhancer in most interventions.} The interventions were planned for DPDFNet2; GTCRN and HarmoChrono were added as exploratory analyses, and the registered tests of parts S and T are for the two Vietnamese recognisers only.

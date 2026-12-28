@@ -43,7 +43,7 @@ def fig2():
     f.savefig(f'{OUT}/fig_mix_{LG}.pdf',bbox_inches='tight',pad_inches=.02); plt.close(f)
 def fig3():
     # one word before and after enhancement: spectrogram (60 dB range per panel) above, Praat pitch below
-    z=np.load(ROOT+'/results/paper/example.npz'); H=float(z['span'][1]); N=[('clean',L('Clean','Sạch'),'chim'),('noisy',L('Noisy, 0 dB','Nhiễu, 0 dB'),'chim, chim, chim'),('dpdfnet2',L('After DPDFNet2','Sau DPDFNet2'),'im, êm, im')]
+    z=np.load(ROOT+'/results/paper/example.npz'); H=float(z['span'][1]); N=[('clean',L('Clean','Sạch'),'chim'),('noisy',L('Noisy, 0 dB','Nhiễu, 0 dB'),'chim, hiếm, chim'),('dpdfnet2',L('After DPDFNet2','Sau DPDFNet2'),'im, êm, im')]
     f,A=plt.subplots(2,3,figsize=(3.5,1.95),sharex=True,gridspec_kw=dict(height_ratios=[2.1,1],hspace=.12,wspace=.08))
     for k,(p,t,w) in enumerate(N):
         a,b=A[0,k],A[1,k]; S=z['S_'+p].astype(float); a.imshow(S,origin='lower',aspect='auto',extent=[0,H,0,8],cmap='Greys',vmin=S.max()-60,vmax=S.max(),interpolation='bilinear',rasterized=True); m=z['f_'+p]>0; b.plot(z['t_'+p][m],z['f_'+p][m],'.',color=COL['tone'],ms=2.6,mew=0)

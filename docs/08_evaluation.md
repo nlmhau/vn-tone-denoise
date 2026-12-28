@@ -178,6 +178,8 @@ Trong 250 nhận xét được kiểm chứng, 139 đứng vững, 83 đứng v�
 
 ## 8. Việc nên làm trước khi nộp, theo thứ tự
 
+> **Ghi thêm sau khi sửa bài, 28/12/2026.** Người dùng yêu cầu làm việc 2 đến 6; cả năm việc đã làm ở hai ngôn ngữ (bài v8). Việc 1 và việc 7 chưa làm. Bản đánh giá này chấm bài v7; điểm số ở trên **không** được chấm lại và không áp dụng cho bản đã sửa. Câu chữ của lần sửa này cũng do AI viết, nên việc 1 càng cần thiết.
+
 Cả ba chủ tọa coi khai báo AI là điều kiện bắt buộc; một chủ tọa coi cả năm việc đầu là điều kiện. Việc 7 chỉ bắt buộc nếu muốn giữ các khẳng định rộng hoặc nhắm hội nghị quốc tế. Mọi chỗ sửa phải làm ở cả bản tiếng Anh lẫn bản tiếng Việt.
 
 | # | Việc | Loại | Ai làm |

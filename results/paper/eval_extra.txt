@@ -1,0 +1,162 @@
+(a) recordings from which the babble is drawn: {'recordings': 361, 'male': 361, 'female': 0}
+    test sentences by sex of the speaker: {'main test': {'MALE': {'sentences': 273, 'VIVOS_speakers': 12, 'VIVOS_sentences': 221, 'FLEURS_sentences': 52}, 'FEMALE': {'sentences': 227, 'VIVOS_speakers': 7, 'VIVOS_sentences': 129, 'FLEURS_sentences': 98}}, 'ViMD': {'MALE': 204, 'FEMALE': 96}}
+
+(b) by sex of the speaker. WER on the main test, change against the noisy signal, points
+    main|WER Zipformer|pooled: noisy men 17.84, women 7.56
+        gtcrn     men +5.50 [+4.50, +6.54] | women +5.58 [+4.57, +6.72] | women - men +0.07 [-1.44, +1.64]
+        dpdfnet2  men +2.32 [+1.55, +3.13] | women +4.17 [+3.41, +4.96] | women - men +1.85 [+0.71, +2.97]
+        hc        men +2.50 [+1.82, +3.24] | women +1.61 [+1.13, +2.10] | women - men -0.89 [-1.75, -0.05]
+        mix50     men -0.82 [-1.21, -0.45] | women -0.29 [-0.59, -0.02] | women - men +0.52 [+0.04, +1.00]
+    main|WER Zipformer|babble: noisy men 22.55, women 8.78
+        gtcrn     men +6.97 [+5.27, +8.68] | women +8.22 [+6.52, +10.26] | women - men +1.26 [-1.26, +3.92]
+        dpdfnet2  men +3.85 [+2.55, +5.21] | women +6.67 [+5.40, +8.01] | women - men +2.82 [+0.96, +4.70]
+        hc        men +1.98 [+1.05, +2.93] | women +1.00 [+0.34, +1.63] | women - men -0.98 [-2.13, +0.16]
+        mix50     men -0.38 [-0.88, +0.13] | women +0.01 [-0.42, +0.46] | women - men +0.39 [-0.29, +1.06]
+    main|WER Zipformer|env: noisy men 13.13, women 6.34
+        gtcrn     men +4.04 [+3.11, +5.08] | women +2.93 [+2.16, +3.80] | women - men -1.11 [-2.39, +0.18]
+        dpdfnet2  men +0.79 [+0.13, +1.49] | women +1.66 [+1.15, +2.21] | women - men +0.87 [+0.01, +1.73]
+        hc        men +3.02 [+2.05, +4.04] | women +2.22 [+1.60, +2.93] | women - men -0.80 [-2.00, +0.39]
+        mix50     men -1.26 [-1.85, -0.72] | women -0.60 [-0.93, -0.31] | women - men +0.66 [+0.02, +1.32]
+    main|WER PhoWhisper|pooled: noisy men 25.89, women 13.28
+        gtcrn     men +8.49 [+7.19, +9.78] | women +10.58 [+9.32, +11.83] | women - men +2.09 [+0.24, +3.84]
+        dpdfnet2  men +2.03 [+1.00, +3.01] | women +5.93 [+4.95, +7.01] | women - men +3.90 [+2.46, +5.41]
+        hc        men +2.62 [+1.52, +3.66] | women +2.43 [+1.61, +3.26] | women - men -0.19 [-1.52, +1.18]
+        mix50     men -2.55 [-3.25, -1.89] | women -0.84 [-1.28, -0.36] | women - men +1.71 [+0.91, +2.57]
+    main|WER PhoWhisper|babble: noisy men 35.07, women 16.53
+        gtcrn     men +11.14 [+8.82, +13.46] | women +15.84 [+13.57, +18.27] | women - men +4.70 [+1.42, +8.07]
+        dpdfnet2  men +3.19 [+1.41, +4.94] | women +9.74 [+7.98, +11.61] | women - men +6.55 [+4.00, +9.19]
+        hc        men +1.95 [-0.04, +3.82] | women +0.48 [-0.72, +1.62] | women - men -1.47 [-3.74, +0.79]
+        mix50     men -3.30 [-4.52, -2.09] | women -0.62 [-1.37, +0.12] | women - men +2.68 [+1.27, +4.14]
+    main|WER PhoWhisper|env: noisy men 16.71, women 10.04
+        gtcrn     men +5.84 [+4.61, +7.13] | women +5.32 [+4.44, +6.28] | women - men -0.52 [-2.06, +1.01]
+        dpdfnet2  men +0.87 [-0.15, +1.87] | women +2.12 [+1.39, +2.94] | women - men +1.25 [+0.01, +2.54]
+        hc        men +3.29 [+2.19, +4.44] | women +4.39 [+3.41, +5.44] | women - men +1.10 [-0.40, +2.60]
+        mix50     men -1.79 [-2.55, -1.12] | women -1.05 [-1.53, -0.58] | women - men +0.74 [-0.10, +1.64]
+    main|WER Whisper-large-v3|pooled: noisy men 29.52, women 12.50
+        gtcrn     men +11.07 [+6.73, +15.40] | women +12.71 [+10.78, +14.81] | women - men +1.64 [-3.13, +6.60]
+        dpdfnet2  men +3.20 [-0.56, +7.08] | women +6.97 [+5.83, +8.12] | women - men +3.77 [-0.28, +7.72]
+        hc        men +2.00 [-0.92, +4.43] | women +4.47 [+2.61, +7.31] | women - men +2.47 [-0.76, +6.41]
+        mix50     men -0.74 [-3.66, +2.10] | women -0.68 [-1.39, -0.07] | women - men +0.05 [-2.88, +3.10]
+    main|WER Whisper-large-v3|babble: noisy men 35.93, women 14.36
+        gtcrn     men +15.58 [+8.09, +23.85] | women +19.59 [+15.98, +23.49] | women - men +4.01 [-4.99, +12.69]
+        dpdfnet2  men +7.49 [+0.85, +14.47] | women +11.78 [+9.77, +13.79] | women - men +4.30 [-2.95, +11.11]
+        hc        men +2.09 [-2.44, +5.48] | women +2.34 [+1.16, +3.51] | women - men +0.25 [-3.32, +4.83]
+        mix50     men -0.12 [-5.75, +5.52] | women -0.58 [-1.71, +0.49] | women - men -0.46 [-6.22, +5.35]
+    main|WER Whisper-large-v3|env: noisy men 23.11, women 10.64
+        gtcrn     men +6.56 [+2.18, +10.09] | women +5.83 [+4.52, +7.26] | women - men -0.73 [-4.48, +3.85]
+        dpdfnet2  men -1.10 [-5.01, +1.56] | women +2.15 [+1.01, +3.35] | women - men +3.25 [+0.28, +7.27]
+        hc        men +1.90 [-2.17, +4.72] | women +6.61 [+3.31, +11.96] | women - men +4.70 [-0.15, +11.53]
+        mix50     men -1.36 [-2.14, -0.61] | women -0.79 [-1.57, -0.15] | women - men +0.57 [-0.51, +1.62]
+
+    accuracy of tone classifier C on the main test (boundaries from the clean recording), points
+    main|tone C|pooled: noisy men 61.78, women 65.68
+        gtcrn     men +5.79 [+4.86, +6.73] | women +5.32 [+4.13, +6.54] | women - men -0.47 [-1.97, +1.04]
+        dpdfnet2  men +12.12 [+10.79, +13.40] | women +11.72 [+9.84, +13.63] | women - men -0.40 [-2.64, +1.90]
+        hc        men +9.90 [+8.54, +11.19] | women +10.49 [+9.06, +11.88] | women - men +0.59 [-1.35, +2.58]
+        mix50     men +7.31 [+6.53, +8.09] | women +6.94 [+6.06, +7.83] | women - men -0.37 [-1.56, +0.80]
+    main|tone C|babble: noisy men 60.76, women 60.74
+        gtcrn     men +1.06 [+0.04, +2.18] | women +1.92 [+0.61, +3.34] | women - men +0.86 [-0.88, +2.63]
+        dpdfnet2  men +7.37 [+5.69, +9.04] | women +13.02 [+10.23, +15.93] | women - men +5.65 [+2.42, +9.03]
+        hc        men +5.23 [+3.69, +6.72] | women +13.10 [+11.01, +15.10] | women - men +7.87 [+5.25, +10.47]
+        mix50     men +5.57 [+4.63, +6.50] | women +7.24 [+5.85, +8.57] | women - men +1.67 [-0.03, +3.31]
+    main|tone C|env: noisy men 62.81, women 70.62
+        gtcrn     men +10.52 [+8.84, +12.20] | women +8.71 [+7.24, +10.21] | women - men -1.81 [-4.07, +0.38]
+        dpdfnet2  men +16.88 [+14.66, +19.00] | women +10.42 [+8.87, +11.99] | women - men -6.45 [-9.05, -3.72]
+        hc        men +14.56 [+12.61, +16.47] | women +7.88 [+6.51, +9.24] | women - men -6.69 [-9.02, -4.27]
+        mix50     men +9.06 [+8.00, +10.17] | women +6.65 [+5.90, +7.40] | women - men -2.40 [-3.75, -1.07]
+
+    ViMD with added noise: WER and tone accuracy
+    ViMD|WER Zipformer|pooled: noisy men 20.11, women 15.79
+        gtcrn     men +5.83 [+5.14, +6.55] | women +6.58 [+5.10, +8.34] | women - men +0.75 [-0.93, +2.67]
+        dpdfnet2  men +3.72 [+3.12, +4.30] | women +5.71 [+4.78, +6.71] | women - men +1.99 [+0.90, +3.18]
+        mix50     men -1.16 [-1.54, -0.81] | women +0.10 [-0.41, +0.61] | women - men +1.26 [+0.65, +1.88]
+    ViMD|WER Zipformer|babble: noisy men 25.65, women 17.69
+        gtcrn     men +7.96 [+6.98, +8.97] | women +10.02 [+7.35, +13.20] | women - men +2.06 [-0.81, +5.43]
+        dpdfnet2  men +5.86 [+4.81, +6.90] | women +9.33 [+7.68, +11.12] | women - men +3.47 [+1.49, +5.57]
+        mix50     men -1.35 [-1.93, -0.78] | women +0.44 [-0.41, +1.31] | women - men +1.79 [+0.76, +2.87]
+    ViMD|WER Zipformer|env: noisy men 14.57, women 13.89
+        gtcrn     men +3.69 [+2.99, +4.43] | women +3.13 [+2.27, +4.04] | women - men -0.56 [-1.67, +0.56]
+        dpdfnet2  men +1.57 [+0.98, +2.19] | women +2.09 [+1.32, +2.93] | women - men +0.51 [-0.48, +1.53]
+        mix50     men -0.97 [-1.33, -0.65] | women -0.25 [-0.75, +0.23] | women - men +0.72 [+0.13, +1.32]
+    ViMD|WER PhoWhisper|pooled: noisy men 38.38, women 30.50
+        gtcrn     men +8.81 [+7.98, +9.67] | women +10.87 [+9.36, +12.54] | women - men +2.06 [+0.30, +3.93]
+        dpdfnet2  men +4.04 [+3.23, +4.85] | women +6.83 [+5.73, +7.94] | women - men +2.79 [+1.40, +4.15]
+        mix50     men -2.11 [-2.71, -1.53] | women -1.39 [-2.07, -0.69] | women - men +0.72 [-0.19, +1.66]
+    ViMD|WER PhoWhisper|babble: noisy men 46.89, women 33.79
+        gtcrn     men +10.18 [+8.77, +11.54] | women +15.77 [+13.17, +18.70] | women - men +5.59 [+2.61, +8.81]
+        dpdfnet2  men +5.38 [+3.87, +6.76] | women +12.65 [+10.83, +14.48] | women - men +7.27 [+4.92, +9.71]
+        mix50     men -2.73 [-3.74, -1.79] | women -0.12 [-1.10, +0.89] | women - men +2.61 [+1.21, +4.04]
+    ViMD|WER PhoWhisper|env: noisy men 29.86, women 27.20
+        gtcrn     men +7.44 [+6.42, +8.51] | women +5.97 [+4.47, +7.49] | women - men -1.48 [-3.33, +0.35]
+        dpdfnet2  men +2.70 [+1.54, +3.92] | women +1.01 [-0.30, +2.35] | women - men -1.69 [-3.50, +0.12]
+        mix50     men -1.49 [-2.17, -0.81] | women -2.65 [-3.60, -1.74] | women - men -1.16 [-2.33, -0.04]
+    ViMD|WER Whisper-large-v3|pooled: noisy men 41.79, women 28.00
+        gtcrn     men +8.19 [+5.14, +11.23] | women +12.88 [+8.93, +17.27] | women - men +4.69 [-0.28, +9.83]
+        dpdfnet2  men +4.23 [+1.36, +7.13] | women +7.64 [+4.09, +11.24] | women - men +3.41 [-1.17, +7.99]
+        mix50     men -3.42 [-5.64, -1.21] | women -2.02 [-4.12, -0.49] | women - men +1.40 [-1.61, +4.21]
+    ViMD|WER Whisper-large-v3|babble: noisy men 49.98, women 30.31
+        gtcrn     men +9.70 [+5.17, +14.37] | women +19.68 [+13.24, +27.26] | women - men +9.97 [+2.07, +18.84]
+        dpdfnet2  men +8.28 [+4.00, +12.65] | women +14.75 [+9.63, +20.02] | women - men +6.46 [-0.36, +13.19]
+        mix50     men -4.34 [-8.42, -0.54] | women -0.93 [-2.92, +0.81] | women - men +3.41 [-0.84, +7.77]
+    ViMD|WER Whisper-large-v3|env: noisy men 33.60, women 25.70
+        gtcrn     men +6.67 [+3.38, +10.00] | women +6.08 [+1.79, +9.91] | women - men -0.59 [-6.03, +4.42]
+        dpdfnet2  men +0.17 [-3.12, +3.48] | women +0.52 [-3.68, +4.03] | women - men +0.36 [-4.97, +5.05]
+        mix50     men -2.50 [-4.77, -0.41] | women -3.11 [-6.95, -0.81] | women - men -0.61 [-5.06, +2.84]
+    ViMD|tone C|pooled: noisy men 46.13, women 50.83
+        gtcrn     men +4.58 [+3.83, +5.33] | women +3.92 [+2.75, +5.10] | women - men -0.65 [-2.06, +0.74]
+        dpdfnet2  men +9.03 [+8.00, +10.08] | women +8.62 [+7.15, +10.05] | women - men -0.41 [-2.22, +1.34]
+        mix50     men +5.36 [+4.80, +5.92] | women +5.26 [+4.45, +6.03] | women - men -0.10 [-1.09, +0.88]
+    ViMD|tone C|babble: noisy men 43.98, women 47.88
+        gtcrn     men +1.07 [+0.33, +1.81] | women +1.17 [-0.21, +2.49] | women - men +0.09 [-1.42, +1.66]
+        dpdfnet2  men +7.26 [+5.97, +8.53] | women +8.15 [+6.16, +10.08] | women - men +0.90 [-1.44, +3.25]
+        mix50     men +4.13 [+3.45, +4.80] | women +5.36 [+4.34, +6.37] | women - men +1.23 [+0.02, +2.48]
+    ViMD|tone C|env: noisy men 48.28, women 53.78
+        gtcrn     men +8.08 [+6.95, +9.24] | women +6.68 [+5.16, +8.16] | women - men -1.40 [-3.29, +0.43]
+        dpdfnet2  men +10.81 [+9.57, +12.08] | women +9.10 [+7.48, +10.71] | women - men -1.71 [-3.80, +0.27]
+        mix50     men +6.59 [+5.84, +7.32] | women +5.15 [+4.12, +6.19] | women - men -1.44 [-2.72, -0.16]
+
+    interventions with DPDFNet2 (main test), points of WER
+        Zipformer  onsets - middle of the rhyme                           pooled  men +1.45 [+0.83, +2.11] | women +0.98 [+0.58, +1.38] | women - men -0.47 [-1.24, +0.27]
+        Zipformer  onsets - middle of the rhyme                           babble  men +1.36 [+0.36, +2.34] | women +1.46 [+0.83, +2.11] | women - men +0.11 [-1.07, +1.29]
+        Zipformer  onsets - middle of the rhyme                           env     men +1.54 [+0.77, +2.39] | women +0.49 [+0.02, +0.97] | women - men -1.06 [-2.04, -0.15]
+        Zipformer  onsets - noisy                                         pooled  men +2.50 [+1.79, +3.30] | women +2.29 [+1.80, +2.79] | women - men -0.21 [-1.13, +0.67]
+        Zipformer  onsets - noisy                                         babble  men +3.19 [+2.08, +4.40] | women +3.44 [+2.62, +4.25] | women - men +0.25 [-1.20, +1.63]
+        Zipformer  onsets - noisy                                         env     men +1.80 [+1.09, +2.58] | women +1.14 [+0.77, +1.53] | women - men -0.66 [-1.52, +0.16]
+        Zipformer  enhanced - noisy, own pitch                            pooled  men +1.73 [+0.94, +2.54] | women +4.02 [+3.27, +4.82] | women - men +2.29 [+1.17, +3.40]
+        Zipformer  enhanced - noisy, own pitch                            babble  men +2.81 [+1.58, +4.12] | women +6.98 [+5.66, +8.34] | women - men +4.17 [+2.27, +6.00]
+        Zipformer  enhanced - noisy, own pitch                            env     men +0.65 [-0.19, +1.51] | women +1.06 [+0.50, +1.68] | women - men +0.41 [-0.61, +1.43]
+        Zipformer  enhanced - noisy, both with the clean pitch            pooled  men +1.72 [+0.88, +2.55] | women +3.25 [+2.53, +4.03] | women - men +1.53 [+0.42, +2.65]
+        Zipformer  enhanced - noisy, both with the clean pitch            babble  men +3.04 [+1.72, +4.35] | women +5.71 [+4.45, +7.03] | women - men +2.66 [+0.82, +4.57]
+        Zipformer  enhanced - noisy, both with the clean pitch            env     men +0.40 [-0.37, +1.19] | women +0.80 [+0.11, +1.51] | women - men +0.39 [-0.63, +1.47]
+        Zipformer  enhanced - noisy envelope, both with the clean source  pooled  men +1.80 [+1.03, +2.61] | women +2.11 [+1.37, +2.87] | women - men +0.30 [-0.80, +1.39]
+        Zipformer  enhanced - noisy envelope, both with the clean source  babble  men +4.02 [+2.81, +5.31] | women +4.92 [+3.78, +6.12] | women - men +0.90 [-0.88, +2.56]
+        Zipformer  enhanced - noisy envelope, both with the clean source  env     men -0.42 [-1.28, +0.44] | women -0.71 [-1.58, +0.09] | women - men -0.29 [-1.52, +0.93]
+        PhoWhisper onsets - middle of the rhyme                           pooled  men +2.18 [+1.26, +3.16] | women +2.01 [+1.46, +2.55] | women - men -0.17 [-1.27, +0.90]
+        PhoWhisper onsets - middle of the rhyme                           babble  men +3.78 [+2.16, +5.47] | women +3.28 [+2.28, +4.29] | women - men -0.50 [-2.54, +1.46]
+        PhoWhisper onsets - middle of the rhyme                           env     men +0.58 [-0.29, +1.50] | women +0.74 [-0.05, +1.46] | women - men +0.17 [-1.05, +1.32]
+        PhoWhisper onsets - noisy                                         pooled  men +3.45 [+2.55, +4.40] | women +5.17 [+4.45, +5.89] | women - men +1.71 [+0.55, +2.88]
+        PhoWhisper onsets - noisy                                         babble  men +5.27 [+3.71, +6.84] | women +8.30 [+7.03, +9.57] | women - men +3.04 [+1.03, +5.07]
+        PhoWhisper onsets - noisy                                         env     men +1.64 [+0.70, +2.60] | women +2.03 [+1.28, +2.81] | women - men +0.38 [-0.83, +1.60]
+        PhoWhisper enhanced - noisy, own pitch                            pooled  men +1.42 [+0.45, +2.39] | women +4.82 [+3.74, +5.92] | women - men +3.40 [+1.93, +4.83]
+        PhoWhisper enhanced - noisy, own pitch                            babble  men +2.44 [+0.82, +4.13] | women +8.91 [+7.02, +10.94] | women - men +6.47 [+3.86, +9.04]
+        PhoWhisper enhanced - noisy, own pitch                            env     men +0.40 [-0.53, +1.34] | women +0.73 [+0.01, +1.45] | women - men +0.33 [-0.88, +1.47]
+        PhoWhisper enhanced - noisy, both with the clean pitch            pooled  men +2.02 [+0.75, +3.31] | women +4.18 [+3.07, +5.48] | women - men +2.16 [+0.44, +3.97]
+        PhoWhisper enhanced - noisy, both with the clean pitch            babble  men +3.82 [+1.65, +6.13] | women +8.60 [+6.55, +11.09] | women - men +4.78 [+1.62, +8.01]
+        PhoWhisper enhanced - noisy, both with the clean pitch            env     men +0.22 [-0.78, +1.19] | women -0.24 [-0.97, +0.48] | women - men -0.46 [-1.68, +0.75]
+        PhoWhisper enhanced - noisy envelope, both with the clean source  pooled  men +1.15 [+0.20, +2.12] | women +1.86 [+0.85, +2.88] | women - men +0.71 [-0.64, +2.08]
+        PhoWhisper enhanced - noisy envelope, both with the clean source  babble  men +4.14 [+2.46, +5.79] | women +6.31 [+4.88, +7.86] | women - men +2.17 [-0.01, +4.38]
+        PhoWhisper enhanced - noisy envelope, both with the clean source  env     men -1.83 [-2.90, -0.76] | women -2.58 [-3.92, -1.48] | women - men -0.75 [-2.43, +0.84]
+
+(c) share of the rise in WER that remains when both signals carry the clean contour, in %
+    Zipformer  pooled  of the rise between the resynthesised clips (3.03 points): 85.5 [74.6, 97.3]
+    Zipformer  pooled  of the rise between the untouched clips (3.36 points): 77.1 [66.4, 87.3]
+    Zipformer  babble  of the rise between the resynthesised clips (5.17 points): 88.0 [77.3, 100.4]
+    Zipformer  babble  of the rise between the untouched clips (5.33 points): 85.3 [75.2, 95.2]
+    PhoWhisper pooled  of the rise between the resynthesised clips (3.34 points): 96.9 [74.4, 127.7]
+    PhoWhisper pooled  of the rise between the untouched clips (4.23 points): 76.5 [59.4, 96.2]
+    PhoWhisper babble  of the rise between the resynthesised clips (6.10 points): 107.0 [83.2, 141.9]
+    PhoWhisper babble  of the rise between the untouched clips (6.89 points): 94.6 [75.2, 119.5]
+
+(d) tone classifier of the first plan, four noise conditions pooled, points against the noisy signal
+    gtcrn     +9.17 [+8.34, +9.98]
+    dpdfnet2  +19.81 [+18.26, +21.33]

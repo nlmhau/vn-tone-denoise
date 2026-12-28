@@ -70,12 +70,43 @@ def rep():
     if IV and 'V|tone C|all|gtcrn - unprocessed' in IV:                    # ViCocktail, unit of the bootstrap: the video (docs/protocol_intervention.md, part V)
         q_=lambda k:c(dict(diff=IV[k]['est'],lo=IV[k]['lo'],hi=IV[k]['hi'])); vk={'dpdfnet2':'V1 dpdfnet2'}; s.append('ViCocktail$^{\\dagger}$ & '+' & '.join([q_(f'V|tone C|all|{p} - unprocessed') for p in('gtcrn','dpdfnet2')]+[q_(f'V|{a}|all|{vk.get(p,p)} - unprocessed') for a in('zip','pho') for p in('gtcrn','dpdfnet2','mix50')])+'\\\\')
     s.append('\\bottomrule\\end{tabular}'); write('tab_rep','\n'.join(s)+'\n')
+def overview():
+    # every group of experiments of the paper on one page: question, comparison, status of the main test, answer. The two ranges and the two gains of the mix are computed; the rest is in words
+    g=[T[f'C|clean|pooled|{p}']['diff'] for p in('gtcrn','dpdfnet2','hc')]; q=A[(A.scope=='pooled')&(A.measure=='err')]; d=lambda a,p:float(q[(q.asr==a)&(q.proc==p)]['diff'].iloc[0]); w=[d(a,p) for a in('zipformer','PhoWhisper fp16','Whisper-large-v3') for p in('gtcrn','dpdfnet2','hc')]; m=[d(a,'mix50') for a in('zipformer','PhoWhisper fp16')]; rg=L('registered','chốt trước'); ex=L('exploratory','thăm dò')
+    S=[('sec:first',L('Does enhancement change tone and words?','Khử nhiễu làm thanh và từ thay đổi ra sao?'),L('enhanced against noisy signal: 3 enhancers, tone classifier, 3 recognisers','tín hiệu đã khử nhiễu so với tín hiệu có nhiễu: 3 mô hình khử nhiễu, bộ phân loại thanh, 3 hệ nhận dạng'),rg,L(f'tone accuracy {sg(min(g))} to {sg(max(g))} points, WER {sg(min(w))} to {sg(max(w))}',f'độ đúng thanh {sg(min(g))} đến {sg(max(g))} điểm, WER {sg(min(w))} đến {sg(max(w))} điểm')),
+     ('sec:first',L('Which errors are added?','Lỗi tăng thêm là lỗi gì?'),L('kinds of error, DPDFNet2','từng loại lỗi, DPDFNet2'),ex,L('missing words, wrong consonants and vowels; not words wrong in tone alone','mất từ, sai phụ âm hoặc nguyên âm; không phải từ chỉ sai thanh')),
+     ('sec:first',L('The same for men and women?','Nam và nữ có như nhau không?'),L('split by the sex of the speaker','tách theo giới tính người nói'),ex,L('same direction; in our babble of male voices women lose more words','cùng chiều; với tiếng nền toàn giọng nam, giọng nữ mất nhiều từ hơn')),
+     ('sec:real',L('Is the gain for tone real?','Mức tăng về thanh có thật không?'),L('classifiers that never met enhanced speech or the test noise; pitch trackers','bộ phân loại chưa gặp tiếng nói đã khử nhiễu hay nhiễu kiểm tra; bộ trích cao độ'),rg,L('yes; with GTCRN much smaller','có; với GTCRN thì nhỏ hơn nhiều')),
+     ('sec:cause',L('Is the pitch contour to blame?','Có phải do đường cao độ không?'),L('both signals with the same clean contour (DPDFNet2)','hai tín hiệu mang cùng đường cao độ sạch (DPDFNet2)'),rg,L('not for most of the loss, in babble','không, với phần lớn số từ mất, khi có tiếng nhiều người nói')),
+     ('sec:cause',L('Is the spectral envelope?','Có phải do đường bao phổ không?'),L('both signals with the same clean voice source (DPDFNet2)','hai tín hiệu mang cùng nguồn giọng sạch (DPDFNet2)'),rg,L('it costs words, in babble','có làm mất từ, khi có tiếng nhiều người nói')),
+     ('sec:cause',L('Which part of the syllable?','Phần nào của âm tiết?'),L('only the onsets, or equally long parts of the rhymes, enhanced (DPDFNet2)','chỉ khử nhiễu âm đầu, hoặc chỉ một phần vần dài bằng âm đầu (DPDFNet2)'),rg,L('the onset costs more','âm đầu làm mất nhiều từ hơn')),
+     ('sec:inside',L('Does the gain reach the recogniser?','Hệ nhận dạng có hưởng lợi không?'),L('probes in the encoders; minimal pairs','bộ dò trong bộ mã hóa; cặp tối thiểu'),rg,L('no gain for tone; the onset loses most','thanh không được lợi; âm đầu mất nhiều nhất')),
+     ('sec:use',L('Which signal should a system use?','Hệ thống nên dùng tín hiệu nào?'),L('50\\% mix; tuning, learned mix, recognisers that read both signals','bản trộn 50\\%; tinh chỉnh, cổng trộn, hệ đọc cả hai tín hiệu'),rg,L(f'the mix: WER {sg(m[0])} and {sg(m[1])} points against noisy; no other use of the enhanced signal beats it',f'bản trộn: WER {sg(m[0])} và {sg(m[1])} điểm so với tín hiệu có nhiễu; không cách dùng tín hiệu đã khử nhiễu nào khác hơn được')),
+     ('sec:rep',L('Does it hold elsewhere?','Ở dữ liệu khác có vậy không?'),L('interviews with added noise; natural noise; weaker noise','lời phỏng vấn trộn nhiễu; nhiễu tự nhiên; nhiễu yếu hơn'),rg,L('interviews: yes; natural and weak noise: small or unclear','lời phỏng vấn: có; nhiễu tự nhiên và nhiễu yếu: nhỏ hoặc không rõ'))]
+    s=['\\begin{tabular}{@{}l@{\\hspace{6pt}}P{.225\\textwidth}@{\\hspace{7pt}}P{.32\\textwidth}@{\\hspace{7pt}}l@{\\hspace{7pt}}P{'+L('.23','.225')+'\\textwidth}@{}}\\toprule',L('Sec. & Question & What we compare & Status & Answer','Mục & Câu hỏi & So sánh & Loại & Trả lời')+'\\\\ \\midrule']; s+=[f'\\psec{{{a}}} & {b} & {c} & {d_} & {e}\\\\' for a,b,c,d_,e in S]; s.append('\\bottomrule\\end{tabular}'); write('tab_overview','\n'.join(s)+'\n')
+def errors():
+    # the rise in WER with DPDFNet2 by kind of error (exploratory): errors per 100 reference words on the noisy signal and change, four noise conditions pooled
+    r=lambda a,p,m:A[(A.asr==a)&(A.scope=='pooled')&(A.proc==p)&(A.measure==m)].iloc[0]; two=(('zipformer','Zipformer'),('PhoWhisper fp16','PhoWhisper'))
+    s=['\\begin{tabular}{@{}l@{\\hspace{8pt}}r@{\\hspace{6pt}}r@{\\hspace{10pt}}r@{\\hspace{6pt}}r@{}}\\toprule',' & '+' & '.join(f'\\multicolumn{{2}}{{c}}{{{n}}}' for _,n in two)+'\\\\ \\cmidrule(r{6pt}){2-3}\\cmidrule{4-5}',L('Kind of error','Loại lỗi')+(' & '+L('Noisy & DP','Nhiễu & DP'))*2+'\\\\ \\midrule']
+    for m,n in(('dele',L('Word missing','Mất từ')),('ins',L('Word added','Thừa từ')),('toneonly',L('Wrong word: only the tone','Sai từ: chỉ sai thanh')),('segonly',L('Wrong word: only consonant or vowel','Sai từ: chỉ sai phụ âm, nguyên âm')),('segtone',L('Wrong word: both','Sai từ: sai cả hai')),('err',L('All (WER)','Tổng (WER)'))):
+        c=[]
+        for a,_ in two: x=r(a,'dpdfnet2',m); c+=[dec(x['value']-x['diff']),(sg(x['diff']) if x['lo']>0 or x['hi']<0 else f"({sg(x['diff']) if round(x['diff'],1) else dec(0.)})")]
+        s.append(('\\midrule ' if m=='err' else '')+n+' & '+' & '.join(c)+'\\\\')
+    s.append('\\bottomrule\\end{tabular}'); write('tab_errors','\n'.join(s)+'\n')
+def bysex():
+    # WER of men and women as speakers of the test sentences (exploratory, code/eval_extra.py): noisy signal, change with DPDFNet2 and with the 50% mix
+    X=json.load(open(ROOT+'/results/paper/eval_extra.json')); two=('Zipformer','PhoWhisper'); c=lambda r:sg(r['est']) if r['lo']>0 or r['hi']<0 else f"({sg(r['est']) if round(r['est'],1) else dec(0.)})"
+    s=['\\begin{tabular}{@{}l@{\\hspace{4pt}}l@{\\hspace{7pt}}c@{\\hspace{5pt}}c@{\\hspace{5pt}}c@{\\hspace{9pt}}c@{\\hspace{5pt}}c@{\\hspace{5pt}}c@{}}\\toprule',' & & '+' & '.join(f'\\multicolumn{{3}}{{c}}{{{n}}}' for n in two)+'\\\\ \\cmidrule(r{6pt}){3-5}\\cmidrule{6-8}',L('Noise & Speaker','Nhiễu & Người nói')+(' & '+L('Noisy & DP & 50\\%','Nhiễu & DP & 50\\%'))*2+'\\\\ \\midrule']
+    for z,zn in(('babble',L('Babble','Nhiều người nói')),('env',L('Environm.','Môi trường'))):
+        for k,(x,xn) in enumerate((('MALE',L('men','nam')),('FEMALE',L('women','nữ')))): s.append((zn if k==0 else '')+f' & {xn} & '+' & '.join(f"{dec(X[f'main|WER {a}|{z}|{x}|noisy']['value'])} & {c(X[f'main|WER {a}|{z}|{x}|dpdfnet2'])} & {c(X[f'main|WER {a}|{z}|{x}|mix50'])}" for a in two)+'\\\\')
+        if z=='babble': s.append('\\midrule')
+    s.append('\\bottomrule\\end{tabular}'); write('tab_sex','\n'.join(s)+'\n')
 opt=lambda n,d:next((a.split('=',1)[1] for a in sys.argv[4:] if a.startswith(n+'=')),ROOT+'/results/'+d)          # joint=, two=, long=, rep=: other result files, for trials
 JS,TS,LS,RS=opt('joint','mechanism/joint_stats.json'),opt('two','mechanism/two_stats.json'),opt('long','mechanism/long_stats.json'),opt('rep','replication/rep_stats.json')
 EXTRA='extra' in sys.argv[4:]
 if EXTRA and os.path.exists(JS): joint()
 if os.path.exists(RS): rep()
-main(); ES=ROOT+'/results/mechanism/enc_stats.json'
+main(); overview(); errors(); bysex(); ES=ROOT+'/results/mechanism/enc_stats.json'
 if M: controls()
 if EXTRA:
     tones()

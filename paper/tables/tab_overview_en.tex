@@ -1,0 +1,14 @@
+% written by code/paper_tables.py, do not edit
+\begin{tabular}{@{}l@{\hspace{6pt}}P{.225\textwidth}@{\hspace{7pt}}P{.32\textwidth}@{\hspace{7pt}}l@{\hspace{7pt}}P{.23\textwidth}@{}}\toprule
+Sec. & Question & What we compare & Status & Answer\\ \midrule
+\psec{sec:first} & Does enhancement change tone and words? & enhanced against noisy signal: 3 enhancers, tone classifier, 3 recognisers & registered & tone accuracy $+$5.5 to $+$11.9 points, WER $+$2.0 to $+$12.0\\
+\psec{sec:first} & Which errors are added? & kinds of error, DPDFNet2 & exploratory & missing words, wrong consonants and vowels; not words wrong in tone alone\\
+\psec{sec:first} & The same for men and women? & split by the sex of the speaker & exploratory & same direction; in our babble of male voices women lose more words\\
+\psec{sec:real} & Is the gain for tone real? & classifiers that never met enhanced speech or the test noise; pitch trackers & registered & yes; with GTCRN much smaller\\
+\psec{sec:cause} & Is the pitch contour to blame? & both signals with the same clean contour (DPDFNet2) & registered & not for most of the loss, in babble\\
+\psec{sec:cause} & Is the spectral envelope? & both signals with the same clean voice source (DPDFNet2) & registered & it costs words, in babble\\
+\psec{sec:cause} & Which part of the syllable? & only the onsets, or equally long parts of the rhymes, enhanced (DPDFNet2) & registered & the onset costs more\\
+\psec{sec:inside} & Does the gain reach the recogniser? & probes in the encoders; minimal pairs & registered & no gain for tone; the onset loses most\\
+\psec{sec:use} & Which signal should a system use? & 50\% mix; tuning, learned mix, recognisers that read both signals & registered & the mix: WER $-$0.5 and $-$1.6 points against noisy; no other use of the enhanced signal beats it\\
+\psec{sec:rep} & Does it hold elsewhere? & interviews with added noise; natural noise; weaker noise & registered & interviews: yes; natural and weak noise: small or unclear\\
+\bottomrule\end{tabular}

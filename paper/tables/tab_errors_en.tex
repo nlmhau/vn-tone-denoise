@@ -1,0 +1,11 @@
+% written by code/paper_tables.py, do not edit
+\begin{tabular}{@{}l@{\hspace{8pt}}r@{\hspace{6pt}}r@{\hspace{10pt}}r@{\hspace{6pt}}r@{}}\toprule
+ & \multicolumn{2}{c}{Zipformer} & \multicolumn{2}{c}{PhoWhisper}\\ \cmidrule(r{6pt}){2-3}\cmidrule{4-5}
+Kind of error & Noisy & DP & Noisy & DP\\ \midrule
+Word missing & 5.3 & $+$1.5 & 1.0 & $+$1.7\\
+Word added & 0.8 & ($+$0.1) & 2.6 & $-$0.4\\
+Wrong word: only the tone & 0.3 & (0.0) & 0.9 & $-$0.2\\
+Wrong word: only consonant or vowel & 3.7 & $+$0.8 & 7.8 & $+$1.7\\
+Wrong word: both & 1.9 & $+$0.9 & 6.4 & $+$1.4\\
+\midrule All (WER) & 12.0 & $+$3.4 & 18.8 & $+$4.2\\
+\bottomrule\end{tabular}

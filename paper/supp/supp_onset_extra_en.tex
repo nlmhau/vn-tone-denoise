@@ -1,29 +1,33 @@
 % written by code/paper_supp.py, do not edit
-{\small\begin{longtable}{@{}l@{\hspace{12pt}}r@{\hspace{14pt}}r@{\hspace{14pt}}r@{\hspace{14pt}}r@{}}\caption{Words lost per 100 reference words (lost minus won back against the transcript of the noisy clip) when only the onsets, or only the equally long middle of each rhyme, are taken from the DPDFNet2 output; and their difference. Exploratory. Second column: number of words; for the terciles, number of onset and of middle stretches in the group.}\label{tab:s-onsetx}\\ \toprule
+{\small\begin{longtable}{@{}l@{\hspace{8pt}}r@{\hspace{9pt}}r@{\hspace{9pt}}r@{\hspace{9pt}}r@{}}\caption{Words lost per 100 reference words (lost minus won back against the transcript of the noisy clip) when only the onsets, or only the equally long middle of each rhyme, are taken from the DPDFNet2 output; and their difference. Exploratory. Second column: number of words; for the terciles, number of onset and of middle stretches in the group.}\label{tab:s-onsetx}\\ \toprule
 Group & Number & Onsets enhanced & Middle enhanced & Difference\\ \midrule\endfirsthead \toprule
 Group & Number & Onsets enhanced & Middle enhanced & Difference\\ \midrule\endhead \bottomrule\endfoot
 \addlinespace[3pt]\multicolumn{5}{@{}l}{\textit{Zipformer: by class of the onset consonant}}\\*
-stops & 3,619 & $+$2.5 [$+$2.0, $+$3.1] & $+$1.2 [$+$0.8, $+$1.7] & $+$1.3 [$+$0.8, $+$1.7]\\
-fricatives & 2,310 & $+$2.2 [$+$1.7, $+$2.8] & $+$1.1 [$+$0.8, $+$1.5] & $+$1.1 [$+$0.6, $+$1.7]\\
-nasals & 1,277 & $+$2.5 [$+$1.8, $+$3.2] & $+$1.4 [$+$0.8, $+$2.0] & $+$1.1 [$+$0.5, $+$1.7]\\
-lateral & 435 & $+$2.1 [$+$1.1, $+$3.1] & $+$1.9 [$+$1.0, $+$2.9] & $+$0.2 [$-$0.7, $+$1.0]\\
-no onset & 240 & $+$1.6 [$+$0.4, $+$2.9] & $+$1.1 [$+$0.1, $+$2.2] & $+$0.4 [$-$0.7, $+$1.6]\\
+stops & 3,619 & $+$2.3 [$+$1.8, $+$2.8] & $+$1.1 [$+$0.7, $+$1.5] & $+$1.1 [$+$0.7, $+$1.6]\\
+fricatives & 2,310 & $+$2.1 [$+$1.5, $+$2.7] & $+$0.8 [$+$0.4, $+$1.2] & $+$1.3 [$+$0.8, $+$1.8]\\
+nasals & 1,277 & $+$3.4 [$+$2.5, $+$4.3] & $+$2.3 [$+$1.7, $+$3.0] & $+$1.1 [$+$0.3, $+$1.9]\\
+lateral & 435 & $+$3.0 [$+$2.1, $+$4.0] & $+$2.1 [$+$1.0, $+$3.1] & $+$1.0 [$-$0.1, $+$2.1]\\
+no onset & 240 & $+$1.1 [0.0, $+$2.4] & $+$0.7 [$-$0.2, $+$1.7] & $+$0.4 [$-$1.0, $+$1.8]\\
 \addlinespace[3pt]\multicolumn{5}{@{}l}{\textit{Zipformer: by local SNR of the exchanged stretch (terciles; limits $-$1.5 and $+$4.6 dB)}}\\*
-lowest & 13,164/6,944 & $+$3.0 [$+$2.3, $+$3.7] & $+$2.2 [$+$1.5, $+$3.1] & $+$0.7 [0.0, $+$1.5]\\
-middle & 10,325/9,783 & $+$2.2 [$+$1.7, $+$2.8] & $+$1.4 [$+$0.9, $+$1.8] & $+$0.9 [$+$0.3, $+$1.4]\\
-highest & 6,659/13,421 & $+$1.4 [$+$1.0, $+$1.8] & $+$0.6 [$+$0.3, $+$1.0] & $+$0.8 [$+$0.3, $+$1.2]\\
+lowest & 13,164/6,944 & $+$3.8 [$+$3.0, $+$4.5] & $+$2.8 [$+$2.1, $+$3.6] & $+$0.9 [$+$0.2, $+$1.6]\\
+middle & 10,325/9,783 & $+$1.9 [$+$1.4, $+$2.4] & $+$1.6 [$+$1.1, $+$2.0] & $+$0.4 [$-$0.1, $+$0.8]\\
+highest & 6,659/13,421 & $+$0.8 [$+$0.4, $+$1.2] & $+$0.3 [0.0, $+$0.6] & $+$0.4 [0.0, $+$0.9]\\
 \addlinespace[3pt]\multicolumn{5}{@{}l}{\textit{Zipformer: all words with boundaries}}\\*
- & 7,881 & $+$2.4 [$+$1.9, $+$2.9] & $+$1.3 [$+$0.9, $+$1.6] & $+$1.1 [$+$0.8, $+$1.5]\\
+ & 7,881 & $+$2.4 [$+$2.0, $+$2.9] & $+$1.3 [$+$0.9, $+$1.6] & $+$1.1 [$+$0.8, $+$1.5]\\
+at equal local SNR (ten bins) &  &  &  & $+$0.5 [$+$0.2, $+$0.9]\\
+\quad bins inside each noise condition &  &  &  & $+$0.7 [$+$0.3, $+$1.1]\\
 \addlinespace[3pt]\multicolumn{5}{@{}l}{\textit{PhoWhisper: by class of the onset consonant}}\\*
-stops & 3,619 & $+$3.6 [$+$2.9, $+$4.3] & $+$2.2 [$+$1.6, $+$2.8] & $+$1.4 [$+$0.7, $+$2.0]\\
-fricatives & 2,310 & $+$4.2 [$+$3.4, $+$4.9] & $+$2.9 [$+$2.3, $+$3.5] & $+$1.3 [$+$0.5, $+$2.0]\\
-nasals & 1,277 & $+$3.7 [$+$2.8, $+$4.6] & $+$2.0 [$+$1.2, $+$2.8] & $+$1.7 [$+$0.6, $+$2.8]\\
-lateral & 435 & $+$3.7 [$+$2.0, $+$5.4] & $+$2.8 [$+$1.4, $+$4.1] & $+$0.9 [$-$0.6, $+$2.5]\\
-no onset & 240 & $+$3.4 [$+$1.4, $+$5.5] & $+$2.2 [$+$0.7, $+$3.7] & $+$1.3 [$-$0.4, $+$3.0]\\
+stops & 3,619 & $+$4.3 [$+$3.6, $+$5.0] & $+$2.8 [$+$2.2, $+$3.4] & $+$1.5 [$+$1.0, $+$2.1]\\
+fricatives & 2,310 & $+$3.1 [$+$2.4, $+$3.9] & $+$2.0 [$+$1.4, $+$2.6] & $+$1.1 [$+$0.3, $+$2.0]\\
+nasals & 1,277 & $+$4.4 [$+$3.1, $+$5.6] & $+$2.4 [$+$1.6, $+$3.2] & $+$2.0 [$+$0.9, $+$3.1]\\
+lateral & 435 & $+$3.4 [$+$2.0, $+$4.8] & $+$1.9 [$+$0.7, $+$3.3] & $+$1.5 [0.0, $+$2.9]\\
+no onset & 240 & $+$2.2 [$+$0.4, $+$4.1] & $+$2.7 [$+$0.8, $+$4.7] & $-$0.5 [$-$2.5, $+$1.5]\\
 \addlinespace[3pt]\multicolumn{5}{@{}l}{\textit{PhoWhisper: by local SNR of the exchanged stretch (terciles; limits $-$1.5 and $+$4.6 dB)}}\\*
-lowest & 13,164/6,944 & $+$4.9 [$+$4.1, $+$5.7] & $+$3.4 [$+$2.5, $+$4.3] & $+$1.5 [$+$0.5, $+$2.6]\\
-middle & 10,325/9,783 & $+$3.7 [$+$3.0, $+$4.5] & $+$2.9 [$+$2.2, $+$3.6] & $+$0.8 [0.0, $+$1.6]\\
-highest & 6,659/13,421 & $+$1.9 [$+$1.3, $+$2.6] & $+$1.6 [$+$1.1, $+$2.0] & $+$0.4 [$-$0.3, $+$1.0]\\
+lowest & 13,164/6,944 & $+$5.4 [$+$4.5, $+$6.2] & $+$3.9 [$+$3.0, $+$4.8] & $+$1.5 [$+$0.3, $+$2.6]\\
+middle & 10,325/9,783 & $+$3.6 [$+$2.7, $+$4.6] & $+$2.8 [$+$2.0, $+$3.6] & $+$0.8 [0.0, $+$1.7]\\
+highest & 6,659/13,421 & $+$1.6 [$+$1.0, $+$2.2] & $+$1.4 [$+$1.0, $+$1.9] & $+$0.1 [$-$0.5, $+$0.8]\\
 \addlinespace[3pt]\multicolumn{5}{@{}l}{\textit{PhoWhisper: all words with boundaries}}\\*
- & 7,881 & $+$3.8 [$+$3.2, $+$4.4] & $+$2.4 [$+$2.0, $+$2.8] & $+$1.4 [$+$0.9, $+$1.9]\\
+ & 7,881 & $+$3.9 [$+$3.3, $+$4.4] & $+$2.4 [$+$2.0, $+$2.9] & $+$1.4 [$+$0.9, $+$1.9]\\
+at equal local SNR (ten bins) &  &  &  & $+$0.7 [$+$0.2, $+$1.2]\\
+\quad bins inside each noise condition &  &  &  & $+$1.0 [$+$0.4, $+$1.6]\\
 \end{longtable}}

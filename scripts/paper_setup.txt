@@ -1,6 +1,6 @@
 # Set-up facts in the English prose of the paper that are not results: phrase as in the text, tab, source. Read by check_paper.py.
 (20 sentences, 10\,dB)	PESEM-VS repository (docs/references.md, group 1)
-for Vietnamese over about 180\,ms	Kim et al. 2026, arXiv:2511.12285
+there over about 180\,ms	Kim et al. 2026, arXiv:2511.12285
 of at least 32\,dB	threshold in code/mklist.py and docs/protocol_500.md
 Each sentence is mixed at 0 and 5\,dB	docs/protocol_500.md
 (0.05\,M parameters)	GTCRN repository: 48.2 K parameters
@@ -8,7 +8,7 @@ Each sentence is mixed at 0 and 5\,dB	docs/protocol_500.md
 (11.5\,M, 16\,kHz version)	docs/04_harmochrono.md, counted from the released weights (base_16k)
 A 75\% mix has 25\% noisy signal	code/mix.py, kaggle/mech_body.py
 the main weight, 50\%, comes from a pilot	docs/protocol_500.md
-pre-trained on about 70,000 hours of unlabelled speech	VietASR, arXiv:2505.21527 (tuned afterwards on 50 labelled hours)
+trained on about 70,000 hours of automatically labelled speech	page of the released checkpoint (docs/evaluation/findings.md, W48); VietASR, arXiv:2505.21527
 In an English test with 20 listeners	de Oliveira et al. 2026, arXiv:2605.12107
 tuned on 844 hours of Vietnamese	PhoWhisper, arXiv:2406.02555
 from a 0.8\,s window	code/tdata.py: 80 frames of 10 ms
@@ -20,13 +20,13 @@ the 50\% mix	condition name, defined in the text
 The 50\% mix	condition name
 50\% mix: equal parts	caption
 the 95\% interval includes zero	caption
-in noise at 0 and 5\,dB, with three enhancers	docs/protocol_500.md
+in added noise at 0 and 5\,dB, with three compact causal enhancers	docs/protocol_500.md
 interviews from all 63 provinces of Vietnam	ViMD paper (EMNLP 2024), docs/protocol_replication.md
 broadcasts of the stations of all 63 provinces (before the mergers of 2025)	ViMD paper (EMNLP 2024), docs/protocol_replication.md; mergers: Resolution 202/2025/QH15 of 12 June 2025 (63 provincial units became 34)
 draws 100 test recordings for each region label	docs/protocol_replication.md, checked against results/replication/rep_list.csv
 3 to 15\,s long	docs/protocol_replication.md
 Our contributions are: (1)	numbering
-not both; (2)	numbering
+one or the other; (2)	numbering
 it costs; (3)	numbering
 (1,160 clips from 20 YouTube videos, 24.4\,dB)	results/intervention/vico_clips.csv.gz; ViCocktail paper, arXiv:2506.04635
 Zipformer in 8-bit	code/run.py (int8 files of the model release)
@@ -38,8 +38,8 @@ the main ones also for 4,000	docs/protocol_mechanism.md, amendments 9 and 10
 Intervals are 95\% paired bootstrap intervals (5,000 resamples)	code/resample.py
 Bars and bands: 95\% intervals	caption
 50\%: the 50\% mix; otherwise	caption
-ViCocktail and the 75\% mix	docs/protocol_intervention.md (part G)
+the noisy quarter of the 75\% mix	name of the signal
+an 8-bit PhoWhisper	kaggle run with the int8 weights (docs/protocol_500.md)
+errors per 100 words	caption, unit of the table
 (cepstral cut at 1.9\,ms)	code/ivlib.py (gain_split), docs/protocol_intervention.md, part S
-the 95th minus the 8th percentile of the frame energies	code/prep5.py (snr_); docs/protocol_replication.md
 we move the onset stretch by 10 and 20\,ms either way	docs/protocol_intervention.md, T1
-the 75\% mix passes a registered non-inferiority test with a margin of one point for all three recognisers	name of the signal; test G1 of docs/protocol_intervention.md, results/intervention/iv_stats.json

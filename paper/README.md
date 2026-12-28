@@ -2,12 +2,12 @@
 
 | File | Nội dung |
 |---|---|
-| `main.pdf`, `main.tex` | Bản tiếng Anh, một cột (11 trang), ẩn danh |
-| `main_vi.pdf`, `main_vi.tex` | Bản tiếng Việt, một cột (12 trang), cùng nội dung |
-| `main_ieee.pdf`, `main_vi_ieee.pdf` (và `.tex`) | Cùng lời văn, mẫu IEEE hai cột (6 và 7 trang), để nộp nơi yêu cầu mẫu này |
-| `layout.tex` | Cách trình bày một cột và hai cột; không chứa nội dung |
-| `supplement.pdf`, `supplement.tex` | Tài liệu bổ sung tiếng Anh (13 trang): các bản kế hoạch và mốc thời gian, mọi phép kiểm tra đã chốt trước kể cả phép không đạt, WER của mọi tín hiệu tái tổng hợp, tính chọn lọc của các phép can thiệp, các phép đối chứng thêm, và những câu, bảng, hình mà bài không còn chỗ in |
-| `supplement_vi.pdf`, `supplement_vi.tex` | Tài liệu bổ sung tiếng Việt (14 trang), cùng nội dung |
+| `main.pdf`, `main.tex` | Bản tiếng Anh, một cột (13 trang), ẩn danh |
+| `main_vi.pdf`, `main_vi.tex` | Bản tiếng Việt, một cột (14 trang), cùng nội dung |
+| `main_ieee.pdf`, `main_vi_ieee.pdf` (và `.tex`) | Mẫu IEEE hai cột (6 và 7 trang), để nộp nơi yêu cầu mẫu này. Cùng lời văn, lược ba bảng (tổng quan, loại lỗi, nam và nữ), một đoạn và vài câu |
+| `layout.tex` | Cách trình bày một cột và hai cột; không chứa nội dung. `\inlong{A}{B}` in A ở bản một cột và B ở bản hai cột; `\psec{...}` in số mục trong bảng tổng quan |
+| `supplement.pdf`, `supplement.tex` | Tài liệu bổ sung tiếng Anh (17 trang): bảng tổng quan các thí nghiệm, các bản kế hoạch và mốc thời gian, mọi phép kiểm tra đã chốt trước kể cả phép không đạt, WER của mọi tín hiệu tái tổng hợp, tính chọn lọc của các phép can thiệp, các phép đối chứng thêm, và những câu, bảng, hình mà bài không còn chỗ in; loại lỗi, kết quả theo nam và nữ, các thiết lập |
+| `supplement_vi.pdf`, `supplement_vi.tex` | Tài liệu bổ sung tiếng Việt (18 trang), cùng nội dung |
 | `supp/` | Bảng và đoạn văn của tài liệu bổ sung, **sinh tự động** bằng `code/paper_supp.py`, đừng sửa tay |
 | `sec_front.tex`, `sec_results.tex`, `sec_end.tex` | Các mục của bản tiếng Anh |
 | `vi_front.tex`, `vi_results.tex`, `vi_end.tex` | Các mục của bản tiếng Việt |
@@ -23,6 +23,7 @@
 .venv/bin/python code/by_noise.py .         # tách theo loại nhiễu (thăm dò; sau paper_asr.py và mech_ana.py)
 .venv/bin/python code/iv_ana.py .           # bản thiết kế can thiệp: 26 phép kiểm tra, 3 phép của phần S, 4 phép của phần T và các ước lượng (khoảng 80 giây)
 .venv/bin/python code/onset_extra.py .      # âm đầu so với phần giữa vần theo loại phụ âm và theo SNR cục bộ (thăm dò)
+.venv/bin/python code/eval_extra.py .       # giới tính của giọng nền, kết quả theo nam và nữ (thăm dò, khoảng 10 giây)
 .venv/bin/python code/review_extra.py .     # các câu hỏi thêm của phản biện (thăm dò, khoảng 25 giây)
 for l in en vi; do .venv/bin/python code/paper_figs.py . paper/figs $l; .venv/bin/python code/paper_tables.py . paper/tables $l; done
 bash scripts/build_supplement.sh             # phần sinh tự động của tài liệu bổ sung, ghi vào paper/supp/ (hai ngôn ngữ)
@@ -45,12 +46,12 @@ Các phép thử sau cần kết quả thô tải từ Kaggle; thống kê đã 
 | Bản thiết kế can thiệp, phần A đến H, V và S (`docs/protocol_intervention.md`) | `kaggle/interv_body.py`, `unseen_body.py`, `extra_body.py` | `kaggle/iv_unpack.py`, rồi `code/iv_counts.py . <tập>`, rồi `code/iv_ana.py .` (số lỗi theo từng câu đã có trong `results/intervention/`, nên chỉ cần lệnh cuối) |
 
 ## Khi điền tên tác giả
-Phần này nói về bản hai cột `main_ieee.pdf`; bản một cột không bị giới hạn trang. Bản tiếng Anh ẩn danh còn trống khoảng 11 dòng ở trang 6. Đã thử: với khối tên gọn dưới đây và lời cảm ơn ba dòng, bài vẫn đúng 6 trang và còn thừa khoảng 3 dòng. Ba khối tên đặt cạnh nhau, mỗi khối năm dòng, thì có thể tràn sang trang 7.
+Phần này nói về bản hai cột `main_ieee.pdf`; bản một cột không bị giới hạn trang. Bản tiếng Anh ẩn danh còn trống khoảng 8 dòng ở trang 6. Đã thử: với khối tên gọn dưới đây và lời cảm ơn ba dòng, bài vẫn đúng 6 trang (thử lại ngày 28/12/2026). Ba khối tên đặt cạnh nhau, mỗi khối năm dòng, thì có thể tràn sang trang 7.
 ```latex
 \author{\IEEEauthorblockN{Tên một, Tên hai, Tên ba}
 \IEEEauthorblockA{\textit{Khoa, Trường}, Thành phố, Việt Nam \\ email1, email2, email3}}
 ```
-Lời cảm ơn đặt trong `\section*{Acknowledgment}`, ngay trước `\bibliographystyle`. IEEE yêu cầu ghi ở đây tên hệ thống AI đã dùng, những mục có dùng, và mức độ dùng. Nếu vẫn cần thêm chỗ, nên cắt trước hai câu chỉ dẫn sang tài liệu bổ sung và không mang con số nào: "In the first layers of both Whisper models, DPDFNet2 still helps tone (supplement)." (mục IV-D) và "Whisper-large-v3 (secondary) agrees (supplement)." (mục IV-F). Cắt cả câu tương ứng trong bản tiếng Việt; hai câu này không có câu kiểm tra trong `scripts/` nên không phải sửa gì ở đó. Trong tài liệu bổ sung, dòng tác giả ẩn danh nằm ở đầu `supplement.tex` và `supplement_vi.tex`.
+Lời cảm ơn đặt trong `\section*{Acknowledgment}`, ngay trước `\bibliographystyle`. IEEE yêu cầu ghi ở đây tên hệ thống AI đã dùng, những mục có dùng, và mức độ dùng. Nếu vẫn cần thêm chỗ, đưa thêm một câu vào `\inlong{câu}{}` ở cả `sec_*.tex` và `vi_*.tex`: câu đó vẫn in ở bản một cột và chỉ mất ở bản hai cột. Trong tài liệu bổ sung, dòng tác giả ẩn danh nằm ở đầu `supplement.tex` và `supplement_vi.tex`.
 
 **Đơn vị của khoảng tin cậy.** Từ ngày 25/12/2026, mọi khoảng tin cậy lấy mẫu lại theo người nói (19 người nói VIVOS; FLEURS không ghi người nói nên lấy theo câu), qua `code/resample.py`. Đặt biến môi trường `VT_UNIT=sentence` để có lại cách tính cũ, lấy mẫu theo câu. `code/unit_compare.py <kết quả tính theo câu> .` so hai cách trên 6.489 khoảng tin cậy và ghi `results/paper/unit_compare.txt`.
 

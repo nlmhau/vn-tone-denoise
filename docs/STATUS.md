@@ -1,9 +1,9 @@
 # Trạng thái
 
-Cập nhật: 28/12/2026 (đánh giá công tâm bài v7 đã xong, bài chưa sửa theo đánh giá này). Lần cập nhật kết quả gần nhất: 25/12/2026, 13:30 UTC (bài v7: sửa theo bản phản biện thứ hai, có thêm phần T và tài liệu bổ sung).
+Cập nhật: 28/12/2026 (bài v8: sửa theo việc 2 đến 6 của bản đánh giá `08_evaluation.md`; chỉ tính lại từ dữ liệu đã có, không chạy thí nghiệm mới). Lần chạy thí nghiệm gần nhất: 25/12/2026.
 
 ## Tóm tắt một dòng
-Bài báo bản v7 (từ 28/12/2026 trình bày một cột: tiếng Việt 12 trang, tiếng Anh 11 trang; cùng lời văn ở mẫu IEEE hai cột 7 và 6 trang để nộp; kèm tài liệu bổ sung 13 và 14 trang) đã sửa theo hai bản phản biện ngày 25/12 và đã có mọi kết quả đã đăng ký, kể cả các thí nghiệm can thiệp, phần S (thiệt hại của chính mô hình khử nhiễu ở đường bao phổ) và phần T (ranh giới âm đầu, phần chậm và phần nhanh của cao độ); cả bốn lệnh kiểm tra đều in "ALL OK". Việc còn lại là của tác giả: xem `03_next_steps.md` mục 1.
+Bài báo bản v8 (một cột: tiếng Việt 14 trang, tiếng Anh 13 trang; bản hai cột mẫu IEEE 7 và 6 trang để nộp, lược ba bảng và vài câu; kèm tài liệu bổ sung tiếng Anh 17 trang, tiếng Việt 18 trang) đã sửa theo hai bản phản biện ngày 25/12 và theo việc 2 đến 6 của bản đánh giá ngày 28/12, và đã có mọi kết quả đã đăng ký, kể cả các thí nghiệm can thiệp, phần S (thiệt hại của chính mô hình khử nhiễu ở đường bao phổ) và phần T (ranh giới âm đầu, phần chậm và phần nhanh của cao độ); cả bốn lệnh kiểm tra đều in "ALL OK". Việc còn lại là của tác giả: xem `03_next_steps.md` mục 1.
 
 ## Đã xong
 Khoảng tin cậy trong các dòng viết trước ngày 25/12 được tính theo câu. Bài báo và mọi dòng từ ngày 25/12 tính theo người nói. Hai cách cho cùng ước lượng; trong 6.489 khoảng, 90 khoảng đổi kết luận "có chứa số 0 hay không" (`results/paper/unit_compare.txt`). Một trong số đó là phép kiểm tra M2: tính theo người nói, thanh không còn hơn nguyên âm một cách rõ rệt với DPDFNet2.
@@ -50,9 +50,10 @@ Khoảng tin cậy trong các dòng viết trước ngày 25/12 được tính t
 | T2: phần chậm và phần nhanh của đường cao độ | Đạt. Chỉ giữ phần chậm (ngữ điệu câu): WER +18,8 và +23,4 điểm so với đường sạch, bằng 87,5% [84,6; 90,7] và 92,0% [89,2; 94,7] thiệt hại của đường phẳng. Hệ nhận dạng cần chuyển động nhanh của thanh | mục 21 |
 | T3: các phép can thiệp chọn lọc đến đâu (phép đo, 100 câu) | Áp cao độ sạch và thay nguồn giọng: chỉ đổi thứ cần đổi. Thay đường bao phổ: tính hữu thanh, độ tuần hoàn và mức âm lượng đo được cũng đổi. Bài viết "thay một nhóm tham số" | mục 21 |
 | T4: cặp tối thiểu với xác suất đoán mò bằng nhau (thăm dò) | Âm đầu vẫn mất nhiều hơn thanh: +0,2 [+0,1; +0,3] điểm | mục 21 |
-| T5: nhiễu chưa gặp, SNR cục bộ, câu kết video bịa (thăm dò) | Mức tăng lớn hơn với nhiễu chưa gặp là do điểm xuất phát thấp hơn. **Cách đọc "SNR cục bộ không giải thích được chênh lệch âm đầu và vần" không đạt:** SNR thấp hơn của âm đầu có thể giải thích một phần. Câu bịa: 49 trong 55 đoạn là mới; 55 đoạn đến từ 15 trong 20 video | mục 21 |
-| Tài liệu bổ sung của bài | 13 trang (tiếng Anh) và 14 trang (tiếng Việt), sinh từ file kết quả: mốc thời gian của các bản kế hoạch, 33 và 70 dòng phép kiểm tra kể cả 6 dòng không đạt, WER của mọi tín hiệu tái tổng hợp, tính chọn lọc, các câu chuyển từ bài sang | `paper/supplement.pdf`, `paper/supplement_vi.pdf`, `code/paper_supp.py` |
-| Đánh giá công tâm bài báo (28/12/2026) | Mười hai vai, vòng cố bác, ba chủ tọa, một người chấm đối chứng (đều là phiên AI). Điểm chung 7/10; hội nghị trong nước: nhận, có điều kiện; hội nghị quốc tế hàng đầu: từ chối nhẹ. Không kết luận chính nào đảo chiều; 8 điểm yếu lớn, 47 nhỏ, 19 trình bày. **Bài chưa sửa theo đánh giá này** | `07_evaluation_prompt.md`, `08_evaluation.md`, `evaluation/` |
+| T5: nhiễu chưa gặp, SNR cục bộ, câu kết video bịa (thăm dò) | Mức tăng lớn hơn với nhiễu chưa gặp là do điểm xuất phát thấp hơn. **Cách đọc "SNR cục bộ không giải thích được chênh lệch âm đầu và vần" không đạt:** ở cùng SNR cục bộ còn khoảng một nửa chênh lệch (47% và 50%; tính lại ngày 28/12/2026 sau khi sửa lỗi script). Câu bịa: 49 trong 55 đoạn là mới; 55 đoạn đến từ 15 trong 20 video | mục 21 |
+| Tài liệu bổ sung của bài | 17 trang (tiếng Anh) và 18 trang (tiếng Việt), sinh từ file kết quả: bảng tổng quan các thí nghiệm, loại lỗi, kết quả theo nam và nữ, các thiết lập, mốc thời gian của các bản kế hoạch, 33 và 70 dòng phép kiểm tra kể cả 6 dòng không đạt, WER của mọi tín hiệu tái tổng hợp, tính chọn lọc, các câu chuyển từ bài sang | `paper/supplement.pdf`, `paper/supplement_vi.pdf`, `code/paper_supp.py` |
+| Đánh giá công tâm bài báo (28/12/2026) | Mười hai vai, vòng cố bác, ba chủ tọa, một người chấm đối chứng (đều là phiên AI). Điểm chung 7/10; hội nghị trong nước: nhận, có điều kiện; hội nghị quốc tế hàng đầu: từ chối nhẹ. Không kết luận chính nào đảo chiều; 8 điểm yếu lớn, 47 nhỏ, 19 trình bày. Bài đã sửa theo việc 2 đến 6; việc 1 (khai báo AI) và việc 7 (thí nghiệm mới) chưa làm | `07_evaluation_prompt.md`, `08_evaluation.md`, `evaluation/` |
+| Sửa bài theo việc 2 đến 6 của bản đánh giá (28/12/2026) | Bảng SNR cục bộ tính lại đúng; bỏ câu "nhiều nhất một phần tư"; thu hẹp tóm tắt, Thảo luận, Kết luận; nêu giọng nền toàn nam và kết quả theo nam, nữ; thêm bảng tổng quan, bảng loại lỗi, phần thiết lập | `02_findings.md` mục 22, `code/eval_extra.py` |
 | Bộ kiểm tra bằng người nghe | Đã thiết kế và làm sẵn trang nghe; chưa có người nghe | `protocol_listening.md`, `listening/` |
 
 Thiết kế ghi trước: `protocol_500.md`, `protocol_tone_v2.md`, `protocol_mechanism.md` (M1 đến M3, bổ sung 1 đến 10 và các quy tắc đọc kết quả), `protocol_replication.md`, `protocol_intervention.md` (phần A đến H và V: 26 phép kiểm tra; phần S: 3 phép kiểm tra; phần T: 4 phép kiểm tra; hiệu chỉnh Holm riêng cho mỗi nhóm, và in thêm hiệu chỉnh chung cho cả 33).
@@ -60,15 +61,15 @@ Thiết kế ghi trước: `protocol_500.md`, `protocol_tone_v2.md`, `protocol_m
 ## Đang chạy
 Không còn việc nào đang chạy. Mọi thí nghiệm đã đăng ký đều xong và đã vào bài.
 
-**Lỗi đã biết, chưa sửa (tìm thấy khi đánh giá ngày 28/12/2026):**
-- `code/onset_extra.py` dòng 32 đọc danh sách từ của `ali()` theo thứ tự ngược (thiếu `o[::-1]`). Bảng 7 của tài liệu bổ sung (loại phụ âm, SNR cục bộ), đoạn văn kèm theo ở hai ngôn ngữ, `results/intervention/onset_extra.*` và dòng T5 ở bảng trên vì vậy sai ở các dòng chia nhóm. Các dòng "mọi từ" và các phép kiểm tra đã chốt trước không bị ảnh hưởng. Các script khác dùng vị trí từ (`tone.py`, `paper_asr.py`) có đảo lại đúng.
-- Việc nên làm trước khi nộp, theo thứ tự: mục 8 của `08_evaluation.md`. Việc đầu tiên (khai báo dùng AI, kiểm và viết lại câu chữ theo quy định của hội nghị) chỉ các tác giả làm được.
+**Lỗi tìm thấy khi đánh giá ngày 28/12/2026, đã sửa cùng ngày:** `code/onset_extra.py` đọc danh sách từ của `ali()` theo thứ tự ngược, làm sai các dòng chia nhóm của bảng SNR cục bộ và loại phụ âm trong tài liệu bổ sung. Đã sửa mã, tính lại, viết lại đoạn văn ở hai ngôn ngữ, ghi đính chính trong tài liệu bổ sung và trong `protocol_intervention.md`. Không phép kiểm tra đã chốt trước nào dùng script này.
+
+**Còn lại trước khi nộp:** việc 1 ở mục 8 của `08_evaluation.md` (khai báo dùng AI, đọc lại và tự viết lại câu chữ theo quy định của hội nghị, điền tên) chỉ các tác giả làm được. Việc 7 (thí nghiệm mới: giọng nền nữ, can thiệp trên hệ đã tinh chỉnh, mô hình khử nhiễu lớn) là tùy chọn.
 
 ## Kiểm tra
 ```bash
 .venv/bin/python scripts/verify_results.py   # tính lại các con số chính từ file thô
 .venv/bin/python scripts/check_paper.py      # mọi con số trong lời văn của hai bản bài báo
-.venv/bin/python scripts/recompute_stats.py  # tính lại mọi file thống kê (khoảng 53.000 con số) rồi so với file đang lưu
+.venv/bin/python scripts/recompute_stats.py  # tính lại mọi file thống kê (khoảng 54.600 con số) rồi so với file đang lưu
 .venv/bin/python scripts/independent_check.py # tính lại các con số chính từ bản chép lời thô bằng mã viết riêng
 ```
 Cả bốn phải in "ALL OK".

@@ -3,7 +3,7 @@ Repo **không** chứa âm thanh hay trọng số mô hình của bên thứ ba.
 
 | Nguồn | Giấy phép | Ghi chú |
 |---|---|---|
-| FLEURS (vi) | CC BY 4.0 | Ghi nguồn |
+| FLEURS (vi) | CC BY 4.0 | Ghi nguồn. `results/paper/babble_pool.csv` liệt kê tên file và giới tính người đọc của 361 bản ghi phần phát triển, lấy từ bảng mô tả của bộ dữ liệu |
 | VIVOS | CC BY-NC-SA 4.0 | Phi thương mại; có câu trong `list_500.csv` và kết quả 500 câu |
 | ESC-50 | CC BY-NC | Chỉ dùng để trộn nhiễu |
 | PhoWhisper | BSD-3, cần chấp nhận điều khoản trên Hugging Face | Không phân phối lại |

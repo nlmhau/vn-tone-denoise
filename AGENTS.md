@@ -4,7 +4,7 @@ Bạn tiếp quản một nghiên cứu đã có bài báo hoàn chỉnh. Luôn 
 
 ## Mục tiêu
 Viết một bài báo phân tích thực nghiệm cho hội nghị trong nước (FAIR, RIVF, KSE, NICS, ATC, VLSP), dùng dữ liệu tiếng Việt.
-Bài đã viết: *Tones Easier to Classify, Words Harder to Recognise: What Speech Enhancement Does to Vietnamese* (tiếng Anh, ẩn danh) và bản tiếng Việt cùng nội dung. Sửa bản này thì sửa cả bản kia. Bản chính là **một cột** (người dùng yêu cầu ngày 28/12/2026): `main.tex`, `main_vi.tex`. Bản hai cột mẫu IEEE (`main_ieee.tex`, `main_vi_ieee.tex`) đọc cùng lời văn và chỉ dùng để nộp; bản tiếng Anh hai cột phải giữ trong 6 trang kể cả tài liệu tham khảo. Cách trình bày nằm ở `paper/layout.tex`.
+Bài đã viết: *Tones Easier to Classify, Words Harder to Recognise: What Speech Enhancement Does to Vietnamese* (tiếng Anh, ẩn danh) và bản tiếng Việt cùng nội dung. Sửa bản này thì sửa cả bản kia. Bản chính là **một cột** (người dùng yêu cầu ngày 28/12/2026): `main.tex`, `main_vi.tex`. Bản hai cột mẫu IEEE (`main_ieee.tex`, `main_vi_ieee.tex`) đọc cùng lời văn (trừ những đoạn trong `\inlong{A}{B}`: A chỉ in ở bản một cột, B chỉ in ở bản hai cột) và chỉ dùng để nộp; bản tiếng Anh hai cột phải giữ trong 6 trang kể cả tài liệu tham khảo. Cách trình bày nằm ở `paper/layout.tex`.
 
 ## Đọc theo thứ tự này trước khi làm gì
 0. `docs/00_brief.md`: chủ đề, hướng đi, mục tiêu và trạng thái trong một trang.
@@ -103,7 +103,8 @@ Mọi script trong `code/` nhận thư mục dữ liệu làm tham số đầu, 
 | `resample.py`, `unit_compare.py` | Trọng số bootstrap theo người nói, dùng chung cho mọi script thống kê (`VT_UNIT=sentence`: theo câu như trước); so hai cách |
 | `paper_asr.py`, `paper_tone.py` | Thống kê dùng trong bài: WER và lỗi theo phần âm tiết; độ đúng thanh, tỷ lệ nhận ra từng thanh |
 | `paper_speaker.py`, `paper_example.py` | Bootstrap theo 19 người nói VIVOS; dữ liệu của hình minh họa một từ |
-| `paper_figs.py`, `paper_tables.py` | Hình và bảng của bài, sinh từ `results/` (`en` hoặc `vi`; thêm chữ `extra` để có cả các hình, bảng không còn in trong bài, ví dụ bộ dò theo độ sâu) |
+| `paper_figs.py`, `paper_tables.py` | Hình và bảng của bài (gồm bảng tổng quan, loại lỗi, nam và nữ), sinh từ `results/` (`en` hoặc `vi`; thêm chữ `extra` để có cả các hình, bảng không còn in trong bài, ví dụ bộ dò theo độ sâu) |
+| `eval_extra.py` | Phân tích thêm sau bản đánh giá ngày 28/12/2026 (thăm dò): giới tính của giọng nền, kết quả theo nam và nữ, phần mức tăng WER còn lại tính theo hai mẫu số. Ghi `results/paper/eval_extra.json` |
 | `scripts/recompute_stats.py` | Tính lại mọi file thống kê từ kết quả thô có trong kho mã, trong một thư mục tạm, rồi so từng con số với file đang lưu |
 | `scripts/independent_check.py` | Đếm lại lỗi từ, độ đúng thanh và khoảng tin cậy của các kết quả chính bằng mã viết riêng (chỉ dùng thư viện chuẩn, không dùng `ana.py` hay `resample.py`), để một lỗi trong mã phân tích không thể tự xác nhận chính nó |
 | `scripts/check_paper.py`, `scripts/paper_statements.py`, `scripts/paper_statements_iv.py`, `scripts/paper_setup.txt` | So mọi con số trong lời văn hai bản với `results/`; con số thiết lập ghi nguồn trong `paper_setup.txt`; phải in "ALL OK". Mỗi câu kiểm tra phải nằm nguyên văn trong bài hoặc trong tài liệu bổ sung, cùng một nơi ở cả hai ngôn ngữ |
