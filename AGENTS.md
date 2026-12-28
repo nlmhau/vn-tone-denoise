@@ -15,6 +15,7 @@ Bài đã viết: *Tones Easier to Classify, Words Harder to Recognise: What Spe
 5. `docs/03_next_steps.md`: các giai đoạn tiếp theo và tiêu chí hoàn thành.
 6. `paper/README.md`: bài báo (bản tiếng Anh và tiếng Việt), tài liệu bổ sung của bài, và cách dựng lại.
 7. `docs/06_review_response.md`: trả lời từng điểm của hai bản phản biện ngày 25/12/2026.
+8. `docs/08_evaluation.md`: bản đánh giá công tâm ngày 28/12/2026 (prompt ở `docs/07_evaluation_prompt.md`, hồ sơ ở `docs/evaluation/`), gồm các lỗi đã biết và việc nên làm trước khi nộp.
 
 ## Lệnh
 ```bash
@@ -111,6 +112,7 @@ Mọi script trong `code/` nhận thư mục dữ liệu làm tham số đầu, 
 Mã viết theo kiểu script nghiên cứu: một số file nạp lại phần đầu của file khác bằng `exec`. Có thể dọn thành module, nhưng `verify_results.py` phải vẫn ra "ALL OK" sau khi dọn.
 
 ## Bẫy đã gặp
+- `ali()` trong `ana.py` trả danh sách từ theo thứ tự **ngược** (từ cuối câu lên). Đếm lỗi thì không sao; dùng vị trí từ thì phải đảo lại `o[::-1]` và so từng từ, không chỉ so độ dài.
 - Biến toàn cục `T` trong `ana.py` là bảng dấu thanh. Đặt trùng tên (ví dụ `T=time.time()`) làm hỏng `sp()`.
 - sherpa-onnx giới hạn Whisper ở 6 token/giây theo mặc định và **cắt cụt câu tiếng Việt**. Đặt `max_tokens_per_second` lên 20.
 - Nhiều bản ghi FLEURS "sạch" có nhiễu nền. Phải lọc theo SNR bản ghi (đang dùng ngưỡng 32 dB), nếu không STOI/PESQ sai.

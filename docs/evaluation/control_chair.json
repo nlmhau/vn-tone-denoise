@@ -1,0 +1,143 @@
+{
+ "chair": "C4",
+ "provisional_scores": {
+  "novelty": 6.5,
+  "soundness": 7,
+  "evidence_vs_claims": 6.5,
+  "significance": 6,
+  "reproducibility": 6,
+  "presentation": 5.5,
+  "integrity": 6,
+  "overall": 6.5
+ },
+ "scores": [
+  {
+   "criterion": "novelty",
+   "score": 6.5,
+   "reason": "Measuring automatic tone classification and ASR on the same enhanced signals, and exchanging pitch, source, envelope, onsets and rhymes to trace lost words, was not found elsewhere (S18). That enhancement can harm ASR and that adding back the noisy signal helps is known (Sec. 2 says so), and the paper does not place its result against listener studies on tone or against known consonant damage (W49, W50)."
+  },
+  {
+   "criterion": "soundness",
+   "score": 7,
+   "reason": "Positive control for pitch (S05), shifted-boundary and equal-duration controls (S06), matched-training and unseen-noise controls (S03), three training runs with a sign rule (S09), and statistics that recompute (S11, S12) are well above usual domestic practice. It is held at 7 by one narrow noise pool whose babble voices are all male, with a large split between women and men (W01), by interventions read only through released recognisers (W02), by an incomplete pitch exchange (W21) and by an error in supplement Table 7 (W06)."
+  },
+  {
+   "criterion": "evidence_vs_claims",
+   "score": 6,
+   "reason": "All five main conclusions keep their direction, and many limits are printed in the Results (S20). But the sentences people will quote go further than the data: the pitch result is a babble result (W09), 'At most about a quarter' does not follow (W07), nothing 'replaces' the mix although late fusion ties with it (W11), and abstract, Discussion and Conclusion omit that tuning removes 59 to 73% of the harm (W02)."
+  },
+  {
+   "criterion": "significance",
+   "score": 6,
+   "reason": "The warning that better tone cues, STOI and PESQ do not predict WER, and that recognisers should not be fed fully enhanced speech, is useful to Vietnamese speech groups. Reach is limited: three compact causal enhancers (W04), effects of only -0.1 to +0.8 WER points for the Vietnamese recognisers in natural noise (W05, Table 3), and a mix gain of 0.5 points for Zipformer (W10)."
+  },
+  {
+   "criterion": "reproducibility",
+   "score": 6.5,
+   "reason": "103 rows of tests with outcomes, unmet items named, WERs of the resynthesised signals and numbers that can be recomputed from transcripts (S11, S14, S15) are unusually open. Against this, the repository is private with no access statement (W45), settings such as the SNR definition, noise classes and babble construction are printed nowhere (W43), the work cannot be repeated from the audio (W44), and 'registered' is self-dated (W18)."
+  },
+  {
+   "criterion": "presentation",
+   "score": 5.5,
+   "reason": "Figures and tables are compact and the English is correct, but the Results pack about 285 numbers into about 1,590 words without a map of the experiments, and facts needed to judge the claims stand only in the supplement (W51). The Fig. 2 caption is wrong for two rows (W54), H1 is tabulated for a classifier the plan did not name (W36), and the supplement speaks of a six-page version and miscounts its unmet tests (W57)."
+  },
+  {
+   "criterion": "integrity",
+   "score": 5.5,
+   "reason": "Honest reporting is a real strength: unfavourable choices and failed tests are disclosed (S13, S14) and all 37 references are real (S19). It is lowered by the missing declaration of a large use of AI (W08), by no word on licences or data terms (W45, W46), and by 'we fixed three hypotheses before running the test set', which the paper's own supplement (Sec. 2, item 2) contradicts (W18)."
+  }
+ ],
+ "overall_score": 7,
+ "overall_reason": "Good at a domestic conference. The core finding is clear, repeated on a second corpus and recomputed independently (S01, S02, S11), and it is followed by real interventions rather than correlations; that weighs more for me than the middling scores for wording and presentation, because nearly all of those defects can be repaired without new data. It is not 8: the noise is narrow (W01), the harm is partly a matter of recognisers that never met enhanced speech (W02), the pitch result rests on babble (W09), and the abstract and conclusion must be toned down. The score rose half a point from my provisional 6.5 because the independent recomputation (S11, S12) settled a doubt I could not settle from the PDFs.",
+ "recommendation_domestic": "accept",
+ "recommendation_top_international": "weak_reject",
+ "confidence": 4,
+ "what_would_change": [
+  "Domestic, down to weak_accept or lower: submission without a true AI-use statement at a venue that requires one (a compliance matter that could lead to rejection whatever the science), or with supplement Table 7 uncorrected and the abstract unchanged.",
+  "Domestic, up to strong_accept: narrowed abstract and conclusion, results by speaker sex and noise type in the main text, and a readable Results section with an overview of the experiments.",
+  "International, up to borderline or weak_accept: a second independent noise set including female or mixed babble and loud natural noise, at least one large offline or generative enhancer, and the onset and envelope interventions repeated with the tuned recogniser. A listening test would help further.",
+  "Down for both: evidence that the split between women and men, or the onset effect, comes from the particular babble or from splicing the background."
+ ],
+ "answers": [
+  "1. Do the conclusions stand on the paper's own evidence? In direction, yes, all five: tone gain for acoustic classifiers, rise in WER, pitch contour not the main cause, onsets costlier than equal parts of the rhyme, and a small gain from the 50% mix. In reach, not as worded in abstract and conclusion. The pitch result is a babble result (in environmental noise 0.6 and 0.0 points remain of a rise of 0.9 and 0.6), the numerical ceiling 'At most about a quarter' must go, and the tone gain is absent from the output of the recognisers' encoders. About 59% (1,000 updates) and 73% (4,000) of the harm to PhoWhisper disappears after tuning on enhanced speech, which changes how the 'lost words' should be explained.",
+  "2. What is new and how valuable is it? New are the joint tone and ASR measurement on the same enhanced signals and the parameter exchanges that count words. The harm of enhancement to ASR and observation adding are known; the paper extends them to Vietnamese and tests why the mix helps. The value is good for Vietnamese and other tonal-language work and moderate elsewhere, because the effects are small in the natural noise tested and only compact causal enhancers were used.",
+  "3. Which level? (a) Good for a peer-reviewed domestic conference: controls, replication and reporting of failures are stronger than is usual there, while readability is weaker. (b) For Interspeech or ICASSP, for reference only, it falls short today: one noise pool, no large or generative enhancer, no listeners, interventions on one corpus and mostly one enhancer, and a text too dense for reviewers who will not open a supplement.",
+  "4. What must be fixed first? In order: a true AI-use statement; abstract, Discussion and Conclusion brought in line with the Results (babble, tuning, enhancers, 'replaces', 'at most about a quarter'); supplement Table 7 rebuilt; the noise described with its male babble voices, and results printed by sex of the speaker; the registration sentence corrected, with an access and licence statement; then a lighter Results section. New noise and a repetition with the tuned recogniser are what a stronger venue would ask for."
+ ],
+ "top_strengths": [
+  "S01, S02 and S11: the opposite movement of tone accuracy and WER appears in nearly every cell of Table 1, is repeated on 300 interview speakers from 63 provinces, and was recomputed from the transcripts.",
+  "S05, S06 and S07: interventions with controls. The recognisers are shown to need pitch before pitch is cleared as the main cause; onsets are compared with equally long stretches and shifted boundaries; the noisy quarter of the mix is split into speech and noise.",
+  "S13 and S14: failures and costly choices are disclosed. The later classifier with the smaller gain is used for the headline, a lost registered result is reported with both intervals, and unmet tests are tabulated."
+ ],
+ "top_weaknesses": [
+  "W01: one narrow noise pool, all babble voices male and not disclosed. With DPDFNet2 in babble women lose far more words than men (6.7 against 3.9 points for Zipformer, 9.7 against 3.2 for PhoWhisper), and the 50% mix shows no clear gain for women there. This affects effect sizes and the practical advice.",
+  "W02 with W09 and W07: the account of why words are lost is stated more generally than shown. Tuning removes most of the harm in the one case tested, the pitch result comes from babble, and the numerical ceiling on pitch is not valid.",
+  "W08 with W18 and W45: missing AI-use statement, a sentence on registration that the supplement contradicts, and no statement on access or licences. These are easy to repair but block submission as the paper stands."
+ ],
+ "required_changes": [
+  {
+   "change": "Add a true statement on the use of AI (systems, what they produced, what people decided and checked) in every version, after the authors have read the rule of the chosen venue and checked the whole text themselves.",
+   "effort": "wording",
+   "why": "W08. It is a condition for submission at IEEE venues; only the authors can supply the facts."
+  },
+  {
+   "change": "Rewrite the abstract, Discussion and Conclusion to match the Results: pitch result 'in babble'; how much of the harm tuning removes, and that the interventions used released recognisers; DPDFNet2 named for envelope and onsets; 'three compact causal enhancers'; the tone gain limited to acoustic classifiers and pitch trackers, absent at the encoder outputs; small effects in natural noise.",
+   "effort": "wording",
+   "why": "W02, W03, W04, W05, W09, W12. These are the sentences that will be quoted."
+  },
+  {
+   "change": "Delete 'At most about a quarter of the rise can thus stem from the contour.' Name the denominator of 86 and 97% and add the share against the untouched clips (77 and 77%). Say in the main text that 10.3 and 23.7% of the frames still differ from the clean pitch.",
+   "effort": "wording",
+   "why": "W07, W21. The bound does not follow; the qualitative result survives."
+  },
+  {
+   "change": "Correct the script behind supplement Table 7, rebuild table and paragraph in both languages, and add the comparison at matched local SNR.",
+   "effort": "analysis of existing data",
+   "why": "W06. A published table is wrong, and it answers the strongest rival explanation of the onset result."
+  },
+  {
+   "change": "Describe the noise fully (male babble voices, eight ESC-50 classes, how SNR is defined) and print the DPDFNet2 and mix results by sex of the speaker and by type of noise.",
+   "effort": "analysis of existing data",
+   "why": "W01, W43. The advice on the mix is not clear for women in babble."
+  },
+  {
+   "change": "Replace 'nor a learned mix, nor reading both signals replaces it' by 'none of our variants beat it', and give the size of the gain (0.5 and 1.6 points), the enhancers tested and the noise next to the advice.",
+   "effort": "wording",
+   "why": "W10, W11. A tie is not a failure, and the gain for Zipformer is small."
+  },
+  {
+   "change": "Correct 'we fixed three hypotheses before running the test set' to what the supplement says (clips made and transcribed by the Zipformer, results not looked at), mark H1 in supplement Table 3 with the classifier used, and state the access to code and data and the licences.",
+   "effort": "wording",
+   "why": "W18, W36, W45, W46. The credibility of 'registered' depends on exact statements."
+  },
+  {
+   "change": "Lighten the Results: one overview table of the experiments (question, manipulation, outcome, noise type), fewer inline numbers, a corrected Fig. 2 caption, and a few links to known work in the Discussion, including the listener studies on tone.",
+   "effort": "wording",
+   "why": "W49, W50, W51, W54. Reviewers may not receive the supplement."
+  },
+  {
+   "change": "Add an independent noise set with female or mixed babble and loud natural noise, and repeat the onset and envelope interventions with the tuned recogniser. For an international venue, add one large offline or generative enhancer.",
+   "effort": "new experiment",
+   "why": "W01, W02, W04, W05. Not needed for a domestic paper with narrowed claims; needed to keep the general claims."
+  }
+ ],
+ "disagreements_with_verifiers": [
+  "W04 (major): I weigh it as minor to moderate. The abstract says 'three enhancers' and one phrase repairs it. The size trend the finding describes also holds only when pooled: in environmental noise the 2.5 M DPDFNet2 has a lower WER than the 11.5 M HarmoChrono in all six cells of Table 1 (for Zipformer 13.0 against 15.0 at 0 dB and 8.1 against 8.7 at 5 dB). The trend therefore should not be presented as evidence that larger enhancers do less harm.",
+  "W09 (minor): I weigh it close to major. The pitch claim is in abstract and conclusion, and the conclusion says 'in the conditions tested', while Sec. 4.3 itself says 'This rests on babble'. I recomputed the second route from supplement Table 4 (vN, vE): only 54 and 32% of the rise remain when pooled, and the paper does not discuss it.",
+  "W10 and W11 (minor): taken together they carry more weight than 'minor', because they concern the last sentence of the abstract and the paper's only practical advice. The direction of the gain is not in doubt.",
+  "W18 (minor): for integrity I weigh the sentence 'we fixed three hypotheses before running the test set' more heavily, since the supplement (Sec. 2, item 2) contradicts it. The supplement's openness keeps it from being concealment.",
+  "W03 (major): I weigh it as moderate. The title says 'Easier to Classify' and the abstract 'an acoustic tone classifier'; what is missing is the encoder result in the abstract and the qualifier in the conclusion.",
+  "W05 (major): I count it mainly against significance, not soundness, because the authors state it openly in the Limitations and in supplement Sec. 13.",
+  "I agree with W01, W02, W06, W07 and W08 as major."
+ ],
+ "not_done": [
+  "I read only the English paper and supplement. The Vietnamese versions were not in my directory, so agreement between the two languages rests on S21, W52 and W53.",
+  "I did not open the repository. Findings that rest on it (the sex of the babble voices and the split by sex in W01, the reversed word order in W06, the commit history in W08 and W18, unreported results in W22, W23, W28 and W29) are taken from the verifiers.",
+  "Checked by me from the printed tables: shares against untouched clips (77 and 77%), the vN/vE route (54 and 32%), the envelope shares (59 and 37%), the share of the rise due to babble (81, 82 and 93% with DPDFNet2; 35, 22 and 33% with HarmoChrono; last digits differ from W01 through rounding in Table 1), and the harm removed by tuning (59 and 73%). I did not recompute intervals.",
+  "No external search: novelty, references and venue policies rest on S18, S19, W08 and W49, parts of which were seen by the verifiers only as search extracts.",
+  "I heard no audio and could not judge the resynthesised or spliced clips.",
+  "A file patch.py lies in the evaluation directory but is not part of the listed material; I did not open it.",
+  "I came across no score or recommendation by anyone else.",
+  "I am an AI system of the same family that, according to the findings, helped to write the paper. This judgement does not replace review by human experts."
+ ]
+}

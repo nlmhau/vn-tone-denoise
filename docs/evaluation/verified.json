@@ -1,0 +1,2282 @@
+{
+ "strengths": [
+  {
+   "key": "S01",
+   "severity": "not_applicable",
+   "category": "strength",
+   "title": "The headline result has the same direction almost everywhere",
+   "statement": "After enhancement tone accuracy is higher in 12 of 12 cells of Table 1 and WER in 35 of 36. The paper's sentences 'all nine intervals lie above zero' and 'No enhancer lowers WER beyond the margin of error in any condition' were recomputed and are right. Both effects also hold on the 350 VIVOS sentences alone with 19 speakers as units, on the FLEURS sentences alone, at equal signal level and, for the two Vietnamese recognisers, for men and women separately; the paper prints none of these checks.",
+   "limits": "GTCRN's tone gain in babble is small and at 0 dB not clear; three compact enhancers and one noise pool (W01, W04).",
+   "evidence": "Sec. 4.1, Table 1 || Evidence of the merged entries: V4-M01: Table 1; own recounts of the raw transcripts and syllable files by two verifiers (all 60 WER cells within 0.02 point); results/intervention/iv_stats.txt part H. Includes V4-N4: New in stage 2, checked by a second verifier. | V4-N4: Recounted by both verifiers with separate code: [temporary folder]/s2/V4/work2/run1.py (Table 1), gen.py, mech.py and tone.py (by gender and by corpus; provinces 60 and 61 with DPDFNet2, 62 and 63 with GTCRN for WER, 61 and 57 for tone), and [temporary folder]/s2/V4/work/raw_main.py, corpus.py, rep.py, rep_tone.py, prov_effects.py; stored results/intervention/iv_stats.txt part H for equal level (read, not recomputed). New in stage 2, checked by a second verifier. | V8-M02: V8/out/main_stats.txt; paper/sec_results.tex:18; tables/tab_controls_en.tex",
+   "effect_on_conclusions": "supports",
+   "acknowledged_in_paper": "not applicable",
+   "fix": "",
+   "effort": "",
+   "confidence": "high",
+   "sources": [
+    "V4-M01",
+    "V4-N4",
+    "V8-M02"
+   ]
+  },
+  {
+   "key": "S02",
+   "severity": "not_applicable",
+   "category": "strength",
+   "title": "Both effects are repeated on a second corpus with another speaking style",
+   "statement": "300 interview recordings from ViMD, one per speaker, 100 per region label, from all 63 provinces (count checked): tone +4.4 and +8.9 points, WER +6.1 and +4.3 (Zipformer) and +9.4 and +4.9 (PhoWhisper) for GTCRN and DPDFNet2; the 50% mix -0.8 and -1.9. All these intervals lie on the predicted side, and tone accuracy rises in each of the three regions. Including the read and the natural-noise recordings, the study covers four sources of speech and three recognisers of different families.",
+   "limits": "The added noise comes from the same pool; HarmoChrono is not repeated; the tone classifier reaches only 61.3% on clean interviews.",
+   "evidence": "Sec. 4.6, Table 3 || Evidence of the merged entries: V4-M02: Table 3; results/replication/rep_list.csv and raw transcripts, recounted; kaggle/rep_body.py, code/tcommon.py. | V4-M03: sec_front.tex l.18 to l.20; results/replication/rep_list.csv; results/intervention/vico_clips.csv.gz. | V3-M15: results/replication/rep_tone_syllables.csv.gz, rep_stats.txt; work/a05_vimd.py",
+   "effect_on_conclusions": "supports",
+   "acknowledged_in_paper": "not applicable",
+   "fix": "",
+   "effort": "",
+   "confidence": "high",
+   "sources": [
+    "V4-M02",
+    "V4-M03",
+    "V3-M15"
+   ]
+  },
+  {
+   "key": "S03",
+   "severity": "not_applicable",
+   "category": "strength",
+   "title": "The gain for tone holds under controls aimed at the obvious objections, and the failures are printed",
+   "statement": "With DPDFNet2 and HarmoChrono the gain appears for all three kinds of input, with and without enhanced speech in training (+4.8 to +14.1 points). It holds with training noise that shares 'no recording, no sound class and no talker with the test noise' (+12.8 with DPDFNet2), where the paper itself explains that this 'reflects a lower start on noisy speech, not a higher end'. Two pitch trackers, without any classifier, find the clean pitch in more frames after enhancement. The paper prints where the gain fails for GTCRN.",
+   "limits": "See W03 (machine readers only), W14 (GTCRN).",
+   "evidence": "Sec. 4.2, Table 2 || Evidence of the merged entries: V3-M12: results/mechanism/mech_pred.npz; results/intervention/unseen_pred.npz, pitch_counts.csv.gz; code/tcommon.py; kaggle/joint_body.py (class JNoise); git history (plans before results); work/a01_mech.py, a09_unseen.py, a10_pitch.py. Spot-checked by the finisher with separate code (work/spot.py, spot3.py).",
+   "effect_on_conclusions": "supports",
+   "acknowledged_in_paper": "not applicable",
+   "fix": "",
+   "effort": "",
+   "confidence": "high",
+   "sources": [
+    "V3-M12"
+   ]
+  },
+  {
+   "key": "S04",
+   "severity": "not_applicable",
+   "category": "strength",
+   "title": "The paper checks what its tone classifier reads",
+   "statement": "On clean recordings a flat pitch contour lowers accuracy from 82.6 to 33.3% (pitch features) and from 83.4 to 38.1% (main classifier), while the fast, tonal part of the contour alone keeps 78.0 and 78.9%. Recall rises for each of the six tones with each enhancer (+4.3 to +16.4), so a shift towards frequent tones does not explain the gain.",
+   "limits": "The recall result is for the main classifier.",
+   "evidence": "Sec. 4.3; supplement Tables 8 and 14 || Evidence of the merged entries: V3-M13: results/intervention/tone_robust.npz; results/mechanism/mech_pred.npz; work/a04_tones.py, a07_contour.py. Spot-checked by the finisher with separate code (work/spot.py, spot3.py).",
+   "effect_on_conclusions": "supports",
+   "acknowledged_in_paper": "not applicable",
+   "fix": "",
+   "effort": "",
+   "confidence": "high",
+   "sources": [
+    "V3-M13"
+   ]
+  },
+  {
+   "key": "S05",
+   "severity": "not_applicable",
+   "category": "strength",
+   "title": "The result on pitch comes with a positive control: the recognisers are shown to need pitch",
+   "statement": "A flat contour raises WER on the enhanced signal 'by 21.0 points for Zipformer and 24.9 for PhoWhisper', and most of this is due to the fast, tonal movement (87.5 and 92.0% of the cost); on clean speech resynthesis with the own contour costs at most 0.1 points. So the finding that the rise in WER remains with the clean contour is not explained by recognisers that ignore pitch. Pitch trackers, minimal pairs and probes point the same way.",
+   "limits": "Flat contours are far from natural speech; for DPDFNet2 the result is for babble (W09).",
+   "evidence": "Sec. 4.3; supplement Tables 4 and 8 || Evidence of the merged entries: V1-M11: results/intervention/counts_source.csv.gz, counts_robust.csv.gz, tone_robust.npz; code/r3_contour.py, r7_trobust.py. Spot-checked by the finisher with separate code (code/spot.py). | V1-M12: see V1-M01, V1-M02, V1-M11; paper/supp/supp_tests_iv_en.tex",
+   "effect_on_conclusions": "supports",
+   "acknowledged_in_paper": "not applicable",
+   "fix": "",
+   "effort": "",
+   "confidence": "high",
+   "sources": [
+    "V1-M11",
+    "V1-M12"
+   ]
+  },
+  {
+   "key": "S06",
+   "severity": "not_applicable",
+   "category": "strength",
+   "title": "Onsets cost more than equally long parts of the rhyme, and this withstands further checks",
+   "statement": "Registered: enhancing the onsets costs 1.2 (Zipformer) and 2.1 points (PhoWhisper) more than an equally long middle of the rhyme, and as much when the onset stretch is moved by 10 or 20 ms; all values were recounted. Checks not in the paper leave it standing: among syllables with a long rhyme the difference is +1.4 and +1.7 words per 100, it sits in the words whose onset was exchanged, and it shows mainly as wrong onsets. It recurs with HarmoChrono and Whisper-large-v3 (exploratory).",
+   "limits": "Smaller in environmental noise; no such clip exists for GTCRN; W06, W13, W33.",
+   "evidence": "Sec. 4.3; supplement Sec. 7, Table 6 || Evidence of the merged entries: V2-M01: paper/sec_results.tex l.52; paper/supp/supp_stretch_en.tex (Table 6); docs/protocol_intervention.md parts A and T; results/intervention/counts_region.csv.gz, counts_robust.csv.gz, counts_hc.csv.gz, raw/robust_*.jsonl.gz, regions_500.json; own code [temporary folder]/s2/V2/code/robust.py, ratio.py, errtype.py (outputs [temporary folder]/s2/V2/robust_recomputed.txt, errtype_recomputed.txt). | V2-N4: results/intervention/raw/robust_*.jsonl.gz and region_*.jsonl.gz, regions_500.json, counts_region.csv.gz; own code [temporary folder]/s2/V2/code/ratio.py, noonset.py, errtype.py (plain Levenshtein alignment for the word-level checks; the kinds of error come from the repository's stored counts).",
+   "effect_on_conclusions": "supports",
+   "acknowledged_in_paper": "not applicable",
+   "fix": "",
+   "effort": "",
+   "confidence": "high",
+   "sources": [
+    "V2-M01",
+    "V2-N4"
+   ]
+  },
+  {
+   "key": "S07",
+   "severity": "not_applicable",
+   "category": "strength",
+   "title": "Why the mix helps is tested by a planned manipulation, not inferred",
+   "statement": "The noisy quarter of the 75% mix is returned as speech only, as noise only, or as noise of another sentence. Noise alone raises WER over the DPDFNet2 output (+4.0, +5.9, +5.7 points), speech alone lowers it (9.0, 14.3, 15.1), as the paper says. Returned noise does not lower WER for any recogniser in any of the four conditions, nor at equal level.",
+   "limits": "The speech-only signal needs the clean recording; its values have no row in the supplement; the 50% mix itself was not split (W34).",
+   "evidence": "Sec. 4.5, 'What the mix gives back' || Evidence of the merged entries: V2-M07: paper/sec_results.tex l.66; paper/supp/supp_tests_early_en.tex l.28-33; docs/protocol_mechanism.md amendments 2 and 5; kaggle/split_body.py; results/mechanism/split/*.jsonl.gz, fill/*.jsonl.gz, split_stats.txt, fill_stats.txt; results/intervention/counts_level.csv.gz; own recount [temporary folder]/s2/V2/code/split.py and level.py. | V1-M16: results/mechanism/split_stats.txt, fill_stats.txt; paper/sec_results.tex l.66",
+   "effect_on_conclusions": "supports",
+   "acknowledged_in_paper": "not applicable",
+   "fix": "",
+   "effort": "",
+   "confidence": "high",
+   "sources": [
+    "V2-M07",
+    "V1-M16"
+   ]
+  },
+  {
+   "key": "S08",
+   "severity": "not_applicable",
+   "category": "strength",
+   "title": "The advice on the mix comes with a repetition, a weight chosen outside the test set, and alternatives that did not beat it",
+   "statement": "The 50% mix lies below noisy speech in all eight cells of Table 1 for the two Vietnamese recognisers (two of them, Zipformer in babble, not clear) and again on ViMD. The weight comes from a pilot on 73 other sentences; no text is shared with the test set (checked). A learned gate, recognisers that read both signals, and tuning on enhanced speech are reported although they did not improve on it.",
+   "limits": "Size and reach: W10, W11.",
+   "evidence": "Sec. 4.5; supplement Tables 3 and 12 || Evidence of the merged entries: V2-M08: paper/tables/tab_main_en.tex; paper/tables/tab_rep_en.tex; paper/sec_results.tex l.64-68; paper/supp/supp_invented_en.tex; results/intervention/invented.json; results/mechanism/joint_stats.txt; results/mix_all.jsonl against results/list_500.csv (0 of 73 texts shared); own recount [temporary folder]/s2/V2/code/mix.py, rep.py, level.py, pilot_mix.py.",
+   "effect_on_conclusions": "supports",
+   "acknowledged_in_paper": "not applicable",
+   "fix": "",
+   "effort": "",
+   "confidence": "high",
+   "sources": [
+    "V2-M08"
+   ]
+  },
+  {
+   "key": "S09",
+   "severity": "not_applicable",
+   "category": "strength",
+   "title": "The tuning experiments use three runs, a sign rule and two training lengths",
+   "statement": "'Every variant is trained three times', 'An effect counts only if all three runs agree in sign.' All means of supplement Table 12 and the tuning rows of supplement Table 3 were recomputed from the stored transcripts and agree. After tuning on enhanced speech PhoWhisper is still worse on enhanced than on noisy speech (+1.7 and +1.1) and better on the mix than on either, at both lengths.",
+   "limits": "One recogniser, one enhancer; the +1.1 is fragile (W29).",
+   "evidence": "Sec. 3.5, 4.5 || Evidence of the merged entries: V5-M11: paper/sec_front.tex l.56; paper/supp/tab_joint_en.tex; paper/supp/supp_tests_early_en.tex l.34-57; docs/protocol_mechanism.md amendments 3, 6 to 10; results/mechanism/joint, two, long (run0 to run2); my code train.py, capj.py",
+   "effect_on_conclusions": "supports",
+   "acknowledged_in_paper": "not applicable",
+   "fix": "",
+   "effort": "",
+   "confidence": "high",
+   "sources": [
+    "V5-M11"
+   ]
+  },
+  {
+   "key": "S10",
+   "severity": "not_applicable",
+   "category": "strength",
+   "title": "The interventions are implemented as described, and their selectivity was measured against a rule fixed beforehand",
+   "statement": "The reference signals are resynthesised too, and the cost of resynthesis is printed. By the authors' rule only 3 of 6 exchanges change just the property they are meant to change; the supplement says so, and the paper accordingly writes of 'one group of signal parameters'. The code was read against the description and matches it.",
+   "limits": "The noisy phase and the floor of the gain are not mentioned (W22); one exchange is at the limit of the rule (W21).",
+   "evidence": "Sec. 3.4; supplement Sec. 5 and 6, Table 5 || Evidence of the merged entries: V1-M13: docs/protocol_intervention.md part T (commits 2d1d403, 979601e); results/intervention/selectivity.json; paper/supp/supp_select_text_en.tex; paper/supplement.tex l.60-64; code/r6_misc.py, r7_trobust.py. Finisher: commit times and the four resynthesis costs checked. | V1-M15: code/ivlib.py; kaggle/interv_body.py; kaggle/unseen_body.py; kaggle/kbuild_joint.py; results/mechanism/joint/run0/notebook_a.txt",
+   "effect_on_conclusions": "supports",
+   "acknowledged_in_paper": "not applicable",
+   "fix": "",
+   "effort": "",
+   "confidence": "high",
+   "sources": [
+    "V1-M13",
+    "V1-M15"
+   ]
+  },
+  {
+   "key": "S11",
+   "severity": "not_applicable",
+   "category": "strength",
+   "title": "The printed numbers can be recomputed, with one table as the exception",
+   "statement": "Three separate implementations agree. One recounted 571,200 transcripts and recomputed 181 contrasts with intervals; estimates differ by at most 0.002 points. All WER cells of Table 1, all cells of the three tables and all rows of supplement Table 4 were reproduced.",
+   "limits": "Exception: supplement Table 7 (W06). Measurements on audio (selectivity, local SNR, STOI, PESQ) could not be repeated.",
+   "evidence": "Tables 1 to 3; supplement Tables 2 to 4 || Evidence of the merged entries: V8-M01: V8/out/tally.txt, main_stats.txt, table2.txt, table3.txt, iv_recount_1.txt, iv_recount_2.txt; V8/code/supp_signals.py, pdfnums.py; scripts/recompute_stats.py, check_paper.py, independent_check.py | V5-M12: code/ana.py; code/paper_asr.py; results/paper/asr_clips.csv.gz; results/intervention/counts_*.csv.gz; my code mywer.py, t1.py, cmpauth.py, ivcheck.py, types2.py | V6-M03: code/r23_internal.py; headers of paper/tables and paper/supp files; supp_share_en.tex",
+   "effect_on_conclusions": "supports",
+   "acknowledged_in_paper": "not applicable",
+   "fix": "",
+   "effort": "",
+   "confidence": "high",
+   "sources": [
+    "V8-M01",
+    "V5-M12",
+    "V6-M03"
+   ]
+  },
+  {
+   "key": "S12",
+   "severity": "not_applicable",
+   "category": "strength",
+   "title": "The statistics are implemented as described, and the registered tests are robust",
+   "statement": "Paired bootstrap over speakers, Holm correction and Shapley shares are coded correctly. All 33 tests of the last plan are met, also when corrected together (largest corrected p 0.011); the 28 tests on the 500 sentences also hold on the 19 VIVOS speakers alone, and the others with tests that do not use the bootstrap.",
+   "limits": "Most outcomes were expected from pilots (W19).",
+   "evidence": "Sec. 3.6; supplement Table 2 || Evidence of the merged entries: V6-M01: r2_tests33.json, r9_vivos_only.json, r10_cluster_t.json; code/iv_ana.py l.31-46 and 161-206; code/resample.py",
+   "effect_on_conclusions": "supports",
+   "acknowledged_in_paper": "not applicable",
+   "fix": "",
+   "effort": "",
+   "confidence": "high",
+   "sources": [
+    "V6-M01"
+   ]
+  },
+  {
+   "key": "S13",
+   "severity": "not_applicable",
+   "category": "strength",
+   "title": "Choices that cost the authors results are disclosed",
+   "statement": "Intervals draw speakers instead of the planned sentences; this removed a registered result, the lead of tone over the vowel, which the paper reports with both intervals ('-1 to +17 points; drawing sentences, as this plan said, +1 to +14'). The headline uses the later classifier with the smaller gain (+5.5 and +11.9 instead of +9.2 and +19.8) and gives both.",
+   "limits": "A second changed outcome is only in a repository file (W42).",
+   "evidence": "Sec. 3.6, 4.1, 4.2 || Evidence of the merged entries: V6-M02: commit 03037e4; results/paper/unit_compare.txt; sec_results.tex l.35; r6_m2.json | V7-M12: sec_results.tex l.18, l.35, l.48; sec_front.tex l.60; supplement.tex l.30-33; iv_stats.txt l.587, l.633, l.712; tab_controls_en.tex",
+   "effect_on_conclusions": "supports",
+   "acknowledged_in_paper": "not applicable",
+   "fix": "",
+   "effort": "",
+   "confidence": "high",
+   "sources": [
+    "V6-M02",
+    "V7-M12"
+   ]
+  },
+  {
+   "key": "S14",
+   "severity": "not_applicable",
+   "category": "strength",
+   "title": "Unmet, unfavourable and exploratory results are printed and labelled",
+   "statement": "The supplement lists 103 rows of tests with their outcome and names six items as not met. The paper says that pitch 'stays open' for Whisper-large-v3 and HarmoChrono and prints that the gap between onset and tone in the minimal pairs shrinks from 1.3 to 0.2 points when chance is equal. Results are tagged as registered or exploratory in the same places in both languages, and the supplement ends with 'What has not been done'.",
+   "limits": "Some planned side results are missing (W30, W38).",
+   "evidence": "Sec. 4.3 to 4.5; supplement Sec. 3, 4, 13 || Evidence of the merged entries: V7-M11: supp_tests_early_en.tex (70 rows: 21 met, 5 not met, 1 regional); sec_results.tex l.35, l.54, l.58, l.60, l.64; supp_select_text_en.tex; own recomputation of H1 to H3, M1, M2 | V7-M14: docs/protocol_intervention.md; results/paper/unit_compare.txt; iv_stats.json; work/checks.py | V8-M06: supplement.tex Sec. 2 to 6, 11, 13; supp_tests_iv_en.tex, supp_tests_early_en.tex; sec_end.tex:6 | V2-M09: paper/sec_results.tex l.60; paper/supp/supp_pairs_text_en.tex. | V11-M03: Own counts by script over main and supplement sources of both languages; line-by-line comparison of the tags (no line where one language has a tag and the other has none); vi_front.tex l.60 and sec_front.tex l.60; vi_end.tex l.9; supplement.tex l.142-149 and supplement_vi.tex l.143-150; supp_tests_early_text_*.tex.",
+   "effect_on_conclusions": "supports",
+   "acknowledged_in_paper": "not applicable",
+   "fix": "",
+   "effort": "",
+   "confidence": "high",
+   "sources": [
+    "V7-M11",
+    "V7-M14",
+    "V8-M06",
+    "V2-M09",
+    "V11-M03"
+   ]
+  },
+  {
+   "key": "S15",
+   "severity": "not_applicable",
+   "category": "strength",
+   "title": "In the recorded history the plans precede the results and were not rewritten",
+   "statement": "For all 33 tests of the last plan and 68 of 70 earlier rows the rule is older than the first result file. The 25 commits listed in the supplement match the history. Eight lines of the plans were ever replaced, none of them a hypothesis or a margin.",
+   "limits": "Internal record only, short distances (W18).",
+   "evidence": "Sec. 3.6; supplement Sec. 2, Table 1 || Evidence of the merged entries: V7-M10: work/g09.py and work/checks.py; git log of docs/protocol_*.md; supp_plans_en.tex and _vi.tex",
+   "effect_on_conclusions": "supports",
+   "acknowledged_in_paper": "not applicable",
+   "fix": "",
+   "effort": "",
+   "confidence": "high",
+   "sources": [
+    "V7-M10"
+   ]
+  },
+  {
+   "key": "S16",
+   "severity": "not_applicable",
+   "category": "strength",
+   "title": "No setting was tuned on the test set, and training and test data are separated",
+   "statement": "The weight of the mix, the tone classifiers and the design of the interventions come from other sentences. No VIVOS speaker and no FLEURS recording is shared between training, development and test of the tone classifier, as the paper says.",
+   "limits": "Four plans in a row ask new questions of the same 500 sentences.",
+   "evidence": "Sec. 3.1, 3.2 || Evidence of the merged entries: V7-M13: results/logs/06_adaptive_per_sentence.txt; results/tone_v2/dev_log.json; docs/protocol_tone_v2.md; train_dev_list.csv and list_500.csv; docs/protocol_intervention.md | V8-M04: results/tone_v2/train_dev_list.csv, dev_log.json, train_counts.json; results/list_500.csv; code/mklist.py:7; kaggle/mech_body.py:21, rep_body.py:125",
+   "effect_on_conclusions": "supports",
+   "acknowledged_in_paper": "not applicable",
+   "fix": "",
+   "effort": "",
+   "confidence": "high",
+   "sources": [
+    "V7-M13",
+    "V8-M04"
+   ]
+  },
+  {
+   "key": "S17",
+   "severity": "not_applicable",
+   "category": "strength",
+   "title": "Obvious technical artefacts are excluded",
+   "statement": "3,999 of 4,000 GTCRN and DPDFNet2 clips have no delay. At equal loudness the differences for the two Vietnamese recognisers move by at most 0.15 points. Both Whisper models give the same text in repeated runs (at most 2 of 2,000 clips differ).",
+   "limits": "HarmoChrono was not checked for delay, although the sentence covers it.",
+   "evidence": "Supplement Sec. 12 ('None needs time alignment') || Evidence of the merged entries: V8-M05: results/intervention/alignment.json; iv_stats.txt part H and own recount; results/mechanism/large75_stats.txt; results/tone_v2/tone_v2_own.txt | V5-M13: results/intervention/raw/{cross,hc,region,robust,source}_{pho,large}.jsonl.gz against results/mechanism/mech_pho_fp16.jsonl, results/harmochrono/pho_fp16_500.jsonl, results/whisper_large_v3_500.jsonl; results/mechanism/fill, split, large75; paper/supp/supp_signals_en.tex; my code whisrep.py, ivcheck.py",
+   "effect_on_conclusions": "supports",
+   "acknowledged_in_paper": "not applicable",
+   "fix": "",
+   "effort": "",
+   "confidence": "high",
+   "sources": [
+    "V8-M05",
+    "V5-M13"
+   ]
+  },
+  {
+   "key": "S18",
+   "severity": "not_applicable",
+   "category": "strength",
+   "title": "The claim of novelty survived a wider search",
+   "statement": "The paper claims 'to our knowledge, earlier studies measure tone or ASR, not both'. Two searches, one also in Vietnamese and Chinese, found no study that measures automatic tone classification and ASR on the same enhanced signals, and none that exchanges pitch, source, envelope, onsets and rhymes to trace the words lost through enhancement.",
+   "limits": "Domestic proceedings and IEEE Xplore could not be searched; listener studies exist (W49).",
+   "evidence": "Sec. 1, 2 || Evidence of the merged entries: V10-M01: paper/sec_front.tex l.8, l.13; README of PESEM-VS at commit a9ca54c; search log in results G03. Limit: IEEE Xplore, dblp and the proceedings of RIVF, KSE, NICS, MAPR, ATC and FAIR could not be opened. | V10-M03: paper/sec_front.tex l.8, l.42-54; paper/sec_results.tex l.46-66; arXiv:2201.06685 Eq. (8); Li and Loizou 2008 (extract)",
+   "effect_on_conclusions": "supports",
+   "acknowledged_in_paper": "not applicable",
+   "fix": "",
+   "effort": "",
+   "confidence": "medium",
+   "sources": [
+    "V10-M01",
+    "V10-M03"
+   ]
+  },
+  {
+   "key": "S19",
+   "severity": "not_applicable",
+   "category": "strength",
+   "title": "The references are real, and with few exceptions reported correctly",
+   "statement": "All 37 references exist with the right authors, titles, venues and years. The facts taken from them that were checked are right, for example the 20 listeners and the direction of all three effects in [2]. 'None examines tone.' holds for the ten cited works on enhancement and ASR (word search in their texts). Preprints and the unpublished manuscript are labelled and pinned to a version.",
+   "limits": "Two inexact statements (W48); ten articles could be checked only through project pages or extracts.",
+   "evidence": "Sec. 2; references || Evidence of the merged entries: V9-M01: arXiv records; official ACL Anthology data files for [7], [22], [34]; project READMEs at the cited commits for [14] and [21]; author READMEs for [16], [18], [19], [30], [33]; paper/main.bbl against paper/refs.bib. Verdicts B4-01, B4-02, B5-01. | V9-M02: arXiv:2605.12107v1 Table 1; 2501.02452v1 Table II; 2511.12285v2; PESEM-VS README at a9ca54c; 2512.16420v2 Table 1; HarmoChrono card at e926237; 2406.02555v1; 2410.03458v1; results/replication/rep_list.csv; results/intervention/vico_clips.csv.gz. | V9-M03: paper/main.bbl [1], [2], [11], [14]; git ls-remote (a9ca54c is the head of main); README: 'Publication information will be added when official bibliographic metadata becomes available.' | V9-M04: My own word count on the extracted texts of arXiv:2201.06685, 2404.14860, 2311.11599, 2602.20967, 2501.02452, 2607.11157, 2011.04249, 2311.17790, 2605.12107, 2512.17562; PESEM-VS README and results/zero_shot.csv. | V10-M02: paper/sec_front.tex l.2-13, l.50 against arXiv:2201.06685, 2501.02452, 2605.12107, 2607.11157, 2511.12285 and the ACL Anthology data",
+   "effect_on_conclusions": "supports",
+   "acknowledged_in_paper": "not applicable",
+   "fix": "",
+   "effort": "",
+   "confidence": "high",
+   "sources": [
+    "V9-M01",
+    "V9-M02",
+    "V9-M03",
+    "V9-M04",
+    "V10-M02"
+   ]
+  },
+  {
+   "key": "S20",
+   "severity": "not_applicable",
+   "category": "strength",
+   "title": "Most claims are worded for what was tested, and weakening results stand in the main text",
+   "statement": "The paper writes 'changes to the pitch contour', not 'tone', and says that 'voice quality, duration and intensity were not exchanged'. The small effects in natural and weak noise, the unclear mix result for Whisper-large-v3 and GTCRN's loss of tone in babble are all in the main text.",
+   "limits": "Exceptions: W03 to W05, W07, W09 to W12.",
+   "evidence": "Abstract; Sec. 4.2, 4.5, 4.6, 5 || Evidence of the merged entries: V1-M14: paper/main.tex l.20; paper/sec_results.tex l.54; paper/sec_end.tex l.2-9; paper/sec_front.tex l.50 | V4-M04: main.tex l.20; sec_results.tex; sec_end.tex l.4 to l.9.",
+   "effect_on_conclusions": "supports",
+   "acknowledged_in_paper": "not applicable",
+   "fix": "",
+   "effort": "",
+   "confidence": "high",
+   "sources": [
+    "V1-M14",
+    "V4-M04"
+   ]
+  },
+  {
+   "key": "S21",
+   "severity": "not_applicable",
+   "category": "strength",
+   "title": "The English and Vietnamese versions carry the same numbers",
+   "statement": "A comparison of about 2,450 numbers in text, tables and supplement found no difference. Figures are localised and distinguish series by shape as well as colour. Vietnamese examples, tone names and number format are correct.",
+   "limits": "Wording differs in places (W52, W53).",
+   "evidence": "All PDFs || Evidence of the merged entries: V8-M03: V8/out/envi_file.txt (main text 385/387, tables 267/267, supplement 80/80, fragments 1,700/1,791) | V11-M01: Own script (numcmp2.py) over paper/vi_*.tex against sec_*.tex, tables/*_vi.tex against *_en.tex, supp/*_vi.tex against *_en.tex and supplement_vi.tex against supplement.tex: 2,453 numbers, 0 differing lines; abstract 12 of 12 in the same order. pdfimages: 0 raster images in main.pdf and main_vi.pdf (3 in each supplement). pdffonts: all fonts embedded subsets with Unicode maps. main.log, main_vi.log, supplement.log, supplement_vi.log: 0 overfull, 0 underfull, 0 undefined, 0 missing characters. High-resolution renders of both figures in both languages compared by eye. | V11-M02: Own counts (cnt.py) and scans (spell.py, tonemark.py) on the Vietnamese sources and on pdftotext output of main_vi.pdf and supplement_vi.pdf; grep of each quoted gloss (each occurs once: vi_front.tex l.2, 4, 24, 28, 46; vi_results.tex l.64); the English counterparts at the same lines of sec_front.tex and sec_results.tex. The scan tests only whether a syllable is well-formed; a wrong but well-formed word would pass. | V3-M14: paper/sec_front.tex l.4, l.24-30; results/list_500.csv; work/a06_textbase.py, spot2.py",
+   "effect_on_conclusions": "supports",
+   "acknowledged_in_paper": "not applicable",
+   "fix": "",
+   "effort": "",
+   "confidence": "high",
+   "sources": [
+    "V8-M03",
+    "V11-M01",
+    "V11-M02",
+    "V3-M14"
+   ]
+  }
+ ],
+ "weaknesses": [
+  {
+   "key": "W01",
+   "severity": "major",
+   "category": "unstated_limitation",
+   "title": "The added noise is narrow, all babble voices are male, and in this babble DPDFNet2 costs women far more words than men",
+   "statement": "The main test, the interviews with added noise and the tests in weaker noise all draw on one pool: babble of six voices, newly drawn for each sentence from 361 FLEURS recordings, and 320 clips of eight ESC-50 classes. No second noise source is used. All 361 babble recordings are labelled male in the public metadata; neither paper nor supplement mentions it, nor the sex of any speaker. The size of the effects depends on this noise. Of the rise in WER with DPDFNet2, 81, 81 and 93% (three recognisers) comes from babble; with HarmoChrono only 36, 22 and 33%, a reversal the text does not mention. In babble, DPDFNet2 raises WER for women by 6.7 points (Zipformer) and 9.7 (PhoWhisper), for men by 3.9 and 3.2; the 300 other speakers of ViMD repeat it (9.3 and 12.7 against 5.9 and 5.4). All four differences are clear. The split sits mostly at 0 dB and is absent with HarmoChrono; for Whisper-large-v3 it is not clear. The noisy speech itself is harder to recognise for men. Whether the sex of the babble voices causes the split is open. The 50% mix with DPDFNet2 lowers WER in babble for men (clearly in three of four cells) but for women clearly in none of four. The signs of the main results (rise in WER, gain for tone, pitch, envelope, onsets) hold for both sexes.",
+   "evidence": "Sec. 3.1 ('babble from six other FLEURS recordings'), Sec. 3.6 ('No interval covers the noise.'), Table 1, Sec. 4.3 and 4.5 || Evidence of the merged entries: V4-M05: code/run.py, code/prep5.py, code/tcommon.py; own replays of the draws; results/mechanism/by_noise.txt (rise in babble minus rise in environmental noise: DPDFNet2 +4.2 [3.2, 5.1] and +5.3 [3.7, 6.9]; HarmoChrono -1.1 [-1.9, -0.3] and -2.8 [-4.1, -1.4]). The paper says 'No interval covers the noise.' and that two mechanism results rest on babble. | V4-M06: New in stage 2, checked by a second verifier (V4-N1, full numbers and refutation attempts there): public FLEURS metadata; results/paper/asr_clips.csv.gz; results/replication/; results/intervention/counts_*.csv.gz; scripts in [temporary folder]/s2/V4/work2/. Major by the second leg of the definition only (needs further analysis, and an experiment for the cause). Exploratory; labels from metadata, no audio heard. | V4-N1: (a) FLEURS dev.tsv fetched again on 28 Dec 2026 from huggingface.co/datasets/google/fleurs: 361 rows, 149 sentences, 361 MALE (the test split is also all male, 857; the training split has 2,228 FEMALE and 766 MALE). The 317 development recordings in results/tone_v2/train_dev_list.csv are MALE too. code/run.py and code/prep5.py draw rng.choice(dev,6) from all files of that split; own replay: 500 different sets, all 361 recordings used, 359 on ViMD. Gender of the targets: results/list_500.csv (VIVOS from the corpus file genders.txt, code/prep5.py: 12 male and 7 female speakers, 221 and 129 sentences; FLEURS 52 male and 98 female, all 150 equal to train.tsv); results/replication/rep_list.csv (204 male, 96 female speakers; the ViMD card codes 0 as female and 1 as male, as kaggle/rep_body.py does). (b) Own code, not the first verifier's: [temporary folder]/s2/V4/work2/gen.py, conf.py, spk.py, mech.py, tone.py, m75.py on results/paper/asr_clips.csv.gz, the raw transcripts in results/replication/ and results/intervention/counts_*.csv.gz; speakers (FLEURS: sentences) drawn within corpus and gender, 5,000 resamples; all values of the first verifier reproduced within 0.03 point. (c) Attempts to refute, all failed for DPDFNet2: ratios instead of differences (women's WER grows by a factor 1.50 [1.34, 1.70] and 1.46 [1.33, 1.60] more than men's; ViMD 1.24 [1.14, 1.36] and 1.23 [1.16, 1.31]); share of the words still recognised in noise that is lost (+2.34 [-0.01, +4.62] and +6.76 [+3.41, +10.29]; ViMD +3.47 and +8.94, both clear); within thirds of equal difficulty judged by the other recognisers the rise is larger for women in all twelve comparisons (one interval includes zero); regression with corpus or region, length, difficulty and clean WER +3.32 [+1.12, +5.24], +5.87 [+2.97, +8.62], ViMD +4.74 [+2.66, +6.78], +7.22 [+4.91, +9.66]; VIVOS alone +3.36 [+0.37, +6.35] and +7.32 [+3.11, +11.68], permutation of gender over the 19 speakers p = 0.048 and 0.003; FLEURS alone +1.85 [-0.84, +4.50] (not clear) and +6.64 [+3.23, +10.30]. Women minus men in babble minus the same in environmental noise: +1.95 [0.00, +3.85], +5.30 [+2.57, +8.19]; ViMD +2.99 [+0.78, +5.23], +8.93 [+5.90, +12.26]. Limits: exploratory, uncorrected; labels from metadata, no audio heard; 7 female VIVOS speakers; readers of the 52 male FLEURS targets might also be in the babble pool (VIVOS and ViMD are free of this). New in stage 2, checked by a second verifier.",
+   "effect_on_conclusions": {
+    "verdict": "narrow",
+    "text": "Narrow: the size of every effect given for babble; the reach of the advice on the 50% mix. Stay: the direction of all five."
+   },
+   "acknowledged_in_paper": "partly (Sec. 3.6 on the noise; not the male voices or the split by sex)",
+   "fix": "Describe the noise; print the DPDFNet2 and mix results by sex of the speaker (data exist); add a babble with female or mixed voices and one independent noise set.",
+   "effort": "new_experiment",
+   "effort_detail": "new experiment; analysis of existing data for the split by sex",
+   "confidence": "high",
+   "confidence_detail": "high",
+   "sources": [
+    "V4-M05",
+    "V4-M06",
+    "V4-N1"
+   ]
+  },
+  {
+   "key": "W02",
+   "severity": "major",
+   "category": "unstated_limitation",
+   "title": "For PhoWhisper about half to three quarters of the harm disappears after tuning on enhanced speech; abstract, Discussion and Conclusion do not say so",
+   "statement": "In the one case tested, putting DPDFNet2 output into the tuning data cuts the harm of enhancement from 4.2 points to 1.7 after 1,000 updates and to 1.1 after 4,000: 59% (44 to 77) and 73% (57 to 92) of it is gone. Part of this is the tuned model being slightly worse on noisy speech; if each signal is read by the recogniser tuned for it, 49 and 54% is gone. In environmental noise nothing is left; in babble 3.8 and 2.5 points remain. So much of the harm reflects a recogniser that has never met enhanced speech, not only information lost from the signal. The Results print the numbers, but the abstract, the Discussion ('Why tone can gain while words are lost') and the Conclusion mention tuning only as something that does not 'replace' the mix, and explain the lost words by changes to the signal. All interventions and probes use the released recognisers, so they may show what is unfamiliar to these models as much as what is damaged. In the paper's favour: after tuning, enhanced speech is still worse in babble, and the tuned model does better on the 50% mix, which it never saw, than on either signal it was tuned on.",
+   "evidence": "Sec. 4.5 ('DPDFNet2 still raises the WER of PhoWhisper by 1.7 points (0.9 to 2.6; before: 4.2), but only in babble'); abstract, last sentence; Sec. 5 and 6; supplement Table 12 || Evidence of the merged entries: V5-M01: paper/sec_results.tex l.68; paper/main.tex l.20; paper/sec_end.tex l.2-9; paper/sec_front.tex l.34 ('the ASR systems, as far as reported, did not'); paper/supp/tab_joint_en.tex (Table 12: released 18.8/23.0/17.2; (iii) 16.5/20.9 and 16.3/20.8; (iv) 16.9/18.7/14.9 and 17.1/18.2/15.3); paper/supp/supp_tests_early_en.tex l.39-40 (J3); paper/tables/tab_controls_en.tex (onset); paper/supplement.tex l.111; results/mechanism/joint_stats.txt, long_stats.txt; raw transcripts results/mechanism/joint, long (run0 to run2); my recount: code/train.py, share.py in [temporary folder]/s2/V5/ ; results/intervention/raw (released recognisers only); finisher: recount from the raw transcripts with separate code (code/spot.py, spot2.py), which corrected two shares of the interrupted verifier",
+   "effect_on_conclusions": {
+    "verdict": "narrow",
+    "text": "Narrow: the explanation of the rise in WER, and what the pitch, envelope and onset experiments say about the signal. Stay: the rise itself for released recognisers, the tone gain, the 50% mix."
+   },
+   "acknowledged_in_paper": "partly (numbers in Sec. 4.5; the reading is missing where the claims are made)",
+   "fix": "State in abstract and Discussion how much of the harm tuning removes and that the interventions used released recognisers; stronger: repeat the onset and envelope experiments with the tuned recogniser.",
+   "effort": "wording",
+   "effort_detail": "wording; new experiment for the stronger answer",
+   "confidence": "medium",
+   "confidence_detail": "medium",
+   "sources": [
+    "V5-M01"
+   ]
+  },
+  {
+   "key": "W03",
+   "severity": "major",
+   "category": "stated_limitation",
+   "title": "What is shown about 'tone' is what small acoustic classifiers and pitch trackers read; title and conclusion carry no such limit",
+   "statement": "The abstract sets out to test 'damage to lexical tone'. The gain appears in the authors' classifiers and in two pitch trackers: with DPDFNet2 +11.9 points for classifier C, +9.3 without enhanced speech in training, +4.8 if that classifier also has no pitch features. It does not appear where the recognisers read tone: linear probes at the output of the three encoders change by -1.1, -0.3 and -1.2 points, and PhoWhisper's own choice of the tone goes from 98.3 to 98.1%. The body draws the limit ('this limits the gain for tone to acoustic features') and the abstract says 'an acoustic tone classifier' and 'pitch contour'. But the abstract does not mention the probe result, and the title and the first sentence of the Conclusion ('makes Vietnamese tones easier to classify') are unqualified. Voice quality, which the Introduction names as a carrier of tone in the North, was not changed on its own, and no listener took part; both stand in the Limitations only. Not said at all: the 9% of voiced frames left out of the pitch comparison belong mostly to hỏi, ngã and nặng (18.0% of their frames against 5.2% for the other tones; one verifier, not rechecked); the gain holds on those frames too.",
+   "evidence": "Title; abstract; Sec. 4.4; Sec. 5 ('No listener took part.', 'Pitch is not all of tone'); Sec. 6, first sentence || Evidence of the merged entries: V3-M01: paper/main.tex l.11, l.20; paper/sec_front.tex l.4, l.38; paper/sec_end.tex l.6, l.9; paper/supplement.tex l.144; results/replication/rep_tone_syllables.csv.gz; work/a11_ref.py, a12_ref2.py, a21_vimd_tone.py. Finisher: the 91% (91.2) and the Northern recalls recomputed; the split of the excluded frames by tone rests on stored pitch tracks outside the repository and is taken over from the interrupted verifier without a new check. | V3-M03: paper/main.tex l.11, l.20; paper/sec_end.tex l.2, l.9; paper/sec_results.tex l.18, l.58, l.60, l.68; results/mechanism/mech_pred.npz, enc/probe_*.npz; results/results_500.txt l.32; docs/protocol_mechanism.md amendment 1; work/a01_mech.py, a02_probes.py. Spot-checked by the finisher with separate code (work/spot.py, spot3.py). | V4-M13: sec_end.tex l.4 and l.6; supplement.tex l.144 to l.148; results/mechanism/long_stats.txt.",
+   "effect_on_conclusions": {
+    "verdict": "narrow",
+    "text": "Narrow: the tone gain (to machine reading of acoustic features) and 'pitch is not the main cause' (to the pitch contour, not to tone as heard). Stay: the measurements themselves, the rise in WER, onsets, the mix."
+   },
+   "acknowledged_in_paper": "partly (Sec. 4.4 and Limitations; not in title or conclusion)",
+   "fix": "Qualify the title result in abstract and conclusion ('for acoustic classifiers; the recognisers' encoders show no such gain'). Tone as heard needs the listening test that the authors designed but have not run.",
+   "effort": "wording",
+   "effort_detail": "wording; new experiment for tone as heard",
+   "confidence": "high",
+   "confidence_detail": "high",
+   "sources": [
+    "V3-M01",
+    "V3-M03",
+    "V4-M13"
+   ]
+  },
+  {
+   "key": "W04",
+   "severity": "major",
+   "category": "unstated_limitation",
+   "title": "All three enhancers are compact causal models, while title and conclusion speak of enhancement in general",
+   "statement": "GTCRN (0.05 M parameters), DPDFNet2 (2.5 M) and HarmoChrono (11.5 M) are all built for real-time use, as their own sources state. The paper prints the sizes but never says that they are causal, and it tests no large offline, generative or classical enhancer. In its own data the pooled rise in WER falls with model size for every recogniser (GTCRN, DPDFNet2, HarmoChrono: +5.5, +3.4, +2.0 for Zipformer; +9.7, +4.2, +2.5 for PhoWhisper; +12.0, +5.3, +3.4 for Whisper-large-v3). The text does not discuss this trend, so a reader cannot tell whether a stronger enhancer would still do harm. In the paper's favour: the abstract says 'three enhancers', and the direction is the same for all three.",
+   "evidence": "Title; Sec. 3.1; Table 1; Sec. 6 ('neural enhancement makes Vietnamese tones easier to classify and words harder to recognise') || Evidence of the merged entries: V4-M07: arXiv:2512.16420 (abstract: 'a causal single-channel speech enhancement model'); GTCRN README; HarmoChrono model card ('compact, strictly causal streaming audio models'); Table 1; supplement.tex l.147.",
+   "effect_on_conclusions": {
+    "verdict": "narrow",
+    "text": "Narrow: tone gain and rise in WER, to compact causal enhancers. Stay: both for the three enhancers tested; pitch, onsets and mix are stated for named enhancers in the Results."
+   },
+   "acknowledged_in_paper": "partly (names and sizes are given; the limit is not)",
+   "fix": "Write 'three compact causal enhancers' in abstract, Limitations and conclusion and mention the trend, or add one offline and one generative enhancer.",
+   "effort": "wording",
+   "effort_detail": "wording; new experiment to keep the general claim",
+   "confidence": "high",
+   "confidence_detail": "high",
+   "sources": [
+    "V4-M07"
+   ]
+  },
+  {
+   "key": "W05",
+   "severity": "major",
+   "category": "stated_limitation",
+   "title": "The effects and the advice are not shown for loud natural noise",
+   "statement": "On the three sets with natural noise, DPDFNet2 changes the WER of the two Vietnamese recognisers by only -0.1 to +0.8 points and tone accuracy by +1.1 (not clear) to +2.1, and the 50% mix helps clearly in one of six cases. These recordings are much less noisy than the main test (on the authors' own scale like added noise of about 8 to 16 dB), so they do not contradict it. But they leave the main effects and the advice for 'strong noise' resting on noise added digitally to clean speech, without room acoustics or the way people speak in noise. The authors say this in the Limitations and name 'loud natural noise' as the next step. The abstract mentions natural recordings nowhere and gives the advice without this limit; contribution (1) mentions them without saying that the effects there are small or unclear.",
+   "evidence": "Table 3 (rows marked with a dagger); Sec. 4.6; Sec. 5 ('The main tests add noise to clean speech'); Sec. 6; supplement Sec. 13 || Evidence of the merged entries: V4-M08: Table 3; Section 4.6; Limitations; supplement 'No loud natural noise.'; recount of results/replication/ and results/intervention/counts_vico.csv.gz. | V4-M09: main.tex l.20; sec_front.tex l.8; Table 1; sec_results.tex Section 4.2; Table 3.",
+   "effect_on_conclusions": {
+    "verdict": "narrow",
+    "text": "Narrow: the rise in WER, the tone gain and the 50% mix, to added noise. Stay: pitch, envelope and onsets as statements about the clips tested."
+   },
+   "acknowledged_in_paper": "yes in the Limitations; no in the abstract, where the claim is made",
+   "fix": "Add the outcome on natural noise to the abstract; test on Vietnamese speech recorded in loud noise.",
+   "effort": "new_experiment",
+   "effort_detail": "new experiment; wording for the abstract",
+   "confidence": "high",
+   "confidence_detail": "high",
+   "sources": [
+    "V4-M08",
+    "V4-M09"
+   ]
+  },
+  {
+   "key": "W06",
+   "severity": "major",
+   "category": "invalidates_conclusion",
+   "title": "Supplement Table 7 (kinds of consonant, local SNR) is computed with the words of each sentence in reversed order",
+   "statement": "In code/onset_extra.py the list of right and wrong words comes out back to front and is not turned round, so the first word of a sentence receives the outcome of the last. All rows of supplement Table 7 except 'all words' are wrong: 45 of 54 estimates change when the order is put right. Three verifiers found or confirmed this, and this consolidation repeated it once more. Corrected difference, onsets minus middle of the rhyme, in words per 100 from the lowest to the highest third of local SNR: Zipformer +0.9 (0.2 to 1.7), +0.4 (-0.1 to 0.9), +0.4 (0.0 to 0.9); PhoWhisper +1.5 (0.3 to 2.6), +0.8 (0.0 to 1.7, just reaching zero), +0.1 (-0.5 to 0.8). So three of six intervals reach zero, not two, and other thirds than the text names. Words without an onset lose 1.1 (not clear) and 2.2 per 100, not 1.6 and 3.4. The loss depends more steeply on local SNR than printed. At matched local SNR about half of the extra cost of the onsets remains and is clear for both recognisers. The main text's sentence ('within each third of its range they still cost more than the middle of the rhyme, though not clearly in every third') stays true as worded. The registered onset tests use other counts and are not affected. The authors' own checks cannot see the error because they run the same code.",
+   "evidence": "Supplement Sec. 7 and Table 7 (both languages); Sec. 4.3, sentence on local SNR; Sec. 5, 'in part because the noise covers them more' || Evidence of the merged entries: G01d: code/onset_extra.py l.32 against code/ana.py l.5-19, code/paper_asr.py l.23, code/tone.py l.14; recomputation in snr1.py, snr2.py, snrdbg.py | G04a: Wrong statements of the supplement: \"At equal local SNR the onsets still cost more in every tercile for both recognisers (0.4 to 1.5 words per 100), but the interval of the difference reaches zero in one tercile for each recogniser (Zipformer: tercile 1; PhoWhisper: tercile 3)\": correct is 0.15 to 1.5, and Zipformer tercile 2, PhoWhisper tercile 3 and, just, tercile 2 (-0.01). Printed differences: Zipformer +0.7 [0.0, 1.5], +0.9 [0.3, 1.4], +0.8 [0.3, 1.2]; PhoWhisper +1.5 [0.5, 2.6], +0.8 [0.0, 1.6], +0.4 [-0.3, 1.0]. The rows for all words are nearly unchanged (+1.14 and +1.42). \"Words without an onset, in which nothing is exchanged, still lose 1.6 (Zipformer) and 3.4 (PhoWhisper) words per 100\": correct is 1.15 [0.00, 2.44] and 2.19 [0.33, 4.05]. Corrected difference by class, Zipformer / PhoWhisper: stops +1.13 [0.69, 1.58] / +1.54 [0.97, 2.10]; fricatives +1.29 [0.77, 1.85] / +1.11 [0.29, 1.96]; nasals +1.08 [0.27, 1.92] / +2.00 [0.88, 3.14]; lateral +0.98 [-0.11, 2.05] / +1.49 [0.00, 2.97]; no onset +0.42 [-1.04, 1.86] / -0.52 [-2.52, 1.56]. So \"found for stops, fricatives and nasals; for the lateral and for words without an onset the interval includes zero\" still holds (the PhoWhisper lateral touches zero). The main-text sentence stays true as worded.",
+   "effect_on_conclusions": {
+    "verdict": "stay",
+    "text": "Stay: all five. The answer to the strongest rival explanation of the onset result (lower local SNR) survives in weaker form, but its table must be made again."
+   },
+   "acknowledged_in_paper": "no",
+   "fix": "Correct the script, rebuild table and paragraph in both supplements, add the comparison at matched local SNR.",
+   "effort": "analysis_of_existing_data",
+   "effort_detail": "analysis of existing data",
+   "confidence": "high",
+   "confidence_detail": "high",
+   "sources": [
+    "G01d",
+    "G04a"
+   ]
+  },
+  {
+   "key": "W07",
+   "severity": "major",
+   "category": "unstated_limitation",
+   "title": "'At most about a quarter of the rise can thus stem from the contour' does not follow from the experiment",
+   "statement": "Section 4.3 takes one minus the lower end of an interval (75 and 74%) as an upper limit on what pitch can cause. That step fails. (1) 86 and 97% are shares of the rise between resynthesised clips (3.0 and 3.3 points); of the rise between the untouched clips (3.4 and 4.2 points) 77% (66 to 87) and 77% (60 to 96) remain, which by the same logic gives 'at most 34 to 40%'. The abstract does not name the denominator. (2) Resynthesis alone costs the noisy clip 0.3 and 0.9 points more than the enhanced clip, as much as the contour effect to be bounded (+0.4 and +0.1). (3) The exchange is incomplete (W21). (4) Damages from exchanges do not add up in the authors' own clips (W13). (5) On the sentences with known speakers alone (VIVOS) the share for PhoWhisper is 82% (52 to 119), so the bound would be about one half. What stands is 'changes to the pitch contour do not explain most of the loss': the lower end is above one half with both denominators and in both corpora, which is the reading the plan had fixed beforehand.",
+   "evidence": "Sec. 4.3 ('At most about a quarter of the rise can thus stem from the contour.'); abstract ('86 and 97% of the rise in WER remain', '95% intervals from 74%'); supplement Sec. 5 || Evidence of the merged entries: V1-M01: paper/sec_results.tex l.46; paper/main.tex l.20; paper/supp/supp_share_en.tex; docs/protocol_intervention.md l.42-46 (first commit eb04a89); results/intervention/counts_source.csv.gz, counts_region.csv.gz, selectivity.json, iv_stats.txt l.105, l.137; code/r1_pitch.py, r5_region.py. Spot-checked by the finisher with separate code (code/spot.py). All point values agree; own interval for the untouched denominator [65, 88] and [60, 96]. | V6-N2: own bootstrap by corpus from results/intervention/counts_source.csv.gz (100,000 draws); r5_hidden.json; main.tex l.20; sec_results.tex l.46",
+   "effect_on_conclusions": {
+    "verdict": "narrow",
+    "text": "Narrow: 'pitch is not the main cause' loses its numerical upper limit; the qualitative statement stays. Stay: tone gain, rise in WER, onsets, mix."
+   },
+   "acknowledged_in_paper": "partly (supplement Sec. 5 gives the denominator)",
+   "fix": "Delete the 'at most' sentence or replace it by what was measured (the clean contour removes 0.4 and 0.1 points); give the share for both denominators.",
+   "effort": "wording",
+   "effort_detail": "wording",
+   "confidence": "medium",
+   "confidence_detail": "medium",
+   "sources": [
+    "V1-M01",
+    "V6-N2"
+   ]
+  },
+  {
+   "key": "W08",
+   "severity": "major",
+   "category": "integrity",
+   "title": "The use of AI is not declared in the paper",
+   "statement": "Neither the paper nor the supplement, in either language, says that AI tools were used, and there is no acknowledgments section. The use was large: 189 of the 190 commits of the repository name an AI system as author, among them all 65 that touch the paper and all 40 that touch the plans, and a note in the repository says that most of the code, analysis and wording was written with AI help. The repository does not hide this and lists the statement as a task before submission; a reader of the paper cannot know it. No rule is broken while the draft is unsubmitted. Submitted as it stands to an IEEE venue, it would break the publisher's rule that AI-generated text, figures and code be disclosed in the acknowledgments. A Vietnamese guideline of May 2026 asks for the same whatever the venue. For the two leading international speech venues more is at stake: the IEEE Signal Processing Society and ISCA texts that were found limit how much of a manuscript may be written by AI, and by the repository's own description the present text would probably fall under these limits unless the authors wrote or rewrite it. All policy wording was seen in search extracts only and must be read at the source. What the repository cannot show is the human share: ideas, decisions, corrections, and whether a person has checked the text. The use of AI is not itself counted against the paper.",
+   "evidence": "All PDFs (no statement); history and notes of the repository || Evidence of the merged entries: V11-M11: grep of all sources of paper and supplement in both languages for AI, LLM, language model, generative, assistant, trí tuệ nhân tạo, mô hình ngôn ngữ, acknowledg, cảm ơn (nothing); git log, read-only (190 commits, 189 by the AI agent account, 65 of 65 on paper/); docs/03_next_steps.md section 1 and paper/README.md l.59-62 (authors' notes, used here only as evidence of what is planned); web-search summaries of the IEEE author guidelines on AI-generated content (28 Dec 2026). | V11-M13: git log, read-only: 190 commits, 189 by the AI agent account with a 'Co-Authored-By: Claude ...' trailer, 65 of 65 on paper/, 40 of 40 on docs/protocol_*; first commit 2026-12-23 18:05 UTC, last 2026-12-28 02:30 UTC. docs/03_next_steps.md section 1 (authors' notes). Web search of 28 Dec 2026: result summaries of the page 'Policy on Using Large Language Models (LLMs)' of signalprocessingsociety.org and of the Interspeech 2026 paper kit; the pages themselves could not be opened from this session, so the quoted wording is second-hand and my confidence is medium. Policies of FAIR, VLSP and of the individual domestic IEEE conferences were not found. | V11-N1: git log, read-only (190 commits; 189 by the AI agent account; 65 of 65 on paper/; 40 of 40 on docs/protocol_*; 2026-12-23 to 2026-12-28); docs/03_next_steps.md section 1; web-search result summaries of 28 Dec 2026 for the policy page of signalprocessingsociety.org and the Interspeech 2026 paper kit. The pages could not be opened, so the wording is second-hand. | G05c: git log (author names); paper/README.md, sections \"Khi điền tên tác giả\" and \"Tác giả phải tự điền trước khi nộp\"; test build with acknowledgment: 6 pages. IEEE rule: https://conferences.ieeeauthorstg.ieee.org/author-ethics/guidelines-and-policies/submission-policies/ ; https://open.ieee.org/author-guidelines-for-artificial-intelligence-ai-generated-text/ [search extract, page not opened] | AI-1: [temporary folder]/s2/check_ai/report.json",
+   "effect_on_conclusions": {
+    "verdict": "stay",
+    "text": "Stay: all five. It concerns integrity and the conditions for submission."
+   },
+   "acknowledged_in_paper": "no",
+   "fix": "The authors read the rule of the venue, check the whole paper, and write a true statement (systems, what they produced, what people decided and checked) in all versions.",
+   "effort": "wording",
+   "effort_detail": "wording for the statement; checking or rewriting the text is work only the authors can do",
+   "confidence": "high",
+   "confidence_detail": "high for the missing statement and the history; medium for the policies beyond IEEE",
+   "sources": [
+    "AI-1",
+    "V11-M11",
+    "V11-M13",
+    "V11-N1",
+    "G05c"
+   ]
+  },
+  {
+   "key": "W09",
+   "severity": "minor",
+   "category": "stated_limitation",
+   "title": "The pitch result for DPDFNet2 is a result for babble; abstract and conclusion do not say so",
+   "statement": "With the clean contour on both signals 4.6 and 6.5 points of the rise remain in babble. In environmental noise little is decided: 0.6 of 0.9 points remain for Zipformer (share 71%, 15 to 120) and nothing of the rise of 0.6 for PhoWhisper. The Results say 'This rests on babble'; the abstract does not, and the conclusion claims it 'in the conditions tested'. A second route, clean pitch and voicing through the vocoder (rows vN and vE of supplement Table 4), leaves only 54 and 32% of the rise pooled. In babble it leaves 80 and 71% and so agrees; the difference comes from the harm the vocoder does to noisy clips in environmental noise. The paper does not discuss this route. The GTCRN half of the conclusion's sentence is exploratory, and its intervals (80 to 94 and 86 to 101%), which support it, are printed nowhere.",
+   "evidence": "Abstract; Sec. 4.3; Sec. 6, second sentence; supplement Table 4 || Evidence of the merged entries: V1-M02: paper/sec_results.tex l.46, l.54; paper/main.tex l.20; paper/sec_end.tex l.9; results/intervention/counts_source.csv.gz, iv_stats.txt l.127-128, l.159; code/r1_pitch.py. Spot-checked by the finisher with separate code (code/spot.py). | V1-M05: paper/supp/supp_signals_en.tex l.28-29; results/intervention/counts_cross.csv.gz; code/r2_env.py. Spot-checked by the finisher with separate code (code/spot.py). | G04b: iv_stats.json \"B|zip|GTCRN, rise that remains with the clean pitch in %\" 86.65 [79.80, 93.66] and \"B|pho|...\" 93.19 [86.46, 100.99]; no number token 79.8, 80, 93.7 or 86.5 next to these shares in any .tex file of paper/. Recomputed values as above.",
+   "effect_on_conclusions": {
+    "verdict": "narrow",
+    "text": "Narrow: 'pitch is not the main cause', with DPDFNet2 to babble."
+   },
+   "acknowledged_in_paper": "partly (Sec. 4.3)",
+   "fix": "Add 'in babble' to abstract and conclusion; discuss the second route; print the GTCRN intervals.",
+   "effort": "wording",
+   "effort_detail": "wording",
+   "confidence": "high",
+   "confidence_detail": "high",
+   "sources": [
+    "V1-M02",
+    "V1-M05",
+    "G04b"
+   ]
+  },
+  {
+   "key": "W10",
+   "severity": "minor",
+   "category": "unstated_limitation",
+   "title": "The 50% mix is recommended more broadly than its measured benefit",
+   "statement": "The gain is real, registered and repeated on ViMD, but small: 12.0 to 11.5% for Zipformer, 18.8 to 17.2% for PhoWhisper. For Zipformer it comes from environmental noise (-0.9); in the babble of the main test it is -0.16 (-0.50 to +0.19), while on ViMD babble it is clear (-0.8). The mix was tested with DPDFNet2 and HarmoChrono only. The one stored mix with GTCRN (pilot, 73 sentences, Zipformer) shows no gain over noisy speech (+0.2, -0.3 to +0.8) and is not reported. Tuning PhoWhisper on clean and noisy speech without any enhancer gains more (18.8 to 16.5%) than the mix does; the two add up. Abstract, Discussion and Conclusion name neither the enhancer nor the type of noise. The mix never clearly raises the WER of the two Vietnamese recognisers, so the advice does no harm.",
+   "evidence": "Abstract, last sentence; Table 1; Sec. 4.5; Sec. 5, consequence (i); Sec. 6 || Evidence of the merged entries: V2-M05: paper/tables/tab_main_en.tex; paper/tables/tab_rep_en.tex; paper/supp/tab_joint_en.tex; paper/sec_results.tex l.64 and l.68; paper/sec_end.tex l.4 and l.9; paper/sec_front.tex l.20 and l.56; results/results_500.jsonl, results/mechanism/mech_pho_fp16.jsonl, results/harmochrono/*.jsonl, results/replication/, results/intervention/counts_level.csv.gz, results/mix_all.jsonl recounted with [temporary folder]/s2/V2/code/mix.py, rep.py, level.py, pilot_mix.py (outputs [temporary folder]/s2/V2/mix_recomputed.txt, rep_recomputed.txt); results/paper/asr_stats.json agrees. | V2-N1: results/mix_all.jsonl, recounted with [temporary folder]/s2/V2/code/pilot_mix.py (bootstrap over the 73 sentences); paper/sec_front.tex l.20; paper/sec_results.tex l.64; paper/sec_end.tex l.4 and l.9; arms of results/results_500.jsonl, results/mechanism/*.jsonl, results/harmochrono/*.jsonl and results/intervention/counts_level.csv.gz (no GTCRN mix). | V4-M11: Table 1; results/mechanism/joint_stats.txt; results/mechanism/by_noise.txt; own recount. New in stage 2, checked by a second verifier (V4-N2). | V4-N2: Table 1 (Zipformer in babble 19.7 against 19.9% and 9.5 against 9.7%, printed without a remark on uncertainty); results/mechanism/joint_stats.txt (intervals per condition); results/mechanism/by_noise.txt; second recount with own code: [temporary folder]/s2/V4/work2/tone.py. The paper gives the pooled values in the text (sec_results.tex l.64) and adds 'The 50% mix is safer: with DPDFNet2 or HarmoChrono, it raises the WER of neither Vietnamese recogniser.' Attempt to refute: H3 was registered pooled and is met; the cells are visible in Table 1; so this is wording, not an error. New in stage 2, checked by a second verifier.",
+   "effect_on_conclusions": {
+    "verdict": "narrow",
+    "text": "Narrow: the 50% mix (enhancer, type of noise, size)."
+   },
+   "acknowledged_in_paper": "partly (Sec. 4.5 names the two enhancers; Table 1 shows the cells)",
+   "fix": "Name enhancers and noise, give values by noise type, report the GTCRN pilot, compare with tuning alone.",
+   "effort": "wording",
+   "effort_detail": "wording",
+   "confidence": "high",
+   "confidence_detail": "high",
+   "sources": [
+    "V2-M05",
+    "V2-N1",
+    "V4-M11",
+    "V4-N2"
+   ]
+  },
+  {
+   "key": "W11",
+   "severity": "minor",
+   "category": "unstated_limitation",
+   "title": "'Nor a learned mix, nor reading both signals replaces it' says more than the tests",
+   "statement": "The tests show that the fixed mix was not beaten. The learned gate is level with it (+0.23, -0.04 to +0.56 for PhoWhisper; -0.02 for Zipformer), and so is the late-fusion recogniser (+0.2 after 1,000 updates, -0.3, -0.8 to +0.15, after 4,000); gate and late fusion both beat tuning on noisy speech alone, which only the supplement shows. The evidence covers one gate (a share per 10 ms frame and mel band, 1,000 updates), two fusion designs, one recogniser and one enhancer. Published work, partly cited here, reports gains for a weight set once per utterance; that was tried only in a pilot the paper does not report (W23). The Results use the accurate verb, 'beats'.",
+   "evidence": "Abstract, last sentence; heading and last sentence of Sec. 4.5; Sec. 6 || Evidence of the merged entries: V5-M02: paper/main.tex l.20; paper/sec_end.tex l.9; paper/sec_results.tex l.68; paper/sec_front.tex l.56; paper/supplement.tex l.48 ('M3, J2, J4, J6 and J7 appear only in this table'), l.121, l.131; paper/supp/supp_tests_early_en.tex l.34-57; paper/supp/tab_joint_en.tex; docs/protocol_mechanism.md amendments 3, 8, 9; results/mechanism/long_stats.txt l.81, l.99; my recount: code/train.py, capj.py | V5-M03: paper/main.tex l.20; paper/sec_end.tex l.6, l.9; paper/sec_front.tex l.11, l.20 ('the main weight, 50%, comes from a pilot'), l.56; paper/supplement.tex l.121, l.131; results/logs/06_adaptive_per_sentence.txt, 07_adaptive_within_dev.txt, 08_adaptive_within_test.txt; results/conf_all.jsonl (my recount pilot.py: confidence rule +0.98 [+0.24, +1.78], oracle -1.64 [-2.07, -1.24] for Zipformer); docs/protocol_mechanism.md amendment 3 ('two rounds of adaptive mixing without training failed to beat the fixed 50% mix'); arXiv abstract and HTML pages of the works named (read through an automatic summariser); finisher: the three log files read again: all values confirmed",
+   "effect_on_conclusions": {
+    "verdict": "narrow",
+    "text": "Narrow: the claim that nothing replaces the 50% mix becomes 'none of the variants we trained beats it'."
+   },
+   "acknowledged_in_paper": "partly (Sec. 4.5; supplement Table 3)",
+   "fix": "Use 'beats' throughout and limit the sentence to the variants trained.",
+   "effort": "wording",
+   "effort_detail": "wording",
+   "confidence": "high",
+   "confidence_detail": "high",
+   "sources": [
+    "V5-M02",
+    "V5-M03"
+   ]
+  },
+  {
+   "key": "W12",
+   "severity": "minor",
+   "category": "stated_limitation",
+   "title": "Most interventions use one enhancer; Conclusion and Discussion drop this limit",
+   "statement": "The registered tests on pitch, envelope and onsets are for DPDFNet2 and two recognisers. In the Conclusion the sentences on envelope and onsets name no enhancer. The onset comparison at equal duration does not exist for GTCRN; for HarmoChrono it holds (exploratory), but its envelope costs only 1.1 and 0.8 points in babble, the latter not clear. In environmental noise two of the three onset contrasts are not clear for PhoWhisper. The vocoder itself adds 1.9 to 3.4 points to the enhanced clip, against a rise of 3.4 to 5.3. On local SNR the Results write 'may explain part of the difference', the Discussion 'in part because the noise covers them more', without hedge or label.",
+   "evidence": "Sec. 4.3, Sec. 5 (first paragraph), Sec. 6; supplement Sec. 12 and 13 || Evidence of the merged entries: V1-M09: paper/sec_results.tex l.52-54; paper/sec_end.tex l.6; paper/supplement.tex l.147; results/intervention/counts_region.csv.gz, selectivity.json; code/r5_region.py, r6_misc.py. Spot-checked by the finisher with separate code (code/spot.py). | V4-M10: sec_end.tex l.9; supplement.tex l.113, l.115 and l.147; results/intervention/iv_stats.txt; counts_region.csv.gz. | V2-M04: paper/sec_results.tex l.52 and l.54; paper/sec_end.tex l.2 and l.9; paper/main.tex (abstract); paper/vi_results.tex l.52 and l.54; paper/vi_end.tex l.2 and l.9; paper/supplement.tex section 12; results/intervention/onset_extra.txt; docs/protocol_intervention.md (note of 06:41 UTC); results/intervention/iv_stats.txt lines 'B|zip|GTCRN' and 'B|pho|GTCRN'; own recount of the share from counts_source.csv.gz (86.7% [80.1, 93.3], 93.2% [86.3, 101.2]).",
+   "effect_on_conclusions": {
+    "verdict": "narrow",
+    "text": "Narrow: envelope and onset results, to DPDFNet2 (onsets also HarmoChrono, exploratory)."
+   },
+   "acknowledged_in_paper": "partly (Sec. 3.6, supplement Sec. 13)",
+   "fix": "Add 'with DPDFNet2' to both sentences of the Conclusion; keep the hedge in the Discussion.",
+   "effort": "wording",
+   "effort_detail": "wording",
+   "confidence": "high",
+   "confidence_detail": "high",
+   "sources": [
+    "V1-M09",
+    "V4-M10",
+    "V2-M04"
+   ]
+  },
+  {
+   "key": "W13",
+   "severity": "minor",
+   "category": "unstated_limitation",
+   "title": "The shares of onsets and rhymes come from damages that do not add up, and 'onsets suffer more' is one of two readings",
+   "statement": "Enhancing only the onsets gives 71, 104 and 118% of the rise of the whole clip (three recognisers), only the rhymes 50, 85 and 83%. For the two Whisper models a clip with enhanced speech and noisy pauses is worse than the fully enhanced clip (+1.7 and +2.7 points); this is why 'the rest' gets a negative share. Words in which nothing was exchanged also lose about 1.2 (Zipformer) and 2.3 (PhoWhisper) per 100. The paper prints the shares (56 to 77% and 46 to 50%) without intervals and without the eight WERs behind them, although all are stored. Clean onsets put into the enhanced clip also help more than clean middles of the rhyme (+1.0, +2.2, +3.2 points; stored, not printed). So 'onsets count more per unit of time for these recognisers' fits as well as 'the short, weak onsets suffer more'.",
+   "evidence": "Sec. 4.3 ('The onsets, 34% of the syllable time, carry 56 to 77% of the rise'); Sec. 5; supplement Sec. 7 and 12 || Evidence of the merged entries: V2-M02: paper/sec_results.tex l.52; paper/sec_end.tex l.2; paper/sec_front.tex l.60 ('shares are untested estimates'); paper/supp/supp_onset_extra_text_en.tex; paper/supp/supp_signals_en.tex (Table 4 lists no clip with enhanced rhymes, rest or two parts); results/intervention/iv_stats.txt (shares with intervals, WER of all combinations, clean stretches); results/intervention/counts_region.csv.gz and raw/region_*.jsonl.gz recounted with [temporary folder]/s2/V2/code/region.py, words.py, noonset.py, errtype.py (outputs [temporary folder]/s2/V2/region_recomputed.txt, words_recomputed.txt, errtype_recomputed.txt). | V2-N2: results/intervention/counts_region.csv.gz (arms rEOR, E, rEP, N; columns err, ins, dele, sub), recounted with [temporary folder]/s2/V2/code/region.py and errtype.py; results/intervention/iv_stats.txt holds the WER of all combinations. | V2-N3: docs/protocol_intervention.md part A ('Estimates'); results/intervention/iv_stats.txt (part A lines); paper/supplement.tex section 12; paper/supp/supp_signals_en.tex; own recount [temporary folder]/s2/V2/code/region.py.",
+   "effect_on_conclusions": {
+    "verdict": "narrow",
+    "text": "Stay: onsets cost more than equally long parts of the rhyme. Narrow: the shares and the explanation in the Discussion."
+   },
+   "acknowledged_in_paper": "partly ('shares are untested estimates'; 'so the others exceed 100%')",
+   "fix": "Word the result as a contrast between positions; print the eight WERs, the intervals and the clean-middle value, or drop the shares.",
+   "effort": "analysis_of_existing_data",
+   "effort_detail": "analysis of existing data",
+   "confidence": "high",
+   "confidence_detail": "high",
+   "sources": [
+    "V2-M02",
+    "V2-N2",
+    "V2-N3"
+   ]
+  },
+  {
+   "key": "W14",
+   "severity": "minor",
+   "category": "stated_limitation",
+   "title": "With GTCRN the gain for tone depends on the classifier, and the abstract does not show it",
+   "statement": "The abstract's lower value of 5.5 points is for the classifier that saw enhanced speech in training. Without it the GTCRN gain is +2.9 (1.9 to 3.9), and with log-mel input -0.8 (-1.7 to 0.0). With unseen noise the log-mel classifier shows no gain either (+0.05), so the abstract's 'The gain for tone remains when the classifier meets neither enhanced speech nor the test noise in training' holds for GTCRN only when pitch features are in the input. In babble no variant trained without enhanced speech shows a clear GTCRN gain, and with log-mel input accuracy falls even with GTCRN speech in training. With DPDFNet2 and HarmoChrono every variant gains.",
+   "evidence": "Abstract; Sec. 4.1 ('Every enhancer wins back part of this loss'); Sec. 4.2; Table 2 || Evidence of the merged entries: V3-M04: paper/main.tex l.20; paper/sec_results.tex l.18, l.29-33; paper/tables/tab_controls_en.tex; results/mechanism/mech_pred.npz; results/intervention/unseen_pred.npz, pitch_counts.csv.gz; results/paper/asr_stats.txt; work/a01_mech.py, a09_unseen.py, a10_pitch.py. Spot-checked by the finisher with separate code (work/spot.py, spot3.py). | G08d: tone_stats.json \"B|clean|babble|gtcrn\", \"B|clean|babble 0|gtcrn\", \"B|own|babble|gtcrn\", \"C|own|babble 0|gtcrn\"; by_noise.json \"acoustic|C|nat|babble|gtcrn\"; recomputed in work/pilot_nat.py",
+   "effect_on_conclusions": {
+    "verdict": "narrow",
+    "text": "Narrow: the tone gain for GTCRN. Stay for DPDFNet2 and HarmoChrono."
+   },
+   "acknowledged_in_paper": "yes in Sec. 4.2 and Table 2; no in the abstract",
+   "fix": "Give the range without enhanced speech in training (2.9 to 9.6) in the abstract, or say that the GTCRN gain depends on the classifier.",
+   "effort": "wording",
+   "effort_detail": "wording",
+   "confidence": "high",
+   "confidence_detail": "high",
+   "sources": [
+    "V3-M04",
+    "G08d"
+   ]
+  },
+  {
+   "key": "W15",
+   "severity": "minor",
+   "category": "unstated_limitation",
+   "title": "The encoder probes partly read known syllables",
+   "statement": "In the probes, 89% of the test syllables occur with the same tone in the training folds, and the toneless spelling alone predicts the tone of about 75%. On combinations of syllable and tone that the probe has not met, accuracy in noise is 78 to 83%, not 87 to 88%. On these 11% of syllables DPDFNet2 raises accuracy in PhoWhisper (+2.7 points, 1.1 to 4.2) and, less firmly, in Whisper-large-v3 (+1.5, 0.1 to 2.8), not in Zipformer; 'no gain' is right for all syllables pooled. For Zipformer the probe reads 87.1% on clean speech and 86.7% in noise, so there was nothing to win back. This split was made after the fact.",
+   "evidence": "Sec. 4.4, first paragraph; Sec. 5 ('probably because the recognisers already read tone well in noise'); supplement Table 13 || Evidence of the merged entries: V3-M06: paper/sec_end.tex l.2; paper/sec_front.tex l.50-52; paper/supplement.tex l.117; results/mechanism/enc/probe_*.npz; results/intervention/iv_stats.txt l.346; work/a06_textbase.py, a17_probe_lex.py, a18_probe_lex2.py (rerun by the finisher; levels only). | G01-lex: results/mechanism/enc/probe_*.npz, recomputed; numbers under 'evidence'; scripts lex1.py, lex2.py, lex3.py | G01b: results/mechanism/enc_stats.txt (Zipformer, natural regime) and own recomputation from probe_zip_1.npz",
+   "effect_on_conclusions": {
+    "verdict": "narrow",
+    "text": "Narrow: 'this limits the gain for tone to acoustic features' holds pooled, with a small exception for rare syllables. Stay: all main conclusions."
+   },
+   "acknowledged_in_paper": "partly (supplement: 'perhaps because context supplies the tone')",
+   "fix": "Write 'pooled over all syllables'; report unseen combinations and accuracy on clean speech.",
+   "effort": "analysis_of_existing_data",
+   "effort_detail": "analysis of existing data",
+   "confidence": "medium",
+   "confidence_detail": "medium",
+   "sources": [
+    "V3-M06",
+    "G01-lex",
+    "G01b"
+   ]
+  },
+  {
+   "key": "W16",
+   "severity": "minor",
+   "category": "unstated_limitation",
+   "title": "The envelope shares (59 and 37%) mix two kinds of signal",
+   "statement": "The numerator compares vocoded clips, the denominator untouched ones, although the supplement says of the pitch share that 'both sides of the ratio have to pass through' resynthesis. A noisy clip vocoded with its own source is missing because the vocoder fails on noisy speech; the plan says so, the paper does not. The pooled values average +4.5 and +5.4 points in babble with -0.6 and -2.3 in environmental noise. The heading rests on the gap to clean speech, which 'includes what the noise itself destroyed'. The exchanged envelope also carries the level. The abstract's sentence on the envelope is limited to babble and stands.",
+   "evidence": "Sec. 4.3, second paragraph; supplement Sec. 5 and 6 || Evidence of the merged entries: V1-M04: paper/sec_results.tex l.48; paper/supp/supp_share_en.tex; paper/supp/supp_signals_en.tex; docs/protocol_intervention.md part B (known limits) and part S; results/intervention/counts_cross.csv.gz, counts_source.csv.gz, selectivity.json; code/r2_env.py, r6_misc.py. Spot-checked by the finisher with separate code (code/spot.py).",
+   "effect_on_conclusions": {
+    "verdict": "stay",
+    "text": "Stay: the envelope costs words in babble. The two shares should not be compared with the pitch shares."
+   },
+   "acknowledged_in_paper": "partly (noise split and level are stated; the mixed basis is not)",
+   "fix": "Give the result in points by type of noise; explain the missing signal; limit the heading.",
+   "effort": "wording",
+   "effort_detail": "wording",
+   "confidence": "high",
+   "confidence_detail": "high",
+   "sources": [
+    "V1-M04"
+   ]
+  },
+  {
+   "key": "W17",
+   "severity": "minor",
+   "category": "unstated_limitation",
+   "title": "FLEURS serves in six roles without speaker identities",
+   "statement": "FLEURS supplies 150 test sentences (54% of the words), the babble, training speech for the tone classifiers, the pilot, one natural-noise set and tuning speech. It names no speakers, so its sentences are treated as independent; readers may repeat, also between test and tuning speech, and the intervals may be too narrow. With 10 or 5 hidden readers the '74%' of the abstract would be about 67 or 63%. The natural-noise sample is entirely female and may hold few voices; its tone gain of 2.0 points could become unclear. The paper states only part of this. The main gains and all 28 registered tests on the 500 sentences also hold on the 350 VIVOS sentences alone, with 19 speakers as units.",
+   "evidence": "Sec. 3.1, 3.2, 3.5, 3.6 ('sentences for FLEURS, which names no speakers'); Table 3 || Evidence of the merged entries: V4-M12: results/tone_v2/train_dev_list.csv; results/res_all.jsonl; results/replication/rep_list.csv; HarmoChrono model card; own recount by corpus. The part on the roles of FLEURS (V4-N3) is new in stage 2, checked by a second verifier. | V4-N3: results/tone_v2/train_dev_list.csv (F_dev 317 train; F_test 491 train, 195 dev); results/res_all.jsonl (73 recordings, all MALE); results/replication/rep_list.csv part NF (150 files, all in train.tsv, all FEMALE); kaggle/kbuild_joint.py l.6 to l.16; code/run.py; code/resample.py; docs/protocol_intervention.md part D; kaggle/unseen_body.py l.53; public dev.tsv, test.tsv and train.tsv of FLEURS vi_vn (no shared sentence id); sec_front.tex l.36 and l.60; own recount on VIVOS alone ([temporary folder]/s2/V4/work2/tone.py). Corrected against the first version: 195 of the 686 test-split recordings chose settings and were not training speech; two further roles added. New in stage 2, checked by a second verifier. | V6-M04: results/replication/rep_list.csv, rep_fleurs_all.csv; r5_hidden.json; r20_coverage.json; code/r19_fleurs_lowsnr.py; code/r22_seeds_tone.py | V6-N5: docs/protocol_mechanism.md l.122; sec_front.tex l.56; long_stats.json (J3/fte/mix50 minus dpdfnet2, corpus vivos: -2.90 and -2.42)",
+   "effect_on_conclusions": {
+    "verdict": "stay",
+    "text": "Stay: all main conclusions. Narrow: the lower end of the pitch share for PhoWhisper."
+   },
+   "acknowledged_in_paper": "partly (Sec. 3.6)",
+   "fix": "List the roles and the consequence; print the main results for VIVOS alone (stored).",
+   "effort": "analysis_of_existing_data",
+   "effort_detail": "analysis of existing data",
+   "confidence": "high",
+   "confidence_detail": "high",
+   "sources": [
+    "V4-M12",
+    "V4-N3",
+    "V6-M04",
+    "V6-N5"
+   ]
+  },
+  {
+   "key": "W18",
+   "severity": "minor",
+   "category": "unstated_limitation",
+   "title": "'Registered' means a plan file in the authors' private repository, often shortly before the results",
+   "statement": "No outside party recorded any plan before its results. By the repository's own history the rule is older than the first raw result for 101 of 103 rows of tests; for 21 rows the distance is under an hour (shortest 28 minutes), and for two rows (J7 after 1,000 updates) part of the transcripts already existed. The supplement prints the times of the plans, not of the results, and says that each plan was committed 'before the experiment ran'. 'We fixed three hypotheses before running the test set' is not supported by the record: the first commit already lists the clips, the Zipformer transcripts and the tone features as made and says that no result had been looked at; the supplement mentions all but the features. The label 'registered' stands 18 times in the paper and is explained once.",
+   "evidence": "Sec. 3.6 ('dated files in our repository, not in a public registry'); supplement Sec. 1, 2 and Table 1 || Evidence of the merged entries: V7-M01: sec_front.tex l.60; supplement.tex l.27-34; supp_plans_en.tex; .git/logs/refs/remotes/origin/main; git log; G09 list | V7-M03: sec_front.tex l.60; vi_front.tex l.60; supplement.tex l.27 and l.31; docs/STATUS.md and docs/protocol_500.md at c1aa252 | V7-M06: commits e10a30d, 6ceae10, 78d6537; docs/protocol_mechanism.md, reading rules; docs/protocol_replication.md, corrections; supplement.tex l.21 | V7-M09: commits 78b886a, 855d303, a447053, eb04a89, 0c9e2e5, 75e3083 | G09: Less than an hour from the commit of the rule to the first commit of the raw result (UTC): M1, M2 (4 rows), M3: bf01a17 24 Dec 02:46:23 to 7f94d01 03:43:43, 57 min. M4 (4 rows): 4fbfdab 03:45:02 to 8736251 04:36:26, 51 min. M6 (3 rows): 49fe9aa 05:16:57 to 73e3c01 06:01:02, 44 min. J3 at 4,000 updates: a447053 13:15:04 to 4f4adee 13:56:46 (first of three runs), 42 min; the training had been running since 11:33:20. G1 (3 tests): eb04a89 25 Dec 03:27:34 to 1ea81b4 03:55:35, 28 min (details of part G at 03:35:34, 20 min). T1 and T2 (4 tests): 2d1d403 11:40:28 to 93cfa43 12:33:14, 53 min. Outside the 103 rows: amendment 4 31 min; own-signal boundaries 53 min; GTCRN criterion for pitch ac12b21 06:41:05 to eef4d4d 07:24:47, 44 min; rules of T3 to T5 to 979601e 11:59:44, 19 min. WRONG ORDER for part of the data: J7 at 1,000 updates, e10a30d 12:21:07 against 6ceae10 11:26:43 and 78d6537 11:32:14.",
+   "effect_on_conclusions": {
+    "verdict": "stay",
+    "text": "Stay: all main conclusions; the weight of the word registered is lower than usual."
+   },
+   "acknowledged_in_paper": "partly (Sec. 3.6 and supplement Sec. 2 state the private repository; times of results and the two rows are missing)",
+   "fix": "Write 'pre-specified (internal plan)'; print the time of the first result; correct the two sentences; time-stamp later plans with a third party.",
+   "effort": "wording",
+   "effort_detail": "wording",
+   "confidence": "high",
+   "confidence_detail": "high",
+   "sources": [
+    "V7-M01",
+    "V7-M03",
+    "V7-M06",
+    "V7-M09",
+    "G09"
+   ]
+  },
+  {
+   "key": "W19",
+   "severity": "minor",
+   "category": "unstated_limitation",
+   "title": "'26 tests, all met' confirms what pilots and earlier results had suggested",
+   "statement": "The intervention tests were planned when all earlier results on the same 500 sentences were known and after pilots with Zipformer on 32 to 198 development sentences. The plan says so and gives the pilot values; paper and supplement do not mention the pilots. 32 of 33 p values sit at the smallest value the resampling can give. No exchange of pitch, source, envelope or part of the syllable is repeated on a second corpus. The tests remain confirmations on new sentences and are new for PhoWhisper.",
+   "evidence": "Sec. 3.6 ('its 26 tests, all met'); supplement Sec. 2 and 3 || Evidence of the merged entries: V7-M02: docs/protocol_intervention.md, header, parts B and S; results/intervention/pilot_dev.json; supp_tests_iv_en.tex; supplement.tex l.32 | G08f: docs/protocol_intervention.md lines 5, 27, 44 and 143; results/intervention/pilot_dev.json; no match for \"pilot\" or \"development\" in supplement.tex and supp/*_en.tex",
+   "effect_on_conclusions": {
+    "verdict": "stay",
+    "text": "Stay: all; the count of tests met says little about prediction."
+   },
+   "acknowledged_in_paper": "partly (prior knowledge is stated for the last seven tests only)",
+   "fix": "Disclose the pilots; repeat the three central tests on ViMD.",
+   "effort": "wording",
+   "effort_detail": "wording; new experiment for the repetition",
+   "confidence": "high",
+   "confidence_detail": "high",
+   "sources": [
+    "V7-M02",
+    "G08f"
+   ]
+  },
+  {
+   "key": "W20",
+   "severity": "minor",
+   "category": "unstated_limitation",
+   "title": "'Better tone cues bring back few words at most' rests on a gain that mainly pitch-tracker features see",
+   "statement": "The gain of 7.1 points when the noisy signal gets the clean contour is for classifier C, whose pitch features come from Praat, the program that changed the clip. The classifier without a pitch tracker gains 1.5 (0.9 to 2.1), a value printed nowhere. So for a reader of the spectrum the tone cues hardly improved. 'Without a clear change in WER' averages two clear and opposite changes: in babble WER falls by 0.7 and 1.5 points, in environmental noise it rises by 0.5 for both (for PhoWhisper just short of clear).",
+   "evidence": "Sec. 4.3, last sentence of the first paragraph || Evidence of the merged entries: V1-M07: paper/sec_results.tex l.46; paper/sec_front.tex l.28; results/intervention/tone_source.npz; iv_stats.txt l.79-92. Spot-checked by the finisher with separate code (code/spot.py). | V1-N1: results/intervention/counts_source.csv.gz, pNC-pNN and pEC-pEE by noise type (code/r1_pitch.py, r1_out.txt; point values re-checked in code/spot.py: -0.70, -1.54, +0.51, +0.45); paper/sec_results.tex l.46. Named in part in the verdicts on A4-01 and A4-02, in no evaluator's finding",
+   "effect_on_conclusions": {
+    "verdict": "stay",
+    "text": "Stay: pitch is not the main cause. This sentence adds little support to it."
+   },
+   "acknowledged_in_paper": "no",
+   "fix": "Give the value for the log-mel classifier and the changes by type of noise, or drop the sentence.",
+   "effort": "analysis_of_existing_data",
+   "effort_detail": "analysis of existing data",
+   "confidence": "high",
+   "confidence_detail": "high",
+   "sources": [
+    "V1-M07",
+    "V1-N1"
+   ]
+  },
+  {
+   "key": "W21",
+   "severity": "minor",
+   "category": "stated_limitation",
+   "title": "The two compared signals do not fully 'carry the same clean contour'",
+   "statement": "Resynthesis moves the pitch only where a clip is found voiced. Afterwards 10.3% of the frames of enhanced and 23.7% of noisy clips still differ from the clean pitch (supplement only), and the two clips differ from each other in 22.2% (36.3% before; printed nowhere). On noisy speech the exchange passes the authors' selectivity rule narrowly overall (24.9% against a limit of 25%) and misses it in babble (26.7%), where the result comes from. The direction is not in doubt: the enhanced clip is closer to the clean pitch before and after.",
+   "evidence": "Abstract and Sec. 4.3 ('carry the same clean contour'); Sec. 3.4; supplement Sec. 6 and Table 5 || Evidence of the merged entries: V1-M03: paper/main.tex l.20; paper/sec_results.tex l.46; paper/supp/supp_select_text_en.tex; results/intervention/selectivity.json (pEE|C, pEC|C, pNN|C, pNC|C, pNN|pEE, pNC|pEC); code/ivlib.py l.51-61. Spot-checked by the finisher with separate code (code/spot.py). | G04c: results/intervention/selectivity.json, \"by noise\"/babble/pNN|pNC/voicing 6.977 against \"by noise\"/babble/pNN|pEE/voicing; work/tab5.py",
+   "effect_on_conclusions": {
+    "verdict": "stay",
+    "text": "Stay: pitch is not the main cause."
+   },
+   "acknowledged_in_paper": "yes, in the supplement only",
+   "fix": "Write 'where the clip is voiced' and put the two remaining percentages into Sec. 4.3.",
+   "effort": "wording",
+   "effort_detail": "wording",
+   "confidence": "high",
+   "confidence_detail": "high",
+   "sources": [
+    "V1-M03",
+    "G04c"
+   ]
+  },
+  {
+   "key": "W22",
+   "severity": "minor",
+   "category": "unstated_limitation",
+   "title": "The experiment on the two parts of the gain misses part of the loss, and a clearer result for two enhancers is left out",
+   "statement": "Both parts applied together give the tone accuracy of the DPDFNet2 output but only 75, 68 and 73% of its rise in WER. The gain is applied with the noisy phase and a floor of -50 dB, which the paper does not say. 'Each part alone also costs words, so the loss cannot be split between them' is right for DPDFNet2. The same analysis was run for GTCRN and HarmoChrono and left out. There the broad part carries most of the loss: with GTCRN the fine part keeps 82% of the tone gain and costs only 17 to 25% of the rise in WER.",
+   "evidence": "Sec. 4.3 ('Two parts of the gain'); Sec. 5, first paragraph; supplement Sec. 12 || Evidence of the merged entries: V1-M08: code/ivlib.py l.81-85; results/intervention/counts_cross.csv.gz, gain_check.json; paper/supp/supp_signals_en.tex l.30-32; paper/supplement.tex l.123; code/r2_env.py. Spot-checked by the finisher with separate code (code/spot.py). | G08b: iv_stats.json families \"S|*|GTCRN, broad part alone - noisy\", \"S|*|HarmoChrono, broad part alone - noisy\", \"S|*|HarmoChrono, fine part alone - noisy\", \"S|tone C|GTCRN, share of the gain by the fine part alone in %\"; none of their values in paper/*.tex; recomputed in work/gt.py",
+   "effect_on_conclusions": {
+    "verdict": "stay",
+    "text": "Stay: all. The statement on the two parts holds for DPDFNet2 only."
+   },
+   "acknowledged_in_paper": "no",
+   "fix": "State phase and floor, print the gap to the real output, add the values for GTCRN and HarmoChrono.",
+   "effort": "wording",
+   "effort_detail": "wording",
+   "confidence": "high",
+   "confidence_detail": "high",
+   "sources": [
+    "V1-M08",
+    "G08b"
+   ]
+  },
+  {
+   "key": "W23",
+   "severity": "minor",
+   "category": "unstated_limitation",
+   "title": "Pilot trials are not reported: a fourth recogniser and adaptive mixing",
+   "statement": "The paper mentions the pilot but not that multilingual Whisper-small was tried and left out without a stated reason (in environmental noise it showed no clear harm from DPDFNet2), nor two rounds of adaptive mixing. In these a weight chosen per sentence did not beat the fixed 50% mix, while a perfect choice per sentence would gain 1.6 and 3.0 points. An ablation with the first tone features, which its plan promised to report, is missing as well. None would reverse a conclusion; the mixing trials support the advice.",
+   "evidence": "Sec. 3.1 ('comes from a pilot'); Sec. 3.6; Sec. 4.5 || Evidence of the merged entries: V5-N1: results/logs/06_adaptive_per_sentence.txt, 07_adaptive_within_dev.txt, 08_adaptive_within_test.txt (first commit c1aa252, 23 Dec 18:05 UTC); docs/protocol_mechanism.md l.79; paper/sec_front.tex l.20; search in paper and supplement without a hit | V7-M08: results/logs/04, 06, 07, 08; docs/protocol_tone_v2.md (Ablation); search of paper and supplement | G08g: results/logs/01, 02, 04 to 08; results/whisper_small_all.jsonl; work/pilot_nat.py",
+   "effect_on_conclusions": {
+    "verdict": "stay",
+    "text": "Stay: all."
+   },
+   "acknowledged_in_paper": "no",
+   "fix": "One sentence each in the supplement.",
+   "effort": "wording",
+   "effort_detail": "wording",
+   "confidence": "high",
+   "confidence_detail": "high",
+   "sources": [
+    "V5-N1",
+    "V7-M08",
+    "G08g"
+   ]
+  },
+  {
+   "key": "W24",
+   "severity": "minor",
+   "category": "unstated_limitation",
+   "title": "The Whisper-large-v3 column of Table 1 is uncapped and counts digits as errors",
+   "statement": "Whisper-large-v3 sometimes invents long text. Capped at 100% per sentence, as elsewhere in the paper, the abstract's upper value of 12.0 points (GTCRN) is 11.1, and 61.1% in babble at 0 dB becomes 54.2%. Table 1 and the abstract do not say that they are uncapped. This model also writes numbers as digits, which count as errors: its WER is about 1.2 to 1.3 points too high throughout (7.3% on clean speech would be about 5.9%). The differences between signals hardly move. The main text says 'greedy decoding'; only the supplement says that the usual retries and the silence threshold were off.",
+   "evidence": "Abstract; Sec. 3.1; Table 1; supplement Sec. 11 || Evidence of the merged entries: V5-M05: kaggle/large.py l.11; paper/supp/supp_invented_text_en.tex; paper/sec_front.tex l.24; paper/sec_results.tex l.12 (caption), l.18, l.64, l.82; paper/tables/tab_main_en.tex; results/whisper_large_v3_500.jsonl, results/harmochrono/whisper_large_v3_hc_500.jsonl; results/intervention/invented.json; results/paper/asr_stats.txt (capped row); source file whisper/transcribe.py of openai/whisper and the library documentation (defaults); my code t1.py, t2.py, a116.py, pholine.py; finisher: code/spot.py, spot2.py: 131 clips and 2,043 errors, capped pooled values and the babble cells confirmed | V5-M06: code/paper_asr.py l.10; code/ana.py (sp); results/whisper_large_v3_500.jsonl, results/harmochrono/whisper_large_v3_hc_500.jsonl; paper/sec_front.tex l.24; my code dig1.py, numread.py, dig2.py, quiy.py; the evaluator's digit_bound.py in [temporary folder]/s1/B3/; finisher: code/spot2.py: digit counts confirmed; the rescored WERs were not recomputed",
+   "effect_on_conclusions": {
+    "verdict": "stay",
+    "text": "Stay: the rise in WER; its upper end is 11.1 when capped. The two Vietnamese recognisers are not affected."
+   },
+   "acknowledged_in_paper": "partly",
+   "fix": "State the cap in the caption and give both values; read digits as words before scoring.",
+   "effort": "analysis_of_existing_data",
+   "effort_detail": "analysis of existing data",
+   "confidence": "high",
+   "confidence_detail": "high",
+   "sources": [
+    "V5-M05",
+    "V5-M06"
+   ]
+  },
+  {
+   "key": "W25",
+   "severity": "minor",
+   "category": "unstated_limitation",
+   "title": "No breakdown of the added errors, although stored counts give one",
+   "statement": "With DPDFNet2, words that are wrong only in their tone do not increase (+0.02 per 100 words for Zipformer, -0.16 for PhoWhisper). The rise consists of deletions (+1.5 and +1.7), wrong consonants or vowels (+0.8 and +1.7) and words wrong in both (+0.9 and +1.4). In babble more than half of Zipformer's rise is deletions. Such a table would support the main claim directly; a word wrong in both may still begin with a tone error.",
+   "evidence": "Sec. 4.1 and 4.4; no table in paper or supplement || Evidence of the merged entries: V5-M04: search of paper/sec_*.tex, supplement.tex, supp/*_en.tex; paper/sec_front.tex l.28; code/paper_asr.py l.21; results/paper/asr_stats.txt l.27-36, l.95-104; transcripts behind Table 1; my code types.py, types2.py, types3.py and types_summary.json in [temporary folder]/s2/V5/; finisher: code/spot.py: the stored counts give the same split (Zipformer +1.53, +0.14, +0.02, +0.77, +0.91; PhoWhisper +1.66, -0.36, -0.16, +1.73, +1.36)",
+   "effect_on_conclusions": {
+    "verdict": "stay",
+    "text": "Stay: all; it would strengthen the case that tone is not the main cause."
+   },
+   "acknowledged_in_paper": "no",
+   "fix": "Add a table of error types by signal and noise.",
+   "effort": "analysis_of_existing_data",
+   "effort_detail": "analysis of existing data",
+   "confidence": "high",
+   "confidence_detail": "high",
+   "sources": [
+    "V5-M04"
+   ]
+  },
+  {
+   "key": "W26",
+   "severity": "minor",
+   "category": "unstated_limitation",
+   "title": "Sex and dialect of the speakers, and accuracy by tone and region, are not reported",
+   "statement": "The paper gives region averages only. On clean interviews the classifier recognises hỏi in 16.6% of cases in the North, 33.8% in the Centre and 64.7% in the South, and ngã in 16.5, 21.4 and 36.1%. The average gain in the North holds (+8.6 with DPDFNet2), but for hỏi alone it is not clear there (+2.9, -0.7 to +6.4). The sex of the speakers is stored but not reported; the dialect of the VIVOS and FLEURS speakers is not known from any source.",
+   "evidence": "Sec. 3.1, 4.6 and Table 3; supplement Table 14 (tones, main test only) || Evidence of the merged entries: V3-M02: paper/sec_front.tex Secs. 3.1, 3.2; paper/sec_end.tex l.6; paper/supplement.tex l.133; results/list_500.csv; results/replication/rep_tone_syllables.csv.gz, rep_list.csv; results/mechanism/mech_pred.npz; work/a05_vimd.py, a21_vimd_tone.py. Spot-checked by the finisher with separate code (work/spot.py, spot3.py).",
+   "effect_on_conclusions": {
+    "verdict": "stay",
+    "text": "Stay: the tone gain in every region. Narrow: what it says about hỏi and ngã in the North."
+   },
+   "acknowledged_in_paper": "partly (low accuracy and the meaning of the region labels are stated)",
+   "fix": "Report sex and dialect as far as known; add recall by tone and region.",
+   "effort": "analysis_of_existing_data",
+   "effort_detail": "analysis of existing data",
+   "confidence": "high",
+   "confidence_detail": "high",
+   "sources": [
+    "V3-M02"
+   ]
+  },
+  {
+   "key": "W27",
+   "severity": "minor",
+   "category": "unstated_limitation",
+   "title": "'Nothing for the onset (-2%)' averages opposite effects, and the classes compared with tone are not defined",
+   "statement": "DPDFNet2 gives back -17% of the onset loss in babble and +16% in environmental noise. In environmental noise tone leads neither onset nor coda; the paper says only that the lead over the vowel depends on the noise. The 24, 51 and 9 classes for onset, vowel and coda are spelling categories that neither document lists; they differ in grain from the six tones and keep contrasts that some dialects do not make. The registered pooled result stands.",
+   "evidence": "Sec. 3.3; Sec. 4.2 ('Tone and segments'); supplement Sec. 12 || Evidence of the merged entries: G08e: results/mechanism/by_noise.json \"acoustic|B|nat|env|dpdfnet2\"; results/mechanism/mech_extra.txt; recomputed in work/seg2.py | V3-M07: results/mechanism/classes.json; code/seglab.py; code/onset_extra.py l.15; docs/protocol_intervention.md l.193; paper/sec_front.tex l.40. Finisher: the class lists and the merging rules read again.",
+   "effect_on_conclusions": {
+    "verdict": "stay",
+    "text": "Stay: all. The lead of tone over the segments holds pooled, not in environmental noise."
+   },
+   "acknowledged_in_paper": "partly",
+   "fix": "Extend the sentence on noise to onset and coda; list the classes.",
+   "effort": "wording",
+   "effort_detail": "wording",
+   "confidence": "high",
+   "confidence_detail": "high",
+   "sources": [
+    "G08e",
+    "V3-M07"
+   ]
+  },
+  {
+   "key": "W28",
+   "severity": "minor",
+   "category": "unstated_limitation",
+   "title": "Two stored results that limit the tone gain in use are not reported",
+   "statement": "'Tone accuracy rises steadily' with the share of enhanced signal holds for classifier C, which saw enhanced speech in training. Trained without it, accuracy peaks at a share of 75% and the full DPDFNet2 output is clearly worse. In weaker noise the tone gain fades like the loss of words, from 14.6 points at 0 dB to 0.9 at 20 dB; the paper gives only the words. Both bear on the suggestion that enhanced speech may suit software that judges tone.",
+   "evidence": "Sec. 4.5 and Fig. 2 (right); Sec. 4.6 ('In weaker noise, enhancement costs less'); Sec. 5, consequence (ii) || Evidence of the merged entries: G08c: results/mechanism/mech_stats.txt, section S1, rows tone_C_nat and tone_B_nat (points without intervals); intervals from work/pilot_nat.py | G08i: iv_stats.json families \"F|tone C|...\", \"T4|...|gtcrn\"; results/harmochrono/wer_500.txt; work/sweep.py",
+   "effect_on_conclusions": {
+    "verdict": "narrow",
+    "text": "Narrow: the tone gain, to strong noise; in weak noise it is small."
+   },
+   "acknowledged_in_paper": "no",
+   "fix": "Name the classifier behind the curve and add the two results.",
+   "effort": "wording",
+   "effort_detail": "wording",
+   "confidence": "high",
+   "confidence_detail": "high",
+   "sources": [
+    "G08c",
+    "G08i"
+   ]
+  },
+  {
+   "key": "W29",
+   "severity": "minor",
+   "category": "unstated_limitation",
+   "title": "The harm that remains after four times the training rests on the FLEURS sentences",
+   "statement": "'Four times the training leaves 1.1 points (0.3 to 2.0)' is +0.45 (-1.1 to +2.1) on the 350 VIVOS sentences and +1.7 (0.8 to 2.5) on the FLEURS sentences. The test is uncorrected, and with training runs resampled too the interval is +0.1 to +2.1. The split is stored but not mentioned. The advice does not depend on it: for the same model the 50% mix beats enhanced speech by 2.9 points, and by 2.4 on VIVOS alone.",
+   "evidence": "Sec. 4.5 ('Training does not replace the mix') || Evidence of the merged entries: V6-N1: code/r24_j3_vivos.py (own count from results/mechanism/long/run0-2/own_fte.jsonl.gz); results/mechanism/long_stats.txt l.120-130; r16_runs.json; code/r21_early_holm.py; sec_results.tex l.68",
+   "effect_on_conclusions": {
+    "verdict": "stay",
+    "text": "Stay: the 50% mix. The remaining harm after long tuning is less certain than printed."
+   },
+   "acknowledged_in_paper": "no",
+   "fix": "Give the split and weaken the sentence.",
+   "effort": "wording",
+   "effort_detail": "wording",
+   "confidence": "high",
+   "confidence_detail": "high",
+   "sources": [
+    "V6-N1"
+   ]
+  },
+  {
+   "key": "W30",
+   "severity": "minor",
+   "category": "unstated_limitation",
+   "title": "Side results on tuning that the plan promised to name are left out",
+   "statement": "The plan says that a cost on clean speech and over-fitting are to be named as such. Four stored results qualify, among them that PhoWhisper tuned on enhanced speech gets 0.4 points worse on the 50% mix with four times the training, which makes it a weaker reference for the other models. Not mentioned either: after tuning, DPDFNet2 lowers WER in environmental noise at 0 dB (-0.8 in all three runs), and with capped errors late fusion after 4,000 updates is 0.27 points better than the tuned model on the mix. 'Four times the training' is more passes over the same 12.9 hours of speech.",
+   "evidence": "Sec. 4.5; supplement Sec. 1 ('every test and decision rule'), Tables 3 and 12 || Evidence of the merged entries: V5-N2: docs/protocol_mechanism.md l.175, l.181, l.202; results/mechanism/long_stats.txt l.99, l.116; paper/supp/tab_joint_en.tex; search for 'over-fit', 'overfit' and 'more passes' in paper and supplement without a hit. The first value is also named in V5-M02 | V7-N1: docs/protocol_mechanism.md, amendment 8 ('Clean speech') and amendment 9 ('What more training does'); results/mechanism/two_stats.txt l.34 ('COST'); results/mechanism/long_stats.txt l.76 ('COST'), l.92-116 ('OVER-FITTING' twice); supp/tab_joint_en.tex; search for 'over-fit', 'overfit' and 'cost on clean' in paper and supplement: no hit | G08h: results/mechanism/long_stats.txt (lines \"OVER-FITTING\", \"exploratory, capped errors, J5\", J3 by condition); docs/protocol_mechanism.md line 175; recomputed in work/fte.py",
+   "effect_on_conclusions": {
+    "verdict": "stay",
+    "text": "Stay: all."
+   },
+   "acknowledged_in_paper": "no",
+   "fix": "Add these rows with the words the plan prescribes.",
+   "effort": "wording",
+   "effort_detail": "wording",
+   "confidence": "high",
+   "confidence_detail": "high",
+   "sources": [
+    "V5-N2",
+    "V7-N1",
+    "G08h"
+   ]
+  },
+  {
+   "key": "W31",
+   "severity": "minor",
+   "category": "unstated_limitation",
+   "title": "Intervals leave out the variation between training runs",
+   "statement": "The main tone classifier is a single run, which the paper does not say; three stored retrainings give almost the same gains (for example DPDFNet2 +12.1, +11.9, +12.4 against +11.9). The tuned recognisers were trained three times, but the intervals cover speakers only and the single runs are not printed; with runs included one row of the supplement (early fusion against the model tuned on the mix, 4,000 updates) becomes unclear.",
+   "evidence": "Sec. 3.2, 3.5, 3.6; supplement Tables 3 and 12 || Evidence of the merged entries: V3-M08: kaggle/tonecnn.py l.41; kaggle/mech_body.py l.72; results/intervention/unseen_pred.npz (tone_C_multi_seen_0 to 2); work/a19_seed.py (rerun by the finisher) | V6-M07: r16_runs.json; r22_seeds_tone.json; results/mechanism/long_stats.txt; code/streams.py",
+   "effect_on_conclusions": {
+    "verdict": "stay",
+    "text": "Stay: all."
+   },
+   "acknowledged_in_paper": "partly (three runs and the sign rule are stated)",
+   "fix": "Say so and print the runs.",
+   "effort": "wording",
+   "effort_detail": "wording",
+   "confidence": "high",
+   "confidence_detail": "high",
+   "sources": [
+    "V3-M08",
+    "V6-M07"
+   ]
+  },
+  {
+   "key": "W32",
+   "severity": "minor",
+   "category": "unstated_limitation",
+   "title": "'The pitch moves closer to that of the clean recording' describes the trackers, not the voice",
+   "statement": "The noise is added to the same speech, so the talker's pitch is identical in clean, noisy and enhanced signal; GTCRN and DPDFNet2 filter the mixture and cannot move it. What the test shows is that trackers find the clean pitch in more frames. The paper never says what damage to a contour an enhancer could do, so a reader cannot see how much the contour experiment adds. With GTCRN the gain is only 2.1 points with one of the two trackers.",
+   "evidence": "Abstract; Sec. 4.2 (Pitch); Sec. 3.4 || Evidence of the merged entries: V1-M06: paper/main.tex l.20; paper/sec_results.tex l.33; results/intervention/pitch_counts.csv.gz, tone_source.npz; published model code of GTCRN and arXiv abstract of DPDFNet (read by the interrupted verifier); code/r4_tone.py, r6_misc.py. Finisher: tone accuracies of input B recomputed.",
+   "effect_on_conclusions": {
+    "verdict": "stay",
+    "text": "Stay: all."
+   },
+   "acknowledged_in_paper": "partly (Sec. 4.2 names the trackers)",
+   "fix": "Write 'pitch trackers find the clean pitch in more frames'.",
+   "effort": "wording",
+   "effort_detail": "wording",
+   "confidence": "medium",
+   "confidence_detail": "medium",
+   "sources": [
+    "V1-M06"
+   ]
+  },
+  {
+   "key": "W33",
+   "severity": "minor",
+   "category": "unstated_limitation",
+   "title": "The control stretch is not always as long as the onset, and the parts of the rhyme overlap",
+   "statement": "In 12% of the syllables with an onset the rhyme is shorter than the onset, so the 'middle' is the whole, shorter rhyme. In 57% the rhyme is shorter than twice the onset, so first, middle and last part overlap and are not independent controls. The caption of supplement Table 6 ('All stretches of a syllable have the same length.') is not exact. Among syllables with a long rhyme the onset effect is as large or larger, so this does not produce it.",
+   "evidence": "Sec. 3.4 ('as long as its onset'); supplement Table 6 || Evidence of the merged entries: V2-M03: code/ivlib.py (region_masks, stretch_masks); results/intervention/regions_500.json recounted with [temporary folder]/s2/V2/code/regions.py; paper/supp/supp_stretch_en.tex l.2; paper/sec_front.tex section 3.4; docs/protocol_intervention.md part T ('if the rhyme is shorter than the onset, all three are the whole rhyme. These stretches overlap when the rhyme is shorter than twice the onset'); word-level check [temporary folder]/s2/V2/code/ratio.py on results/intervention/raw/robust_*.jsonl.gz.",
+   "effect_on_conclusions": {
+    "verdict": "stay",
+    "text": "Stay: onsets."
+   },
+   "acknowledged_in_paper": "no",
+   "fix": "State both percentages and correct the caption.",
+   "effort": "wording",
+   "effort_detail": "wording",
+   "confidence": "high",
+   "confidence_detail": "high",
+   "sources": [
+    "V2-M03"
+   ]
+  },
+  {
+   "key": "W34",
+   "severity": "minor",
+   "category": "presentation",
+   "title": "The mix is not defined exactly, and its explanation was tested on the 75% mix",
+   "statement": "Paper and supplement do not say that the two signals are added sample by sample. Such a mix limits how far noise can be reduced, to about 6 dB at 50% and 12 dB at 75%, which would let Fig. 2 be compared with the attenuation limits of other enhancers. The Conclusion explains the 50% mix by the speech it gives back; this was measured by splitting the 75% mix. The step is reasonable, and an unprinted result supports it.",
+   "evidence": "Sec. 3.1, 4.5 ('What the mix gives back'), 6; Fig. 2 (right) || Evidence of the merged entries: V2-M06: paper/sec_front.tex l.10, l.13, l.20; paper/sec_results.tex l.64; code/prep5.py l.35; code/mix.py l.17; code/run.py l.36-40; paper/refs.bib l.62; outside: arXiv:2110.05588 (abstract: two stages, ERB-scaled gains then deep filtering; attenuation-limited models), a copy of the reference df/enhance.py with atten_lim_db found by search, arXiv:2512.16420 (abstract), arXiv:2205.04433 (abstract). | G11a: results/mechanism/split_stats.json; results/mechanism/fill_stats.txt l.7-47",
+   "effect_on_conclusions": {
+    "verdict": "stay",
+    "text": "Stay: the 50% mix and its explanation."
+   },
+   "acknowledged_in_paper": "partly",
+   "fix": "One sentence on the definition; name the 75% mix in the Conclusion.",
+   "effort": "wording",
+   "effort_detail": "wording",
+   "confidence": "high",
+   "confidence_detail": "high",
+   "sources": [
+    "V2-M06",
+    "G11a"
+   ]
+  },
+  {
+   "key": "W35",
+   "severity": "minor",
+   "category": "unstated_limitation",
+   "title": "The 8-bit Zipformer gives other transcripts on another machine; some comparisons combine two runs",
+   "statement": "A second transcription of the same clips differs in 6% of the noisy and 12% of the DPDFNet2 clips; pooled WER moves by at most 0.04 points. The abstract's lower value of 2.0 points (HarmoChrono, Zipformer) combines two runs and reads 1.9 within one. No interval changes side. The supplement says only that runs were transcribed again 'on their own machine'.",
+   "evidence": "Abstract; Sec. 3.1 ('Zipformer in 8-bit'); Table 1; supplement Table 4 || Evidence of the merged entries: V5-M07: results/results_500.jsonl against results/mechanism/large75/large75_zip.jsonl.gz; results/mechanism/mech_zip_mix.jsonl; results/mechanism/fill/fill_zip.jsonl.gz, split/split_zip.jsonl.gz; results/intervention/raw/*_zip.jsonl.gz; results/harmochrono/zipformer_hc_500.jsonl; results/mechanism/large75_stats.json ('check'); paper/sec_front.tex l.24; paper/supp/supp_signals_en.tex; AGENTS.md ('Bẫy đã gặp'); docs/protocol_mechanism.md l.102; my code zipmach.py, zipmach2.py, whisrep.py; finisher: code/spot2.py: 493 of 6,500 clips and the four counts confirmed",
+   "effect_on_conclusions": {
+    "verdict": "stay",
+    "text": "Stay: all."
+   },
+   "acknowledged_in_paper": "partly (supplement Table 4)",
+   "fix": "Mention it and compute these comparisons within one run (files exist).",
+   "effort": "analysis_of_existing_data",
+   "effort_detail": "analysis of existing data",
+   "confidence": "high",
+   "confidence_detail": "high",
+   "sources": [
+    "V5-M07"
+   ]
+  },
+  {
+   "key": "W36",
+   "severity": "minor",
+   "category": "presentation",
+   "title": "The supplement's table of the first plan shows H1 for a classifier the plan did not name",
+   "statement": "The rows give +5.5 and +11.9 (classifier C, chosen later) under the heading 'the outcome that its plan prescribes'. The registered classifier gave +9.2 (8.4 to 10.0) and +19.8 (18.6 to 21.0); these values are in the paper without intervals. The table has no note. The verdict is the same, and the later values are the less favourable ones.",
+   "evidence": "Sec. 4.1; supplement Table 3, first two rows || Evidence of the merged entries: V7-M04: supp_tests_early_en.tex l.6-13; sec_results.tex l.18; docs/protocol_500.md; docs/protocol_tone_v2.md l.3; docs/protocol_mechanism.md S2; own recomputation work/h1.py",
+   "effect_on_conclusions": {
+    "verdict": "stay",
+    "text": "Stay: the tone gain."
+   },
+   "acknowledged_in_paper": "partly (Sec. 4.1 gives the registered values)",
+   "fix": "Print both sets with intervals and a note.",
+   "effort": "wording",
+   "effort_detail": "wording",
+   "confidence": "high",
+   "confidence_detail": "high",
+   "sources": [
+    "V7-M04"
+   ]
+  },
+  {
+   "key": "W37",
+   "severity": "minor",
+   "category": "presentation",
+   "title": "'(registered)' also covers exploratory numbers, and the rule behind 'most' is not printed",
+   "statement": "Examples are the gain with HarmoChrono without enhanced speech in training (9.6) and the mix that keeps only the speech (9.0, 14.3 and 15.1 points), which has no row in the supplement. The registered pitch test says only that a rise remains; 'most' rests on a reading rule fixed in the plan (lower end above one half for both recognisers) that the reader never sees.",
+   "evidence": "Sec. 4.2, 4.3, 4.5; Sec. 3.6 || Evidence of the merged entries: V7-M05: sec_results.tex l.29, l.46, l.66; sec_end.tex; docs/protocol_mechanism.md (Secondary, exploratory; amendment 5); docs/protocol_intervention.md, parts B and note of 06:41 | V1-M10: paper/supp/supp_tests_iv_en.tex (B2); docs/protocol_intervention.md l.42-46; paper/sec_front.tex l.60 ('shares are untested estimates'); search for 'half' in paper and supplement",
+   "effect_on_conclusions": {
+    "verdict": "stay",
+    "text": "Stay: all."
+   },
+   "acknowledged_in_paper": "partly",
+   "fix": "Label single numbers; print the reading rules.",
+   "effort": "wording",
+   "effort_detail": "wording",
+   "confidence": "high",
+   "confidence_detail": "high",
+   "sources": [
+    "V7-M05",
+    "V1-M10"
+   ]
+  },
+  {
+   "key": "W38",
+   "severity": "minor",
+   "category": "presentation",
+   "title": "The supplement does not hold everything the paper says it holds",
+   "statement": "The paper promises 'every test of every plan' and 'the WER of every resynthesised signal'. Missing are the plan of the tone classifier with its own test and four written predictions for HarmoChrono (all met), the WERs behind the results for GTCRN and HarmoChrono and behind the shares of onsets and rhymes, a second tone measure for ViMD (it supports the paper), a check of the combined decision (M3), and planned probes trained on enhanced speech. The probes answer an obvious objection: they too show no gain for tone (-0.8, -0.3, -0.8). Nothing left out contradicts a claim.",
+   "evidence": "Sec. 3.6, last sentences; supplement Sec. 1, 4, 5 || Evidence of the merged entries: V7-M07: docs/protocol_tone_v2.md, amendment 2; docs/04_harmochrono.md at 52c6aa1 (K1 to K4); docs/protocol_intervention.md; supp_tests_*_en.tex | V8-M10: sec_front.tex:60; supp_signals_en.tex; sec_results.tex:46-54, 66, 68; supp_tests_early_en.tex:6-7, 45; code/iv_ana.py:224; sec_end.tex:9; V8/out/iv_mine_{source,cross,hc}.json (arms without a row) | V7-N3: docs/protocol_replication.md (Dialects and the tone measure; reading rule 5); docs/protocol_mechanism.md (details of amendment 1; amendment 9); results/replication/rep_stats.txt l.42, l.53, l.64, l.75; search of the supplement | G04f: docs/protocol_mechanism.md line 18; mech_stats.txt, section M3; work/m3j2j4.py | V3-M05: docs/protocol_mechanism.md l.45; results/mechanism/enc/probe_zip_1.npz, probe_pho_12.npz, probe_large_32.npz (array 'multi'); results/mechanism/enc_stats.txt; paper/sec_front.tex l.50; search for 'multi' in paper and supplement; work/a02_probes.py. Spot-checked by the finisher with separate code (work/spot.py, spot3.py). Severity: the verifier gave minor once (A4-14) and presentational twice; I keep the higher one because a planned analysis is left out.",
+   "effect_on_conclusions": {
+    "verdict": "stay",
+    "text": "Stay: all."
+   },
+   "acknowledged_in_paper": "no",
+   "fix": "Add the rows or limit the two sentences.",
+   "effort": "analysis_of_existing_data",
+   "effort_detail": "analysis of existing data",
+   "confidence": "high",
+   "confidence_detail": "high",
+   "sources": [
+    "V7-M07",
+    "V8-M10",
+    "V7-N3",
+    "G04f",
+    "V3-M05"
+   ]
+  },
+  {
+   "key": "W39",
+   "severity": "minor",
+   "category": "presentation",
+   "title": "Stored results that answer obvious doubts are not printed",
+   "statement": "Not printed: results by corpus, most intervals by type of noise, the number of recordings per province, and the check at equal loudness (rise with DPDFNet2 +3.4 and +4.3, unchanged). Three sentences of the Discussion and Limitations give no number: merging hỏi and ngã changes nothing, boundaries from the scored signal give the 'same gains', and in babble all enhancers raise tone accuracy and WER. The stored numbers support all three; one of nine babble values is borderline.",
+   "evidence": "Sec. 4.1, 4.3, 5; supplement || Evidence of the merged entries: V4-M14: results/replication/rep_list.csv; results/results_500.txt; results/mechanism/joint_stats.txt and by_noise.txt; results/intervention/iv_stats.txt part H; results/paper/asr_clips.csv.gz; search of paper and supplement. The list of unprinted analyses (V4-N5) is new in stage 2, checked by a second verifier. | V4-N5: results/results_500.txt (per-corpus results of the registered run); results/mechanism/joint_stats.txt (per condition and per corpus); results/mechanism/by_noise.txt (contrasts with intervals); results/intervention/iv_stats.txt part H (equal level); results/paper/asr_clips.csv.gz (columns ins, dele, sub); code/run.py and code/prep5.py (noise). Search of paper/sec_*.tex, paper/supplement.tex and paper/supp/*_en.tex: no 'deletion', 'insertion', 'substitution'; equal loudness only for the decomposition of the mix (supplement.tex l.127). New in stage 2, checked by a second verifier. | V1-N2: docs/protocol_intervention.md l.95-101 (part H, commit 65f3f86, 03:47 UTC); results/intervention/iv_stats.txt l.466-479; search for 'loudness' and 'equal level' in paper and supplement (one text hit, supplement.tex l.127, and the list of plans) | G11b: results/mechanism/enc_stats.txt; results/tone_v2/tone_v2_own.txt; results/mechanism/by_noise.json; own recomputation gap11.py | V3-M10: paper/sec_end.tex l.6; results/tone_v2/tone_v2_500.txt l.70-72; results/mechanism/mech_pred.npz; work/a20_hoinga.py, a23_own.py. Finisher: the five-class values for GTCRN and DPDFNet2 confirmed in the stored statistics.",
+   "effect_on_conclusions": {
+    "verdict": "stay",
+    "text": "Stay: all; most of these results favour the paper."
+   },
+   "acknowledged_in_paper": "no",
+   "fix": "One supplement table each.",
+   "effort": "analysis_of_existing_data",
+   "effort_detail": "analysis of existing data",
+   "confidence": "high",
+   "confidence_detail": "high",
+   "sources": [
+    "V4-M14",
+    "V4-N5",
+    "V1-N2",
+    "G11b",
+    "V3-M10"
+   ]
+  },
+  {
+   "key": "W40",
+   "severity": "minor",
+   "category": "unstated_limitation",
+   "title": "The margin of the non-inferiority test is not justified",
+   "statement": "The margin of one point has no stated reason and was fixed after the ViMD results for DPDFNet2 and the 50% mix were known. 'Passes ... for all three recognisers' depends on it: with half a point only PhoWhisper would pass. The intervals exclude a harm above 0.6 points for Zipformer and 0.7 for Whisper-large-v3.",
+   "evidence": "Sec. 4.5; supplement Table 2 (G1) || Evidence of the merged entries: V6-M06: docs/protocol_intervention.md part G; commits a735dd1 and eb04a89; iv_stats.txt part G",
+   "effect_on_conclusions": {
+    "verdict": "stay",
+    "text": "Stay: the 50% mix; it concerns the 75% mix."
+   },
+   "acknowledged_in_paper": "partly",
+   "fix": "Give the reason, the time and the upper ends.",
+   "effort": "wording",
+   "effort_detail": "wording",
+   "confidence": "high",
+   "confidence_detail": "high",
+   "sources": [
+    "V6-M06"
+   ]
+  },
+  {
+   "key": "W41",
+   "severity": "minor",
+   "category": "stated_limitation",
+   "title": "The tests of the second and third plan are not corrected for multiple testing",
+   "statement": "The paper says so. With a correction within each plan three results would no longer be clear: two cells of Table 3 (ViMD with natural noise: Zipformer +0.4 with DPDFNet2, PhoWhisper -0.5 with the 50% mix) and the harm after 4,000 updates (+1.1).",
+   "evidence": "Sec. 3.6 ('Other tests are uncorrected unless stated'); Table 3; Sec. 4.5 || Evidence of the merged entries: V6-M05: r3_natural.json, r18_holm_natural.json, code/r21_early_holm.py; sec_front.tex l.60; docs/protocol_replication.md",
+   "effect_on_conclusions": {
+    "verdict": "stay",
+    "text": "Stay: all main conclusions."
+   },
+   "acknowledged_in_paper": "yes (Sec. 3.6)",
+   "fix": "Mark the two cells; add corrected p values.",
+   "effort": "analysis_of_existing_data",
+   "effort_detail": "analysis of existing data",
+   "confidence": "high",
+   "confidence_detail": "high",
+   "sources": [
+    "V6-M05"
+   ]
+  },
+  {
+   "key": "W42",
+   "severity": "minor",
+   "category": "presentation",
+   "title": "Details of the statistics are missing",
+   "statement": "Not stated: the percentile bootstrap within each corpus, WER levels on ViMD and the natural-noise sets, intervals for Table 1, clean accuracies behind the shares given back. The first two plans named sentences as the unit of the bootstrap; the paper uses speakers and reports the effect on one test but not on a second (J6). Both changes go against the authors.",
+   "evidence": "Sec. 3.6; Tables 1 to 3; supplement Table 3 || Evidence of the merged entries: V6-M08: r11_table1.json; code/iv_ana.py l.31; code/resample.py; search of the LaTeX sources | V6-M10: unit_compare.txt; docs/protocol_500.md; docs/protocol_mechanism.md; commit 03037e4",
+   "effect_on_conclusions": {
+    "verdict": "stay",
+    "text": "Stay: all."
+   },
+   "acknowledged_in_paper": "partly",
+   "fix": "One paragraph and one table in the supplement.",
+   "effort": "analysis_of_existing_data",
+   "effort_detail": "analysis of existing data",
+   "confidence": "high",
+   "confidence_detail": "high",
+   "sources": [
+    "V6-M08",
+    "V6-M10"
+   ]
+  },
+  {
+   "key": "W43",
+   "severity": "minor",
+   "category": "presentation",
+   "title": "Settings needed to repeat the work are in neither paper nor supplement",
+   "statement": "Missing: the definition of SNR (whole file, pauses included), how the babble is built, the eight noise classes, level normalisation, sampling rates, the names of the wav2vec 2.0 model and the aligner models behind all syllable boundaries, pitch ranges, optimiser and learning rate, and the rule for words without an onset. '0 dB' therefore cannot be compared with other work. The repository has them; it is not public.",
+   "evidence": "Sec. 3.1 to 3.5; supplement || Evidence of the merged entries: V8-M09: code/prep5.py:21-33; code/run.py:7, 22-35; kaggle/kalign.py:3, joint_body.py:218; NOTICE.md:14; results/intervention/regions_500.json; sec_front.tex:18-56; sec_results.tex:82 (SNR estimate is defined there) | V11-M10: grep of all English sources of paper and supplement for model names, optimiser, learning rate, pitch floor and ceiling, frame period, RMS and similar terms (no hit besides the decoding settings); sec_front.tex l.18, 24, 28, 44, 46, 56; supp_invented_text_en.tex l.2; NOTICE.md (nguyenvulebinh/wav2vec2-base-vietnamese-250h; Montreal Forced Aligner 3.4.5 with vietnamese_mfa 3.0.0). | V9-M09: kaggle/kalign.py:3; code/ctcalign.py:1; model card: 'Please CITE our repo when it is used to help produce published results'; paper/sec_front.tex:28; no hit for the name in the text of the paper or the supplement.",
+   "effect_on_conclusions": {
+    "verdict": "stay",
+    "text": "Stay: all."
+   },
+   "acknowledged_in_paper": "partly",
+   "fix": "Half a page of settings in the supplement; name and cite the boundary model.",
+   "effort": "wording",
+   "effort_detail": "wording",
+   "confidence": "high",
+   "confidence_detail": "high",
+   "sources": [
+    "V8-M09",
+    "V11-M10",
+    "V9-M09"
+   ]
+  },
+  {
+   "key": "W44",
+   "severity": "minor",
+   "category": "unstated_limitation",
+   "title": "The work can be recomputed from the transcripts on, not from the audio",
+   "statement": "Mixing, enhancement, recognition, training, pitch tracking and boundaries cannot be repeated from the repository: only the CPU part of the main run is scripted, the aligner step has no script, several package and data versions are not recorded, and the mixed audio is not stored. The paper does not say where recomputation starts.",
+   "evidence": "Supplement Sec. 1 and 2 || Evidence of the merged entries: V8-M07: scripts/setup.sh:14-24; scripts/run_500.sh; kaggle/kbuild_joint.py:2, large.py:5, extra_body.py:26, interv_body.py:20; code/ivlib.py:5; NOTICE.md:13-15; output of recompute_stats.py (752 + 18)",
+   "effect_on_conclusions": {
+    "verdict": "stay",
+    "text": "Stay: all."
+   },
+   "acknowledged_in_paper": "no",
+   "fix": "Add the missing command, versions and hashes, and one sentence on what can be recomputed.",
+   "effort": "wording",
+   "effort_detail": "wording",
+   "confidence": "high",
+   "confidence_detail": "high",
+   "sources": [
+    "V8-M07"
+   ]
+  },
+  {
+   "key": "W45",
+   "severity": "minor",
+   "category": "integrity",
+   "title": "No statement on access to code and data, or on licences",
+   "statement": "The supplement says that the repository is not public and cites its files and commits, but not whether reviewers or readers will get access. Neither document mentions the licences of corpora and models. That one test set comes from broadcasts and another from YouTube is said, without the terms of use.",
+   "evidence": "Supplement Sec. 2 ('The repository is not public.'); Sec. 3.1 || Evidence of the merged entries: V8-M08: supplement.tex:23, :30, :107, :146; sec_front.tex:60; text search for availab, url, github, release | V11-M12: grep of all sources for licen, giấy phép, ethic, đạo đức, consent, availab, release, phát hành, công khai, public (only the sentences on the non-public repository: supplement.tex l.30, l.146, supp_plans_en.tex l.2 and the Vietnamese counterparts); sec_front.tex l.22; supplement.tex l.23, 31, 33, 98, 107, 144; NOTICE.md; paper/README.md l.62; docs/03_next_steps.md l.9.",
+   "effect_on_conclusions": {
+    "verdict": "stay",
+    "text": "Stay: all; none of the numbers can be checked from outside without access."
+   },
+   "acknowledged_in_paper": "partly",
+   "fix": "A short data and code statement; an anonymous copy for review.",
+   "effort": "wording",
+   "effort_detail": "wording",
+   "confidence": "high",
+   "confidence_detail": "high",
+   "sources": [
+    "V8-M08",
+    "V11-M12"
+   ]
+  },
+  {
+   "key": "W46",
+   "severity": "minor",
+   "category": "integrity",
+   "title": "Licence facts are left out of the paper and limit what can be released",
+   "statement": "ViCocktail has no written licence; its authors offer it for further research. ViMD (CC BY-NC-ND) forbids sharing adapted material: the 450 original ViMD texts in the repository may be shared non-commercially with attribution, its machine transcripts of the clips are a doubtful case. VIVOS, ESC-50 and the HarmoChrono weights are non-commercial. The repository's licence note omits GTCRN, DPDFNet2, Zipformer and Whisper-large-v3 (all under free licences), and the authors' code has none. No use made in the study was found to go beyond a written licence.",
+   "evidence": "Sec. 3.1; the repository's licence note || Evidence of the merged entries: V11-M14: NOTICE.md (17 lines, read in full); the two Hugging Face pages fetched on 28 Dec 2026 (ViMD dataset card; ViCocktail dataset page); web-search summaries for VIVOS (Zenodo record and dataset card) and ESC-50 (README of the original repository); results/replication/rep_list.csv (601 lines with a 'text' column); git ls-files (no third-party audio; three own model files). Not checked by me: the licences of FLEURS, the alignment model, HarmoChrono, the Montreal Forced Aligner models and PhoWhisper. | V11-N2: NOTICE.md read in full; Hugging Face pages of ViMD ('license: cc-by-nc-nd-4.0') and ViCocktail (no licence stated) fetched on 28 Dec 2026; web-search summaries for VIVOS and ESC-50; results/replication/rep_list.csv (601 lines, column 'text'); git ls-files. | G06a: https://huggingface.co/datasets/nguyenvulebinh/ViCocktail and https://arxiv.org/abs/2506.04635 [source opened]; NOTICE.md; paper/sec_front.tex, Section III-A | G06b: NOTICE.md; results/replication/rep_list.csv (300 + 150 ViMD, 150 FLEURS rows), rep_zip.jsonl, rep_pho_fp16.jsonl, rep_whisper_large_v3.jsonl; results/intervention/raw/vimd75_*.jsonl.gz; features/; models/tone_v2/; CC BY-NC-ND 4.0, Sections 2(a)(1) and 3(a): https://raw.githubusercontent.com/spdx/license-list-data/main/text/CC-BY-NC-ND-4.0.txt [source opened]",
+   "effect_on_conclusions": {
+    "verdict": "stay",
+    "text": "Stay: all."
+   },
+   "acknowledged_in_paper": "no",
+   "fix": "State the licences; ask the ViCocktail and ViMD authors; complete the note.",
+   "effort": "wording",
+   "effort_detail": "wording",
+   "confidence": "high",
+   "confidence_detail": "high",
+   "sources": [
+    "V11-M14",
+    "V11-N2",
+    "G06a",
+    "G06b"
+   ]
+  },
+  {
+   "key": "W47",
+   "severity": "minor",
+   "category": "stated_limitation",
+   "title": "Possible overlap between training data of the models and the test material is stated too weakly",
+   "statement": "The licence file of the HarmoChrono weights lists VIVOS next to ESC-50 as training data of its enhancement models; the paper says only that the card 'also names' VIVOS. VIVOS supplies 350 of the 500 test sentences, and HarmoChrono was not run on the other corpora. There is no sign of an advantage on VIVOS. For Zipformer 'we do not know', although its source says that it was trained on YouTube speech, which is where ViCocktail comes from. DPDFNet2 and GTCRN were trained with noise collections that share a source with ESC-50. In babble, which has no ESC-50 noise, the main effects hold for all enhancers.",
+   "evidence": "Sec. 5, Limitations || Evidence of the merged entries: V9-M06: Hugging Face WEIGHTS_LICENSE.md at e9262370 (pinned in code/hc_try.py:5): 'Speech Enhancement & Voice Isolation: ... ESC-50 (CC-BY-NC-3.0), VCTK ..., LibriTTS-R ..., VIVOS (CC-BY-NC-SA-4.0), PhoAudiobook & ViVoice'; paper/sec_end.tex:6; no HarmoChrono row in results/replication/rep_stats.txt or section V of results/intervention/iv_stats.txt; own bootstrap (V9/code/hc_corpus_boot.py, rerun). | V9-M07: arXiv:2505.21527v2: 'We collect approximately 70,000 hours of unlabeled audio from YouTube'; arXiv:2506.04635v1: 'the test dataset is selected from YouTube videos'; arXiv:2512.16420v2: 'we incorporated noise clips from the MUSAN [18] and FSD50K [19] datasets'; DNS-Challenge and ESC-50 READMEs (Freesound); stream_gtcrn_stream.py ('model_trained_on_dns3.tar'); results/intervention/iv_stats.txt, section V.",
+   "effect_on_conclusions": {
+    "verdict": "stay",
+    "text": "Stay: all."
+   },
+   "acknowledged_in_paper": "partly (Limitations)",
+   "fix": "Say what the sources say.",
+   "effort": "wording",
+   "effort_detail": "wording",
+   "confidence": "high",
+   "confidence_detail": "high",
+   "sources": [
+    "V9-M06",
+    "V9-M07"
+   ]
+  },
+  {
+   "key": "W48",
+   "severity": "minor",
+   "category": "presentation",
+   "title": "Two sentences about cited work do not match the sources",
+   "statement": "The Zipformer that was run is described by its publishers as trained on about 70,000 hours of automatically labelled speech, not 'pre-trained on about 70,000 hours of unlabelled speech', which is the recipe of the cited paper. The cited study on magnitude and phase [11] finds that the best amount depends on the recogniser for the magnitude only; its phase correction brought no benefit.",
+   "evidence": "Sec. 3.1; Sec. 2, first paragraph || Evidence of the merged entries: V9-M05: paper/sec_front.tex:24; code/run.py:42; sherpa documentation, zipformer-transducer-models.rst:248-249: 'trained on about 70k hours of data'; VietASR README:7: 'A model checkpoint trained on 70,000 hours of Vietnamese pseudo-labeled data, generated by VietASR Iteration 3'; arXiv:2505.21527v2, abstract. | V9-M08: paper/sec_front.tex:11, paper/vi_front.tex:11; arXiv:2607.11157v1, abstract: 'estimated phase correction provides no recognition benefit. The optimal magnitude strength is recognizer dependent'; v2, abstract: 'provides no consistent gain once magnitude strength is fixed'.",
+   "effect_on_conclusions": {
+    "verdict": "stay",
+    "text": "Stay: all."
+   },
+   "acknowledged_in_paper": "no",
+   "fix": "Correct both sentences and name the release.",
+   "effort": "wording",
+   "effort_detail": "wording",
+   "confidence": "high",
+   "confidence_detail": "high",
+   "sources": [
+    "V9-M05",
+    "V9-M08"
+   ]
+  },
+  {
+   "key": "W49",
+   "severity": "minor",
+   "category": "presentation",
+   "title": "Listener studies on tone, words and noise reduction are not mentioned",
+   "statement": "Mandarin listeners were tested on tones and words with the same enhanced signals in 2011 (Li et al.): no algorithm improved words, one lowered tone, none raised it. A 2010 study blamed phonemes, not tone, for listeners' errors after enhancement. A 2026 hearing-aid study found that listeners kept two Mandarin tones apart after neural noise reduction; an early draft cited it and it was cut for space. Araki et al. (2023) carry the account of enhancement artifacts over to listeners. The claim of novelty is about ASR and stands, but 'earlier studies measure tone or ASR, not both' hides these precedents, which are also the natural counterweight to a gain found in a classifier. All were seen in search extracts only.",
+   "evidence": "Sec. 1, contribution (1); Sec. 2, 'Enhancement and tone' || Evidence of the merged entries: V9-N1: git history of paper/: added 60f215c ('With neural noise reduction in hearing aids, listeners kept a categorical perception of two Mandarin tones in noise'), removed 94de4bd (24 Dec 2026, 13:46 UTC); docs/references.md:38: 'Không còn trích trong bài (bỏ ngày 24/12/2026 để đủ chỗ)'; no hit for the study in paper/*.tex or refs.bib. Existence (search extract only, publisher host not reachable): Wang, Tian, Du, Guan, Kuehnel, Launer, Liu, 'Effects of Deep Neural Network-Enhanced Hearing Aids on Categorical Perception of Mandarin Tones', Am. J. Audiology 35(3), 1031-1045, doi 10.1044/2026_AJA-25-00294; tones 1 and 2, cafeteria noise at 0 and -5 dB; its authors warn against extending it to other tonal languages. | V10-M04: Li et al., JASA 129(5):3291-3301, 2011 (four agreeing extracts of PMC3108396); Yang, Zhang and Yan, Acta Acustica 35(2):248-253, 2010 (two agreeing extracts of the Chinese abstract); Wang et al. 2026 (extract); Araki et al., Interspeech 2023 (extract: artifacts hurt listeners more than residual noise); git show 60f215c:paper/sec_front.tex l.24; paper/sec_front.tex l.8, l.11-13; paper/sec_end.tex l.4 | V10-N1: Four agreeing search extracts of https://pmc.ncbi.nlm.nih.gov/articles/PMC3108396/ and the authors' copy at ecs.utdallas.edu (both hosts blocked): 'only the logMMSE-SPU algorithm yielded significantly lower scores in tone recognition for all three types of noise tested'; 'High tone recognition was maintained when the Wiener-as algorithm was used'; no significant improvement of Mandarin words. git show 60f215c:paper/sec_front.tex l.24; docs/references.md l.49 | V10-N3: Extracts of isca-archive.org/interspeech_2023/araki23_interspeech and interspeech_2024/mawalim24_interspeech; README of github.com/candyolivia/is2024_deep_enhancement (opened: abstract, WER and Beep-PER on Whisper transcripts); no entry in paper/refs.bib | G03: Extracts of PMC3108396 and of jac.ac.cn doi 10.15949/j.cnki.0371-0025.2010.02.025; paper/sec_front.tex l.8, l.13",
+   "effect_on_conclusions": {
+    "verdict": "stay",
+    "text": "Stay: all; the first contribution should read automatic tone classification."
+   },
+   "acknowledged_in_paper": "no",
+   "fix": "Read and cite the first and the third study in Related Work.",
+   "effort": "wording",
+   "effort_detail": "wording",
+   "confidence": "medium",
+   "confidence_detail": "medium",
+   "sources": [
+    "V9-N1",
+    "V10-M04",
+    "V10-N1",
+    "V10-N3",
+    "G03"
+   ]
+  },
+  {
+   "key": "W50",
+   "severity": "minor",
+   "category": "presentation",
+   "title": "The results are hardly set against known work",
+   "statement": "Discussion and Conclusion cite nothing. Not said: that consonants are known to be hard for enhancers and that lost speech is a known reason why the noisy signal helps, so the onset and mix results test known ideas more sharply; that the pattern 'phoneme measure up, Whisper down' is published for English, in a work the paper cites; that the study cited for flat pitch reports for Vietnamese the smallest loss among its tonal languages (seen in an extract); and why a fixed mix helps here but hurt Whisper-small in a cited study. Missing are the closest precedent for the probes (Shen et al. 2024, tone in speech models, also Vietnamese) and a study of word stress after enhancement that the authors' notes call closest in method.",
+   "evidence": "Sec. 1, 2, 4.3, 4.5, 5 || Evidence of the merged entries: V10-M05: paper/sec_front.tex l.2; paper/sec_results.tex l.52, l.66; arXiv:2401.13548 l.27-28, l.778; arXiv:2606.21635; arXiv:2110.05267 (in refs.bib, not cited); arXiv:2608.07781; Mawalim et al., Interspeech 2024 (extract) | V10-M06: paper/sec_front.tex l.6, l.8, l.11; arXiv:2605.12107 Table 1 | V10-M07: 0 citation commands in paper/sec_end.tex, 2 in paper/sec_results.tex (l.18); results/intervention/counts_source.csv.gz; arXiv:2201.06685 Eq. (8); arXiv:2501.02452 Table II; Liang and Levow 2025 (abstract in the ACL Anthology data, numbers from extracts) | V10-N2: paper/sec_front.tex l.4; abstract verbatim in https://raw.githubusercontent.com/acl-org/acl-anthology/master/data/xml/2025.sigtyp.xml; two search extracts of aclanthology.org/2025.sigtyp-1.11.pdf (host blocked), one with the numbers and one with 'smaller than in Thai or Mandarin' and the voice-quality explanation; a third extract showed no value for Vietnamese; own computation from results/intervention/counts_source.csv.gz | V9-M10: paper/refs.bib:21; git history: added 60f215c, removed b75fd26; docs/references.md:23 ('Gần nhất về cách làm'); arXiv:2412.08306, abstract. | V10-M08: paper/sec_front.tex l.13, l.50; arXiv:2403.16865; arXiv:2412.08306; refs.bib l.17, l.21; docs/references.md l.23; commits b75fd26, d7c9edd, 8a629f7",
+   "effect_on_conclusions": {
+    "verdict": "stay",
+    "text": "Stay: all."
+   },
+   "acknowledged_in_paper": "partly (the English study is described in Sec. 2)",
+   "fix": "Three or four back-references and two citations.",
+   "effort": "wording",
+   "effort_detail": "wording",
+   "confidence": "high",
+   "confidence_detail": "high",
+   "sources": [
+    "V10-M05",
+    "V10-M06",
+    "V10-M07",
+    "V10-N2",
+    "V9-M10",
+    "V10-M08"
+   ]
+  },
+  {
+   "key": "W51",
+   "severity": "minor",
+   "category": "presentation",
+   "title": "The text is very dense and does not stand alone without the supplement",
+   "statement": "The Results hold 285 numbers in about 1,590 words. There is no overview of the roughly ten experiments, and values without a name follow an order defined in Sec. 3.6. The paper points to the supplement 14 times. Facts needed to judge claims stand only there: how complete the pitch exchange is, how selective the interventions are, and every number behind the abstract's statement on the learned mix and on reading both signals. No call for papers that was found says that reviewers receive a supplement. In the paper's favour: question headings, status labels and a clear main line.",
+   "evidence": "Sec. 3.6, 4 and 4.3; abstract, last sentence || Evidence of the merged entries: V11-M09: Own counts (density.py) on the LaTeX prose without tables and figures; grep counts of the tags; sec_results.tex l.31, 33, 42, 46, 48, 54 and vi_results.tex at the same lines; sec_front.tex l.24, 46, 60; supp_select_text_en.tex l.2; results/intervention/iv_stats.txt l.99, 122, 154, 764-767, 804-807; render of p.6 of both papers. | G05a: paper/main_ieee.pdf, abstract and Sections III-D, IV-C, IV-E, IV-F; the numbers stand in paper/supplement.tex, section 12 (gate +0.2, 0.0 to +0.6; early fusion 1.2 points worse; late fusion +0.2). Venue rules: entry G05",
+   "effect_on_conclusions": {
+    "verdict": "stay",
+    "text": "Stay: all."
+   },
+   "acknowledged_in_paper": "no",
+   "fix": "Add an overview table; bring these few facts into the paper.",
+   "effort": "wording",
+   "effort_detail": "wording",
+   "confidence": "high",
+   "confidence_detail": "high",
+   "sources": [
+    "V11-M09",
+    "G05a"
+   ]
+  },
+  {
+   "key": "W52",
+   "severity": "minor",
+   "category": "presentation",
+   "title": "The English and the Vietnamese version differ in strength in some places",
+   "statement": "No number differs. In nine places a statement differs in strength or emphasis. Only the Vietnamese says that the 50% mix does not raise WER in all four conditions (true by the stored results, but not printed for HarmoChrono); 'registered' corresponds to 'fixed in advance'. In seven places the English is so compressed that its meaning is clear only from the Vietnamese ('No interval covers the noise.'). The English uses 'gain' both for improvement and for the enhancer's spectral gain. Neither version is named as the reference.",
+   "evidence": "Sec. 3.4, 3.6, 4.3, 4.5, 4.6, 5 || Evidence of the merged entries: V11-M06: vi_results.tex against sec_results.tex l.46, 52, 54, 58, 64, 80, 82; vi_end.tex against sec_end.tex l.2, 6, 9; vi_front.tex against sec_front.tex l.46, 58-60 (all 16 pairs found verbatim). Own WER code (wer_hc.py) on results/harmochrono/zipformer_hc_500.jsonl, results/harmochrono/pho_fp16_500.jsonl and results/results_500.jsonl; it agrees with results/harmochrono/wer_500.txt. Table 1 (tables/tab_main_vi.tex) for the DPDFNet2 mix. AGENTS.md for the status of the two versions.",
+   "effect_on_conclusions": {
+    "verdict": "stay",
+    "text": "Stay: all."
+   },
+   "acknowledged_in_paper": "no",
+   "fix": "Name one version as the reference and align the other.",
+   "effort": "wording",
+   "effort_detail": "wording",
+   "confidence": "high",
+   "confidence_detail": "high",
+   "sources": [
+    "V11-M06"
+   ]
+  },
+  {
+   "key": "W53",
+   "severity": "minor",
+   "category": "presentation",
+   "title": "Vietnamese terms are not consistent, mainly in the Vietnamese supplement",
+   "statement": "Twelve concepts have different names in paper and supplement, and six words carry two meanings (for example the same word for interval and range, in the sentence that defines the range). Four sentences are ambiguous or cut short. A few usual statistical terms are replaced by uncommon ones. No claim is wrong. All judgements of idiom come from AI readers, not from a native speaker.",
+   "evidence": "Vietnamese paper and supplement || Evidence of the merged entries: V11-M04: Counts by own script over the Vietnamese sources (comment lines excluded, case-insensitive, whole words); the variant terms are strings of code/paper_supp.py (grep). Lines: vi_front.tex l.18, 24, 28, 34, 36, 40, 46, 50, 60; vi_results.tex l.60, 82; supp_select_text_vi.tex l.2; supp_stretch_vi.tex l.3, 17, 30 against supp_stretch_en.tex; supp_extra_vi.tex l.6; supp_tests_early_vi.tex l.24-26; supplement_vi.tex l.99. Usage of 'độ đúng' as trueness in TCVN 6910 confirmed through web-search summaries; that 'kiểm định' is the usual term rests on my own knowledge. A6-09's third example ('observation adding' left in English) does not stand: the term is glossed in Vietnamese and replaced by 'bản trộn' (65 uses). | V11-M05: Each sentence found verbatim: vi_results.tex l.31, 46, 52, 60, 64, 82; vi_front.tex l.4, 8, 54, 60; main_vi.tex l.21; supp_pairs_vi.tex l.11 and supp_invented_vi.tex l.2 with their English counterparts ('rivals at least as frequent'; 'clips in which at least half of the words are wrong as well'); counts by own script; docs/protocol_intervention.md l.117; code/invented.py l.1 and l.6. The judgment of idiom is that of AI readers.",
+   "effect_on_conclusions": {
+    "verdict": "stay",
+    "text": "Stay: all."
+   },
+   "acknowledged_in_paper": "no",
+   "fix": "One glossary for hand-written and generated text; one reading by a Vietnamese speech researcher.",
+   "effort": "wording",
+   "effort_detail": "wording",
+   "confidence": "medium",
+   "confidence_detail": "medium",
+   "sources": [
+    "V11-M04",
+    "V11-M05"
+   ]
+  },
+  {
+   "key": "W54",
+   "severity": "minor",
+   "category": "presentation",
+   "title": "Fig. 2 has a caption that is wrong for two rows, and the supplement's example figure shows a wrong output",
+   "statement": "The caption of Fig. 2 says 'all signals resynthesised' and speaks of exchanged parameters; for onsets and rhymes, stretches of the clean recording were spliced into the untouched enhanced clip. The numbers are right. In supplement Fig. 2 all three recognisers write 'chim' for the noisy clip; the PhoWhisper used in the paper writes 'hiếm' (the printed word comes from the 8-bit run), so one of the three misses the word before enhancement.",
+   "evidence": "Fig. 2 (left); supplement Fig. 2 || Evidence of the merged entries: G10a: paper/sec_results.tex and paper/vi_results.tex, caption of fig:causes; code/paper_figs.py l.76; code/iv_ana.py l.57 | G10c: code/paper_figs.py l.46; results/mechanism/mech_pho_fp16.jsonl key 90|env_0_noisy; results/results_500.jsonl i=90",
+   "effect_on_conclusions": {
+    "verdict": "stay",
+    "text": "Stay: all."
+   },
+   "acknowledged_in_paper": "no",
+   "fix": "Correct the caption; replace the word or the example.",
+   "effort": "wording",
+   "effort_detail": "wording",
+   "confidence": "high",
+   "confidence_detail": "high",
+   "sources": [
+    "G10a",
+    "G10c"
+   ]
+  },
+  {
+   "key": "W55",
+   "severity": "minor",
+   "category": "unstated_limitation",
+   "title": "The repository's safeguards are weaker than described",
+   "statement": "The script that compares the paper with the results missed 13 of 23 planted errors, among them cells of all three tables; the README claims that every number is checked. The present numbers were checked by hand and by separate code. The code is dense, has no unit tests, and the figures need a package that is missing from the list of requirements. The reversed words of W06 show how such an error can pass.",
+   "evidence": "Repository only || Evidence of the merged entries: V8-M11: V8/out/mutations.json, mut_supp_a.txt, mut_supp_b.txt (73 of 80 changes in the supplement text caught); README.md:12; scripts/check_paper.py:2; scripts/paper_setup.txt | V8-M12: code/*.py (119 lines longer than 400 characters); code/rep_ana.py:4; scripts/recompute_stats.py:3; no test files | V8-N2: code/paper_figs.py:3; requirements.txt; scripts/setup.sh:9-10; no mention of matplotlib in any .md, .txt or .sh file",
+   "effect_on_conclusions": {
+    "verdict": "stay",
+    "text": "Stay: all."
+   },
+   "acknowledged_in_paper": "no",
+   "fix": "Let the check rebuild and compare the tables; share one tested function for word alignment.",
+   "effort": "analysis_of_existing_data",
+   "effort_detail": "analysis of existing data",
+   "confidence": "high",
+   "confidence_detail": "high",
+   "sources": [
+    "V8-M11",
+    "V8-M12",
+    "V8-N2"
+   ]
+  },
+  {
+   "key": "W56",
+   "severity": "presentational",
+   "category": "presentation",
+   "title": "'Little or not at all' for natural noise",
+   "statement": "The English text says that DPDFNet2 raises WER 'little or not at all' on low-SNR ViMD and FLEURS recordings, although the interval for PhoWhisper on ViMD (-0.9 to +1.1) does not exclude a rise of a point and the plan had fixed the wording 'not found'; the Vietnamese text follows the plan.",
+   "evidence": "Sec. 4.6 || Evidence of the merged entries: V7-N2: docs/protocol_replication.md, part N and reading rule 4; sec_results.tex l.82; vi_results.tex l.82; supp_tests_early_en.tex, rows N2 (+0.38 [+0.03, +0.73]; +0.12 [-0.86, +1.09]; +0.48 [+0.19, +0.80]; -0.14 [-0.41, +0.10])",
+   "effect_on_conclusions": {
+    "verdict": "stay",
+    "text": "Stay: all."
+   },
+   "acknowledged_in_paper": "partly",
+   "fix": "Write 'not found'.",
+   "effort": "wording",
+   "effort_detail": "wording",
+   "confidence": "high",
+   "confidence_detail": "high",
+   "sources": [
+    "V7-N2"
+   ]
+  },
+  {
+   "key": "W57",
+   "severity": "presentational",
+   "category": "presentation",
+   "title": "Count of unmet tests, and a six-page version nobody else mentions",
+   "statement": "The supplement announces '6 are not met' but its list reads as seven and its table marks five plus one partial row; it also speaks of a version 'limited to six pages', while the paper given for review has eleven.",
+   "evidence": "Supplement Sec. 1, 4 and 12 || Evidence of the merged entries: V6-N4: paper/supp/supp_tests_early_text_en.tex; supp_tests_early_en.tex (row J1, J2 rule); code/paper_supp.py l.104 | V11-M07: supplement.tex l.21, l.107 and supplement_vi.tex l.22, l.108; pdfinfo of the six PDFs in paper/ (11, 12, 13, 14, 6, 7 pages); grep of the main sources for 'six pages', 'sáu trang', 'two-column', 'hai cột' (nothing); supp_tests_early_text_en.tex l.2 and supp_tests_early_en.tex l.16, 20, 22, 23, 38, 67 (and the Vietnamese counterparts); code/paper_supp.py l.97 and l.104.",
+   "effect_on_conclusions": {
+    "verdict": "stay",
+    "text": "Stay: all."
+   },
+   "acknowledged_in_paper": "no",
+   "fix": "Reword the list; say which PDF is the submission.",
+   "effort": "wording",
+   "effort_detail": "wording",
+   "confidence": "high",
+   "confidence_detail": "high",
+   "sources": [
+    "V6-N4",
+    "V11-M07"
+   ]
+  },
+  {
+   "key": "W58",
+   "severity": "presentational",
+   "category": "presentation",
+   "title": "Pointers in the supplement that are wrong or closed to the reader",
+   "statement": "The listening material is in 'listening/', not 'code/listening/'; corrections made after results are said to be in 'the plans themselves', but only one plan has such a section, and otherwise in a repository file that readers cannot open; 'no result is typed by hand' is not true of the sentences of Section 12, which are checked by a script instead.",
+   "evidence": "Supplement Sec. 1, 2 and 13 || Evidence of the merged entries: V11-M15: supplement.tex l.144 and supplement_vi.tex l.145; ls code/listening (absent) and git ls-files (listening/analyse.py, listening/items.csv, listening/make_kit.py, listening/page.html); grep of docs/protocol_*.md for the heading (one hit: protocol_intervention.md l.117); supplement.tex l.33 and supplement_vi.tex l.34. I did not open docs/06_review_response.md (not allowed in this evaluation), so I cannot say what it records. | V11-N3: supplement.tex l.33 and l.144, supplement_vi.tex l.34 and l.145; ls code/listening (absent); git ls-files (listening/analyse.py, items.csv, make_kit.py, page.html); grep of docs/protocol_*.md for the heading (one hit, protocol_intervention.md l.117). | G12b: paper/supplement.tex lines 23, 107 to 135, 144; paper/supplement_vi.tex line 145; ls listening/",
+   "effect_on_conclusions": {
+    "verdict": "stay",
+    "text": "Stay: all."
+   },
+   "acknowledged_in_paper": "no",
+   "fix": "Correct the path and both sentences; list the corrections in the supplement.",
+   "effort": "wording",
+   "effort_detail": "wording",
+   "confidence": "high",
+   "confidence_detail": "high",
+   "sources": [
+    "V11-M15",
+    "V11-N3",
+    "G12b"
+   ]
+  },
+  {
+   "key": "W59",
+   "severity": "presentational",
+   "category": "presentation",
+   "title": "The cause given for the Whisper-large-v3 rise on ViCocktail is not quantified",
+   "statement": "'Because in 53 of 1,160 clips it writes a closing line' is right (these clips carry about 98% of the added errors, and without them there is no rise), but the paper gives no such number.",
+   "evidence": "Sec. 4.6 || Evidence of the merged entries: V5-M08: paper/sec_results.tex l.82; paper/supp/supp_invented_en.tex, supp_invented_text_en.tex; results/intervention/invented.json; results/intervention/counts_vico.csv.gz, vico_clips.csv.gz; my code vico.py (bootstrap over the 20 videos); finisher: 1,586 and 1,610 read in the stored file",
+   "effect_on_conclusions": {
+    "verdict": "stay",
+    "text": "Stay: all."
+   },
+   "acknowledged_in_paper": "no",
+   "fix": "Print the share.",
+   "effort": "wording",
+   "effort_detail": "wording",
+   "confidence": "high",
+   "confidence_detail": "high",
+   "sources": [
+    "V5-M08"
+   ]
+  },
+  {
+   "key": "W60",
+   "severity": "presentational",
+   "category": "presentation",
+   "title": "What the tone classifier receives",
+   "statement": "Its window includes the neighbouring syllables, its mask marks them, and its pitch range is set by the speaker's sex, none of which the paper says; it is the same for every version of a sentence and cannot produce the gain.",
+   "evidence": "Sec. 3.2 || Evidence of the merged entries: V3-M09: code/tdata.py l.15; code/tnet.py; code/tcommon.py l.28; results/intervention/tone_robust.npz; paper/sec_front.tex l.28; work/a07_contour.py, a08_dur.py. Spot-checked by the finisher with separate code (work/spot.py, spot3.py).",
+   "effect_on_conclusions": {
+    "verdict": "stay",
+    "text": "Stay: all."
+   },
+   "acknowledged_in_paper": "partly",
+   "fix": "Replace 'without word context' by 'without a language model' and add the details.",
+   "effort": "wording",
+   "effort_detail": "wording",
+   "confidence": "high",
+   "confidence_detail": "high",
+   "sources": [
+    "V3-M09"
+   ]
+  },
+  {
+   "key": "W61",
+   "severity": "presentational",
+   "category": "presentation",
+   "title": "Two table cells that hang on the method or the random draw",
+   "statement": "The tone gain of GTCRN on ViCocktail (+1.2, 20 videos) is unclear with another kind of interval, and the interval of the 50% mix for Zipformer in the North ends exactly at zero (printed cautiously as not clear).",
+   "evidence": "Table 3 || Evidence of the merged entries: V6-N3: r13_vico.json, r14_boott.json; paper/tables/tab_rep_en.tex | V8-N1: V8/out/north_mix.txt, nearzero.txt, table3.txt; own rerun with 100 seeds; sec_results.tex:80; supp_tests_early_en.tex:67",
+   "effect_on_conclusions": {
+    "verdict": "stay",
+    "text": "Stay: all."
+   },
+   "acknowledged_in_paper": "partly",
+   "fix": "Note the 20 videos and the end at zero.",
+   "effort": "wording",
+   "effort_detail": "wording",
+   "confidence": "high",
+   "confidence_detail": "high",
+   "sources": [
+    "V6-N3",
+    "V8-N1"
+   ]
+  },
+  {
+   "key": "W62",
+   "severity": "presentational",
+   "category": "presentation",
+   "title": "Last digits and small slips",
+   "statement": "With more resamples about 15 of 96 interval ends change by one in the last digit ('from 74%' becomes 75%), the interval '-0.4 to 0.0' for the tone choice excludes zero, and '29 of the 29 earlier tests' counts three tests twice.",
+   "evidence": "Abstract; Sec. 4.4; supplement Sec. 3 || Evidence of the merged entries: V6-M09: r1_main.json, r2_tests33.json, r12_more.json, r15_seeds.json; code/paper_supp.py l.49-52; code/r7_overlap.py",
+   "effect_on_conclusions": {
+    "verdict": "stay",
+    "text": "Stay: all."
+   },
+   "acknowledged_in_paper": "no",
+   "fix": "Use more resamples; print two decimals where needed.",
+   "effort": "wording",
+   "effort_detail": "wording",
+   "confidence": "high",
+   "confidence_detail": "high",
+   "sources": [
+    "V6-M09"
+   ]
+  },
+  {
+   "key": "W63",
+   "severity": "presentational",
+   "category": "presentation",
+   "title": "One rule of the WER is not described",
+   "statement": "The scoring also treats the spellings qui and quy as the same word and uses weighted alignment costs; both move pooled WER by at most 0.03 points.",
+   "evidence": "Sec. 3.1 || Evidence of the merged entries: V5-M10: code/ana.py (sp, ali); paper/sec_front.tex l.24; results/paper/asr_clips.csv.gz; results/intervention/counts_*.csv.gz and raw/*.jsonl.gz; my code quiy.py, cmpauth.py, ivcheck.py | G04g: code/ana.py sp(); work/own_wer.py (columns with and without the rule)",
+   "effect_on_conclusions": {
+    "verdict": "stay",
+    "text": "Stay: all."
+   },
+   "acknowledged_in_paper": "no",
+   "fix": "Half a sentence.",
+   "effort": "wording",
+   "effort_detail": "wording",
+   "confidence": "high",
+   "confidence_detail": "high",
+   "sources": [
+    "V5-M10",
+    "G04g"
+   ]
+  },
+  {
+   "key": "W64",
+   "severity": "presentational",
+   "category": "presentation",
+   "title": "Loose phonetic terms",
+   "statement": "'Voice source' means the pitch, voicing and aperiodicity of the vocoder, while level and the slope of the glottal spectrum travel with the 'envelope', so 'voice quality, duration and intensity were not exchanged' is exact for the pitch experiments only.",
+   "evidence": "Sec. 3.4 and 5 || Evidence of the merged entries: V3-M11: paper/sec_front.tex l.46; paper/sec_end.tex l.6; code/ivlib.py l.44-46; kaggle/interv_body.py; paper/supp/supp_signals_en.tex",
+   "effect_on_conclusions": {
+    "verdict": "stay",
+    "text": "Stay: all."
+   },
+   "acknowledged_in_paper": "partly",
+   "fix": "Define the term and correct the sentence.",
+   "effort": "wording",
+   "effort_detail": "wording",
+   "confidence": "medium",
+   "confidence_detail": "medium",
+   "sources": [
+    "V3-M11"
+   ]
+  },
+  {
+   "key": "W65",
+   "severity": "presentational",
+   "category": "presentation",
+   "title": "The 94 unscored words",
+   "statement": "They are described as 'foreign names and abbreviations' but also include ordinary loanwords (internet, video, taxi) and single letters.",
+   "evidence": "Sec. 3.2 || Evidence of the merged entries: V3-N1: results/list_500.csv; results/mechanism/mech_pred.npz (7,883 of 7,977 words scored); work/spot2.py; paper/sec_front.tex l.30",
+   "effect_on_conclusions": {
+    "verdict": "stay",
+    "text": "Stay: all."
+   },
+   "acknowledged_in_paper": "no",
+   "fix": "Adjust the description.",
+   "effort": "wording",
+   "effort_detail": "wording",
+   "confidence": "high",
+   "confidence_detail": "high",
+   "sources": [
+    "V3-N1"
+   ]
+  },
+  {
+   "key": "W66",
+   "severity": "presentational",
+   "category": "presentation",
+   "title": "Two clauses missing in the description of the data",
+   "statement": "The source of ViCocktail has 1,167 test clips, of which seven with fewer than five words were left out by a planned rule, and the FLEURS training speech of the classifier comes from the development and test parts; the paper says neither.",
+   "evidence": "Sec. 3.1 and 3.2 || Evidence of the merged entries: V9-M11: arXiv:2506.04635v1, Table 1; docs/protocol_intervention.md:90, 115; results/intervention/vico_clips.csv.gz (1,160 rows); results/tone_v2/train_dev_list.csv (FLEURS keys only from dev and test); results/list_500.csv; FLEURS card: 'Speakers of the train sets are different than speakers from the dev/test sets.'",
+   "effect_on_conclusions": {
+    "verdict": "stay",
+    "text": "Stay: all."
+   },
+   "acknowledged_in_paper": "no",
+   "fix": "Add both.",
+   "effort": "wording",
+   "effort_detail": "wording",
+   "confidence": "high",
+   "confidence_detail": "high",
+   "sources": [
+    "V9-M11"
+   ]
+  },
+  {
+   "key": "W67",
+   "severity": "presentational",
+   "category": "presentation",
+   "title": "No source for invented text",
+   "statement": "The paper explains results by lines that Whisper invents but cites none of the literature on such hallucinations.",
+   "evidence": "Sec. 4.5 and 4.6; supplement Sec. 11 || Evidence of the merged entries: V5-M09: paper/refs.bib; paper/sec_results.tex l.64, l.82; paper/supp/supp_invented_text_en.tex; arXiv abstract pages of 2402.08021 and 2501.11378",
+   "effect_on_conclusions": {
+    "verdict": "stay",
+    "text": "Stay: all."
+   },
+   "acknowledged_in_paper": "no",
+   "fix": "One citation.",
+   "effort": "wording",
+   "effort_detail": "wording",
+   "confidence": "high",
+   "confidence_detail": "high",
+   "sources": [
+    "V5-M09"
+   ]
+  },
+  {
+   "key": "W68",
+   "severity": "presentational",
+   "category": "presentation",
+   "title": "Gaps in the reference list",
+   "statement": "Page numbers are missing in several entries, some version notes and one author initial are off, the PESQ values are wideband PESQ without saying so, and the citations requested by the authors of Parselmouth and WORLD (Praat, D4C) are missing.",
+   "evidence": "References; Table 1 || Evidence of the merged entries: V9-M12: paper/main.bbl; arXiv records; reference lists of opened papers; verdicts B4-07 and B5-08. | V9-M13: code/run.py:68 and code/prep5.py:26 (pesq(SR,x,y,'wb')); paper/tables/tab_main_en.tex; Parselmouth and WORLD READMEs; code/ivlib.py:44-49.",
+   "effect_on_conclusions": {
+    "verdict": "stay",
+    "text": "Stay: all."
+   },
+   "acknowledged_in_paper": "no",
+   "fix": "Complete the entries; name the PESQ mode.",
+   "effort": "wording",
+   "effort_detail": "wording",
+   "confidence": "high",
+   "confidence_detail": "high",
+   "sources": [
+    "V9-M12",
+    "V9-M13"
+   ]
+  },
+  {
+   "key": "W69",
+   "severity": "presentational",
+   "category": "stated_limitation",
+   "title": "Several key sources are not archival",
+   "statement": "The closest Vietnamese work is an unpublished manuscript in a code repository, three motivating works are preprints and one enhancer is cited as a repository; the reference list says so, the text does not.",
+   "evidence": "Sec. 2; references || Evidence of the merged entries: V10-M09: refs.bib l.12, 14, 22, 29, 64; arXiv:2607.11157 has a second version",
+   "effect_on_conclusions": {
+    "verdict": "stay",
+    "text": "Stay: all."
+   },
+   "acknowledged_in_paper": "partly",
+   "fix": "Say so in the text.",
+   "effort": "wording",
+   "effort_detail": "wording",
+   "confidence": "high",
+   "confidence_detail": "high",
+   "sources": [
+    "V10-M09"
+   ]
+  },
+  {
+   "key": "W70",
+   "severity": "presentational",
+   "category": "presentation",
+   "title": "Some cited works were read only in part",
+   "statement": "By the repository's own notes five cited works ([5], [6], [32], [33], [34]) were read only as abstracts or project pages and still have to be read; no statement resting on them is known to be wrong.",
+   "evidence": "References || Evidence of the merged entries: V9-N2: docs/references.md:29-30, 32-44 ('Cần đọc bản gốc trước khi nộp.'); paper/refs.bib:8; a search of refs.bib finds the word 'metadata' only in that comment.",
+   "effect_on_conclusions": {
+    "verdict": "stay",
+    "text": "Stay: all."
+   },
+   "acknowledged_in_paper": "no",
+   "fix": "Read them before submission.",
+   "effort": "wording",
+   "effort_detail": "wording",
+   "confidence": "high",
+   "confidence_detail": "high",
+   "sources": [
+    "V9-N2"
+   ]
+  },
+  {
+   "key": "W71",
+   "severity": "presentational",
+   "category": "presentation",
+   "title": "Page format and venue",
+   "statement": "No single build fits all domestic venues found (one asks for A4, the anonymous author line fits only blind review, and only FAIR was found to take Vietnamese, in its own template).",
+   "evidence": "Two-column builds || Evidence of the merged entries: G05b: paper/layout.tex, \\documentclass[conference]{IEEEtran}; rules and URLs in entry G05; test builds in gapC/build/ | G05d: paper/main_vi_ieee.pdf (7 pages, letter, IEEEtran); FAIR and VLSP rows of entry G05 (FAIR rules are those of 2025)",
+   "effect_on_conclusions": {
+    "verdict": "stay",
+    "text": "Stay: all."
+   },
+   "acknowledged_in_paper": "not applicable",
+   "fix": "Choose the venue first.",
+   "effort": "wording",
+   "effort_detail": "wording",
+   "confidence": "medium",
+   "confidence_detail": "medium",
+   "sources": [
+    "G05b",
+    "G05d"
+   ]
+  },
+  {
+   "key": "W72",
+   "severity": "presentational",
+   "category": "presentation",
+   "title": "Layout of the Vietnamese supplement",
+   "statement": "Tables and figures break its last section, one caption names a column that is headed differently, and one line stands alone under the tables on page 6 of the Vietnamese paper.",
+   "evidence": "Vietnamese PDFs || Evidence of the merged entries: V11-M08: Page renders with pdftoppm at 70 dpi of all pages of the four PDFs and crops at 200 dpi, viewed; pdftotext per page; supplement_vi.log (5 warnings that an 'h' placement was changed to 'ht'; 2 in supplement.log); supp_extra_vi.tex l.2 against tab_joint_vi.tex l.3; pdffonts.",
+   "effect_on_conclusions": {
+    "verdict": "stay",
+    "text": "Stay: all."
+   },
+   "acknowledged_in_paper": "no",
+   "fix": "Fix the placement and the caption.",
+   "effort": "wording",
+   "effort_detail": "wording",
+   "confidence": "high",
+   "confidence_detail": "high",
+   "sources": [
+    "V11-M08"
+   ]
+  },
+  {
+   "key": "W73",
+   "severity": "presentational",
+   "category": "presentation",
+   "title": "Small print in Fig. 1",
+   "statement": "In the two-column version legend and sub-titles come out at about 6 pt.",
+   "evidence": "Fig. 1 || Evidence of the merged entries: G12a: code/paper_figs.py, lines 28, 29, 89, 90; pdfinfo of the figures; template wording seen only in search extracts of third-party copies",
+   "effect_on_conclusions": {
+    "verdict": "stay",
+    "text": "Stay: all."
+   },
+   "acknowledged_in_paper": "not applicable",
+   "fix": "Draw the figure at column width.",
+   "effort": "wording",
+   "effort_detail": "wording",
+   "confidence": "high",
+   "confidence_detail": "high",
+   "sources": [
+    "G12a"
+   ]
+  },
+  {
+   "key": "W74",
+   "severity": "presentational",
+   "category": "presentation",
+   "title": "Listening test not yet run",
+   "statement": "Its prepared scoring script follows the plan but does not enforce the planned minimum of 16 listeners.",
+   "evidence": "Supplement Sec. 13 || Evidence of the merged entries: G12c: listening/analyse.py, function run (\"at least two listeners per list are needed\"); docs/protocol_listening.md, \"Người nghe\" and \"Ba phép kiểm tra\"; gapC/sim_listen.py, gapC/items_check.py",
+   "effect_on_conclusions": {
+    "verdict": "stay",
+    "text": "Stay: all."
+   },
+   "acknowledged_in_paper": "not applicable",
+   "fix": "Let the script refuse a verdict below 16.",
+   "effort": "analysis_of_existing_data",
+   "effort_detail": "analysis of existing data",
+   "confidence": "high",
+   "confidence_detail": "high",
+   "sources": [
+    "G12c"
+   ]
+  }
+ ],
+ "conflicts": [
+  {
+   "matter": "The analysis of local SNR and consonant classes (G01d, G04a) against the statement that no wrong number was found (V8-M01, V5-M12, V6-M03)",
+   "decision": "The error is real. Major. S11 now names supplement Table 7 as the exception.",
+   "reason": "code/ana.py returns the words from last to first; code/onset_extra.py does not turn them round, while code/paper_asr.py and code/tone.py do. A rerun outside the repository reproduced the stored file with the old line and the corrected values of G01d and G04a with the line fixed (45 of 54 estimates change). The strength was tested with the same code or on other tables."
+  },
+  {
+   "matter": "Severity of 'At most about a quarter' (V1-M01 major, V6-N2 minor)",
+   "decision": "Major.",
+   "reason": "The sentence is a conclusion drawn from the central experiment and falls; the abstract's percentages depend on a denominator it does not name. The qualitative conclusion stands, so it is not more than major."
+  },
+  {
+   "matter": "Severity of the scope of 'tone' (V3-M01 major; V3-M03 and V4-M13 minor)",
+   "decision": "One entry, major.",
+   "reason": "The unqualified title result is contradicted by the paper's own probe result unless 'acoustic features' is added, and a statement about tone as heard needs a new experiment. The abstract does say 'acoustic tone classifier' and 'pitch contour'; the entry records this."
+  },
+  {
+   "matter": "Male babble voices (V4-M06, V4-N1) and narrow noise (V4-M05): two or one major entry",
+   "decision": "One.",
+   "reason": "The verifiers themselves say that the split by sex is the sharpest case of the narrow noise. The values for the main test were recomputed here and agree. Clarified: the finding on the mix concerns the mix with DPDFNet2; with HarmoChrono the point values for women in babble are lower (-1.0 and -1.9)."
+  },
+  {
+   "matter": "AI statement: minor (V11-M11) or major (V11-M13, G05c)",
+   "decision": "Major, wording of the second check (AI-1).",
+   "reason": "It blocks submission to IEEE venues and is an integrity requirement; it is not critical because nothing has been submitted and nothing is concealed. 'Near-total generation' and 'could not be submitted there' were dropped: the human share is not known, and the policies were seen in extracts only."
+  },
+  {
+   "matter": "Enhancers limited to compact causal models (major) against the advice on the mix (minor, eight findings in four entries)",
+   "decision": "Severities kept.",
+   "reason": "The first concerns title and first conclusion, and the authors' own data show the harm falling with model size. The second is a registered, repeated effect that never reverses; it needs its enhancer and noise named. Several small limits do not add up to a major one."
+  },
+  {
+   "matter": "Words lost without any exchange: 1.2 to 3.4 per 100 (V2-M02) or 1.2 and 2.3 (V2-N4)",
+   "decision": "About 1.2 and 2.3.",
+   "reason": "The value 3.4 comes from the wrong supplement table; 1.1 and 2.2 after correction."
+  },
+  {
+   "matter": "Is 'in part because the noise covers them more' unsupported (V2-M02, V2-M04) or supported (G01d, G04a)?",
+   "decision": "Supported as an exploratory result, too firmly worded.",
+   "reason": "At matched local SNR about half of the onset difference remains, so local SNR goes with the other half. 'Suffer more' remains one of two readings."
+  },
+  {
+   "matter": "Licence of ViMD texts: 600 stored transcripts as forbidden derivatives (V11-M14) or 450 verbatim texts that may be shared (G06b)",
+   "decision": "450, and sharing them verbatim is allowed non-commercially; the machine transcripts are the doubtful case.",
+   "reason": "The stored list has 450 ViMD and 150 FLEURS rows; the licence text allows verbatim, non-commercial sharing."
+  },
+  {
+   "matter": "HarmoChrono and FLEURS: 'the card lists FLEURS among its training data' (V4-M12) or only another model of the family (V9-M06)",
+   "decision": "V9-M06.",
+   "reason": "The card lists FLEURS for the family; the licence file names it only for the target-speaker model and names VIVOS and ESC-50 for the enhancement models."
+  },
+  {
+   "matter": "H1 rows of the supplement show another classifier than the plan (V7-M04): is this a wrong table, hence major?",
+   "decision": "Minor.",
+   "reason": "The values are right for the classifier shown and the main text gives the registered ones; a note is missing."
+  },
+  {
+   "matter": "Example figure with a wrong output (G10c): presentational or minor",
+   "decision": "Minor.",
+   "reason": "The figure shows something the recogniser of the paper does not produce. The numbers of the paper are not touched."
+  },
+  {
+   "matter": "Venue formats (G05d minor, G05b presentational); unread sources, layout and similar points",
+   "decision": "Presentational.",
+   "reason": "They do not concern the evidence."
+  }
+ ],
+ "resolved_questions": [
+  {
+   "question": "Do all 63 provinces occur in the ViMD sample?",
+   "answer": "Yes: North 25, Central 19, South 19, one to six recordings each. (A1-28, A2-20, A3-33, A3-37, A4-20, A5-23, A6-19)"
+  },
+  {
+   "question": "Is the babble one fixed mixture?",
+   "answer": "No. Each sentence gets six new recordings out of 361; 500 different sets were used. All 361 are labelled male. (A1-25, A3-33, A4-20, A5-23)"
+  },
+  {
+   "question": "Is the rise in WER an effect of loudness, delay or the machine used?",
+   "answer": "No: equal loudness leaves it at +3.4 and +4.3 with DPDFNet2; delay is zero in 3,999 of 4,000 clips (HarmoChrono not checked); another machine moves pooled WER by at most 0.04 points. (A4-21, B1-16)"
+  },
+  {
+   "question": "Does DPDFNet2 let other voices through, so that words are inserted?",
+   "answer": "Not for the two Vietnamese recognisers: insertions do not rise; deletions and substitutions do. (A1-26)"
+  },
+  {
+   "question": "Were the shares by part of the syllable and the comparisons with parts of the rhyme chosen after the results?",
+   "answer": "No, they were planned as estimates. (A3-36)"
+  },
+  {
+   "question": "Does the clean contour improve tone cues for a reader without a pitch tracker?",
+   "answer": "Hardly: +1.5 points instead of 7.1. (A2-22)"
+  },
+  {
+   "question": "What makes up the loss that the re-applied gain does not reproduce?",
+   "answer": "Unknown; the repository cannot tell. (A1-27)"
+  },
+  {
+   "question": "Does the 50% mix work with GTCRN?",
+   "answer": "Not known on the test set; in the pilot it shows no gain. (A4-19)"
+  },
+  {
+   "question": "Was a weight per sentence tried?",
+   "answer": "Yes, in the pilot; it did not beat the fixed mix. (B6-16)"
+  },
+  {
+   "question": "Do the probes keep syllables apart between training and test?",
+   "answer": "No; the consequences are in W15. (B6-17)"
+  },
+  {
+   "question": "How are intervals and p values made?",
+   "answer": "Percentile bootstrap, 19 speakers and 150 FLEURS sentences drawn separately; standard and correct. The change of unit altered two registered outcomes, both against the authors. (A3-31, A3-34)"
+  },
+  {
+   "question": "Is H1 confirmed with the registered classifier? Was the cap for Whisper-large-v3 planned?",
+   "answer": "Yes to both. (A3-35, A5-24)"
+  },
+  {
+   "question": "Can the order of plan and run be shown from outside?",
+   "answer": "No. Server-side run times might still be exported by the authors. (B2-18, B2-19)"
+  },
+  {
+   "question": "How many FLEURS readers are there, and do they repeat?",
+   "answer": "Unknown; the corpus does not say. (A3-32, A3-37)"
+  },
+  {
+   "question": "Has automatic tone classification been measured together with ASR on enhanced speech before, or a main finding been published?",
+   "answer": "Not found for a tonal language. The general pattern is published for English phonemes. (B6-15 and three topic searches)"
+  },
+  {
+   "question": "Is a release of code and data, or a statement on AI, planned?",
+   "answer": "The repository lists both as open tasks; nothing is promised in the paper. (A3-38, A5-24, B1-15)"
+  },
+  {
+   "question": "Pitch settings, gender coding of ViMD, origin of the aligner boundaries, language version of reference, cut references",
+   "answer": "Answered from code and notes; nothing changes a result. (A2-21, B3-19, A6-20, B4-09, B4-10, B5-10, B5-03, B4-06, A1-28, sample of eight references)"
+  }
+ ],
+ "checked_no_problem": [
+  "Every cell of Tables 1 to 3 and of supplement Table 4 (recomputed).",
+  "All 33 tests of the intervention plan, the Holm corrections and the Shapley shares (recomputed).",
+  "Delay between noisy and enhanced clips for GTCRN and DPDFNet2; loudness; repeated decoding.",
+  "Speakers and recordings shared between training, development and test of the tone classifier (none for VIVOS speakers and FLEURS files); texts shared between pilot and test (none).",
+  "Registered labels against the plan files: right at the level of tests, the same in both languages.",
+  "Existence and bibliographic data of all 37 references.",
+  "Numbers in the English against the Vietnamese version (about 2,450, no difference).",
+  "Terms of use of the corpora with a written licence: the use made in the study is within them.",
+  "Vietnamese examples, tone names and the definition of a word as a written syllable."
+ ],
+ "not_checked": [
+  "No audio was available: resynthesised clips were not heard, and selectivity, local SNR, STOI and PESQ could not be measured again.",
+  "No model was run: whether the stored transcripts are what the named models produce rests on the repository.",
+  "Whether the sex of the babble voices causes the split between men and women; whether the interventions give the same picture with a tuned recogniser; whether the 50% mix helps with GTCRN on the test set. Each needs new runs.",
+  "Whether changing the background at the onsets alone, without an enhancer, would cost words (no such control clip exists).",
+  "The split of the excluded pitch frames by tone (18.0 against 5.2%) rests on one verifier.",
+  "The number of FLEURS readers and their repetition; whether any released model saw test clips.",
+  "Server-side run times, and whether nobody had looked at results before a rule was written.",
+  "Domestic conference proceedings, IEEE Xplore and Chinese databases; full texts of the listener studies.",
+  "All publisher and conference pages on AI use, format and supplements: seen in search extracts only.",
+  "The human share in ideas, decisions, text and checking.",
+  "Vietnamese idiom by a native speaker.",
+  "A judgement by people: evaluators, verifiers and this consolidation are AI sessions of the model family named in the commits, which carry the id of the session this evaluation runs under."
+ ],
+ "not_checked_stage2_lines": [
+  "V1: No listening and no measure of harmonic structure that needs no pitch tracker (no audio in the repository).",
+  "V1: Whether the deep-filter stage of DPDFNet2 produces the part of the word cost that the re-applied gain misses (needs new inference).",
+  "V1: How HarmoChrono works was not checked; the statement that enhancers cannot move the talker's pitch is confirmed for GTCRN and DPDFNet2 only, from outside sources read by the interrupted verifier and not reopened by the finisher.",
+  "V1: E1, E2 (minimal pairs) and the tests on onsets were taken from the paper's tables; they belong to other topics.",
+  "V1: The finisher re-checked point values with separate code; intervals were recomputed for the pitch and envelope shares only, the others are those of the interrupted verifier.",
+  "V2: No model was run and no new signal was made: the control that would separate damage at the onsets from an effect of switching the background (clean speech plus attenuated noise in the same stretches) and the 50% mix with GTCRN output on the 500 sentences do not exist and could not be produced here.",
+  "V2: The check scripts of the repository (scripts/verify_results.py, check_paper.py, recompute_stats.py, independent_check.py) were not run, as instructed; all numbers above come from my own code in [temporary folder]/s2/V2/code/.",
+  "V2: Word-level results (overlap of lost words, words without an exchanged stretch, split by length of the rhyme) use my own plain Levenshtein alignment, not the repository's weighted alignment; I did not reproduce supplement Table 7 with the repository's alignment, only compared with it.",
+  "V2: The kinds of error (insertions, deletions, substitutions, wrong onset) come from the classification stored in results/intervention/counts_region.csv.gz; I recomputed only sums and intervals, not the classification.",
+  "V2: A3-07: the numbers +1.31 and +0.23 were checked against the text of paper and supplement only, not recomputed from results/intervention/pairs_all.npz.",
+  "V2: A2-15: the statements about the encoder probes were not checked in this cluster.",
+  "V2: A1-18: whether the DPDFNet2 release offers an attenuation limit was not checked; the attenuation limit of DeepFilterNet was confirmed from a third-party copy of the reference code and from the paper's abstract, not from the official repository; 'limiting suppression is long-standing practice' was not looked up; the correspondence of the fine and br [...]",
+  "V2: A1-05: no systematic search of the literature for an earlier decomposition of observation adding into returned speech and returned noise; one search with general keywords only.",
+  "V2: A3-36 (c): the order of plan and runs was checked from commit times in the read-only git history and from the plan's own statements; logs of the remote runs are not in the repository, so what ran before the plan commit cannot be verified independently.",
+  "V2: J tests (tuning, learned gate, recognisers that read both signals) were read from results/mechanism/joint_stats.txt and supplement Table 12, not recounted from transcripts.",
+  "V2: ViCocktail and the natural-noise rows of Table 3 were read from the table, not recomputed; the invented closing lines were checked against results/intervention/invented.json, not recounted from transcripts.",
+  "V2: The Vietnamese versions were compared with the English ones only for the sentences quoted in A6-17.",
+  "V3: How enhancement changes the encoder probes on syllable-tone combinations not seen in training: left to the separate check, as instructed; the verdicts on B6-17 and A5-12 announce it as a new finding, it is not entered here.",
+  "V3: The split of the excluded pitch frames by tone (18.0 against 5.2%) and the pitch agreement on those frames were not re-checked by the finisher: they come from stored pitch tracks outside the repository and outside the directories assigned.",
+  "V3: No analysis of voice quality and no listening (no audio in the repository).",
+  "V3: The dialect of the VIVOS and FLEURS speakers could not be found in any source.",
+  "V3: The phonetic statements in A2-17 (b) and (d) were not checked against a source.",
+  "V3: The three verdicts on A2-06, A2-07 and A2-08 carry a marked note by the finisher; A2-08 was set from major back to minor.",
+  "V4: Gender labels were taken from the metadata of FLEURS, VIVOS and ViMD; the audio was not downloaded or heard, so wrong labels cannot be excluded. The VIVOS gender file itself was not fetched (its values are stored in results/list_500.csv).",
+  "V4: Whether the gender of the babble causes the split between male and female targets: needs a babble with female voices, i.e. a new experiment.",
+  "V4: Whether FLEURS readers repeat across splits: the corpus gives no speaker identities.",
+  "V4: The second verifier re-checked the numbers and sources behind the major verdicts by sample, not every sentence of the 27 verdicts and nine answers of the first verifier.",
+  "V4: Read from stored statistics and not recomputed: the equal-level run (part H), the runs with unseen noise, tuning (long_stats.txt), encoder probes.",
+  "V4: Which data HarmoChrono was trained on in detail, and whether an unpublished source is the authors' own, could not be determined.",
+  "V4: The comparison with other papers at domestic conferences (A5-10) was not checked.",
+  "V5: No model was run: whether the reference decoder's fallback would remove the invented lines of Whisper-large-v3 is open.",
+  "V5: Whether the interventions of Sec. 4.3 give the same picture with a tuned recogniser is open (needs new inference).",
+  "V5: The papers on observation adding were read through abstract and HTML pages by an automatic summariser (interrupted verifier); full texts were not read and not reopened by the finisher.",
+  "V5: The processor types behind the Zipformer runs are not recorded.",
+  "V5: Rescored WERs with numbers read out (V5-M06), the capped results on ViCocktail and the comparisons of repeated runs (V5-M13) are those of the interrupted verifier; the finisher confirmed the counts behind them only in part, as noted in the evidence fields.",
+  "V5: The 21 tone-accuracy cells of Table 1 named in B3-02 belong to another topic.",
+  "V6: No speaker estimate for the FLEURS recordings (needs model inference).",
+  "V6: B1-12: of the 17 changed interval ends, 7.0 to 9.7 was not rechecked, nor the count of 33 supplement rows.",
+  "V6: A5-06: whether the statistics are above the norm of the field was not checked against the literature.",
+  "V6: A6-06: the Vietnamese tables were not recomputed separately; only the English ones.",
+  "V6: The coverage figures come from a simulation with Gaussian data and equal speaker sizes in FLEURS; they illustrate the size of the effect and are not estimates for this data set.",
+  "V7: Server-side run times of the notebooks were not checked (no access allowed); for controls, probes, mixes, replication and interventions no log with times is stored.",
+  "V7: That no output had been opened before a rule was written cannot be checked from the repository.",
+  "V7: Texts of training and test sentences were not compared for overlap: train_dev_list.csv holds no texts (code/mklist.py removes VIVOS sentences whose text occurs in the test list and prints the overlap for FLEURS, which I could not run).",
+  "V7: The J rows (tuned models) were not recomputed from transcripts, only read from the stored statistics.",
+  "V7: The 21 verdicts of the first verifier were spot-checked (A4-11, A3-18, A1-21, A3-19, B2-08, B2-10, the commit times and the recomputed values), not redone in full.",
+  "V8: recompute_stats.py, verify_results.py and independent_check.py were not run (as instructed); their results are quoted from the saved output of stage 1.",
+  "V8: Rows of the supplement's tables of tests on M3, M4 to M6, J1 to J7, C, D2, E, F, G, S2 and T were not recomputed by this topic's own code (51 of 99 rows with an interval).",
+  "V8: Whether the stored transcripts are what the named models produce on the described signals cannot be checked without audio and models.",
+  "V8: Overlap of FLEURS training texts with the test sentences: the texts are not in the repository.",
+  "V8: Origin of the Montreal Forced Aligner boundaries: raw output not stored.",
+  "V8: The private state of the repository and the private Kaggle copy of the audio were taken from the documents, not checked outside.",
+  "V9: The verdicts B4-07, B4-08, B5-04 to B5-09 and most of B4-02, B4-03 and B5-02 start from the draft of the interrupted verifier. All their quotations were matched by script against the stored source copies, the paper and the repository, and the unmatched ones were looked up by hand; their other statements were re-checked in part.",
+  "V9: Publisher hosts (IEEE Xplore, Cambridge, ScienceDirect, ISCA archive, ACL Anthology site, ASHA, DOI) could not be reached. [5], [6], [35], [36], [37] and the dropped study of Wang et al. were seen only in search extracts or in reference lists of opened papers.",
+  "V9: No proceedings record was found for [9] (Interspeech 2026) and [15] (ICASSP 2026); their venues rest on the authors' arXiv comments. Not finding a record is not evidence against them.",
+  "V9: The stored training list has 5,198 training entries against 5,195 sentences in the paper and in results/tone_v2/train_counts.json; the difference of three was not traced (outside this topic).",
+  "V9: Whether the released models saw any test clip cannot be settled from public files.",
+  "V10: Title lists of RIVF, KSE, NICS, MAPR, ATC and FAIR: dblp and the conference sites are blocked; only general web searches were possible. A person with access to IEEE Xplore and dblp should filter these lists for enhancement, denoising, noise and tone.",
+  "V10: VLSP workshops 2021 to 2024: no files in the ACL Anthology data; the VLSP 2021 papers in the VNU journal were seen as extracts only.",
+  "V10: CNKI and Wanfang (Chinese theses and journals): not searchable from here.",
+  "V10: Full texts of Li et al. 2011, Yang et al. 2010, Wang et al. 2026, Xu and Pfingst 2003, Li and Loizou 2008, Loizou and Kim 2011, Araki et al. 2023, Mawalim et al. 2024 and Liang and Levow 2025 (abstract read verbatim) were not read; statements about them rest on search extracts.",
+  "V10: Of the 13 cited works behind B6-03, I re-opened six and read the abstract of a seventh (Liang and Levow); the other checks rest on B6 and the first verifier.",
+  "V11: No native speaker of Vietnamese took part: every judgment on idiom, register and usual terminology (A6-02, A6-07 to A6-11) is that of AI readers, in stage 1 and in my check.",
+  "V11: My spelling scan tests only whether a syllable is well-formed; I did not proofread the Vietnamese text word by word for wrong but well-formed words.",
+  "V11: I read all Vietnamese fragments of the supplement and compared every number of the English ones, but did not read these English fragments line by line: supp_plans_en, supp_tests_iv_en, supp_tests_early_en (beyond the rows cited), supp_signals_en, supp_select_en, supp_contour_en, supp_onset_extra_en, supp_unseen_en.",
+  "V11: Publisher pages could not be opened from this session (hosts outside the allowed network: conferences.ieeeauthorcenter.ieee.org, open.ieee.org, ieee-cas.org, 2026.ieeeicassp.org, signalprocessingsociety.org, www.overleaf.com). The wording of the IEEE rule on AI-generated content, of the IEEE Signal Processing Society policy on large language models [...]",
+  "V11: No AI policy was found for the domestic venues (RIVF, KSE, NICS, ATC, MAPR, FAIR, VLSP); that the first five publish with IEEE, and that IEEE conferences require neither licence nor availability statements, is from memory.",
+  "V11: Licences checked at the source today: ViMD and ViCocktail (Hugging Face pages). Through search summaries only: VIVOS, ESC-50. Not checked: FLEURS, the wav2vec 2.0 alignment model, HarmoChrono, the Montreal Forced Aligner models, PhoWhisper (NOTICE.md's statements are the authors' own), and GTCRN, DPDFNet2, the VietASR Zipformer and Whisper-large-v3 [...]",
+  "V11: I did not open docs/06_review_response.md or docs/00_brief.md (not allowed), so I cannot say what the review-response file that the supplement cites contains.",
+  "V11: I did not run the repository's check scripts and did not rebuild the PDFs; statements about box warnings rest on the existing log files, and I did not repeat A6-04's measurement of the largest overshoot (1.9 pt).",
+  "V11: The two-column IEEE builds were checked only for page count and log warnings, not for layout.",
+  "V11: The usual Vietnamese terms ('kiểm định' for a statistical test, 'độ chính xác' for accuracy in machine-learning texts) were not checked against a published glossary; only the TCVN 6910 usage of 'độ đúng' was confirmed, through search summaries.",
+  "V11: Whether a person edited or proofread the texts outside the repository cannot be seen from the repository.",
+  "V11: Outside my topic, seen in passing and not pursued: docs/03_next_steps.md (25/12/2026) lists five cited works whose originals had not been read (Brunelle 2009, Kirby 2011, Shams et al. 2024, McAuliffe et al. 2026, Morise et al. 2016); all five are cited in sec_front.tex. This belongs to the cluster on citations.",
+  "gapA: Encoder layers before the last: predictions are not in the repository, only the statistics; the sentence on the first layers rests on enc_stats.txt.",
+  "gapA: That the Kaggle run of the probes used the fold list of kbuild_enc.py: follows from the code, cannot be seen in the stored output.",
+  "gapA: Selectivity: only means over 400 clips are stored; the measures were not computed again (needs the audio).",
+  "gapA: local_snr.csv.gz was not computed again from the audio (audio is not in the repository); its use was.",
+  "gapA: STOI and PESQ: only the calls were looked at (pystoi, pesq wide-band, reference = clean clip); no recomputation without audio.",
+  "gapA: code/joint_ana.py, streams.py, long_ana.py were not read beyond their headers (gap G04).",
+  "gapB: ViCocktail (Table 11, V rows): the raw transcripts are not in the repository; the counts were compared with results/intervention/invented.json and counts_vico.csv.gz only.",
+  "gapB: Table 5 and the local SNR of Table 7 are measurements on audio that is not in the repository; the stored measurements were used, not repeated.",
+  "gapB: G08: the statistics files hold about 48,000 numbers. Families were judged from the text outputs, the interval triples and own recomputation of every value quoted in a finding; not each number of asr_stats, enc_stats and rep_stats was looked at one by one. The automatic search misses values printed as ranges or without interval, so \"913 of 7,254 pri [...]",
+  "gapB: The T4 values for GTCRN, the tone shares of the parts of the gain, the split of word errors, HarmoChrono by noise and the third pitch tracker are quoted from the stored files, not recomputed.",
+  "gapB: The Vietnamese text was searched for the numbers but not read sentence by sentence.",
+  "gapC: No conference site and no IEEE page was opened. mapr.uit.edu.vn, rivf.org, easychair.org, nafosted-nics.org, atc-conf.org, vlsp.org.vn and open.ieee.org were tried once each and do not resolve here (they would have to be allowed in the network settings of the session); after that rivf2026.org, the KSE site, fair.conf.vn and the IEEE Author Center w [...]",
+  "gapC: No NICS call later than 2021 was found; the FAIR rules are those of 2025; no 2027 call was found for any venue.",
+  "gapC: Not found for any of the seven venues: a rule on supplementary material or a rule of its own on AI-generated text. For RIVF, KSE, NICS, FAIR and VLSP the kind of blinding was not found.",
+  "gapC: The terms shown before access to PhoWhisper is granted on Hugging Face were not read.",
+  "gapC: The text of the 450 ViMD rows was not compared with the original data set, so \"verbatim\" rests on NOTICE.md."
+ ],
+ "dropped": [],
+ "note": "Source key AI-1 (s2/check_ai/report.json) is not in all_entries.json; it is the second check of the AI statement and gives the wording of W08."
+}
