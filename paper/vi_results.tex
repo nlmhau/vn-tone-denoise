@@ -2,7 +2,7 @@
 \subsection{Thanh dễ phân loại hơn, từ khó nhận dạng hơn}
 \begin{figure}[t]
 \centering
-\includegraphics[width=\columnwidth]{figs/fig_paradox_vi.pdf}
+\includegraphics[width=\figwidth]{figs/fig_paradox_vi.pdf}
 \caption{Thay đổi so với tín hiệu có nhiễu chưa xử lý, gộp bốn điều kiện nhiễu, kèm khoảng tin cậy 95\%. Trái: bộ phân loại thanh C. Phải: ba hệ nhận dạng. Phần mịn, phần thô: riêng phần đó trong mức khuếch đại của DPDFNet2 (mục~\ref{sec:interv}).}
 \label{fig:paradox}
 \end{figure}
@@ -11,7 +11,7 @@
 \centering
 \caption{Độ đúng thanh điệu (\%, biến thể C) và tỷ lệ lỗi từ WER (\%) theo điều kiện nhiễu. In đậm: độ đúng thanh và WER tốt nhất trong nhóm. Trộn 50\%: một nửa là đầu ra của DPDFNet2, một nửa là tín hiệu có nhiễu.}
 \label{tab:main}
-\footnotesize
+\tabsize
 \input{tables/tab_main_vi}
 \end{table}
 
@@ -22,7 +22,7 @@ Nhiễu làm độ đúng thanh điệu giảm từ 83,5\% xuống 64,0\% (gộp
 \centering
 \caption{Đối chứng: độ đúng (\%) trên tiếng nói có nhiễu (cột ``Nhiễu'') và thay đổi (điểm) sau GTCRN (GT), DPDFNet2 (DP) và HarmoChrono (HC), gộp bốn điều kiện. Dòng thứ hai: thanh, huấn luyện với nhiễu chưa gặp, trung bình ba lần huấn luyện. Trong ngoặc: khoảng tin cậy 95\% chứa 0.}
 \label{tab:controls}
-\footnotesize
+\tabsize
 \input{tables/tab_controls_vi}
 \end{table}
 
@@ -38,7 +38,7 @@ Nhiễu làm độ đúng thanh điệu giảm từ 83,5\% xuống 64,0\% (gộp
 \label{sec:cause}
 \begin{figure}[t]
 \centering
-\includegraphics[width=\columnwidth]{figs/fig_causes_vi.pdf}
+\includegraphics[width=\figwidth]{figs/fig_causes_vi.pdf}
 \caption{Trái: phần khoảng cách về WER tới tiếng nói sạch được lấp lại khi một nhóm tham số của đầu ra DPDFNet2 được thay bằng nhóm đó của bản ghi sạch (mọi tín hiệu đều đã tái tổng hợp). Phải: thay đổi so với tín hiệu có nhiễu khi trộn tín hiệu này với đầu ra của DPDFNet2. Vạch và dải màu: khoảng tin cậy 95\%.}
 \label{fig:causes}
 \end{figure}
@@ -73,7 +73,7 @@ Bản trộn 50\% làm WER giảm so với tín hiệu có nhiễu 0,5 điểm v
 \centering
 \caption{Các tập kiểm tra khác: thay đổi (điểm) trên lời phỏng vấn trộn thêm nhiễu (ViMD) và trên các bản ghi chỉ có nhiễu tự nhiên ($^{\dagger}$). 50\%: bản trộn 50\%; còn lại như ở Bảng~\ref{tab:controls}.}
 \label{tab:rep}
-\footnotesize
+\tabsize
 \input{tables/tab_rep_vi}
 \end{table}
 

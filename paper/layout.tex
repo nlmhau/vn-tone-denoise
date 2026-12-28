@@ -1,0 +1,29 @@
+% Page layout, shared by the English and the Vietnamese paper. The text is the same in both layouts.
+%   main.tex, main_vi.tex            one column (default)
+%   main_ieee.tex, main_vi_ieee.tex  two columns, IEEE conference style: they define \IEEElayout and read the same text
+\ifdefined\IEEElayout
+\documentclass[conference]{IEEEtran}
+\newcommand{\figwidth}{\columnwidth}
+\newcommand{\tabsize}{\footnotesize}
+\else
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=2.5cm]{geometry}
+\newcommand{\figwidth}{0.82\textwidth}
+\newcommand{\tabsize}{\small}
+\linespread{1.08}
+\setlength{\emergencystretch}{2em}
+\AtBeginDocument{\setlength{\abovecaptionskip}{6pt}\setlength{\belowcaptionskip}{6pt}}
+\renewcommand{\topfraction}{0.9}\renewcommand{\textfraction}{0.08}\renewcommand{\floatpagefraction}{0.8}
+% the few commands of IEEEtran that the text uses
+\newcommand{\IEEEauthorblockN}[1]{#1}
+\newcommand{\IEEEauthorblockA}[1]{\\[2pt]\normalsize\itshape #1}
+\newcommand{\IEEEkeywordsname}{Keywords}
+\newenvironment{IEEEkeywords}{\begin{quotation}\small\noindent\textbf{\IEEEkeywordsname:}\ \ignorespaces}{\end{quotation}}
+\setlength{\floatsep}{20pt plus 4pt}\setlength{\textfloatsep}{22pt plus 4pt}
+\makeatletter
+% references: small type, little space between entries
+\let\onecolbib\thebibliography\renewcommand{\thebibliography}[1]{\onecolbib{#1}\small\setlength{\itemsep}{2pt plus 1pt}\setlength{\parsep}{0pt}}
+\def\bstctlcite#1{\@bsphack\if@filesw\immediate\write\@auxout{\string\citation{#1}}\fi\@esphack}
+\makeatother
+\date{}
+\fi

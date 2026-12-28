@@ -4,7 +4,7 @@ Bạn tiếp quản một nghiên cứu đã có bài báo hoàn chỉnh. Luôn 
 
 ## Mục tiêu
 Viết một bài báo phân tích thực nghiệm cho hội nghị trong nước (FAIR, RIVF, KSE, NICS, ATC, VLSP), dùng dữ liệu tiếng Việt.
-Bài đã viết: *Tones Easier to Classify, Words Harder to Recognise: What Speech Enhancement Does to Vietnamese* (tiếng Anh, mẫu IEEE, tối đa 6 trang kể cả tài liệu tham khảo, ẩn danh) và bản tiếng Việt cùng nội dung. Sửa bản này thì sửa cả bản kia.
+Bài đã viết: *Tones Easier to Classify, Words Harder to Recognise: What Speech Enhancement Does to Vietnamese* (tiếng Anh, ẩn danh) và bản tiếng Việt cùng nội dung. Sửa bản này thì sửa cả bản kia. Bản chính là **một cột** (người dùng yêu cầu ngày 28/12/2026): `main.tex`, `main_vi.tex`. Bản hai cột mẫu IEEE (`main_ieee.tex`, `main_vi_ieee.tex`) đọc cùng lời văn và chỉ dùng để nộp; bản tiếng Anh hai cột phải giữ trong 6 trang kể cả tài liệu tham khảo. Cách trình bày nằm ở `paper/layout.tex`.
 
 ## Đọc theo thứ tự này trước khi làm gì
 0. `docs/00_brief.md`: chủ đề, hướng đi, mục tiêu và trạng thái trong một trang.

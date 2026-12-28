@@ -2,7 +2,7 @@
 
 Khử nhiễu bằng học sâu làm **thanh điệu** tiếng Việt dễ phân loại hơn, nhưng lại làm **nhận dạng từ (ASR)** kém đi, trên cùng một tín hiệu. Repo này chứa bài báo, mã, kết quả và toàn bộ ngữ cảnh của nghiên cứu, để người hoặc AI agent khác kiểm tra và làm tiếp được.
 
-- **Bài báo:** [bản tiếng Anh](paper/main.pdf) (mẫu IEEE, 6 trang, ẩn danh) và [bản tiếng Việt](paper/main_vi.pdf); tài liệu bổ sung [tiếng Anh](paper/supplement.pdf) và [tiếng Việt](paper/supplement_vi.pdf).
+- **Bài báo:** [bản tiếng Việt](paper/main_vi.pdf) và [bản tiếng Anh](paper/main.pdf), một cột, ẩn danh; cùng nội dung ở mẫu IEEE hai cột để nộp hội nghị: [tiếng Anh, 6 trang](paper/main_ieee.pdf), [tiếng Việt](paper/main_vi_ieee.pdf); tài liệu bổ sung [tiếng Anh](paper/supplement.pdf) và [tiếng Việt](paper/supplement_vi.pdf).
 - **Đọc trước:** [tóm tắt một trang](docs/00_brief.md), rồi [trạng thái](docs/STATUS.md).
 
 ## Bắt đầu

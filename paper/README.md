@@ -2,8 +2,10 @@
 
 | File | Nội dung |
 |---|---|
-| `main.pdf`, `main.tex` | Bản chính tiếng Anh, mẫu IEEE hai cột, ẩn danh |
-| `main_vi.pdf`, `main_vi.tex` | Bản tiếng Việt, cùng nội dung |
+| `main.pdf`, `main.tex` | Bản tiếng Anh, một cột (11 trang), ẩn danh |
+| `main_vi.pdf`, `main_vi.tex` | Bản tiếng Việt, một cột (12 trang), cùng nội dung |
+| `main_ieee.pdf`, `main_vi_ieee.pdf` (và `.tex`) | Cùng lời văn, mẫu IEEE hai cột (6 và 7 trang), để nộp nơi yêu cầu mẫu này |
+| `layout.tex` | Cách trình bày một cột và hai cột; không chứa nội dung |
 | `supplement.pdf`, `supplement.tex` | Tài liệu bổ sung tiếng Anh (13 trang): các bản kế hoạch và mốc thời gian, mọi phép kiểm tra đã chốt trước kể cả phép không đạt, WER của mọi tín hiệu tái tổng hợp, tính chọn lọc của các phép can thiệp, các phép đối chứng thêm, và những câu, bảng, hình mà bài không còn chỗ in |
 | `supplement_vi.pdf`, `supplement_vi.tex` | Tài liệu bổ sung tiếng Việt (14 trang), cùng nội dung |
 | `supp/` | Bảng và đoạn văn của tài liệu bổ sung, **sinh tự động** bằng `code/paper_supp.py`, đừng sửa tay |
@@ -24,7 +26,7 @@
 .venv/bin/python code/review_extra.py .     # các câu hỏi thêm của phản biện (thăm dò, khoảng 25 giây)
 for l in en vi; do .venv/bin/python code/paper_figs.py . paper/figs $l; .venv/bin/python code/paper_tables.py . paper/tables $l; done
 bash scripts/build_supplement.sh             # phần sinh tự động của tài liệu bổ sung, ghi vào paper/supp/ (hai ngôn ngữ)
-cd paper && latexmk -pdf main.tex main_vi.tex supplement.tex supplement_vi.tex
+cd paper && latexmk -pdf main.tex main_vi.tex main_ieee.tex main_vi_ieee.tex supplement.tex supplement_vi.tex
 ```
 Dựng lại thì các file `.tex` sinh ra giống hệt bản đang lưu; các hình PDF chỉ khác ngày tạo ghi trong file, nội dung không đổi (đã thử trên một bản sao mới của kho mã ngày 25/12/2026: bốn file PDF dựng lại có nội dung chữ trùng với bản đang lưu).
 
@@ -43,7 +45,7 @@ Các phép thử sau cần kết quả thô tải từ Kaggle; thống kê đã 
 | Bản thiết kế can thiệp, phần A đến H, V và S (`docs/protocol_intervention.md`) | `kaggle/interv_body.py`, `unseen_body.py`, `extra_body.py` | `kaggle/iv_unpack.py`, rồi `code/iv_counts.py . <tập>`, rồi `code/iv_ana.py .` (số lỗi theo từng câu đã có trong `results/intervention/`, nên chỉ cần lệnh cuối) |
 
 ## Khi điền tên tác giả
-Bản tiếng Anh ẩn danh còn trống khoảng 11 dòng ở trang 6. Đã thử: với khối tên gọn dưới đây và lời cảm ơn ba dòng, bài vẫn đúng 6 trang và còn thừa khoảng 3 dòng. Ba khối tên đặt cạnh nhau, mỗi khối năm dòng, thì có thể tràn sang trang 7.
+Phần này nói về bản hai cột `main_ieee.pdf`; bản một cột không bị giới hạn trang. Bản tiếng Anh ẩn danh còn trống khoảng 11 dòng ở trang 6. Đã thử: với khối tên gọn dưới đây và lời cảm ơn ba dòng, bài vẫn đúng 6 trang và còn thừa khoảng 3 dòng. Ba khối tên đặt cạnh nhau, mỗi khối năm dòng, thì có thể tràn sang trang 7.
 ```latex
 \author{\IEEEauthorblockN{Tên một, Tên hai, Tên ba}
 \IEEEauthorblockA{\textit{Khoa, Trường}, Thành phố, Việt Nam \\ email1, email2, email3}}

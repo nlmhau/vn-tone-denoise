@@ -1,7 +1,8 @@
-% Vietnamese version. Build: latexmk -pdf main_vi.tex
-\documentclass[conference]{IEEEtran}
+% Vietnamese version. Build: latexmk -pdf main_vi.tex (one column), latexmk -pdf main_vi_ieee.tex (two columns, IEEE)
+\input{layout}
 \usepackage[utf8]{inputenc}
 \usepackage[T5]{fontenc}
+\ifdefined\IEEElayout\else\usepackage{tgtermes,mathptmx}\renewcommand{\rmdefault}{qtm}\fi
 \usepackage[vietnamese]{babel}
 \usepackage{amsmath,booktabs,graphicx,cite,url,microtype,multirow}
 \addto\captionsvietnamese{\renewcommand{\refname}{Tài liệu tham khảo}}

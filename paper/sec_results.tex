@@ -2,7 +2,7 @@
 \subsection{Tones easier to classify, words harder to recognise}
 \begin{figure}[t]
 \centering
-\includegraphics[width=\columnwidth]{figs/fig_paradox_en.pdf}
+\includegraphics[width=\figwidth]{figs/fig_paradox_en.pdf}
 \caption{Change relative to the unprocessed noisy signal, pooled over four noise conditions, with 95\% intervals. Left: tone classifier C. Right: three recognisers. Fine and broad part: that part of the DPDFNet2 gain alone (Section~\ref{sec:interv}).}
 \label{fig:paradox}
 \end{figure}
@@ -11,7 +11,7 @@
 \centering
 \caption{Tone accuracy (\%, variant C) and word error rate (\%) by noise condition. Bold: best tone accuracy and WER per block. 50\% mix: equal parts of DPDFNet2 output and noisy signal.}
 \label{tab:main}
-\footnotesize
+\tabsize
 \input{tables/tab_main_en}
 \end{table}
 
@@ -22,7 +22,7 @@ Noise lowers tone accuracy from 83.5\% to 64.0\% (pooled; by condition in Table~
 \centering
 \caption{Controls: accuracy (\%) on noisy speech and change in points after GTCRN (GT), DPDFNet2 (DP) and HarmoChrono (HC), pooled. Second row: noise unseen in training, mean of three runs. In parentheses: the 95\% interval includes zero.}
 \label{tab:controls}
-\footnotesize
+\tabsize
 \input{tables/tab_controls_en}
 \end{table}
 
@@ -38,7 +38,7 @@ Noise lowers tone accuracy from 83.5\% to 64.0\% (pooled; by condition in Table~
 \label{sec:cause}
 \begin{figure}[t]
 \centering
-\includegraphics[width=\columnwidth]{figs/fig_causes_en.pdf}
+\includegraphics[width=\figwidth]{figs/fig_causes_en.pdf}
 \caption{Left: share of the gap in WER to clean speech that closes when one group of parameters of the DPDFNet2 output is replaced by that of the clean recording (all signals resynthesised). Right: change against the noisy signal when it is mixed with the DPDFNet2 output. Bars and bands: 95\% intervals.}
 \label{fig:causes}
 \end{figure}
@@ -73,7 +73,7 @@ The 50\% mix lowers WER against the noisy signal by 0.5 points for Zipformer (0.
 \centering
 \caption{Other test sets: change in points on interviews with added noise (ViMD) and on recordings with natural noise only ($^{\dagger}$). 50\%: the 50\% mix; otherwise as in Table~\ref{tab:controls}.}
 \label{tab:rep}
-\footnotesize
+\tabsize
 \input{tables/tab_rep_en}
 \end{table}
 

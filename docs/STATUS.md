@@ -3,7 +3,7 @@
 Cập nhật: 25/12/2026, 13:30 UTC (bài v7: sửa theo bản phản biện thứ hai, có thêm phần T và tài liệu bổ sung).
 
 ## Tóm tắt một dòng
-Bài báo bản v7 (tiếng Anh theo mẫu IEEE, 6 trang; bản tiếng Việt cùng nội dung, 7 trang; kèm tài liệu bổ sung 13 và 14 trang) đã sửa theo hai bản phản biện ngày 25/12 và đã có mọi kết quả đã đăng ký, kể cả các thí nghiệm can thiệp, phần S (thiệt hại của chính mô hình khử nhiễu ở đường bao phổ) và phần T (ranh giới âm đầu, phần chậm và phần nhanh của cao độ); cả bốn lệnh kiểm tra đều in "ALL OK". Việc còn lại là của tác giả: xem `03_next_steps.md` mục 1.
+Bài báo bản v7 (từ 28/12/2026 trình bày một cột: tiếng Việt 12 trang, tiếng Anh 11 trang; cùng lời văn ở mẫu IEEE hai cột 7 và 6 trang để nộp; kèm tài liệu bổ sung 13 và 14 trang) đã sửa theo hai bản phản biện ngày 25/12 và đã có mọi kết quả đã đăng ký, kể cả các thí nghiệm can thiệp, phần S (thiệt hại của chính mô hình khử nhiễu ở đường bao phổ) và phần T (ranh giới âm đầu, phần chậm và phần nhanh của cao độ); cả bốn lệnh kiểm tra đều in "ALL OK". Việc còn lại là của tác giả: xem `03_next_steps.md` mục 1.
 
 ## Đã xong
 Khoảng tin cậy trong các dòng viết trước ngày 25/12 được tính theo câu. Bài báo và mọi dòng từ ngày 25/12 tính theo người nói. Hai cách cho cùng ước lượng; trong 6.489 khoảng, 90 khoảng đổi kết luận "có chứa số 0 hay không" (`results/paper/unit_compare.txt`). Một trong số đó là phép kiểm tra M2: tính theo người nói, thanh không còn hơn nguyên âm một cách rõ rệt với DPDFNet2.

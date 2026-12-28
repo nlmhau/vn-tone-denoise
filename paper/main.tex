@@ -1,7 +1,8 @@
-% Main paper (English). Build: latexmk -pdf main.tex
-\documentclass[conference]{IEEEtran}
+% Main paper (English). Build: latexmk -pdf main.tex (one column), latexmk -pdf main_ieee.tex (two columns, IEEE)
+\input{layout}
 \usepackage[utf8]{inputenc}
 \usepackage[T5,T1]{fontenc}
+\ifdefined\IEEElayout\else\usepackage{tgtermes,mathptmx}\renewcommand{\rmdefault}{qtm}\fi
 \usepackage{amsmath,booktabs,graphicx,cite,url,microtype,multirow}
 \newcommand{\vi}[1]{{\fontencoding{T5}\selectfont #1}}
 \newcommand{\ci}[1]{{\scriptsize\,[#1]}}
